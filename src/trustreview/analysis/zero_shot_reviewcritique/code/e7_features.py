@@ -2,10 +2,13 @@
 import numpy as np
 from collections import defaultdict
 from pathlib import Path
+import sys
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-import e7_claim_segmenter as CS
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / "core"))
+import claim_segmenter as CS
 
 
 MIN_CLAIM_WORDS = 5

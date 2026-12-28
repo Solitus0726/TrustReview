@@ -19,8 +19,8 @@ import torch.nn.functional as F
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-LEGACY = HERE / "legacy"
-sys.path.insert(0, str(LEGACY))
+CORE = HERE.parents[2] / "core"
+sys.path.insert(0, str(CORE))
 
 from utils import load_data_nc, get_metapath_g
 from model.MECCH import MECCH
