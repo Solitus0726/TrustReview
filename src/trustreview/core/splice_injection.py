@@ -1,16 +1,16 @@
-# 拼接注入实验：自己造拼接，检验这几个量抓的是"混了不同来源"这个操作，还是我们数据集的标签。
-# 四种变体（同一组真评审 A、B，来自不同论文；所有句子都来自 A 或 B，故可直接查闸门 2 的句向量缓存）：
-#   original    A 原样
-#   shuffle     A 的句子顺序随机打乱（词表、长度、作者不变，只毁掉顺序）
-#   splice      A 的前半 + B 的后半（位置式拼接）
-#   interleave  A 与 B 的句子交替排列（非位置式拼接，位置切分抓不到接缝）
-# 每个变体算（都对照"这篇论文 A"的摘要段落）：
-#   halfsim    前半与后半平均向量的余弦（位置式）
-#   oddgap     奇数句与偶数句两组"与论文最佳匹配余弦"均值之差（非位置式）
-#   spread     本条评审内部两两余弦均值（非位置式，越接近 1 越同质）
-#   bestmean   每条 claim 与论文最佳匹配余弦的均值（就是现有词法分数的形态）
-# 报告各变体中位数与"拼接 vs 对照"的 AUC，词法与语义两套都跑。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Concatenation injection experiment: construct concatenations ourselves to test whether these quantities capture the operation of "mixing different sources" or the labels of our dataset.
+# Four variants (the same pair of real reviews A, B from different papers; all sentences come from A or B, so the sentence-vector cache for gate 2 can be queried directly):
+# original A as-is
+# shuffle randomly shuffle the sentence order of A (vocabulary, length, and author unchanged; only order is destroyed)
+# splice first half of A + second half of B (positional splice)
+# interleave interleave the sentences of A and B (non-positional concatenation; positional splitting cannot catch the seam)
+# Compute for each variant (all against the abstract paragraph of "this paper A"):
+# halfsim cosine of the mean vectors of the first and second halves (positional)
+# oddgap difference between the mean best-match cosine with the paper of the odd-sentence group and the even-sentence group (non-positional)
+# spread mean pairwise cosine within this review (non-positional; closer to 1 means more homogeneous)
+# bestmean mean of each claim's best-match cosine against the paper (the form of the existing lexical score)
+# Report the median of each variant and the AUC of "concatenated vs control", running both lexical and semantic sets.
+# Usage (server, working dir ~/trustreview/proj):
 #   python splice_injection.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --paper_list /workspace/trustreview/results/small400-sample.txt \
 #       --cache_dir data/gate2_cache --n_pairs 300
@@ -38,10 +38,10 @@ def main():
     ap.add_argument("--n_pairs", type=int, default=300)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no_sem", action="store_true",
-                    help="只跑词法版、不加载句向量缓存。用途：复核归档的词法数字时，"
-                         "手边的缓存口径与当前 paper_list 不一致也能跑（缓存条数必须与重建完全一致，"
-                         "换 paper_list 就会对不上）")
-    ap.add_argument("--out", default=None, help="把逐对明细存成 json（便于复核与归档）")
+                    help='Only run the lexical version, do not load sentence vector cache. Purpose: when rechecking archived lexical numbers,'
+                         'The cache at hand can run even if its scope is inconsistent with the current paper_list (the cache count must exactly match the rebuild,'
+                         'Switching paper_list will cause a mismatch)')
+    ap.add_argument("--out", default=None, help='Save the pairwise details as json (for review and archiving)')
     args = ap.parse_args()
 
     df = pd.read_csv(args.csv)
@@ -52,7 +52,7 @@ def main():
     df["review_text"] = df["review"].fillna("").astype(str)
     papers = sorted(df.Paper_id.unique().tolist())
 
-    # 与 semantic_consistency.py 完全一致的 claim / segment 顺序，用于对齐缓存
+    # Claim/segment order identical to semantic_consistency.py, used for cache alignment
     seg_list, seg_owner = [], []
     for pid, txt in df.drop_duplicates("Paper_id")[["Paper_id", "paper_text"]].values:
         for s in EW.sentences(txt, min_words=3):
@@ -70,11 +70,11 @@ def main():
         E = np.load(sorted(glob.glob(os.path.join(args.cache_dir, "emb_BAAI_bge*.npz")))[0], allow_pickle=False)
         C, S = E["claims"].astype(np.float32), E["segments"].astype(np.float32)
         if C.shape[0] != len(claims) or S.shape[0] != len(seg_list):
-            raise SystemExit("缓存与重建数量不一致（%d/%d 对 %d/%d）" % (C.shape[0], S.shape[0], len(claims), len(seg_list)))
+            raise SystemExit('Cache and rebuild counts mismatch (%d/%d vs %d/%d)' % (C.shape[0], S.shape[0], len(claims), len(seg_list)))
         Cn = C / (np.linalg.norm(C, axis=1, keepdims=True) + 1e-9)
         Sn = S / (np.linalg.norm(S, axis=1, keepdims=True) + 1e-9)
     else:
-        print("（--no_sem：只跑词法版，不加载句向量缓存）")
+        print('(--no_sem: run only the lexical version, do not load the sentence-vector cache)')
     seg_by_paper = defaultdict(list)
     for j, pid in enumerate(seg_owner):
         seg_by_paper[pid].append(j)
@@ -88,7 +88,7 @@ def main():
     real = df[(df.label == 0) & (df.source.astype(str) == "original_review")].copy()
     real["n_claim"] = [len(row_claims.get(int(i), [])) for i in real.index]
     pool = real[real.n_claim >= 8]
-    print("可用于造拼接的真评审 %d 条（至少 8 条 claim）" % len(pool))
+    print('Usable real reviews for constructing concatenations: %d (at least 8 claims)' % len(pool))
 
     rng = np.random.RandomState(args.seed)
     order = rng.permutation(len(pool))
@@ -101,7 +101,7 @@ def main():
         pairs.append((int(ra.name), int(rb.name)))
         if len(pairs) >= args.n_pairs:
             break
-    print("构造 %d 组（A、B 来自不同论文）" % len(pairs))
+    print('Construct %d groups (A, B from different papers)' % len(pairs))
 
     def measures(idx_list, paper_id, use_sem):
         idx = np.array(idx_list)
@@ -144,7 +144,7 @@ def main():
                 m = measures(idxs, pa, use_sem)
                 for k, v in m.items():
                     rec["%s_%s_%s" % (tag, name, k)] = v
-        # 长度（按词数）用于核对变体间长度是否可比
+        # Length (by word count) used to check whether variants are comparable in length
         rec["words_original"] = sum(len(claims[j].split()) for j in ia)
         rec["words_splice"] = sum(len(claims[j].split()) for j in (ia[:ha] + ib[hb:]))
         rec["words_interleave"] = rec["words_splice"]
@@ -152,18 +152,18 @@ def main():
         rows.append(rec)
     R = pd.DataFrame(rows)
     print()
-    print("== 变体长度核对（中位词数）：original %.0f / shuffle %.0f / splice %.0f / interleave %.0f ==" % (
+    print('== Variant length check (median word count): original %.0f / shuffle %.0f / splice %.0f / interleave %.0f ==' % (
         R.words_original.median(), R.words_shuffle.median(), R.words_splice.median(),
         R.words_interleave.median()))
     print()
-    for tag, label in ((("lex", "词法版（TF-IDF）"),) if args.no_sem
-                       else (("sem", "语义版（bge）"), ("lex", "词法版（TF-IDF）"))):
-        print("== %s 各变体中位数 ==" % label)
+    for tag, label in ((("lex", 'Lexical version (TF-IDF)'),) if args.no_sem
+                       else (("sem", 'Semantic version (bge)'), ("lex", 'Lexical version (TF-IDF)'))):
+        print('== %s medians across variants ==' % label)
         cols = ["%s_%s_%s" % (tag, v, k) for v in VARIANTS for k in ("halfsim", "oddgap", "spread", "bestmean")]
         sub = R[cols].median().to_frame().T
         sub.index = [label]
         print(sub.to_string())
-        print("  -- 可分性（正类=拼接）--")
+        print('  -- separability (positive class=concatenation) --')
         for m in ("halfsim", "oddgap", "spread", "bestmean"):
             for other in ("original", "shuffle"):
                 y = np.r_[np.ones(len(R)), np.zeros(len(R))]
@@ -185,7 +185,7 @@ def main():
                                          "interleave": float(R.words_interleave.median())},
                         "records": R.to_dict(orient="records")}, fh, ensure_ascii=False)
             fh.write("\n")
-        print("逐对明细 -> %s（%d 组）" % (args.out, len(R)))
+        print('Pairwise details -> %s (%d groups)' % (args.out, len(R)))
 
 
 if __name__ == "__main__":

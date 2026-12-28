@@ -17,9 +17,9 @@ class GraphConvolution(Module):
         super(GraphConvolution, self).__init__()
         self.in_features = in_features
         self.out_features = out_features
-        self.weight = Parameter(torch.FloatTensor(in_features, out_features))#鏉冮噸鐭╅樀
+        self.weight = Parameter(torch.FloatTensor(in_features, out_features))# weight matrix
         if bias:
-            self.bias = Parameter(torch.FloatTensor(out_features))#鍋忕Щ鍚戦噺
+            self.bias = Parameter(torch.FloatTensor(out_features))# offset vector
         else:
             self.register_parameter('bias', None)
         self.reset_parameters()

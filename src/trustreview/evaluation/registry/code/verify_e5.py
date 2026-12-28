@@ -25,11 +25,11 @@ def archived_path(relpath):
     path = REPO / relpath
     if path.exists():
         return path
-    if relpath.startswith("论文返修/"):
-        tail = relpath[len("论文返修/"):]
-        if tail in ("E5实验方案.md", "E6实验方案.md"):
-            tail = "实验方案/" + tail
-        path = REPO / "论文返修" / "第一阶段" / tail
+    if relpath.startswith('Paper revision/'):
+        tail = relpath[len('Paper revision/'):]
+        if tail in ('E5experiment_plan.md', 'E6experiment_plan.md'):
+            tail = 'experiment_plan/' + tail
+        path = REPO / 'Paper revision' / 'Stage 1' / tail
     return path
 
 
@@ -80,13 +80,13 @@ def write_provenance(pers, det):
     for r in det:
         source_paths.add(r["score_file"])
         source_paths.add(r["metrics_source"])
-    source_paths.update(["论文返修/E5实验方案.md", "论文返修/E1/results/E1_main_table.csv",
-                         "论文返修/E4/results/E4_main_table.csv", "论文返修/E4/results/E4_reuse_audit.json",
-                         "论文返修/E2/results/thresholds_lock.json", "论文返修/E2/results/reproducibility_alignscore.json",
-                         "论文返修/E2/results/dovescore_thresholds_lock.json", "论文返修/E2/results/dovescore_reproducibility.json",
-                         "论文返修/E2/results/dovescore_provenance.json", "论文返修/E2/results/dovescore_evaluation_summary.json",
-                         "论文返修/E3/results/thresholds_lock.json", "论文返修/E3/results/E3_reproducibility_summary.json",
-                         "论文返修/E3/results/E3_main_table.csv"])
+    source_paths.update(['paper_revision/E5experiment_plan.md', 'Paper revision/E1/results/E1_main_table.csv',
+                         'paper_revision/E4/results/E4_main_table.csv', 'paper_revision/E4/results/E4_reuse_audit.json',
+                         'paper_revision/E2/results/thresholds_lock.json', 'paper_revision/E2/results/reproducibility_alignscore.json',
+                         'paper_revision/E2/results/dovescore_thresholds_lock.json', 'paper_revision/E2/results/dovescore_reproducibility.json',
+                         'paper_revision/E2/results/dovescore_provenance.json', 'paper_revision/E2/results/dovescore_evaluation_summary.json',
+                         'paper_revision/E3/results/thresholds_lock.json', 'paper_revision/E3/results/E3_reproducibility_summary.json',
+                         'paper_revision/E3/results/E3_main_table.csv'])
     inputs = {}
     for relpath in sorted(source_paths):
         pp = archived_path(relpath)
@@ -97,7 +97,7 @@ def write_provenance(pers, det):
     for pp in sorted(RESULTS.glob("*")):
         if pp.is_file() and pp.name != "E5_provenance.json":
             outputs[str(pp.relative_to(REPO)).replace("\\", "/")] = {"sha256": sha256(pp), "bytes": pp.stat().st_size}
-    for relpath in ["论文返修/E5/README.md"]:
+    for relpath in ['paper_revision/E5/README.md']:
         pp = archived_path(relpath)
         if pp.exists():
             outputs[relpath] = {"sha256": sha256(pp), "bytes": pp.stat().st_size}
@@ -112,13 +112,13 @@ def write_provenance(pers, det):
         "code_sha256": {x: sha256(E5 / "code" / x) for x in ["build_e5_multiseed.py", "verify_e5.py"]},
         "environment": {"python": sys.version.split()[0], "platform": platform.platform(), "numpy": np.__version__,
                         "pandas": pd.__version__, "scikit_learn": sklearn.__version__},
-        "final_audit": {"path": "论文返修/E5/results/E5_final_audit.json", "passed": True, "n_checks": len(checks), "errors": len(errors)},
+        "final_audit": {"path": 'paper_revision/E5/results/E5_final_audit.json', "passed": True, "n_checks": len(checks), "errors": len(errors)},
         "notes": ["No model training or new scoring was performed. All numbers are read or recomputed from archived E1-E4 artifacts.",
                   "Existing M0-M7 and M0_3t generated_at is null and explicitly marked not_recorded_in_archive. Only their run_started_at is sourced from T7.4 created_at.",
                   "M4|2t and M0|2t aliases are the same original M4/M0 runs and are not registered twice. The M4 seed0-4 paired summary is a derived view.",
                   "DoveScore repeat2 is an API operational repeat, not a training seed and not represented as exact_match."],
-        "commands": ["D:\\Anaconda3\\envs\\trustreview\\python.exe 论文返修\\E5\\code\\build_e5_multiseed.py",
-                     "D:\\Anaconda3\\envs\\trustreview\\python.exe 论文返修\\E5\\code\\verify_e5.py"],
+        "commands": ['D:\\Anaconda3\\envs\\trustreview\\python.exe paper_revision\\E5\\code\\build_e5_multiseed.py',
+                     'D:\\Anaconda3\\envs\\trustreview\\python.exe paper_revision\\E5\\code\\verify_e5.py'],
     }
     (RESULTS / "E5_provenance.json").write_text(json.dumps(prov, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

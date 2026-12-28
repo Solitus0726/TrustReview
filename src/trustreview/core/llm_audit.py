@@ -1,11 +1,11 @@
-# LLM 辅助审计：两个任务的判定与抽检材料生成。
-# 任务 quality  从 CSV 抽样（默认：200 条 ORIG 真评审 + 40 条拼接假作注意力检查），判内容一致性 / 质量 / 是否像真人写。
-# 任务 construct 读掺半集的 JSONL（每条带 claim 来源标记），判自然度 / 外来内容是否确实跑题 / 有没有构造痕迹。
-# 输出：结果 JSONL（增量落盘、可断点续跑）、人工抽检表 CSV（隐藏模型答案）、汇总 JSON。
-# 审计模型：官方名称 DeepSeek-V4.1-Flash（调用别名 deepseek-flash）；报告与附录一律写官方名。
-# 凭据从 .tools/secrets.env 或环境变量 DEEPSEEK_API_KEY 读，脚本里不写 key。
-# 用法示例：
-#   python llm_audit.py --task quality --csv <数据集 CSV> --n-real 200 --n-fake 40 --out ../results/audit_quality.jsonl --spotcheck ../results/audit_spotcheck.csv --spotcheck-n 45
+# LLM-assisted audit: judgments for the two tasks and sampling material generation.
+# Task quality samples from the CSV (default: 200 ORIG real reviews + 40 concatenated fakes as an attention check) and judges content consistency / quality / whether it reads like a human wrote it.
+# Task construct reads the half-mixed JSONL (each entry carries a claim source tag) and judges naturalness / whether foreign content is actually off-topic / whether there are construction artifacts.
+# Output: results JSONL (incremental writes, resumable), manual spot-check CSV (model answers hidden), summary JSON.
+# Audit model: official name DeepSeek-V4.1-Flash (call alias deepseek-flash); reports and appendices always use the official name.
+# Read credentials from .tools/secrets.env or the DEEPSEEK_API_KEY environment variable; do not hardcode the key in the script.
+# Usage example:
+# python llm_audit.py --task quality --csv <dataset CSV> --n-real 200 --n-fake 40 --out ../results/audit_quality.jsonl --spotcheck ../results/audit_spotcheck.csv --spotcheck-n 45
 #   python llm_audit.py --task construct --input ../results/graded_mix.jsonl --out ../results/audit_construct.jsonl
 
 import argparse
@@ -25,69 +25,69 @@ from concurrent.futures import ThreadPoolExecutor
 
 SECRETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".tools", "secrets.env")
 
-# 模型命名：官方名称是 DeepSeek-V4.1-Flash；调用时用 API 别名 deepseek-flash。
-# 报告、附录、日志里一律写官方名称，结果文件里两个都记（model_api / model_official）。
+# Model naming: the official name is DeepSeek-V4.1-Flash; the API alias used for calls is deepseek-flash.
+# Use the official name in reports, appendices and logs; record both in result files (model_api / model_official).
 MODEL_API = "deepseek-flash"
 MODEL_OFFICIAL = "DeepSeek-V4.1-Flash"
 
-QUALITY_SYS = "你是同行评审数据质检员。只输出一个 JSON 对象，不要解释、不要 markdown。"
+QUALITY_SYS = 'You are a peer-review data quality inspector. Output only a JSON object, no explanation, no markdown.'
 
 QUALITY_USR = "\n".join([
-    "下面是一篇论文的标题与摘要，以及一条针对它的评审意见。请按三个维度判断，并只输出 JSON：",
+    "Below is a paper's title and abstract, and a review comment on it. Please judge along three dimensions and output only JSON:",
     '{"content_consistency": "...", "quality": "...", "human_like": "..."}',
-    "content_consistency 取值：consistent（内容与该论文一致）/ partial（部分不符）/ inconsistent（明显不符）/ cannot_tell（信息不足，如摘要太短无法判断）",
-    "quality 取值：specific（有具体依据与细节）/ generic（泛泛而谈但相关）/ summary_only（基本只复述摘要）/ off_topic（与本文基本无关）/ author_response（更像作者回复而不是评审）",
-    "human_like 取值：yes / no / unsure（只依据文本风格判断，不要依据内容对错）",
-    "判断依据只来自给出的文本；不要因为评审短就判 inconsistent。",
+    'content_consistency values: consistent (content matches the paper) / partial (partially inconsistent) / inconsistent (clearly inconsistent) / cannot_tell (insufficient information, e.g. abstract too short to judge)',
+    'quality values: specific (has concrete evidence and details) / generic (vague but relevant) / summary_only (basically only restates the abstract) / off_topic (basically unrelated to this paper) / author_response (more like an author reply than a review)',
+    'human_like values: yes / no / unsure (judge only by text style, not by whether the content is right or wrong)',
+    'The basis for the judgment comes only from the given text; do not judge inconsistent just because the review is short.',
     "",
-    "标题：<<TITLE>>",
-    "摘要：<<ABSTRACT>>",
-    "评审：<<REVIEW>>",
+    'Title: <<TITLE>>',
+    'Abstract: <<ABSTRACT>>',
+    'Review: <<REVIEW>>',
 ])
 
-CONSTRUCT_SYS = "你是评审数据构造的质检员。只输出一个 JSON 对象，不要解释、不要 markdown。"
+CONSTRUCT_SYS = 'You are a quality inspector for review data construction. Output only a JSON object, no explanation, no markdown.'
 
 CONSTRUCT_USR = "\n".join([
-    "下面是一条**人工构造**的评审：它由同一篇论文的评审 A（原文）与另一条来源的评审 B（外来）按给定比例与方式拼合而成，标记 [A]/[B] 给出每段的来源。",
-    "请判断三件事，只输出 JSON：",
+    'Below is a **manually constructed** review: it is assembled from review A (original) of the same paper and review B (external) from another source according to a given ratio and method, with [A]/[B] marking the source of each paragraph.',
+    'Please judge three things and output only JSON:',
     '{"naturalness": "...", "foreign_offtopic": "...", "artifacts": "..."}',
-    "naturalness：这条评审整体读起来像不像一条正常评审（natural / slightly_odd / unnatural）",
-    "foreign_offtopic：标为 [B] 的内容是否确实与 [A] 的主线不搭（yes / partly / no / na，全是 A 时填 na）",
-    "artifacts：有没有明显的机械构造痕迹（none / minor / obvious），例如重复句、断句、语法断裂、段落突转",
+    'naturalness: whether this review as a whole reads like a normal review (natural / slightly_odd / unnatural)',
+    'foreign_offtopic: whether the content marked [B] is indeed off the main line of [A] (yes / partly / no / na; fill na when all are A)',
+    'artifacts: whether there are obvious signs of mechanical construction (none / minor / obvious), e.g. repeated sentences, broken sentences, grammatical breaks, abrupt paragraph transitions',
     "",
-    "构造设定：方式=<<MODE>>，外来比例=<<P>>",
-    "评审正文：",
+    'Construction settings: mode=<<MODE>>, foreign ratio=<<P>>',
+    'Review body:',
     "<<MARKED_TEXT>>",
 ])
 
-# 第二套措辞（稳健性对照，T1.7 要求报两次措辞的一致率）：问的是同一组问题、取值域完全相同，
-# 只改提问方式与顺序，避免模型对某一套措辞的偏好被当成结论。
+# Second wording set (robustness control; T1.7 requires reporting agreement between the two wordings): asks the same questions with an identical value domain
+# Change only the question wording and order, so the model's preference for one phrasing is not taken as a conclusion.
 QUALITY_USR_V2 = "\n".join([
-    "任务：核查一条同行评审意见与它所评论文是否对得上。只输出 JSON，不要其它文字。",
-    "需要给出的字段与取值范围：",
+    'Task: check whether a peer-review comment matches the paper it reviews. Output only JSON, no other text.',
+    'Fields to be provided and their value ranges:',
     '{"human_like": "...", "quality": "...", "content_consistency": "..."}',
-    "human_like：仅从文字风格看，像人写的吗（yes / no / unsure）——不要依据内容对错判断这一项",
-    "quality：这条评审属于哪一类（author_response / off_topic / summary_only / generic / specific），"
-    "其中 specific 表示给了具体依据与细节，generic 表示泛泛而谈但相关，summary_only 表示基本只复述摘要，"
-    "off_topic 表示与本文基本无关，author_response 表示更像作者回复",
-    "content_consistency：评审内容与该论文是否一致（cannot_tell / inconsistent / partial / consistent）",
-    "注意：摘要太短导致无法判断时填 cannot_tell；评审写得短本身不等于 inconsistent。",
+    'human_like: judging only from text style, does it look human-written (yes / no / unsure) — do not judge this item by whether the content is right or wrong',
+    'quality: which category this review belongs to (author_response / off_topic / summary_only / generic / specific),'
+    'where specific means concrete evidence and details were given, generic means vague but relevant, summary_only means basically only restating the abstract,'
+    'off_topic means basically unrelated to this paper, author_response means more like an author response',
+    'content_consistency: whether the review content is consistent with the paper (cannot_tell / inconsistent / partial / consistent)',
+    'Note: fill cannot_tell when the abstract is too short to judge; a short review by itself does not equal inconsistent.',
     "",
-    "论文标题：<<TITLE>>",
-    "论文摘要：<<ABSTRACT>>",
-    "待核查的评审：<<REVIEW>>",
+    'Paper title: <<TITLE>>',
+    'Paper abstract: <<ABSTRACT>>',
+    'Review pending verification: <<REVIEW>>',
 ])
 
 CONSTRUCT_USR_V2 = "\n".join([
-    "任务：质检一条拼合出来的评审。它由原文 A 与外来内容 B 按设定比例拼成，正文里每段以 [A] 或 [B] 开头标明来源。",
-    "只输出 JSON，字段与取值如下：",
+    'Task: quality-check a spliced review. It is formed by splicing original text A and foreign content B at a set ratio, and each paragraph in the body is prefixed with [A] or [B] to indicate its source.',
+    'Output only JSON, with fields and values as follows:',
     '{"artifacts": "...", "foreign_offtopic": "...", "naturalness": "..."}',
-    "artifacts：机械构造痕迹（obvious / minor / none）——如重复、断句、语法断裂、话题突转",
-    "foreign_offtopic：被标为 [B] 的内容是不是确实跑题（no / partly / yes / na）；整条都是 A 时填 na",
-    "naturalness：整条读起来是否像正常评审（unnatural / slightly_odd / natural）",
+    'artifacts: signs of mechanical construction (obvious / minor / none) — such as repetition, broken sentences, grammatical breaks, abrupt topic shifts',
+    'foreign_offtopic: whether the content marked [B] is indeed off-topic (no / partly / yes / na); fill na when the whole item is A',
+    'naturalness: whether the whole item reads like a normal review (unnatural / slightly_odd / natural)',
     "",
-    "设定：方式 <<MODE>>；外来比例 <<P>>",
-    "正文（逐段带 [A]/[B] 标记）：",
+    'Setting: mode <<MODE>>; foreign ratio <<P>>',
+    'Main text (paragraph by paragraph with [A]/[B] markers):',
     "<<MARKED_TEXT>>",
 ])
 
@@ -144,10 +144,10 @@ class Judge:
                 with self.lock:
                     self.n_calls += 1
                 msg = d["choices"][0]["message"]
-                # 推理型模型会先输出思维链（reasoning_content），content 为空说明 max_tokens 不够
+                # Reasoning models output a chain of thought first (reasoning_content); an empty content means max_tokens is too small
                 content = (msg.get("content") or "").strip()
                 if not content:
-                    raise ValueError("content 为空（reasoning 占满 max_tokens=%d）" % self.max_tokens)
+                    raise ValueError('content is empty (reasoning fills max_tokens=%d)' % self.max_tokens)
                 return json.loads(content), d.get("usage", {}), None
             except Exception as e:
                 last = "%s: %s" % (type(e).__name__, e)
@@ -164,7 +164,7 @@ def parse_answer(raw, fields):
 
 
 def load_done(path, retry_errors=False):
-    # 断点续跑：默认把已判过的行（含报错行）都算完成；--retry-errors 时只把成功行算完成
+    # Resume from checkpoint: by default all judged rows (including errored rows) count as done; with --retry-errors only successful rows count as done
     done = {}
     if os.path.exists(path):
         for line in open(path, encoding="utf-8"):
@@ -182,7 +182,7 @@ def load_done(path, retry_errors=False):
 
 
 def sample_quality_rows(csv_path, n_real, n_fake, seed, min_words, max_words, stratify=True):
-    # 真评审按词数 10 分位分层抽样（方案 §2.5），固定种子；拼假只作注意力检查，随机取
+    # True reviews are stratified-sampled by word-count decile (plan §2.5) with a fixed seed; concatenated fakes are only for the attention check and are sampled randomly
     rows = list(csv.DictReader(open(csv_path, encoding="utf-8-sig")))
     for i, r in enumerate(rows):
         r["_row_id"] = i
@@ -214,7 +214,7 @@ def sample_quality_rows(csv_path, n_real, n_fake, seed, min_words, max_words, st
 
 
 def build_quality_prompt(row, abstract_chars, review_chars, phrasing="v1"):
-    # 用 replace 而不是 format：提示词正文里含 JSON 花括号，format 会把它们当占位符
+    # Use replace instead of format: the prompt body contains JSON braces, which format would treat as placeholders
     tmpl = PHRASINGS[phrasing][0]
     return (tmpl
             .replace("<<TITLE>>", (row.get("title") or "").strip())
@@ -224,11 +224,11 @@ def build_quality_prompt(row, abstract_chars, review_chars, phrasing="v1"):
 
 def task_quality(args, judge, done, out_fh):
     rows = sample_quality_rows(args.csv, args.n_real, args.n_fake, args.seed, args.min_words, args.max_words)
-    print("抽样 %d 条（真 %d + 假检查 %d）| 措辞 %s" % (len(rows), args.n_real, args.n_fake, args.phrasing))
+    print('Sampled %d items (real %d + fake check %d) | wording %s' % (len(rows), args.n_real, args.n_fake, args.phrasing))
     def uid_of(row):
         return "q%s_%d" % (args.phrasing, row["_row_id"])
     todo = [r for r in rows if uid_of(r) not in done]
-    print("待判 %d 条（已完成 %d 条）" % (len(todo), len(rows) - len(todo)))
+    print('Pending judgment %d items (completed %d items)' % (len(todo), len(rows) - len(todo)))
 
     def work(row):
         uid = uid_of(row)
@@ -250,7 +250,7 @@ def task_quality(args, judge, done, out_fh):
             out_fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out_fh.flush()
             if i % 20 == 0 or i == len(todo):
-                print("  完成 %d/%d" % (i, len(todo)))
+                print('  Completed %d/%d' % (i, len(todo)))
     return [r for r in rows]
 
 
@@ -260,9 +260,9 @@ def task_construct(args, judge, done, out_fh):
         line = line.strip()
         if line:
             rows.append(json.loads(line))
-    print("掺半集 %d 条" % len(rows))
+    print('Half-mixed set %d entries' % len(rows))
     if args.per_cell:
-        # 每格抽 per_cell 条（按 uid 排序后等间隔取，保证可复现）
+        # Sample per_cell items per cell (sort by uid, then take at equal intervals for reproducibility)
         by_cell = {}
         for r in rows:
             by_cell.setdefault(str(r.get("cell")), []).append(r)
@@ -275,11 +275,11 @@ def task_construct(args, judge, done, out_fh):
                 idx = np.linspace(0, len(lst) - 1, args.per_cell).round().astype(int)
                 picked += [lst[i] for i in sorted(set(idx.tolist()))]
         rows = picked
-        print("按格抽样后 %d 条（每格上限 %d）：%s"
+        print('After sampling by cell, %d entries (per-cell cap %d): %s'
               % (len(rows), args.per_cell,
                  {c: len(v) for c, v in sorted(by_cell.items())}))
     todo = [r for r in rows if ("c%s_%s" % (args.phrasing, r.get("uid"))) not in done]
-    print("待判 %d 条 | 措辞 %s" % (len(todo), args.phrasing))
+    print('Pending judgment %d items | wording %s' % (len(todo), args.phrasing))
 
     def marked_text(row):
         parts = []
@@ -312,12 +312,12 @@ def task_construct(args, judge, done, out_fh):
             out_fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out_fh.flush()
             if i % 20 == 0 or i == len(todo):
-                print("  完成 %d/%d" % (i, len(todo)))
+                print('  Completed %d/%d' % (i, len(todo)))
 
 
 def write_spotcheck(results_path, out_path, n, seed, csv_path, phrasing="v1", fake_n=10):
-    # 盲表：隐藏模型答案，人工判完再用 spotcheck_merge 算一致率。
-    # 结构固定为「真评审 n−fake_n 条 + 注意力检查的拼接假 fake_n 条」，按词数分层抽（层内随机）。
+    # Blind table: hide model answers, have a human label them, then compute agreement with spotcheck_merge.
+    # Fixed structure: n−fake_n true reviews + fake_n concatenated fakes for the attention check, stratified-sampled by word count (random within stratum).
     recs = [json.loads(l) for l in open(results_path, encoding="utf-8") if l.strip()]
     recs = [r for r in recs if r.get("task") == "quality" and not r.get("error")
             and r.get("phrasing", "v1") == phrasing]
@@ -329,7 +329,7 @@ def write_spotcheck(results_path, out_path, n, seed, csv_path, phrasing="v1", fa
     def stratified(lst, take):
         if take >= len(lst):
             return list(lst)
-        # 按词数分层等间隔取，层内随机起点，保证覆盖短/中/长
+        # Stratified equal-interval sampling by word count, with a random start within each stratum, to cover short/medium/long
         idx = np.linspace(0, len(lst) - 1, take).round().astype(int)
         return [lst[i] for i in sorted(set(idx.tolist()))]
     picked = stratified(real, max(0, n - min(fake_n, len(fake)))) + stratified(fake, min(fake_n, len(fake)))
@@ -339,7 +339,7 @@ def write_spotcheck(results_path, out_path, n, seed, csv_path, phrasing="v1", fa
         rows[i] = r
     with open(out_path, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh)
-        # 隐藏模型答案：只给文本与空的判定列，人工判完再合并算一致率
+        # Hidden model answers: only the text and an empty label column; merge after manual labeling to compute agreement
         w.writerow(["uid", "row_id", "paper_id", "arm", "title", "abstract", "review",
                     "human_content_consistency", "human_quality", "human_human_like", "note"])
         for r in picked:
@@ -347,13 +347,13 @@ def write_spotcheck(results_path, out_path, n, seed, csv_path, phrasing="v1", fa
             w.writerow([r["uid"], r["row_id"], src.get("Paper_id", ""), r.get("arm", ""),
                         src.get("title", ""), src.get("abstract", ""), src.get("review", ""),
                         "", "", "", ""])
-    print("抽检表已写出：%s（%d 条 = 真 %d + 拼假 %d，模型答案已隐藏，措辞 %s）"
+    print('Spot-check table written: %s (%d items = real %d + spliced fake %d, model answers hidden, wording %s)'
           % (out_path, len(picked), len([r for r in picked if r.get("arm") == "real"]),
              len([r for r in picked if r.get("arm") == "fake_check"]), phrasing))
 
 
 def cohen_kappa(a, b):
-    # 两串离散判定的一致率与 Cohen's kappa（无 sklearn 依赖）
+    # Agreement rate and Cohen's kappa for the two discrete decision strings (no sklearn dependency)
     pairs = [(x, y) for x, y in zip(a, b) if x and y and x != "invalid" and y != "invalid"]
     if not pairs:
         return {"n": 0, "agreement": None, "kappa": None}
@@ -371,7 +371,7 @@ def cohen_kappa(a, b):
 
 
 def task_agreement(path_a, path_b, out_path):
-    # 两次措辞（或两个模型）在同一批行上的一致率：按任务与行标识配对
+    # Agreement rate between two phrasings (or two models) on the same rows: paired by task and row ID
     def load(path):
         d = {}
         for line in open(path, encoding="utf-8"):
@@ -389,7 +389,7 @@ def task_agreement(path_a, path_b, out_path):
     out = {"n_paired": len(keys), "file_a": path_a, "file_b": path_b}
     if not keys:
         json.dump(out, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        print("没有可配对的行"); return
+        print('No pairable rows'); return
     fields = ["content_consistency", "quality", "human_like"] if keys[0][0] == "quality" \
         else ["naturalness", "foreign_offtopic", "artifacts"]
     for f in fields:
@@ -397,17 +397,17 @@ def task_agreement(path_a, path_b, out_path):
         b = [B[k].get(f, "") for k in keys]
         out[f] = cohen_kappa(a, b)
     json.dump(out, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("配对 %d 行 → 一致率与 kappa：" % len(keys))
+    print('Paired %d rows → agreement rate and kappa:' % len(keys))
     for f in fields:
         s = out[f]
-        print("  %-20s n=%d 一致率=%s kappa=%s"
+        print('  %-20s n=%d agreement=%s kappa=%s'
               % (f, s["n"], ("%.4f" % s["agreement"]) if s["agreement"] is not None else "-",
                  ("%.4f" % s["kappa"]) if s["kappa"] is not None else "-"))
-    print("写出 %s" % out_path)
+    print('Write out %s' % out_path)
 
 
 def task_spotcheck_merge(results_path, filled_csv, out_path, phrasing="v1", detail_out=""):
-    # 人工抽检（用户填好的盲表）与模型判定的一致率；detail_out 给逐条对照表（不含评审原文，可入库）
+    # Agreement rate between manual spot checks (the blind table filled in by the user) and model judgments; detail_out gives a per-item comparison table (no review text, safe to store)
     recs = {}
     for line in open(results_path, encoding="utf-8"):
         if not line.strip():
@@ -443,10 +443,10 @@ def task_spotcheck_merge(results_path, filled_csv, out_path, phrasing="v1", deta
     for f, ps in pairs.items():
         out[f] = cohen_kappa([x for x, _ in ps], [y for _, y in ps])
     json.dump(out, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("盲表 %d 行，配对上 %d 行" % (len(rows), used))
+    print('blind table %d rows, paired %d rows' % (len(rows), used))
     for f in fields:
         s = out[f]
-        print("  %-20s n=%d 一致率=%s kappa=%s"
+        print('  %-20s n=%d agreement=%s kappa=%s'
               % (f, s["n"], ("%.4f" % s["agreement"]) if s["agreement"] is not None else "-",
                  ("%.4f" % s["kappa"]) if s["kappa"] is not None else "-"))
     if detail_out:
@@ -457,12 +457,12 @@ def task_spotcheck_merge(results_path, filled_csv, out_path, phrasing="v1", deta
             w.writeheader()
             for rec in sorted(detail, key=lambda x: x["label"]):
                 w.writerow({k: rec.get(k, "") for k in keys})
-        print("逐条对照表写出 %s（%d 行，不含评审原文）" % (detail_out, len(detail)))
-    print("写出 %s" % out_path)
+        print('Row-by-row comparison table written to %s (%d rows, excludes review original text)' % (detail_out, len(detail)))
+    print('Write out %s' % out_path)
 
 
 def summarize(results_path, out_path):
-    # 同一 uid 可能有多条（重跑报错行会追加），按 uid 去重取最后一条成功记录
+    # The same uid may appear multiple times (error lines from reruns are appended); deduplicate by uid and take the last successful record
     recs = [json.loads(l) for l in open(results_path, encoding="utf-8") if l.strip()]
     by_uid = {}
     for r in recs:
@@ -493,26 +493,26 @@ def summarize(results_path, out_path):
                     summary["%s_by_%s" % (field, arm)] = d2
     json.dump(summary, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    print("汇总已写出：%s" % out_path)
+    print('Summary written: %s' % out_path)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", choices=["quality", "construct", "spotcheck", "spotcheck-merge",
                                        "agreement", "summary"], required=True)
-    ap.add_argument("--csv", default=r"/workspace/trustreview\初次投稿\unpacked\Experiments\MECCH_rebuttal\data\rebu_reviews\dataset0416_rebuttal.csv")
-    ap.add_argument("--input", default="", help="construct 任务的掺半集 JSONL")
-    ap.add_argument("--out", default="", help="结果 JSONL")
-    ap.add_argument("--results", default="", help="spotcheck/summary/agreement 读的结果文件")
-    ap.add_argument("--results-b", default="", help="agreement 的第二份结果文件")
-    ap.add_argument("--filled", default="", help="人工填好的盲表 CSV（spotcheck-merge 用）")
-    ap.add_argument("--detail-out", default="", help="逐条对照表 CSV（spotcheck-merge 用；不含评审原文）")
-    ap.add_argument("--summary-out", default="", help="summary/agreement 输出 JSON")
-    ap.add_argument("--spotcheck", default="", help="抽检表输出 CSV")
+    ap.add_argument("--csv", default='/workspace/trustreview\\initial_submission\\unpacked\\Experiments\\MECCH_rebuttal\\data\\rebu_reviews\\dataset0416_rebuttal.csv')
+    ap.add_argument("--input", default="", help='the mixed-half set JSONL for the construct task')
+    ap.add_argument("--out", default="", help='Result JSONL')
+    ap.add_argument("--results", default="", help='result files read by spotcheck/summary/agreement')
+    ap.add_argument("--results-b", default="", help='the second result file for agreement')
+    ap.add_argument("--filled", default="", help='Manually filled blind table CSV (for spotcheck-merge)')
+    ap.add_argument("--detail-out", default="", help='Row-by-row comparison table CSV (for spotcheck-merge; excludes review original text)')
+    ap.add_argument("--summary-out", default="", help='summary/agreement output JSON')
+    ap.add_argument("--spotcheck", default="", help='Spot-check table output CSV')
     ap.add_argument("--spotcheck-n", type=int, default=45)
-    ap.add_argument("--spotcheck-fake-n", type=int, default=10, help="盲表里注意力检查的拼接假条数")
-    ap.add_argument("--phrasing", choices=sorted(PHRASINGS), default="v1", help="提示词措辞版本（v2 用于稳健性对照）")
-    ap.add_argument("--per-cell", type=int, default=0, help="construct 任务每格抽多少条（0=全用）")
+    ap.add_argument("--spotcheck-fake-n", type=int, default=10, help="number of concatenated fake entries in the blind table's attention check")
+    ap.add_argument("--phrasing", choices=sorted(PHRASINGS), default="v1", help='Prompt wording version (v2 used for robustness comparison)')
+    ap.add_argument("--per-cell", type=int, default=0, help='how many items to sample per cell for the construct task (0=use all)')
     ap.add_argument("--n-real", type=int, default=200)
     ap.add_argument("--n-fake", type=int, default=40)
     ap.add_argument("--min-words", type=int, default=100)
@@ -525,7 +525,7 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=2000)
     ap.add_argument("--retries", type=int, default=4)
     ap.add_argument("--sleep", type=float, default=2.0)
-    ap.add_argument("--retry-errors", action="store_true", help="把之前报错的行当成未完成，重跑一遍")
+    ap.add_argument("--retry-errors", action="store_true", help='Treat the previously errored lines as incomplete and rerun them')
     args = ap.parse_args()
 
     if args.task == "spotcheck":
@@ -549,17 +549,17 @@ def main():
     key = env.get("DEEPSEEK_API_KEY") or os.environ.get("DEEPSEEK_API_KEY", "")
     base = env.get("DEEPSEEK_BASE_URL") or os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
     model = args.model or env.get("DEEPSEEK_MODEL") or MODEL_API
-    # 本项目只允许用 DeepSeek-V4.1-Flash（调用别名 deepseek-flash），不许用 pro。要改先改这里。
+    # This project only allows DeepSeek-V4.1-Flash (call alias deepseek-flash); pro is not allowed. Change it here first.
     if model != MODEL_API:
-        sys.exit("只允许 %s（官方名 %s，当前 %s）；如需变更请先确认" % (MODEL_API, MODEL_OFFICIAL, model))
+        sys.exit('Only %s is allowed (official name %s, current %s); if a change is needed, please confirm first' % (MODEL_API, MODEL_OFFICIAL, model))
     if not key:
-        sys.exit("缺少 API key：请放到 .tools/secrets.env 的 DEEPSEEK_API_KEY，或设环境变量")
-    print("模型=%s（官方名 %s）| base=%s | max_tokens=%d | 并发=%d"
+        sys.exit('Missing API key: please put it in DEEPSEEK_API_KEY in .tools/secrets.env, or set the environment variable')
+    print('Model=%s (official name %s) | base=%s | max_tokens=%d | concurrency=%d'
           % (model, MODEL_OFFICIAL, base, args.max_tokens, args.threads))
 
     judge = Judge(base, key, model, args.max_tokens, args.retries, args.sleep)
     if not args.out:
-        sys.exit("--out 必填")
+        sys.exit('--out is required')
     done = load_done(args.out, retry_errors=args.retry_errors)
     t0 = time.time()
     with open(args.out, "a", encoding="utf-8") as fh:
@@ -567,9 +567,9 @@ def main():
             task_quality(args, judge, done, fh)
         else:
             if not args.input:
-                sys.exit("construct 任务需要 --input")
+                sys.exit('the construct task requires --input')
             task_construct(args, judge, done, fh)
-    print("用时 %.1f 分钟，共调用 %d 次" % ((time.time() - t0) / 60.0, judge.n_calls))
+    print('took %.1f minutes, %d calls in total' % ((time.time() - t0) / 60.0, judge.n_calls))
 
 
 if __name__ == "__main__":

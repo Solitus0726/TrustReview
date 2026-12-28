@@ -59,7 +59,7 @@ def make_model_class(official_dcmgnn):
             )
 
         def all_embeddings(self):
-            # Original learnable IDs remain.  The text-projected term gives every
+            # Original learnable IDs remain. The text-projected term gives every
             # validation/test review a representation without looking at labels.
             users = self.user_embedding.weight + self.text_user(self._e10_review_text)
             items = self.item_embedding.weight + self.text_item(self._e10_paper_text)
@@ -132,7 +132,7 @@ def main():
     if not np.isfinite(review_feat).all() or not np.isfinite(paper_feat).all():
         raise ValueError("non-finite node attributes")
 
-    # Keep real E8 associations once.  has/about are two storage directions of
+    # Keep real E8 associations once. has/about are two storage directions of
     # the same paper-review association, and official _build_norm_adj adds both
     # directions itself from an undirected (user,item) pair.
     edges = set((int(r), int(p)) for p, r in zip(paper_idx.tolist(), review_idx.tolist()))
@@ -167,7 +167,7 @@ def main():
     test_y = labels[test_mask].astype(np.int64)
 
     run_config = {
-        "method": "dcmgnn", "method_label": "DCMGNN（task-adapted）",
+        "method": "dcmgnn", "method_label": 'DCMGNN(task-adapted)',
         "context": context, "protocol": protocol, "seed": int(args.seed),
         "epochs": int(args.epochs), "patience": int(args.patience), "lr": float(args.lr),
         "weight_decay": float(args.weight_decay), "optimizer": "Adam",

@@ -1,3 +1,3 @@
 
-2026-12-16 08:01:58 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E2/code/select_thresholds.py']
+2026-12-16 08:01:58 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E2/code/select_thresholds.py']
 THRESHOLD_LOCKED 0.8177047222852707 {'macro_f1': 0.5372, 'accuracy': 0.537299, 'auroc': 0.543608} pred_fake_rate 0.538274 candidates 2048

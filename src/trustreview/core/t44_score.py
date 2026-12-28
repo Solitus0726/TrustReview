@@ -1,7 +1,7 @@
-# T4.4/T4.5 第二步：用**冻结的 checkpoint**给某一张图打分（不重训）。
-# 照 dump_run_probs.py 那条已验证的路径（load_data_nc 注入边权与特征 -> get_metapath_g -> MECCH -> 分批前向），
-# 区别只是可以一次传多个冻结 run，逐个打分并各存一个 npz。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T4.4/T4.5 step two: score one graph with the frozen checkpoint (no retraining).
+# Follow the verified path in dump_run_probs.py (load_data_nc injects edge weights and features -> get_metapath_g -> MECCH -> batched forward pass),
+# The only difference is that multiple frozen runs can be passed at once, scored one by one, and each saved to its own npz.
+# Usage (server, working dir ~/trustreview/proj):
 #   python t44_score.py --dataset t44_block_p10 --feat data/arm_weights/t44_block_p10.npz \
 #       --cols z,gap_q1,halfsim_q1,gap_q3,halfsim_q3 \
 #       --runs saves/MECCH/all_2type_paper/15,saves/MECCH/all_2type_paper/16 \
@@ -26,7 +26,7 @@ def main():
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--feat", default="none")
     ap.add_argument("--cols", default="")
-    ap.add_argument("--runs", required=True, help="逗号分隔的冻结 run 目录（每个的 checkpoint 各打一遍）")
+    ap.add_argument("--runs", required=True, help="Comma-separated frozen run directories (score each one's checkpoint once)")
     ap.add_argument("--out_dir", required=True)
     ap.add_argument("--tag", required=True)
     ap.add_argument("--batch_size", type=int, default=4096)
@@ -36,11 +36,11 @@ def main():
     g, in_dim_dict, out_dim, train_nid, val_nid, test_nid = U.load_data_nc(
         args.dataset, no_text=False, no_ewrite=False, no_eabout=False, no_ereview=False,
         edge_weight="ones", edge_feature=args.feat, edge_feature_cols=args.cols)
-    print("图 %s：评审输入维度 %d" % (args.dataset, in_dim_dict["review"]), flush=True)
+    print('Figure %s: review input dimension %d' % (args.dataset, in_dim_dict["review"]), flush=True)
     y = g.nodes["review"].data["y"].cpu().numpy().astype(np.int64)
     row_id = g.nodes["review"].data["row_id"].cpu().numpy().astype(np.int64)
     n_all = len(y)
-    # 同时存三侧掩码：这样每个冻结 run 可以用**它自己**在验证集上选定的阈值（T4.4 口径要求）
+    # Also store masks for all three sides: this lets each frozen run use its own threshold selected on the validation set (required by the T4.4 definition)
     masks = {}
     for split, nid_dict in (("train", train_nid), ("val", val_nid), ("test", test_nid)):
         m = np.zeros(n_all, dtype=bool)
@@ -79,7 +79,7 @@ def main():
                             mask_train=masks["train"], mask_val=masks["val"], mask_test=masks["test"],
                             meta_json=json.dumps({"dataset": args.dataset, "run_dir": run_dir,
                                                   "feat": args.feat, "cols": args.cols}, ensure_ascii=False))
-        print("  写出 %s（%d 个节点）" % (out, n_all), flush=True)
+        print('  wrote %s (%d nodes)' % (out, n_all), flush=True)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # External model records
 
-No model weights are stored in this repository. The records below identify the fixed revisions and checksums used by the included experiments. Download the files from the official model repositories at these revisions and place them at the paths expected by the corresponding experiment.
+No model weights are stored in this repository. The tables below list the revisions and checksums used in the experiments. Download each model from its official repository at the recorded revision and put the files where the experiment expects them.
 
 ## Frozen scoring and representation models
 
@@ -12,12 +12,12 @@ No model weights are stored in this repository. The records below identify the f
 
 The provenance files record the per-file SHA256 values. For example, the MiniLM `model.safetensors` checksum is `53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db`, and the NLI `model.safetensors` checksum is `d8148c6d49e0a7925134294c56326c71fe0ab1dc390e37355e00c7efbb488afa`. The AlignScore checkpoint is 4,895,673,790 bytes with SHA256 `ff4336312b377edcbcdad5694a2d09d73dc4225422c0422d810aa7e78485e32d`.
 
-The MiniLM snapshot used by the SBERT and Cosine-full experiments has 30 files at the fixed revision. The per-file manifest is in `third_party/baseline_sources/sources_manifest.json`. The model card for `all-MiniLM-L6-v2` declares Apache-2.0, and the `cross-encoder/nli-deberta-v3-base` provenance records Apache-2.0.
+The MiniLM snapshot used by the SBERT and Cosine-full experiments has 30 files at the fixed revision. `third_party/baseline_sources/sources_manifest.json` lists their checksums. The `all-MiniLM-L6-v2` model card declares Apache-2.0, and the `cross-encoder/nli-deberta-v3-base` provenance records Apache-2.0.
 
 ## DoveScore API model
 
-DoveScore is evaluated through the DeepSeek official API with the request model `deepseek-flash`. At the recorded run time the provider documented the serving version as DeepSeek-V4.1-Flash-1214. No API weights are distributed. The archived scores in `src/trustreview/scoring_baselines/alignscore_dovescore/scores/dovescore/` are the frozen values used in the manuscript. A rerun with a different time or account is a new scoring run and should be reported with its request date and returned model identifier.
+We evaluated DoveScore through the official DeepSeek API with the request model `deepseek-flash`. At the recorded run time, the provider documented the serving version as DeepSeek-V4.1-Flash-1214. No API weights are distributed. The frozen scores used in the manuscript are in `src/trustreview/scoring_baselines/alignscore_dovescore/scores/dovescore/`. Calls made at another time or from another account produce a new scoring run and should be reported with their request date and returned model identifier.
 
 ## Main model
 
-TrustReview M4 is trained from random initialization on the public constructed dataset. Its implementations, configurations, per-seed runs, and evaluation records are in `src/trustreview/core/`, `src/trustreview/training/main_reference/`, and `src/trustreview/analysis/component_ablation/`. No pretrained checkpoint is required for M4.
+TrustReview M4 is trained from random initialization on the public constructed dataset. Code, configurations, per-seed runs and evaluation records are in `src/trustreview/core/`, `src/trustreview/training/main_reference/` and `src/trustreview/analysis/component_ablation/`. M4 needs no pretrained checkpoint.

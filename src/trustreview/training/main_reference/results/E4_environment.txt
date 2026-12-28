@@ -1,8 +1,8 @@
 ﻿# E4 runtime environment
 
-宿主：按需智星云单卡 NVIDIA A100-SXM4-40GB，40,960 MiB，compute capability 8.0，driver 550.127.05，系统 Ubuntu 22.04.3。
-环境：/opt/conda/envs/e4，独立 Python 3.8.20。
-说明：DGL 0.7.2 CUDA 11.3 来自 dglteam conda 包，cudatoolkit 11.3.1 由官方 Anaconda 包离线安装；dgl 包内 PyTorch 1.10.0 tensor adapter 通过同目录软链接供 Torch 1.10.2 加载。运行时需 LD_LIBRARY_PATH=/opt/conda/envs/e4/lib。
+Host: on-demand Zhixingyun single card NVIDIA A100-SXM4-40GB, 40,960 MiB, compute capability 8.0, driver 550.127.05, system Ubuntu 22.04.3.
+Environment: /opt/conda/envs/e4, standalone Python 3.8.20.
+Note: DGL 0.7.2 CUDA 11.3 comes from the dglteam conda package; cudatoolkit 11.3.1 was installed offline from the official Anaconda package. The PyTorch 1.10.0 tensor adapter inside the dgl package is loaded by Torch 1.10.2 via a symlink in the same directory. At runtime, LD_LIBRARY_PATH=/opt/conda/envs/e4/lib is required.
 
 Using backend: pytorch
 python 3.8.20

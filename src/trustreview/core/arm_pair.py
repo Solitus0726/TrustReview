@@ -1,8 +1,8 @@
-# 两条臂的配对比较（T4.3 用；也可复用于其它"同图同划分、只换特征列"的对比）。
-# 口径与 P2/P3 一致：只用**测试侧**逐节点概率；逐 seed 算 ΔAUROC，再按**论文** cluster bootstrap
-# （每个 replicate 内逐 seed 重算 AUROC 再平均，含种子方差）给 95% 区间。
-# 判读按实验方案的 ±0.01 等效界：区间整体 > +0.01 记"优越"；整体落在 [-0.01, +0.01] 记"等价"；其余记"不确定"。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Paired comparison of the two arms (used by T4.3; also reusable for other "same graph, same split, only feature columns changed" comparisons).
+# Protocol matches P2/P3: use only test-side per-node probabilities; compute ΔAUROC per seed, then cluster bootstrap by paper
+# (recompute AUROC per seed within each replicate, then average, including seed variance) to give a 95% interval.
+# Interpretation uses the ±0.01 equivalence bound from the experiment plan: interval entirely > +0.01 is "superior"; entirely within [-0.01, +0.01] is "equivalent"; otherwise "inconclusive".
+# Usage (server, working dir ~/trustreview/proj):
 #   python arm_pair.py --dataset all_2type_paper \
 #       --a_feat data/arm_weights/feat_sem_all.npz --a_cols z,sem_gap --a_name M5 \
 #       --b_feat data/arm_weights/feat_sem_all.npz --b_cols z,sem_gap,sem_spread --b_name T43 \
@@ -70,20 +70,20 @@ def main():
 
     ra = find_runs(args.save_root, args.dataset, os.path.basename(args.a_feat), args.a_cols)
     rb = find_runs(args.save_root, args.dataset, os.path.basename(args.b_feat), args.b_cols)
-    print("%s 命中 %d 个 run：%s" % (args.a_name, len(ra), ra))
-    print("%s 命中 %d 个 run：%s" % (args.b_name, len(rb), rb))
+    print('%s matched %d runs: %s' % (args.a_name, len(ra), ra))
+    print('%s matched %d runs: %s' % (args.b_name, len(rb), rb))
     if not ra or not rb:
-        raise SystemExit("某一臂没有命中的 run")
+        raise SystemExit('Runs with no hits in a certain arm')
 
     A = {s: load_pred(os.path.join(args.save_root, args.dataset, n)) for s, n in ra}
     B = {s: load_pred(os.path.join(args.save_root, args.dataset, n)) for s, n in rb}
     seeds = sorted(set(A) & set(B))
     if not seeds:
-        print("!! 两臂 seed 无交集，只能给各自均值（不可配对）")
+        print('!! The two arms have no overlapping seeds; only their respective means can be given (not pairable)')
     ref = A[seeds[0]][0] if seeds else None
     for s in seeds:
-        assert np.array_equal(A[s][0], B[s][0]), "seed %d 两臂测试节点不一致" % s
-        assert np.array_equal(A[s][0], ref), "seed %d 与 seed %d 测试节点不一致" % (s, seeds[0])
+        assert np.array_equal(A[s][0], B[s][0]), 'test nodes of the two arms of seed %d are inconsistent' % s
+        assert np.array_equal(A[s][0], ref), 'test nodes of seed %d and seed %d are inconsistent' % (s, seeds[0])
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "dataset": args.dataset,
            "a": {"name": args.a_name, "feat": args.a_feat, "cols": args.a_cols, "runs": ra},
@@ -112,15 +112,15 @@ def main():
         need = {10: 8, 5: 4, 3: 2}.get(len(seeds), max(2, int(np.ceil(0.8 * len(seeds)))))
         seed_ok = max(n_pos, len(seeds) - n_pos) >= need
         if lo > EQUIV:
-            verdict = "优越"
+            verdict = 'Superior'
         elif lo >= -EQUIV and hi <= EQUIV:
-            verdict = "等价"
+            verdict = 'equivalent'
         elif hi < -EQUIV:
-            verdict = "更差（负向超出等效界）"
+            verdict = 'Worse (negative beyond the equivalence bound)'
         else:
-            verdict = "不确定"
-        if not seed_ok and verdict in ("优越", "更差（负向超出等效界）"):
-            verdict = "不确定（区间够但 seed 方向数不足）"
+            verdict = 'Uncertain'
+        if not seed_ok and verdict in ('Superior', 'Worse (negative beyond the equivalence bound)'):
+            verdict = 'Uncertain (interval sufficient but insufficient number of seed directions)'
         out.update({"n_test_rows": int(len(y)), "n_test_papers": int(len(papers)),
                     "a_auroc_per_seed": {str(s): round(a_au[s], 6) for s in seeds},
                     "b_auroc_per_seed": {str(s): round(b_au[s], 6) for s in seeds},
@@ -133,16 +133,16 @@ def main():
                     "n_seed_delta_positive": n_pos, "seed_rule_required": need,
                     "seed_rule_met": bool(seed_ok),
                     "verdict": verdict,
-                    "verdict_note": "等效界 ±0.01；%(a)s 为基准，Δ = %(b)s − %(a)s；"
-                                    "seed 规则 %(n)d→≥%(k)d 同向" % {"a": args.a_name, "b": args.b_name,
+                    "verdict_note": 'Equivalence bound ±0.01; %(a)s is the baseline, Δ = %(b)s − %(a)s;'
+                                    'seed rule %(n)d→≥%(k)d same direction' % {"a": args.a_name, "b": args.b_name,
                                                                      "n": len(seeds), "k": need}})
-        print("%s %.4f  vs  %s %.4f   Δ=%+.4f [%+.4f, %+.4f]  seed 同向 %d/%d（需 ≥%d）  → %s"
+        print('%s %.4f  vs  %s %.4f   Δ=%+.4f [%+.4f, %+.4f]  seeds same direction %d/%d (need ≥%d)  → %s'
               % (args.a_name, out["a_auroc_mean"], args.b_name, out["b_auroc_mean"],
                  out["delta_mean"], lo, hi, max(n_pos, len(seeds) - n_pos), len(seeds), need, verdict))
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

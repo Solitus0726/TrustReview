@@ -1,6 +1,6 @@
-# 评估一个 run 存档在 train/val/test 三个掩码上的表现：区分"根本没拟合训练集"和"过拟合但不泛化"。
-# 输出还包括每个划分上预测正类的比例，用来判断是不是退化成常数预测器。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Evaluate a run archive on the train/val/test masks: distinguishes "never fit the training set" from "overfit but does not generalize".
+# Output also includes the predicted positive-class ratio on each split, to check for degeneration into a constant predictor.
+# Usage (server, working dir ~/trustreview/proj):
 #   python eval_run_masks.py --dataset probeX1_Fgraph_Gmask --run_dir saves/MECCH/probeX1_Fgraph_Gmask/1
 
 import argparse
@@ -58,7 +58,7 @@ def main():
             p = th.softmax(logits, dim=-1)[:, 1]
             prob1[blocks[-1].dstdata[dgl.NID]["review"].cpu().numpy()] = p.cpu().numpy()
 
-    # 加载器会把 label 改成 y，并把三个掩码 pop 掉只返回 nid 字典，所以这里从 y 与 nid 重建
+    # The loader renames label to y and pops the three masks, returning only the nid dict, so rebuild them here from y and nid
     y = g.nodes["review"].data["y"].cpu().numpy().astype(np.int64)
     n_all_g = len(y)
     masks = {"train": np.zeros(n_all_g, dtype=bool), "val": np.zeros(n_all_g, dtype=bool),

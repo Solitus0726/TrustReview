@@ -1,5 +1,5 @@
-# T3.6 重画素材：论文表 3（关系消融，D 组）与图 5（超参数曲线 + 编码器/划分比例块）。
-# 只读 run 总表，不训练。用法（本机即可）：
+# T3.6 redraw material: paper Table 3 (relation ablation, group D) and Figure 5 (hyperparameter curves + encoder/split-ratio blocks).
+# Read only the run summary table, no training. Usage (works locally):
 #   python t36_redraw.py --index "../results/p3_run_index_full.tsv" --out "../results/t36_redraw.json"
 
 import argparse
@@ -33,10 +33,10 @@ def main():
 
     rows = [r for r in csv.DictReader(open(args.index, encoding="utf-8"), delimiter="\t")
             if (r.get("status") or "") == "done"]
-    print("载入 %d 个已完成 run" % len(rows))
+    print('Loaded %d completed runs' % len(rows))
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "n_runs": len(rows)}
 
-    # ===== 论文表 3 的重画素材：D 组关系消融（三类图，各 3 seed）+ 三类图基线 =====
+    # --- Material for redrawing paper Table 3: Group D relation ablation (three graph types, 3 seeds each) + three graph-type baselines ---
     d_arms = ["M0|3t", "M0|3t|no_ewrite", "M0|3t|no_eabout", "M0|3t|no_ereview"]
     t3 = {}
     for arm in d_arms:
@@ -50,7 +50,7 @@ def main():
                    "macro_f1": stat([r["macro_f1"] for r in sel]),
                    "epochs": stat([r["epochs"] for r in sel]),
                    "per_seed": {r["seed"]: {"acc": r["acc"], "auroc": r["auroc"]} for r in sel}}
-    # 相对基线的差值（逐 seed 配对，只取共同 seed）
+    # Difference from baseline (paired per seed, common seeds only)
     if "M0|3t" in t3:
         base = {r["seed"]: r for r in rows if r["dataset"] == "all_3type_paper" and r["arm"] == "M0|3t"}
         for arm in d_arms[1:]:
@@ -59,12 +59,12 @@ def main():
             if d:
                 t3.setdefault(arm, {})["delta_vs_base"] = stat(d)
     out["table3_relation_ablation"] = {
-        "note": "论文表 3 的关系消融重画素材；三类图上各 3 seed；差值为同 seed 配对",
+        "note": 'Redraw material for the relation ablation in Paper Table 3; 3 seeds on each of the three-type figures; differences are paired by the same seed',
         "arms": t3}
 
-    # ===== 论文图 5 的重画素材：主案配置上的单变量超参曲线 =====
+    # --- Material for redrawing paper Figure 5: single-variable hyperparameter curves on the main configuration ---
     def is_base(a):
-        # M4 主口径 + 全部旋钮在基准档
+        # M4 main definition + all knobs at baseline level
         if a.get("arm") != "M4" or a.get("dataset") != "all_2type_paper":
             return False
         try:
@@ -80,7 +80,7 @@ def main():
             continue
         if is_base(r):
             base_vals.append(r["auroc"])
-        # 只看单变量偏离：从 provenance 的 run_args 拿不到全部旋钮时，用索引里的 lr/hidden/mp 三列
+        # Look only at single-variable deviations: when not all knobs are available from provenance run_args, use the lr/hidden/mp columns in the index
         for knob, col in (("lr", "lr"), ("hidden_dim", "hidden"), ("max_mp_length", "mp")):
             v = r.get(col)
             if v in (None, "", "None"):
@@ -89,12 +89,12 @@ def main():
             if abs(float(v) - float(b)) > 1e-9:
                 fig5[knob][str(v)].append(r["auroc"])
     out["figure5_hyperparams"] = {
-        "note": "论文图 5 重画素材；主案配置单变量偏离；索引只带 lr/hidden/mp 三列，"
-                "其余四个旋钮（n_layers/dropout/weight_decay/batch_size）需从 run_args.json 逐 run 读",
+        "note": 'Redraw material for Figure 5 of the paper; single-variable deviation from the main-case configuration; index carries only the lr/hidden/mp three columns,'
+                'The other four knobs (n_layers/dropout/weight_decay/batch_size) must be read per run from run_args.json',
         "baseline": stat(base_vals),
         "curves": {k: {lv: stat(vv) for lv, vv in sorted(v.items())} for k, v in fig5.items()}}
 
-    # ===== 编码器与训练集比例块（超参设置表的一部分，不能与主表并列） =====
+    # --- Encoder and training-set ratio block (part of the hyperparameter settings table, must not be placed alongside the main table) ---
     blocks = {}
     for ds in ["enc_minilm", "enc_bgebase", "enc_bgelarge",
                "all_2type_paper_r6020", "all_2type_paper_r8010"]:
@@ -103,21 +103,21 @@ def main():
             blocks[ds] = {"n": len(sel), "auroc": stat([r["auroc"] for r in sel]),
                           "acc": stat([r["acc"] for r in sel]),
                           "seeds": sorted(int(r["seed"]) for r in sel)}
-    # 主口径三 seed 参照（all_2type_paper 的 dir 15/16/17；必须限定数据集，
-    # 否则会把三类图/其他数据集里的 /15 /16 /17 混进来——第一次跑就踩了这个坑，均值被拖到 0.8818）
+    # Main-rule three-seed reference (all_2type_paper dirs 15/16/17; must restrict to the dataset,
+    # Otherwise /15 /16 /17 from the three graph types or other datasets would be mixed in; this happened on the first run and dragged the mean down to 0.8818)
     ref = [r for r in rows if r["dataset"] == "all_2type_paper"
            and os.path.basename(r["dir"]) in ("15", "16", "17")]
     if ref:
-        blocks["all_2type_paper(主口径,同 3 seed)"] = {
+        blocks['all_2type_paper (main setting, same 3 seeds)'] = {
             "n": len(ref), "auroc": stat([r["auroc"] for r in ref]),
             "acc": stat([r["acc"] for r in ref]), "dirs": [r["dir"] for r in ref]}
-    out["setting_table_blocks"] = {"note": "编码器与训练集比例块；改划分的块不与主表并列", "blocks": blocks}
+    out["setting_table_blocks"] = {"note": 'Encoder and training-set ratio block; blocks with changed splits are not listed alongside the main table', "blocks": blocks}
 
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
-    print("表 3 臂数 %d；图 5 旋钮 %s；设置表块 %d" %
+    print('Write out %s' % args.out)
+    print('Table 3 arm count %d; Figure 5 knobs %s; settings table block %d' %
           (len(t3), list(fig5.keys()), len(blocks)))
 
 

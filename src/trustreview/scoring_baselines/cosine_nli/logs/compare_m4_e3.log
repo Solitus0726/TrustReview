@@ -1,5 +1,5 @@
 
-2026-12-16 09:02:45 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E3/code/compare_m4_e3.py', '--m4-dir', '/workspace/trustreview/论文返修/E3/m4_probs']
+2026-12-16 09:02:45 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E3/code/compare_m4_e3.py', '--m4-dir', '/workspace/trustreview/paper_revision/E3/m4_probs']
 m4_boot seed=0 done t=4.4s
 m4_boot seed=1 done t=8.3s
 m4_boot seed=2 done t=12.1s
@@ -10,4 +10,4 @@ m4_boot seed=6 done t=27.5s
 m4_boot seed=7 done t=31.3s
 m4_boot seed=8 done t=35.1s
 m4_boot seed=9 done t=39.0s
-E3_M4_COMPARE_OK {'cosine': {'macro_f1': 'M4优越', 'accuracy': 'M4优越', 'auroc': 'M4优越'}, 'nli': {'macro_f1': 'M4优越', 'accuracy': 'M4优越', 'auroc': 'M4优越'}, 'alignscore': {'macro_f1': 'M4优越', 'accuracy': 'M4优越', 'auroc': 'M4优越'}}
+E3_M4_COMPARE_OK {'cosine': {'macro_f1': 'M4 superior', 'accuracy': 'M4 superior', 'auroc': 'M4 superior'}, 'nli': {'macro_f1': 'M4 superior', 'accuracy': 'M4 superior', 'auroc': 'M4 superior'}, 'alignscore': {'macro_f1': 'M4 superior', 'accuracy': 'M4 superior', 'auroc': 'M4 superior'}}

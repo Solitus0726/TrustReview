@@ -900,7 +900,7 @@ class Transformer(InputModule):
             model_name_or_path, transformer_task, config, backend, is_peft_model, **model_kwargs
         )
 
-        # ``None`` = forward accepts ``**kwargs`` (pass all but undeclared ST bookkeeping).
+        # ``None`` = forward accepts ``kwargs`` (pass all but undeclared ST bookkeeping).
         # Set = declared params plus safety net.
         forward_signature = inspect.signature(self.model.forward)
         self._declared_forward_params = set(forward_signature.parameters)
@@ -1151,11 +1151,11 @@ class Transformer(InputModule):
         self.data_collator = DataCollatorWithFlattening(
             return_seq_idx=True,  # Not always necessary, perhaps only Mamba/Bamba?
             return_flash_attn_kwargs=True,
-            return_position_ids=True,  # Crucial for performance
+            return_position_ids=True,  # Performance matters here
         )
         # Ensure the flash attention keys survive forward-kwargs filtering: they are not named
         # parameters in the model's forward signature, but the model passes them through to its
-        # attention layers via **kwargs. A None model_forward_params already passes everything.
+        # attention layers via kwargs. A None model_forward_params already passes everything.
         if self.model_forward_params is not None:
             self.model_forward_params |= {
                 "cu_seq_lens_q",
@@ -1669,7 +1669,7 @@ class Transformer(InputModule):
 
         if method_name == "forward":
             if self.model_forward_params is None:
-                # forward accepts **kwargs: drop ST's own bookkeeping, unless the forward names it and
+                # forward accepts kwargs: drop ST's own bookkeeping, unless the forward names it and
                 # so wants to condition on it (e.g. a custom model with task adapters keyed on ``task``).
                 filtered_kwargs = {
                     key: value

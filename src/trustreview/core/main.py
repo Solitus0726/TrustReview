@@ -22,7 +22,7 @@ from utils import metapath2str, get_metapath_g, get_khop_g, load_data_nc, load_d
 
 
 def set_seed(seed):
-    # 边权实验要求可复现：python/numpy/torch 三处 RNG 一起固定
+    # The edge-weight experiment must be reproducible: fix the RNG in python, numpy and torch together
     if seed is None:
         return
     random.seed(seed)
@@ -33,30 +33,30 @@ def set_seed(seed):
 
 
 def str2bool(v):
-    # 布尔开关也用 SUPPRESS + 显式字符串，避免 argparse 的 store_true 在未传时把 False 压回配置
+    # Boolean switches also use SUPPRESS plus an explicit string, so argparse's store_true does not push False back into the config when the flag is not passed
     return str(v).strip().lower() in ("1", "true", "yes", "y")
 
 
 def check_split_mode(dataset, split_by_paper):
-    # 图与"按论文分组划分"的口径必须一致，否则会拿行级划分的图当主口径跑
+    # The graph must use the same grouping definition as "grouped by paper"; otherwise a row-level split graph would be used as the main setting.
     meta_path = Path("./data") / dataset / "meta.json"
     if not meta_path.is_file():
-        print("split check: {} 不存在，跳过（历史图没有 meta.json）".format(meta_path))
+        print('split check: {} does not exist, skipping (historical graphs have no meta.json)'.format(meta_path))
         return
     with meta_path.open(encoding="utf-8") as f:
         meta = json.load(f)
     mode = meta.get("split")
     if mode is None:
-        print("split check: meta.json 无 split 字段，跳过")
+        print('split check: meta.json has no split field, skipping')
         return
     if split_by_paper and mode != "paper":
-        raise ValueError("要求按论文分组划分，但 data/{}/meta.json 的 split={}".format(dataset, mode))
-    print("split check: meta.split={}（要求 {}）".format(mode, "paper" if split_by_paper else "不限"))
+        raise ValueError('Requires grouping split by paper, but data/{}/meta.json has split={}'.format(dataset, mode))
+    print('split check: meta.split={} (required {})'.format(mode, "paper" if split_by_paper else 'Unlimited'))
 
 
 def write_provenance(dir_path, args):
-    # 每个 run 目录里落一份溯源：所用图的元信息与哈希、权重缓存的哈希与元信息、代码提交、命令行、依赖版本。
-    # 存档里的 base.json/MECCH.json 只含配置，不含 CLI 开关与数据来源，光靠它们无法回溯"这次跑的是哪份图、哪份权重"。
+    # Write a provenance record in each run directory: graph metadata and hash, weight cache hash and metadata, code commit, command line, dependency versions.
+    # base.json/MECCH.json in the archive contain only config, not CLI switches or data source, so they alone cannot trace "which graph and which weights this run used".
     import hashlib
     import platform
     import subprocess
@@ -90,7 +90,7 @@ def write_provenance(dir_path, args):
     graph_meta = Path("./data") / args.dataset / "meta.json"
     if graph_meta.is_file():
         gm = json.loads(graph_meta.read_text(encoding="utf-8"))
-        # 只留可核对的摘要：完整 meta 里的 paper_ids / review_row_ids 上千条，逐 run 复制会把存档撑大
+        # Keep only verifiable abstracts: the full meta has thousands of paper_ids / review_row_ids, and copying them per run would bloat the archive
         keep = ("script", "created_at", "git_commit", "csv", "csv_sha256", "paper_list", "paper_list_sha256",
                 "split", "seed", "num_papers", "num_reviews", "num_edges", "ntypes", "etypes", "feature",
                 "edge_weight", "split_sizes", "label_counts", "graph_sha256", "versions")
@@ -133,7 +133,7 @@ def main_nc(args):
     test_macro_f1_list = []
     test_micro_f1_list = []
     for i in range(args.repeat):
-        # 每个 repeat 用 seed+i，保证同一 seed 可复现、不同 repeat 之间不重复
+        # Each repeat uses seed+i, ensuring the same seed is reproducible and different repeats do not overlap.
         base_seed = getattr(args, "seed", None)
         set_seed(None if base_seed is None else base_seed + i)
         # load data
@@ -144,8 +144,8 @@ def main_nc(args):
             edge_feature_cols=getattr(args, "edge_feature_cols", "z")
         )
         print("Loaded data from dataset: {}".format(args.dataset))
-        # F 组（T3.3）要在元路径图上用"评审→论文"归属，但 get_metapath_g 会用元路径边重建一张图，
-        # 原始 ('paper','has','review') 边在那张图上不存在。所以在这里留一份原始图。
+        # Group F (T3.3) needs the "review→paper" ownership on the metapath graph, but get_metapath_g rebuilds a graph from metapath edges,
+        # The original ('paper','has','review') edge does not exist on that graph, so keep a copy of the original graph here.
         g_orig = g
 
         # check cuda
@@ -230,18 +230,18 @@ def main_nc(args):
             raise NotImplementedError
 
         if minibatch_flag:
-            # F 组（T3.3）：把原始图上的"评审→论文"归属与论文数交给模型携带，
-            # 因为训练函数拿到的是元路径图（没有 paper-has-review 边）
+            # Group F (T3.3): pass the "review→paper" ownership from the original graph and the paper count to the model,
+            # Because the training function receives a metapath graph (no paper-has-review edge)
             if getattr(args, "learnable_ref_dim", 0) > 0:
-                # 元路径图由 dgl.heterograph(graph_data, num_nodes) 重建，num_nodes 抄自原图，
-                # 因此评审/论文的节点编号与原始图一致——归属关系可以直接用。这条断言是兜底。
-                assert g.num_nodes("review") == g_orig.num_nodes("review"), "元路径图改变了评审节点数"
-                assert g.num_nodes("paper") == g_orig.num_nodes("paper"), "元路径图改变了论文节点数"
+                # The metapath graph is rebuilt with dgl.heterograph(graph_data, num_nodes), with num_nodes copied from the original graph,
+                # Therefore review/paper node ids match the original graph, so membership can be used directly. This assertion is a fallback.
+                assert g.num_nodes("review") == g_orig.num_nodes("review"), 'The meta-path graph changed the number of review nodes'
+                assert g.num_nodes("paper") == g_orig.num_nodes("paper"), 'The meta-path graph changed the number of paper nodes'
                 _s, _d = g_orig.edges(etype=("paper", "has", "review"))
                 _por = th.zeros(g_orig.num_nodes("review"), dtype=th.long)
                 _por[_d.detach().cpu()] = _s.detach().cpu()
                 model.refframe_info = (_por, int(g_orig.num_nodes("paper")))
-                print("learnable reference frame: 归属关系已随模型携带（评审 %d 条 / 论文 %d 篇）"
+                print('learnable reference frame: ownership relations are carried with the model (reviews %d / papers %d)'
                       % (int(_por.shape[0]), int(g_orig.num_nodes("paper"))))
             test_macro_f1, test_micro_f1 = node_classification_minibatch(model, g, train_nid_dict, val_nid_dict,
                                                                          test_nid_dict, dir_path_list[i], args)
@@ -438,40 +438,40 @@ if __name__ == "__main__":
     parser.add_argument('--no_ewrite', action='store_true', help='ablation: remove reviewer-review relation (Ewrite)')
     parser.add_argument('--no_eabout', action='store_true', help='ablation: remove review-paper relation (Eabout)')
     parser.add_argument('--no_ereview', action='store_true', help='ablation: remove reviewer-paper relation (Ereview)')
-    # 边权实验新增参数：一律 SUPPRESS，未传入时不进 vars(args)，从根上避免把 None/False 压回配置
-    parser.add_argument('--seed', type=int, default=argparse.SUPPRESS, help='随机种子；repeat>1 时第 i 次用 seed+i')
+    # New edge-weight experiment parameter: always SUPPRESS; when not passed it is not added to vars(args), which prevents None/False from being written back into the config at the source
+    parser.add_argument('--seed', type=int, default=argparse.SUPPRESS, help='Random seed; when repeat>1, the i-th run uses seed+i')
     parser.add_argument('--edge_weight', type=str, default=argparse.SUPPRESS,
-                        help='ones=强制全 1（W0）；none=用图自带权重；其余当作 edge_weight.py 的 npz 路径')
+                        help="ones=force all 1s (W0); none=use the graph's own weights; anything else is treated as an npz path for edge_weight.py")
     parser.add_argument('--edge_feature', type=str, default=argparse.SUPPRESS,
-                        help='none=不加；其余当作 npz 路径，把其中的分数列拼到评审节点特征上')
+                        help='none=do not add; anything else is treated as an npz path, and its score columns are concatenated onto the review node features')
     parser.add_argument('--edge_feature_cols', type=str, default=argparse.SUPPRESS,
-                        help='要注入的 npz 键名，逗号分隔，默认 z；多列注入时例如 "z,z_tail,z_halves"')
+                        help='npz key names to inject, comma-separated, default z; for multi-column injection e.g. "z,z_tail,z_halves"')
     parser.add_argument('--edge_tau', type=float, default=argparse.SUPPRESS,
-                        help='softmax 温度，仅作记录与 npz 元信息核对（权重在 edge_weight.py 里算）')
+                        help='softmax temperature, recorded only for checking against npz metadata (weights are computed in edge_weight.py)')
     parser.add_argument('--learnable_ref', type=str, default=argparse.SUPPRESS,
-                        help='F 组（T3.3）：true 时把 --edge_feature_cols 给出的**原始量**交给可学习参照系，'
-                             '对同篇其他评审做注意力学出归一化基准（替代固定的论文内 z）；'
-                             'false/缺省=关闭。维度自动取列数')
+                        help='Group F (T3.3): when true, pass the **raw quantities** given by --edge_feature_cols to the learnable reference frame,'
+                             'learn a normalization baseline by attention over other reviews of the same paper (replacing the fixed within-paper z);'
+                             'false/default=off. Dimension is taken automatically from the number of columns')
     parser.add_argument('--learnable_ref_hidden', type=int, default=argparse.SUPPRESS,
-                        help='参照系注意力隐层宽度，默认 32')
+                        help='Reference-frame attention hidden-layer width, default 32')
     parser.add_argument('--split_by_paper', action='store_true', default=argparse.SUPPRESS,
-                        help='断言所用图的划分是按论文分组的（与 data/<dataset>/meta.json 核对）')
-    parser.add_argument('--n_epochs', type=int, default=argparse.SUPPRESS, help='覆盖配置里的轮数上限（冒烟用）')
-    parser.add_argument('--patience', type=int, default=argparse.SUPPRESS, help='覆盖配置里的早停耐心（冒烟用）')
+                        help='The split of the figure used in the assertion is grouped by paper (checked against data/<dataset>/meta.json)')
+    parser.add_argument('--n_epochs', type=int, default=argparse.SUPPRESS, help='Override max epochs in config (for smoke test)')
+    parser.add_argument('--patience', type=int, default=argparse.SUPPRESS, help='Override early stopping patience in config (for smoke test)')
     parser.add_argument('--max_mp_length', type=int, default=argparse.SUPPRESS,
-                        help='覆盖配置里的元路径最大长度（跳数控制变量探针用；二部图要求偶数）')
-    # 超参搜索用的覆盖开关（一律 SUPPRESS，未传时完全沿用配置，保证与历史 run 同口径）
-    parser.add_argument('--lr', type=float, default=argparse.SUPPRESS, help='覆盖学习率')
-    parser.add_argument('--hidden_dim', type=int, default=argparse.SUPPRESS, help='覆盖隐层维度')
-    parser.add_argument('--n_layers', type=int, default=argparse.SUPPRESS, help='覆盖层数')
-    parser.add_argument('--dropout', type=float, default=argparse.SUPPRESS, help='覆盖 dropout')
-    parser.add_argument('--weight_decay', type=float, default=argparse.SUPPRESS, help='覆盖权重衰减')
+                        help='Override metapath max length in config (for hop-count control variable probe; bipartite graphs require even)')
+    # Override switches for hyperparameter search (all SUPPRESS; when not passed, the config is used unchanged, keeping the same definition as historical runs)
+    parser.add_argument('--lr', type=float, default=argparse.SUPPRESS, help='Override learning rate')
+    parser.add_argument('--hidden_dim', type=int, default=argparse.SUPPRESS, help='Override hidden dimension')
+    parser.add_argument('--n_layers', type=int, default=argparse.SUPPRESS, help='Override number of layers')
+    parser.add_argument('--dropout', type=float, default=argparse.SUPPRESS, help='Override dropout')
+    parser.add_argument('--weight_decay', type=float, default=argparse.SUPPRESS, help='Override weight decay')
     parser.add_argument('--batch_size', type=int, default=argparse.SUPPRESS,
-                        help='覆盖批大小（超参数网格用；默认取配置里的 128）')
+                        help='Override batch size (for hyperparameter grid; defaults to 128 in config)')
     parser.add_argument('--metapath_fusion', type=str, default=argparse.SUPPRESS,
-                        choices=['conv', 'mean', 'weight', 'cat'], help='覆盖元路径融合方式')
-    parser.add_argument('--residual', type=str2bool, default=argparse.SUPPRESS, help='覆盖残差开关')
-    parser.add_argument('--layer_norm', type=str2bool, default=argparse.SUPPRESS, help='覆盖 layer_norm 开关')
+                        choices=['conv', 'mean', 'weight', 'cat'], help='Override metapath fusion method')
+    parser.add_argument('--residual', type=str2bool, default=argparse.SUPPRESS, help='Override residual switch')
+    parser.add_argument('--layer_norm', type=str2bool, default=argparse.SUPPRESS, help='Override layer_norm switch')
 
     args = parser.parse_args()
     if args.config is None:
@@ -486,23 +486,23 @@ if __name__ == "__main__":
     args = argparse.Namespace(**configs)
     if not hasattr(args, "max_mp_length"):
       args.max_mp_length = 4
-    # SUPPRESS 过的开关在这里落地成显式默认值，保证 run_args.json 一定记录到它们
+    # Switches suppressed by SUPPRESS are materialized here as explicit defaults, ensuring run_args.json always records them
     args.seed = getattr(args, "seed", None)
     args.edge_weight = getattr(args, "edge_weight", "ones")
     args.edge_feature = getattr(args, "edge_feature", "none")
     args.edge_tau = getattr(args, "edge_tau", 1.0)
     args.split_by_paper = getattr(args, "split_by_paper", False)
-    # F 组（T3.3）：--learnable_ref true 时，参照系处理的维度就是注入列的个数
-    # （列必须是原始量，如 s_raw,gap_q1_raw,...）；这里落地成显式值，保证 run_args.json 记录到
+    # Group F (T3.3): with --learnable_ref true, the dimension handled by the reference frame is the number of injected columns
+    # (columns must be raw quantities, e.g. s_raw,gap_q1_raw,...); written here as explicit values so run_args.json records them
     lr_flag = str(getattr(args, "learnable_ref", "false")).lower() in ("1", "true", "yes")
     args.learnable_ref = lr_flag
     args.learnable_ref_hidden = int(getattr(args, "learnable_ref_hidden", 32))
     if lr_flag:
         cols = [c.strip() for c in str(getattr(args, "edge_feature_cols", "")).split(",") if c.strip()]
         if not cols:
-            raise SystemExit("--learnable_ref true 需要同时给出 --edge_feature 与 --edge_feature_cols（原始量列）")
+            raise SystemExit('--learnable_ref true requires both --edge_feature and --edge_feature_cols (raw quantity columns)')
         args.learnable_ref_dim = len(cols)
-        print("learnable reference frame: 开启，处理 %d 列原始量：%s" % (len(cols), ",".join(cols)))
+        print('learnable reference frame: enabled, processing %d columns of raw quantities: %s' % (len(cols), ",".join(cols)))
     else:
         args.learnable_ref_dim = 0
 

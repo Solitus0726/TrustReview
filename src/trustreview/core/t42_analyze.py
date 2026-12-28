@@ -1,8 +1,8 @@
-# T4.2 汇总：把"匹配子集重训"的两栏与主表同屏，并给 M4−M0 的配对区间。
-# 做法：6 个 run 共用同一张图（划分在建图时固定），因此测试节点完全相同 ->
-#   逐 seed 算 ΔAUROC，再按 **论文** cluster bootstrap（重采样论文、复算两侧 AUROC 再相减）。
-# 另把 length_match_full.py 产出的 SMD / 丢弃比例 / 假率 / "仅长度"单特征 AUC 一并读进来。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T4.2 summary: show the two "matched-subset retrain" columns alongside the main table, and give the paired interval for M4−M0.
+# Approach: the 6 runs share the same graph (the split is fixed at graph construction), so the test nodes are identical ->
+# Compute ΔAUROC per seed, then cluster bootstrap by paper (resample papers, recompute AUROC on both sides, then subtract).
+# Also read in the SMD / drop ratio / fake rate / "length-only" single-feature AUC produced by length_match_full.py.
+# Usage (server, working dir ~/trustreview/proj):
 #   python t42_analyze.py --csv data/rebu_reviews/dataset0416_rebuttal.csv --dataset all_2type_paper_lmatch \
 #       --main_table ~/trustreview/results/t21_main_table.json --match_json ~/trustreview/results/t42_length_match.json \
 #       --out ~/trustreview/results/t42_summary.json
@@ -60,12 +60,12 @@ def main():
         elif os.path.basename(feat) == "feat_all.npz" and cols == M4COLS:
             arm = "M4"
         else:
-            print("  [跳过] %s 不是本次两臂之一（feat=%s cols=%s）" % (os.path.basename(d), feat, cols))
+            print('  [skipped] %s is not one of the two arms this time (feat=%s cols=%s)' % (os.path.basename(d), feat, cols))
             continue
         runs.append({"dir": d, "run": os.path.basename(d), "arm": arm, "seed": int(a.get("seed", -1))})
     if not runs:
-        raise SystemExit("没找到 %s 下的 T4.2 run" % args.dataset)
-    print("认领到 %d 个 run：%s" % (len(runs), ", ".join("%s/%s(s%d)" % (r["arm"], r["run"], r["seed"]) for r in runs)))
+        raise SystemExit('No T4.2 run found under %s' % args.dataset)
+    print('Claimed %d runs: %s' % (len(runs), ", ".join("%s/%s(s%d)" % (r["arm"], r["run"], r["seed"]) for r in runs)))
 
     per_seed, ref_node, ref_paper = {}, None, None
     for r in runs:
@@ -78,19 +78,19 @@ def main():
         if ref_node is None:
             ref_node, ref_paper = nid.copy(), paper_of_row[row_id[nid]]
         elif not np.array_equal(nid, ref_node):
-            raise SystemExit("run %s 的测试节点与其它 run 不一致——不能配对" % r["run"])
+            raise SystemExit('test nodes of run %s are inconsistent with other runs — cannot pair' % r["run"])
         per_seed.setdefault(r["seed"], {})[r["arm"]] = {"auroc": auroc(y, p), "y": y, "p": p,
                                                         "row_id": row_id[nid], "run": r["run"]}
     seeds = sorted(s for s in per_seed if {"M0", "M4"} <= set(per_seed[s]))
     if not seeds:
-        raise SystemExit("没有任何 seed 同时有 M0 与 M4")
+        raise SystemExit('No seed has both M0 and M4')
 
     n_test = len(ref_node)
     y_ref = per_seed[seeds[0]]["M0"]["y"]
     papers = np.unique(ref_paper)
     grp = {pp: np.where(ref_paper == pp)[0] for pp in papers}
 
-    # 区间按论文重采样：每个 replicate 内部重算两侧 AUROC（不能只抽行，划分是按论文的）
+    # Resample intervals by paper: recompute AUROC on both sides within each replicate (cannot resample rows only, since the split is by paper)
     rng = np.random.RandomState(0)
     reps = np.empty(args.n_boot)
     for i in range(args.n_boot):
@@ -107,7 +107,7 @@ def main():
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "dataset": args.dataset,
            "n_test_rows": int(n_test), "n_test_papers": int(len(papers)),
            "n_seeds": len(seeds), "seeds": seeds,
-           "note": "6 个 run 共用同一张图与同一划分，测试节点逐一核对一致；区间按论文 cluster bootstrap",
+           "note": '6 runs share the same graph and the same split, test nodes checked one by one for consistency; intervals by paper cluster bootstrap',
            "matched_arms": {}}
     for arm in ("M0", "M4"):
         au = [per_seed[s][arm]["auroc"] for s in seeds]
@@ -127,7 +127,7 @@ def main():
         out["matching_report"] = {"protocol": mj.get("protocol"), "n_matched_total": mj.get("n_matched_total"),
                                   "splits": mj.get("splits")}
     if args.main_table and os.path.exists(args.main_table):
-        # 主表 json 结构随 p2_analysis 变动，这里只把顶层键与原样记录带走，两栏对照在报告里人工并排
+        # The main table json structure changes with p2_analysis; here only the top-level keys and the raw records are carried over, and the two columns are compared side by side manually in the report
         with open(args.main_table, encoding="utf-8") as fh:
             mt = json.load(fh)
         out["main_table_reference"] = {
@@ -139,11 +139,11 @@ def main():
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("测试行 %d / 论文 %d；M0 %.4f  M4 %.4f  Δ=%+.4f [%+.4f, %+.4f]（%d seed）"
+    print('test rows %d / papers %d; M0 %.4f  M4 %.4f  Δ=%+.4f [%+.4f, %+.4f] (%d seeds)'
           % (n_test, len(papers), out["matched_arms"]["M0"]["auroc_mean"],
              out["matched_arms"]["M4"]["auroc_mean"], out["delta_M4_minus_M0"]["mean"],
              out["delta_M4_minus_M0"]["ci95_by_paper"][0], out["delta_M4_minus_M0"]["ci95_by_paper"][1], len(seeds)))
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

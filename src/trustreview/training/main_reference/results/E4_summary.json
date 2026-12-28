@@ -5,14 +5,14 @@
   "equivalence_margin": 0.01,
   "bootstrap_reps": 1000,
   "bootstrap_seed": 20261216,
-  "bootstrap_weights": "D:\\TrustReview\\论文返修\\E2\\results\\bootstrap_test_weights.npz",
+  "bootstrap_weights": "D:\\TrustReview\\paper_revision\\E2\\results\\bootstrap_test_weights.npz",
   "bootstrap_weights_sha256": "cf06edbb74a5c05743894d47a5a06d628b86b59592d2a1ca666d173f9dd8a493",
   "delta_direction": "five-seed mean of former minus five-seed mean of latter, same seeds 0..4",
   "interpretation_rules": "CI and Holm-adjusted p decide superiority/equivalence; k/5 is descriptive only",
   "contrasts": [
     {
       "contrast": "total",
-      "description": "总效应：完整恢复原版三类关系",
+      "description": "Total effect: fully recovers the original three types of relations",
       "former": "M4|3t",
       "latter": "M4|2t",
       "metric": "macro_f1",
@@ -27,11 +27,11 @@
       "k_former_gt_latter_seeds": 4,
       "n_seed_pairs": 5,
       "p_holm_m12": 1.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "total",
-      "description": "总效应：完整恢复原版三类关系",
+      "description": "Total effect: fully recovers the original three types of relations",
       "former": "M4|3t",
       "latter": "M4|2t",
       "metric": "accuracy",
@@ -46,11 +46,11 @@
       "k_former_gt_latter_seeds": 4,
       "n_seed_pairs": 5,
       "p_holm_m12": 1.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "total",
-      "description": "总效应：完整恢复原版三类关系",
+      "description": "Total effect: fully recovers the original three types of relations",
       "former": "M4|3t",
       "latter": "M4|2t",
       "metric": "auroc",
@@ -65,11 +65,11 @@
       "k_former_gt_latter_seeds": 4,
       "n_seed_pairs": 5,
       "p_holm_m12": 0.272,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "add",
-      "description": "加 reviewer 作者边的效应",
+      "description": "Effect of adding the reviewer-author edge",
       "former": "M4|2t+writes",
       "latter": "M4|2t",
       "metric": "macro_f1",
@@ -84,11 +84,11 @@
       "k_former_gt_latter_seeds": 2,
       "n_seed_pairs": 5,
       "p_holm_m12": 1.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "add",
-      "description": "加 reviewer 作者边的效应",
+      "description": "Effect of adding the reviewer-author edge",
       "former": "M4|2t+writes",
       "latter": "M4|2t",
       "metric": "accuracy",
@@ -103,11 +103,11 @@
       "k_former_gt_latter_seeds": 2,
       "n_seed_pairs": 5,
       "p_holm_m12": 1.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "add",
-      "description": "加 reviewer 作者边的效应",
+      "description": "Effect of adding the reviewer-author edge",
       "former": "M4|2t+writes",
       "latter": "M4|2t",
       "metric": "auroc",
@@ -122,11 +122,11 @@
       "k_former_gt_latter_seeds": 3,
       "n_seed_pairs": 5,
       "p_holm_m12": 1.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "extra",
-      "description": "原版独有关系的增量效应",
+      "description": "Incremental effect of relations unique to the original version",
       "former": "M4|3t",
       "latter": "M4|2t+writes",
       "metric": "macro_f1",
@@ -141,11 +141,11 @@
       "k_former_gt_latter_seeds": 3,
       "n_seed_pairs": 5,
       "p_holm_m12": 1.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "extra",
-      "description": "原版独有关系的增量效应",
+      "description": "Incremental effect of relations unique to the original version",
       "former": "M4|3t",
       "latter": "M4|2t+writes",
       "metric": "accuracy",
@@ -160,11 +160,11 @@
       "k_former_gt_latter_seeds": 3,
       "n_seed_pairs": 5,
       "p_holm_m12": 1.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "extra",
-      "description": "原版独有关系的增量效应",
+      "description": "Incremental effect of relations unique to the original version",
       "former": "M4|3t",
       "latter": "M4|2t+writes",
       "metric": "auroc",
@@ -179,11 +179,11 @@
       "k_former_gt_latter_seeds": 5,
       "n_seed_pairs": 5,
       "p_holm_m12": 0.0,
-      "verdict": "等价"
+      "verdict": "equivalent"
     },
     {
       "contrast": "feature",
-      "description": "一致性特征增益",
+      "description": "Consistency feature gain",
       "former": "M4|3t",
       "latter": "M0|3t",
       "metric": "macro_f1",
@@ -198,11 +198,11 @@
       "k_former_gt_latter_seeds": 5,
       "n_seed_pairs": 5,
       "p_holm_m12": 0.0,
-      "verdict": "前者优越"
+      "verdict": "The former is superior"
     },
     {
       "contrast": "feature",
-      "description": "一致性特征增益",
+      "description": "Consistency feature gain",
       "former": "M4|3t",
       "latter": "M0|3t",
       "metric": "accuracy",
@@ -217,11 +217,11 @@
       "k_former_gt_latter_seeds": 5,
       "n_seed_pairs": 5,
       "p_holm_m12": 0.0,
-      "verdict": "前者优越"
+      "verdict": "The former is superior"
     },
     {
       "contrast": "feature",
-      "description": "一致性特征增益",
+      "description": "Consistency feature gain",
       "former": "M4|3t",
       "latter": "M0|3t",
       "metric": "auroc",
@@ -236,7 +236,7 @@
       "k_former_gt_latter_seeds": 5,
       "n_seed_pairs": 5,
       "p_holm_m12": 0.0,
-      "verdict": "前者优越"
+      "verdict": "The former is superior"
     }
   ],
   "n_seed_pairs": 5,

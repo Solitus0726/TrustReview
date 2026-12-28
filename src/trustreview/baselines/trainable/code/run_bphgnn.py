@@ -174,7 +174,7 @@ def main():
     test_review_ids = torch.nonzero(test_mask, as_tuple=False).flatten().numpy().astype(np.int64)
 
     run_config = {
-        "method": "bphgnn", "method_label": "BPHGNN（task-adapted，单一论文与评审关联）",
+        "method": "bphgnn", "method_label": 'BPHGNN (task-adapted, single paper-review association)',
         "context": context, "protocol": protocol, "seed": int(args.seed),
         "epochs": int(args.epochs), "out_dim": int(args.out_dim), "hidden_unused": int(args.hidden),
         "dropout": float(args.dropout), "lr_backbone": float(args.lr_backbone),

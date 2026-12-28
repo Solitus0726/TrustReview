@@ -1,10 +1,10 @@
-# C 组的同构基线（GCN / GAT）：把 paper/review 两类节点映射到同一空间、去掉类型专属聚合与元路径，
-# 在二部图上做普通 GCN / GAT。其余预算与图臂一致（轮数上限 500、patience 50、早停准则
-# (val_macro_f1+val_micro_f1)/2、Adam lr 0.005 / wd 0.001、dropout 0.5、同一批 seed）。
-# 说明（写进报告）：同构模型没有元路径与邻居采样，一次前向覆盖全图，因此按 full-batch 训练
-# （16.6k 节点，显存很小）；这是这一格的固有差别，不是把预算改小。
-# 特色差异只在聚合方式：GCN 用 dgl.nn.GraphConv（对称归一化）、GAT 用 dgl.nn.GATConv（4 头 × 16 维）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Group C isomorphic baselines (GCN / GAT): map the paper/review node types into the same space, remove type-specific aggregation and metapaths,
+# Run plain GCN / GAT on the bipartite graph. Other budgets match the graph arm (max 500 epochs, patience 50, early stopping criterion
+# (val_macro_f1+val_micro_f1)/2, Adam lr 0.005 / wd 0.001, dropout 0.5, same set of seeds).
+# Note (to include in the report): the homogeneous model has no metapaths or neighbor sampling and covers the whole graph in one forward pass, so it is trained full-batch
+# (16.6k nodes, very little GPU memory); this is an inherent difference of this cell, not a reduced budget.
+# The only difference is the aggregation method: GCN uses dgl.nn.GraphConv (symmetric normalization), GAT uses dgl.nn.GATConv (4 heads × 16 dims).
+# Usage (server, working dir ~/trustreview/proj):
 #   python homog_arm.py --dataset all_2type_paper --gpu 1 --seed 0 --arch GCN
 
 import argparse
@@ -34,7 +34,7 @@ class HomogNet(th.nn.Module):
     def __init__(self, in_dim, hidden=64, n_layers=2, n_class=2, dropout=0.5, arch="GCN", n_heads=4,
                  residual=True):
         super().__init__()
-        # 两类节点特征维度相同（同一份 5000 维 TF-IDF 空间），共用一个输入投影 = 映射到同一空间
+        # Both node types have the same feature dimension (the same 5000-dim TF-IDF space) and share one input projection = mapped to the same space
         self.proj = th.nn.Linear(in_dim, hidden)
         self.convs = th.nn.ModuleList()
         for _ in range(n_layers):
@@ -46,15 +46,15 @@ class HomogNet(th.nn.Module):
                                                  allow_zero_in_degree=True))
         self.dropout = th.nn.Dropout(dropout)
         self.head = th.nn.Linear(hidden, n_class)
-        # 与主配置同口径：残差跳连（主案的 --residual true）。不开残差时两层异质/同构聚合都会退化成常数预测器，
-        # 这条在两类图合并的探针里已经踩过，这里默认开。
+        # Same rule as the main config: residual skip connection (main case --residual true). Without residuals, both the two-layer heterogeneous and homogeneous aggregation degenerate into a constant predictor,
+        # This was already hit in the probe that merges the two graph types; it is on by default here.
         self.residual = residual
 
     def forward(self, g, x):
         h = self.dropout(F.relu(self.proj(x)))
         for conv in self.convs:
             out = conv(g, h)
-            if out.dim() == 3:            # GATConv 返回 (N, heads, out_per_head)
+            if out.dim() == 3:            # GATConv returns (N, heads, out_per_head)
                 out = out.flatten(1)
             h = (h + out) if self.residual else out
             h = F.relu(h)
@@ -77,7 +77,7 @@ def main():
     ap.add_argument("--n_layers", type=int, default=2)
     ap.add_argument("--n_heads", type=int, default=4)
     ap.add_argument("--residual", default="true", choices=["true", "false"],
-                    help="残差跳连；主配置是 true，同构对照也默认 true（口径一致）")
+                    help='Residual skip connection; the main configuration is true, and the isomorphic control also defaults to true (consistent criterion)')
     args = ap.parse_args()
     residual = args.residual == "true"
 
@@ -91,9 +91,9 @@ def main():
     x = hg.ndata["x"].float()
     y = g.nodes["review"].data["y"].long()
     tr, va, te = train_nid["review"].long(), val_nid["review"].long(), test_nid["review"].long()
-    # 关键：to_homogeneous 给节点重新编号（按类型顺序），评审节点有偏移量。
-    # 直接把评审 id 当同构 id 用会变成"拿论文节点的输出算评审的损失"，模型必然学不出来——
-    # 这里显式建立 评审 id → 同构 id 的映射（同类型内顺序保持不变）。
+    # Key point: to_homogeneous renumbers nodes (in type order), so review nodes have an offset.
+    # Using the review id directly as the isomorphism id would mean "computing the review loss from the paper node's output", which the model cannot learn.
+    # Explicitly build the review id → isomorphic id mapping here (order within the same type is preserved).
     ntype = hg.ndata[dgl.NTYPE].cpu().numpy()
     nid = hg.ndata[dgl.NID].cpu().numpy()
     review_type = list(g.ntypes).index("review")
@@ -101,11 +101,11 @@ def main():
     sel = np.where(ntype == review_type)[0]
     homo_of_review[nid[sel]] = sel
     if (homo_of_review < 0).any():
-        raise SystemExit("有评审节点没映射到同构 id")
+        raise SystemExit('Some review nodes are not mapped to isomorphic ids')
     tr_h = th.from_numpy(homo_of_review[tr.numpy()])
     va_h = th.from_numpy(homo_of_review[va.numpy()])
     te_h = th.from_numpy(homo_of_review[te.numpy()])
-    print("%s 同构臂 | 同构节点 %d / 边 %d | 评审偏移 %d | 输入维度 %d | 训练 %d 验证 %d 测试 %d"
+    print('%s isomorphic arm | isomorphic nodes %d / edges %d | review offset %d | input dimension %d | train %d val %d test %d'
           % (args.arch, hg.num_nodes(), hg.num_edges(), int(sel[0]), x.shape[1], len(tr), len(va), len(te)),
           flush=True)
 
@@ -169,7 +169,7 @@ def main():
     with dir_path.joinpath("test_predictions.npz").open("wb") as f:
         np.savez(f, node_id=te.numpy().astype(np.int64), logits=te_l.cpu().numpy(), prob=prob,
                  label=y[te].numpy().astype(np.int64))
-    print("完成 %s | Acc %.4f | AUROC %.4f | Macro-F1 %.4f | %d 轮 | %.0f 秒"
+    print('Done %s | Acc %.4f | AUROC %.4f | Macro-F1 %.4f | %d epochs | %.0f seconds'
           % (dir_path, test_acc, test_auroc, test_macro_f1, epochs_ran, time.time() - t0), flush=True)
 
 

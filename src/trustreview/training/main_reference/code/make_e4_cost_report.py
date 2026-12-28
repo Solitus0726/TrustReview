@@ -18,7 +18,7 @@ TEST_TQDM = re.compile(rb"17/17 \[([0-9]+):([0-9]{2})<")
 
 def main():
     stats = json.loads((E4 / "results/E4_checkpoint_stats.json").read_text(encoding="utf-8"))["checkpoints"]
-    by_tail = {Path(x["path"]).as_posix().split("论文返修/E4/")[-1]: x for x in stats if "runs/prod/" in x["path"].replace("\\", "/")}
+    by_tail = {Path(x["path"]).as_posix().split('paper_revision/E4/')[-1]: x for x in stats if "runs/prod/" in x["path"].replace("\\", "/")}
     rows = []
     for group, dataset, logpat in SETS:
         for seed in range(5):

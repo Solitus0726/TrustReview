@@ -5,31 +5,31 @@ import torch as th
 import dgl
 
 
-# ===== F 组（T3.3）可学习参照系的接线 =====
-# 为什么要在**全图**上算：两类图里评审之间没有边，mini-batch 的 block 只含当前批的评审和它们的论文，
-# 同篇的其他评审不在 block 里（隔两跳）。所以每步都在全图评审特征上算出参照系，再按节点 id 索引给 block。
-# 参照系模块挂在 model 上（model.refframe），因此 Adam(model.parameters()) 会自动带上它的参数。
+# --- Group F (T3.3) learnable reference frame wiring ---
+# Why compute on the full graph: in the two-type graph there are no edges between reviewers, and a mini-batch block contains only the current batch's reviewers and their papers,
+# Other reviews of the same paper are not in the block (two hops away). So each step computes a reference frame over all review features in the graph, then indexes the block by node id.
+# The reference frame module is attached to the model (model.refframe), so Adam(model.parameters()) picks up its parameters automatically.
 
 def attach_refframe(model, g, args):
-    # 返回挂好的模块；未开启时返回 None
+    # Return the attached module; return None when it is not enabled
     k = int(getattr(args, "learnable_ref_dim", 0) or 0)
     if k <= 0:
         return None
     from model.refframe import LearnableRefFrame
-    # "评审→论文"归属优先取模型携带的（main.py 在原始图上算好；元路径图上没有这条边）；
-    # 没有时才回落到从 g 现算（单元测试走这条）。
+    # "review→paper" attribution prefers the one carried by the model (computed by main.py on the original graph; the metapath graph has no such edge);
+    # Only when absent does it fall back to computing from g on the fly (unit tests take this path).
     info = getattr(model, "refframe_info", None)
     if info is None:
         if ("paper", "has", "review") not in g.canonical_etypes:
-            raise RuntimeError("图里没有 ('paper','has','review') 边，且模型未携带 refframe_info；"
-                               "F 组需要评审→论文的归属关系（元路径图会丢掉这条边）")
+            raise RuntimeError("The graph has no ('paper','has','review') edge, and the model does not carry refframe_info;"
+                               'Group F needs the reviewer→paper attribution relation (the meta-path graph drops this edge)')
         s0, d0 = g.edges(etype=("paper", "has", "review"))
         por0 = th.zeros(g.num_nodes("review"), dtype=th.long)
         por0[d0.detach().cpu()] = s0.detach().cpu()
         info = (por0, int(g.num_nodes("paper")))
     por_cpu, n_papers = info
-    # 尺度初始化：用每列原始量在论文内的标准差（同篇至少 2 条评审的论文），
-    # 使模块起点近似"按同篇离散度标准化"，与固定 z 的口径可比、也避免第一步梯度爆炸
+    # Scale initialization: use the within-paper standard deviation of each column's raw quantity (papers with at least 2 reviews in the same paper),
+    # Makes the module start approximate "standardization by within-paper dispersion", comparable to the fixed-z convention and avoiding gradient explosion in the first step
     x_raw = g.nodes["review"].data["x"][:, -k:].detach().cpu().float()
     init_scale = th.ones(k)
     for j in range(k):
@@ -49,14 +49,14 @@ def attach_refframe(model, g, args):
     rf.prepare(por_cpu.to(args.device), n_papers)
     model.refframe = rf
     model.refframe_dim = k
-    print("learnable reference frame: 已挂载 dim=%d hidden=%d；论文 %d 篇 / 评审 %d 条" %
+    print('learnable reference frame: mounted dim=%d hidden=%d; %d papers / %d reviews' %
           (k, rf.hidden, n_papers, int(por_cpu.shape[0])))
-    print("    尺度初始化（论文内标准差均值）: %s" % ", ".join("%.4g" % float(v) for v in init_scale))
+    print('    scale initialization (mean of within-paper standard deviations): %s' % ", ".join("%.4g" % float(v) for v in init_scale))
     return rf
 
 
 def apply_refframe_block(model, g, blocks, input_features):
-    # mini-batch：用全图算好的参照系替换 block 里评审节点的最后 k 维
+    # mini-batch: replace the last k dimensions of review nodes in the block with the reference frame computed on the full graph
     k = int(getattr(model, "refframe_dim", 0) or 0)
     if k <= 0:
         return input_features
@@ -69,7 +69,7 @@ def apply_refframe_block(model, g, blocks, input_features):
 
 
 def apply_refframe_full(model, x_dict):
-    # full-batch：直接把全图评审特征的最后 k 维换掉（返回新的 dict，不回写图）
+    # full-batch: directly replace the last k dimensions of the review features in the full graph (returns a new dict, does not write back to the graph)
     k = int(getattr(model, "refframe_dim", 0) or 0)
     if k <= 0:
         return x_dict

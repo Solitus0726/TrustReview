@@ -35,7 +35,7 @@ def sha256_file(path, chunk=1 << 20):
     return h.hexdigest()
 
 def split_papers(paper_ids, seed, ratios=(0.70, 0.15, 0.15)):
-    # 与 build_merged_graph.py 逐行同构，保证两类节点图与三类节点图用的是同一套论文分组
+    # Row-by-row isomorphic with build_merged_graph.py, ensuring the two-type node graph and the three-type node graph use the same paper grouping
     papers = np.array(sorted(paper_ids))
     rng = np.random.RandomState(seed)
     rng.shuffle(papers)
@@ -60,7 +60,7 @@ def main(csv_path: str, out_dir: str, max_features: int = 5000, min_df: int = 2,
     if set(df["label"].unique()) - {0, 1}:
         raise ValueError(f"label must be 0/1. got: {sorted(df['label'].unique())}")
 
-    # 论文清单过滤（默认不过滤，保持历史口径）：用于在 400 篇子集上复现三类节点图
+    # Paper list filtering (no filtering by default, keeping the historical definition): used to reproduce the three node-type graphs on the 400-paper subset
     paper_list_sha = None
     if paper_list:
         with open(paper_list, encoding="utf-8") as f:
@@ -68,7 +68,7 @@ def main(csv_path: str, out_dir: str, max_features: int = 5000, min_df: int = 2,
         paper_list_sha = sha256_file(paper_list)
         unknown = sorted(set(wanted) - set(df["Paper_id"].unique()))
         if unknown:
-            raise ValueError(f"清单里有 {len(unknown)} 篇不在 CSV 中，例如 {unknown[:3]}")
+            raise ValueError(f"The list contains {len(unknown)} not in the CSV, for example {unknown[:3]}")
         df = df[df.Paper_id.isin(wanted)].reset_index(drop=True)
 
     # each row = one review node
@@ -108,13 +108,13 @@ def main(csv_path: str, out_dir: str, max_features: int = 5000, min_df: int = 2,
     paper_corpus = [paper_text_map.get(pid, "") for pid in paper_ids]
     review_corpus = df["review"].fillna("").astype(str).tolist()
 
-    # ---- labels + masks on review nodes（先定划分：train 口径的 TF-IDF 要用训练侧文本拟合）----
+    # ---- labels + masks on review nodes (set the split first: TF-IDF for the train protocol must be fit on training-side text)----
     y = df["label"].to_numpy().astype(np.int64)
     g.nodes["review"].data["label"] = torch.from_numpy(y)
 
     idx = np.arange(num_review)
     if split == "paper":
-        # 按论文分组划分：论文不跨侧，去掉"同论文其它评审出现在训练集"的传导红利
+        # Split by paper group: papers do not cross sides, removing the transfer benefit of "other reviews of the same paper appearing in the training set"
         tr_p, va_p, te_p = split_papers(paper_ids, seed)
         pid = df["Paper_id"].to_numpy()
         train_idx = np.where(np.isin(pid, tr_p))[0]
@@ -132,7 +132,7 @@ def main(csv_path: str, out_dir: str, max_features: int = 5000, min_df: int = 2,
         stop_words="english"
     )
     if tfidf_fit == "train":
-        # 与主图（build_merged_graph.py --tfidf_fit train）同口径：只用训练侧论文与训练侧评审拟合
+        # Same rule as the main figure (build_merged_graph.py --tfidf_fit train): fit using only training-side papers and training-side reviews
         train_paper_set = set(df.loc[train_idx, "Paper_id"].astype(str))
         fit_texts = [paper_text_map.get(p, "") for p in paper_ids if p in train_paper_set] \
             + df.loc[train_idx, "review"].fillna("").astype(str).tolist()
@@ -211,12 +211,12 @@ if __name__ == "__main__":
                     help="explicit output directory; overrides --dataset_name when provided")
     ap.add_argument("--max_features", type=int, default=5000)
     ap.add_argument("--min_df", type=int, default=2)
-    ap.add_argument("--paper_list", type=str, default=None, help="论文 id 清单（每行一个）；给定则只保留这些论文的行")
+    ap.add_argument("--paper_list", type=str, default=None, help='Paper id list (one per line); if given, keep only the rows of these papers')
     ap.add_argument("--split", type=str, default="row", choices=["row", "paper"],
-                    help="row=历史行级划分（默认）；paper=按论文分组划分，划分算法与 build_merged_graph.py 一致")
-    ap.add_argument("--seed", type=int, default=SEED, help="划分随机种子（默认 0，与主图一致）")
+                    help='row=historical row-level split (default); paper=split grouped by paper, split algorithm consistent with build_merged_graph.py')
+    ap.add_argument("--seed", type=int, default=SEED, help='Split random seed (default 0, consistent with main figure)')
     ap.add_argument("--tfidf_fit", type=str, default="all", choices=["train", "all"],
-                    help="TF-IDF 拟合范围：all=全库（历史口径）；train=只用训练侧论文与评审（与主图同口径）")
+                    help='TF-IDF fitting scope: all=full corpus (historical definition); train=only training-side papers and reviews (same definition as main figure)')
     args = ap.parse_args()
 
     if args.out is not None:

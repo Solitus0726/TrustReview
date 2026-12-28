@@ -29,12 +29,12 @@ def holm(pvals):
 
 def verdict(lo, hi, p):
     if lo > 0.01 and p < 0.05:
-        return "M4 优越"
+        return 'M4 superior'
     if hi < -0.01 and p < 0.05:
-        return "DoveScore 优越"
+        return 'DoveScore superior'
     if lo > -0.01 and hi < 0.01:
-        return "等价"
-    return "不确定"
+        return 'equivalent'
+    return 'Uncertain'
 
 
 def read_scores(split, pass_name, wanted):

@@ -1,70 +1,70 @@
 {
   "checkpoints": [
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_3t\\seed_0\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_3t\\seed_0\\checkpoint.pt",
       "file_bytes": 3949680,
       "num_tensors": 39,
       "n_params": 980620,
       "sha256": "3f86e519df12912b426a6cf63e2f37b0bf5a95c0c6dcbdb37b37cdac523e36bc"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_3t\\seed_1\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_3t\\seed_1\\checkpoint.pt",
       "file_bytes": 3949680,
       "num_tensors": 39,
       "n_params": 980620,
       "sha256": "0af337988a2690c8c07eb287b36f2fac668ff8a23e089643b11270eab9460817"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_3t\\seed_2\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_3t\\seed_2\\checkpoint.pt",
       "file_bytes": 3949680,
       "num_tensors": 39,
       "n_params": 980620,
       "sha256": "7e2c4e72653453f50195be01c0f13acadbba14f06a29f2736e8de488fd07295e"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_3t\\seed_3\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_3t\\seed_3\\checkpoint.pt",
       "file_bytes": 3949680,
       "num_tensors": 39,
       "n_params": 980620,
       "sha256": "51f6bf316b2dc4efefa6c12792c53094ee954448ca8cee91a7d6431495d9c965"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_3t\\seed_4\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_3t\\seed_4\\checkpoint.pt",
       "file_bytes": 3949680,
       "num_tensors": 39,
       "n_params": 980620,
       "sha256": "3e5082ed7a85c25cc9d22203d4ab570595de4ec5d968bd1e471a2ca68c867fd0"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_0\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_0\\checkpoint.pt",
       "file_bytes": 3921456,
       "num_tensors": 39,
       "n_params": 976012,
       "sha256": "0f85ab7dc2941e4bb82f2b13e77de7c162d374c20ec8796f7d3cea4222221143"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_1\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_1\\checkpoint.pt",
       "file_bytes": 3921456,
       "num_tensors": 39,
       "n_params": 976012,
       "sha256": "2fcbf5bd8cc99eef7f2bbd30d83396312d7ca870b4f3528a0dc06609ca3ce784"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_2\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_2\\checkpoint.pt",
       "file_bytes": 3921456,
       "num_tensors": 39,
       "n_params": 976012,
       "sha256": "4259ec6f94e2fa5ed2e212aab908bd6d7f07e17a7fabbd864518d0fe5f605b3f"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_3\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_3\\checkpoint.pt",
       "file_bytes": 3921456,
       "num_tensors": 39,
       "n_params": 976012,
       "sha256": "361682f0d8d3b7ab60467e3e48793ebb7b0bf113f5fef2519b5647fb60c3ded4"
     },
     {
-      "path": "\u8bba\u6587\u8fd4\u4fee\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_4\\checkpoint.pt",
+      "path": "paper_revision\\E4\\runs\\prod\\e4_m4_2t_writes\\seed_4\\checkpoint.pt",
       "file_bytes": 3921456,
       "num_tensors": 39,
       "n_params": 976012,

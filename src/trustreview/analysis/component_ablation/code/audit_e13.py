@@ -75,12 +75,12 @@ def holm(pvals):
 
 def verdict(lo, hi, p_holm):
     if lo > 0.01 and p_holm < 0.05:
-        return "前者优越"
+        return 'The former is superior'
     if hi < -0.01 and p_holm < 0.05:
-        return "后者优越"
+        return 'The latter is superior'
     if lo > -0.01 and hi < 0.01:
-        return "等价"
-    return "不确定"
+        return 'equivalent'
+    return 'Uncertain'
 
 
 def main():
@@ -90,9 +90,9 @@ def main():
     root = Path(args.e13_root)
     out = root / "results"
     out.mkdir(parents=True, exist_ok=True)
-    wnpz = np.load(PAPER / "第一阶段" / "E2" / "results" / "bootstrap_test_weights.npz", allow_pickle=False)
+    wnpz = np.load(PAPER / 'Stage 1' / "E2" / "results" / "bootstrap_test_weights.npz", allow_pickle=False)
     weights = wnpz["weights"].astype(np.float64)
-    assert sha256_file(PAPER / "第一阶段" / "E2" / "results" / "bootstrap_test_weights.npz") == BOOT_SHA
+    assert sha256_file(PAPER / 'Stage 1' / "E2" / "results" / "bootstrap_test_weights.npz") == BOOT_SHA
     assert weights.shape == (1000, 2067)
 
     records = {}
@@ -147,7 +147,7 @@ def main():
 
     # The E4 original Full predictions remain an independent reproducibility reference.
     # They are not the matched comparator after the D1 gate failure.
-    e4rows = list(csv.DictReader(open(PAPER / "第一阶段" / "E4" / "results" / "E4_per_seed.csv", encoding="utf-8")))
+    e4rows = list(csv.DictReader(open(PAPER / 'Stage 1' / "E4" / "results" / "E4_per_seed.csv", encoding="utf-8")))
     e4full = {int(r["seed"]): r for r in e4rows if r["group"] == "M4|2t" and int(r["seed"]) <= 4}
     assert len(e4full) == 5
     e4_metrics = {}

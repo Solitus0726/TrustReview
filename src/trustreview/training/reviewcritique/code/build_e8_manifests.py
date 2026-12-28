@@ -11,7 +11,7 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 
 E8_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[4]
-DEFAULT_MANIFEST = REPO_ROOT / "论文返修" / "第一阶段" / "E7" / "results" / "E7_external_manifest.csv"
+DEFAULT_MANIFEST = REPO_ROOT / 'Paper revision' / 'Stage 1' / "E7" / "results" / "E7_external_manifest.csv"
 FIXED_SEED = 1088
 CV_SEED = 20261216
 EXPECTED_N = 380

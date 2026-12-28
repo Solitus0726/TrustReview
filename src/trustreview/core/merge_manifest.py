@@ -1,6 +1,6 @@
-# 把批量拉取产生的局部 manifest 合并回完整清单。
-# 批量工具（srv_pull_tree.py）每次只覆盖自己那棵子树的 manifest，必须合并，否则清单会缺掉其它子树。
-# 用法：python merge_manifest.py <完整清单> <局部清单> <子树的相对前缀>
+# Merge the partial manifests produced by batch pulls back into the full manifest.
+# The batch tool (srv_pull_tree.py) only overwrites the manifest for its own subtree each time, so it must be merged; otherwise the manifest loses the other subtrees.
+# Usage: python merge_manifest.py <full manifest> <partial manifest> <relative prefix of subtree>
 
 import sys
 
@@ -21,7 +21,9 @@ def main():
     h1, r1 = read(full)
     h2, r2 = read(part)
     if h1 != h2:
-        raise SystemExit("表头不一致：\n  完整=%r\n  局部=%r" % (h1, h2))
+        raise SystemExit("""Header mismatch:
+  full=%r
+  partial=%r""" % (h1, h2))
     kept = [r for r in r1 if not r.split("\t")[0].startswith(prefix)]
     added = [r for r in r2 if r.split("\t")[0].startswith(prefix)]
     removed = len(r1) - len(kept)
@@ -30,7 +32,7 @@ def main():
         fh.write(h1 + "\n")
         for r in out:
             fh.write(r + "\n")
-    print("原有 %d 行；替换掉前缀 %s 的 %d 行；写入 %d 行（净增 %d）"
+    print('Originally %d lines; replaced %d lines with prefix %s; wrote %d lines (net change %d)'
           % (len(r1), prefix, removed, len(out), len(out) - len(r1)))
 
 

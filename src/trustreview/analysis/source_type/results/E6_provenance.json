@@ -18,26 +18,26 @@
     "bootstrap_seed": 20261216
   },
   "inputs_sha256": {
-    "论文返修/E6实验方案.md": "a666def481e42be4b83571cd47f4cb7fb71c1371ea688039a44734384f5b8d30",
-    "论文返修/E1/results/test_metrics_per_seed.csv": "089288746b16bdc07007724c415dce5779c3f2fa18dbbdc2857dacfce1446ff1",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-0.csv": "a78a9b4564c40395354a7442b84ac9df80dbc3280b558a61ac47e969f2d613b0",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-1.csv": "0c839d446df87b04a7eae97e4574aaa7faa357032582efff5fea1ebfb8d12ba2",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-2.csv": "f7dd3fce1bd425689e1c674a5cc798f2d5e30836cc777e39882e7e118b9b34f7",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-3.csv": "1a61f7fa00053e696d81270aa76afe33c1aca6ed377a261259954fdac39ec6de",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-4.csv": "aa082443f3fece19eb7b79d52035e5a3c41f6e7759e51da4e9aa64f5efeff6f3",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-0.csv": "400e657d6e8fd477260a817e84b4b2ee77c8c0608e09ce606a976a9016a8ca9f",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-1.csv": "3b8945f13c346b2bc9192b3ad41a316d0b3c7248afa8a0ab467692d09f84613c",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-2.csv": "fceac76b8c91603ae7cc9b873c141eeef484c860f8b2030b2a2c74024fafebf3",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-3.csv": "9bde4e5923ad552ad73c66e3eeade0410281cc3db4f0ce7a5c9feaebdccb7162",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-4.csv": "47bd9164d3f4aac8cba0e0264159d36fe6b551b2513f04146f1ea7bfbf8d806b",
-    "论文返修/E2/results/bootstrap_test_weights.npz": "cf06edbb74a5c05743894d47a5a06d628b86b59592d2a1ca666d173f9dd8a493",
-    "论文返修/E4/results/E4_reuse_audit.json": "92448d1509d6166363d95f4584cbd7a34fdb671f150e4a80f7f0872255a81bc7",
-    "论文返修/E4/results/E4_per_seed.csv": "15d1889c6ebb67b6621d3785ef9790a63de89034813dac03dea112c62495ad4e",
-    "论文返修/E6/results/E6_type_manifest.csv": "90f6990656c73d8e6f478069435aea73810a9efd64edd8bf019cf1d4d9273465",
-    "论文返修/E6/results/E6_type_scope_audit.json": "3a166f2b0ab5bdb80f182d147dc34e9afaf18c91bdcf0b47e5187178a78bbd7c",
-    "论文返修/E6/results/E6_evaluation_metadata.json": "40b3f57505083b8ae84f243af582b11e38a71d2b0b25563bcec4eb32ac186d33",
-    "Full Experiments/code/data/rebu_reviews/dataset0416_rebuttal.csv": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
-    "论文返修/E1/data/e1_split.csv": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
+    "paper_revision/E6experiment_plan.md": "a666def481e42be4b83571cd47f4cb7fb71c1371ea688039a44734384f5b8d30",
+    "Paper revision/E1/results/test_metrics_per_seed.csv": "089288746b16bdc07007724c415dce5779c3f2fa18dbbdc2857dacfce1446ff1",
+    "Paper revision/E1/results/test_predictions/deberta_v3_large__seed-0.csv": "a78a9b4564c40395354a7442b84ac9df80dbc3280b558a61ac47e969f2d613b0",
+    "Paper revision/E1/results/test_predictions/deberta_v3_large__seed-1.csv": "0c839d446df87b04a7eae97e4574aaa7faa357032582efff5fea1ebfb8d12ba2",
+    "Paper revision/E1/results/test_predictions/deberta_v3_large__seed-2.csv": "f7dd3fce1bd425689e1c674a5cc798f2d5e30836cc777e39882e7e118b9b34f7",
+    "paper_revision/E1/results/test_predictions/deberta_v3_large__seed-3.csv": "1a61f7fa00053e696d81270aa76afe33c1aca6ed377a261259954fdac39ec6de",
+    "paper_revision/E1/results/test_predictions/deberta_v3_large__seed-4.csv": "aa082443f3fece19eb7b79d52035e5a3c41f6e7759e51da4e9aa64f5efeff6f3",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-0.csv": "400e657d6e8fd477260a817e84b4b2ee77c8c0608e09ce606a976a9016a8ca9f",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-1.csv": "3b8945f13c346b2bc9192b3ad41a316d0b3c7248afa8a0ab467692d09f84613c",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-2.csv": "fceac76b8c91603ae7cc9b873c141eeef484c860f8b2030b2a2c74024fafebf3",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-3.csv": "9bde4e5923ad552ad73c66e3eeade0410281cc3db4f0ce7a5c9feaebdccb7162",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-4.csv": "47bd9164d3f4aac8cba0e0264159d36fe6b551b2513f04146f1ea7bfbf8d806b",
+    "paper_revision/E2/results/bootstrap_test_weights.npz": "cf06edbb74a5c05743894d47a5a06d628b86b59592d2a1ca666d173f9dd8a493",
+    "paper_revision/E4/results/E4_reuse_audit.json": "92448d1509d6166363d95f4584cbd7a34fdb671f150e4a80f7f0872255a81bc7",
+    "paper_revision/E4/results/E4_per_seed.csv": "15d1889c6ebb67b6621d3785ef9790a63de89034813dac03dea112c62495ad4e",
+    "paper_revision/E6/results/E6_type_manifest.csv": "90f6990656c73d8e6f478069435aea73810a9efd64edd8bf019cf1d4d9273465",
+    "paper_revision/E6/results/E6_type_scope_audit.json": "3a166f2b0ab5bdb80f182d147dc34e9afaf18c91bdcf0b47e5187178a78bbd7c",
+    "paper_revision/E6/results/E6_evaluation_metadata.json": "40b3f57505083b8ae84f243af582b11e38a71d2b0b25563bcec4eb32ac186d33",
+    "Full Experiments/code/data/rebu_reviews/dataset0416_rebuttal.csv": "aaab888ce805da3aa0f590dc46c6579fbc9727c4d89871bedc17eb7cb971f46f",
+    "Paper revision/E1/data/e1_split.csv": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
     "Full Experiments/server_archive/trustreview/proj/saves/MECCH/all_2type_paper/15/test_predictions.npz": "8d691cdd5d0da6e1335d84b1d64d0752eec2d60f0f0fdce7b9eac515aa38c4a6",
     "Full Experiments/server_archive/trustreview/proj/saves/MECCH/all_2type_paper/16/test_predictions.npz": "f38a22536253c5e19b697870c6c6e859e4369108dabcc08397e430b2261a27ab",
     "Full Experiments/server_archive/trustreview/proj/saves/MECCH/all_2type_paper/17/test_predictions.npz": "d9fde450450d735527c7d63a33147d281625248a3e71186bfa248d63cce07555",
@@ -50,47 +50,47 @@
     "Full Experiments/server_archive/trustreview/proj/saves/MECCH/all_2type_paper/27/test_predictions.npz": "0ca0e7ad3a5d1a877887829af1172feb04f907764b7a27333011850abea9a65c"
   },
   "outputs_sha256": {
-    "论文返修/E6/results/E6_bootstrap_values.npz": {
+    "paper_revision/E6/results/E6_bootstrap_values.npz": {
       "sha256": "31bc7fc193e5bfb51434258ad478db550bea1b8e4e332bf53a3a81118c5c6915",
       "bytes": 880330
     },
-    "论文返修/E6/results/E6_evaluation_metadata.json": {
+    "paper_revision/E6/results/E6_evaluation_metadata.json": {
       "sha256": "40b3f57505083b8ae84f243af582b11e38a71d2b0b25563bcec4eb32ac186d33",
       "bytes": 1659
     },
-    "论文返修/E6/results/E6_final_audit.json": {
+    "paper_revision/E6/results/E6_final_audit.json": {
       "sha256": "4c963be950fc2397bd5003bc54f828dda931710d4ed482afb970f4a542f1e575",
       "bytes": 127341
     },
-    "论文返修/E6/results/E6_report.md": {
+    "paper_revision/E6/results/E6_report.md": {
       "sha256": "dd4835548fc5e83e26cec6a29694307da57644bad5c091f8c71be4e4e30d9305",
       "bytes": 9149
     },
-    "论文返修/E6/results/E6_subtype_vs_real_per_seed.csv": {
+    "paper_revision/E6/results/E6_subtype_vs_real_per_seed.csv": {
       "sha256": "72a7b602a8598ff65e8c442d8895cf8f5bb0da08e946084907d3eb1339ce1fc5",
       "bytes": 20870
     },
-    "论文返修/E6/results/E6_subtype_vs_real_summary.csv": {
+    "paper_revision/E6/results/E6_subtype_vs_real_summary.csv": {
       "sha256": "63094ed90fd468b97d6a0fa09e09ce8e0a85b6d1fb9e5c68f7e9f7236178ae25",
       "bytes": 12403
     },
-    "论文返修/E6/results/E6_type_breakdown_per_seed.csv": {
+    "paper_revision/E6/results/E6_type_breakdown_per_seed.csv": {
       "sha256": "e5545736891e1b97fbf015b07b95b3c6b8ac1b5bc35ed23712704cd4bed42198",
       "bytes": 24379
     },
-    "论文返修/E6/results/E6_type_breakdown_summary.csv": {
+    "paper_revision/E6/results/E6_type_breakdown_summary.csv": {
       "sha256": "5967e9d38c7c69b800229d67b656fe6c5638fde3511bf319b1a8a03050573575",
       "bytes": 7258
     },
-    "论文返修/E6/results/E6_type_manifest.csv": {
+    "paper_revision/E6/results/E6_type_manifest.csv": {
       "sha256": "90f6990656c73d8e6f478069435aea73810a9efd64edd8bf019cf1d4d9273465",
       "bytes": 137283
     },
-    "论文返修/E6/results/E6_type_scope_audit.json": {
+    "paper_revision/E6/results/E6_type_scope_audit.json": {
       "sha256": "3a166f2b0ab5bdb80f182d147dc34e9afaf18c91bdcf0b47e5187178a78bbd7c",
       "bytes": 4313
     },
-    "论文返修/E6/README.md": {
+    "paper_revision/E6/README.md": {
       "sha256": "536d3dba7751579e2f51746c5b225bed847b8825444e0c378e1738a0f628f619",
       "bytes": 4865
     }
@@ -108,7 +108,7 @@
     "scikit_learn": "1.7.1"
   },
   "final_audit": {
-    "path": "论文返修/E6/results/E6_final_audit.json",
+    "path": "paper_revision/E6/results/E6_final_audit.json",
     "passed": true,
     "n_checks": 2348,
     "errors": 0
@@ -120,8 +120,8 @@
     "Injected is absent from CSV and XLSX and was not constructed. E6 current-data breakdown is not an E7 external human-labelled evaluation."
   ],
   "commands": [
-    "D:\\Python\\python.exe 论文返修\\E6\\code\\build_e6_manifest.py",
-    "D:\\Python\\python.exe 论文返修\\E6\\code\\evaluate_e6_breakdown.py",
-    "D:\\Python\\python.exe 论文返修\\E6\\code\\verify_e6.py"
+    "D:\\Python\\python.exe paper_revision\\E6\\code\\build_e6_manifest.py",
+    "D:\\Python\\python.exe paper_revision\\E6\\code\\evaluate_e6_breakdown.py",
+    "D:\\Python\\python.exe paper_revision\\E6\\code\\verify_e6.py"
   ]
 }

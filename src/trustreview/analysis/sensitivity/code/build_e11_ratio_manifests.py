@@ -12,8 +12,8 @@ from sklearn.model_selection import train_test_split
 
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
-E8_ROOT = REPO_ROOT / "论文返修" / "第二阶段" / "E8"
-DEFAULT_E7_MANIFEST = REPO_ROOT / "论文返修" / "第一阶段" / "E7" / "results" / "E7_external_manifest.csv"
+E8_ROOT = REPO_ROOT / 'Paper revision' / 'Stage 2' / "E8"
+DEFAULT_E7_MANIFEST = REPO_ROOT / 'Paper revision' / 'Stage 1' / "E7" / "results" / "E7_external_manifest.csv"
 SPLIT_SEED = 1088
 EXPECTED_N = 380
 EXPECTED_PAPERS = 100

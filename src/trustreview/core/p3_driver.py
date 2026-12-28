@@ -1,7 +1,7 @@
-# P3 跑批驱动：A/B/E（两类图，短）+ C/D（三类图，长）+ 后续 F 与超参网格。
-# 与 P2 驱动同一套做法：每张卡一个 worker、各自顺序跑队列；每个 run 结束后按 run_args.json 认领存档目录；
-# 已完成且配置一致的 run 自动跳过（本脚本会跳过 A1/A4 与 B 组的两个复用格）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P3 batch driver: A/B/E (two-class graphs, short) + C/D (three-class graphs, long) + later F and hyperparameter grid.
+# Same approach as the P2 driver: one worker per GPU, each running its queue sequentially; after each run, claim the archive directory according to run_args.json;
+# Runs that are complete and have a matching config are skipped automatically (this script skips A1/A4 and the two reused cells in group B).
+# Usage (server, working dir ~/trustreview/proj):
 #   nohup python -u p3_driver.py --gpus 0,2,3 > ~/trustreview/logs/p3/driver.log 2>&1 &
 
 import argparse
@@ -23,20 +23,20 @@ def short_cols(cols):
 
 
 def build_queues():
-    # ---- A 组：特征成分（各 3 seed；A1=`z`=M1、A4=`gap,halfsim`=M2 复用主表，不重跑）----
+    # ---- Group A: feature components (3 seeds each; A1=`z`=M1, A4=`gap,halfsim`=M2 reuse the main table, not rerun)----
     a = []
     for cols in ["gap", "halfsim", "z,gap", "z,halfsim", "gap_q1,halfsim_q1,gap_q3,halfsim_q3"]:
         for s in range(3):
             a.append(dict(tag="A_%s_s%d" % (short_cols(cols), s), dataset=DS2, feat="feat_all.npz",
                           cols=cols, seed=s, group="A"))
-    # ---- B 组：注入通路（M4 当特征 = 复用 M4、随机分数当特征 = 复用 M7）----
+    # ---- Group B: injection pathway (M4 as feature = reuse M4, random score as feature = reuse M7)----
     b = []
     for s in range(3):
         b.append(dict(tag="B_edgeweight_s%d" % s, dataset=DS2, feat=None, cols=None, seed=s,
                       edge_weight="data/arm_weights/w_M4.npz", group="B"))
         b.append(dict(tag="B_both_s%d" % s, dataset=DS2, feat="feat_all.npz", cols=M4COLS, seed=s,
                       edge_weight="data/arm_weights/w_M4.npz", group="B"))
-    # ---- E 组：特征内部形式（各 3 seed）----
+    # ---- Group E: internal feature form (3 seeds each)----
     e = []
     for tag, f, c in [("E_oddgap", "feat_all.npz", "z,oddgap"),
                       ("E_spread", "feat_all.npz", "z,gap,halfsim,spread"),
@@ -46,7 +46,7 @@ def build_queues():
                       ("E_min", "feat_all.npz", "z,gap_min,halfsim_min")]:
         for s in range(3):
             e.append(dict(tag="%s_s%d" % (tag, s), dataset=DS2, feat=f, cols=c, seed=s, group="E"))
-    # ---- C 组：图结构（各 5 seed；主案那一格复用主表 M0）----
+    # ---- Group C: graph structure (5 seeds each; the main-case cell reuses main table M0)----
     c = []
     for s in range(5):
         c.append(dict(tag="C_3type_res_s%d" % s, dataset=DS3, feat=None, cols=None, seed=s,
@@ -55,7 +55,7 @@ def build_queues():
                       residual=False, group="C"))
         c.append(dict(tag="C_2type_nores_s%d" % s, dataset=DS2, feat=None, cols=None, seed=s,
                       residual=False, group="C"))
-    # ---- D 组：三类图上的关系消融（各 3 seed）----
+    # ---- Group D: relation ablation on three graph types (3 seeds each)----
     d = []
     for flag, name in [("--no_ewrite", "D_no_ewrite"), ("--no_eabout", "D_no_eabout"),
                        ("--no_ereview", "D_no_ereview")]:
@@ -166,15 +166,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gpus", default="0,2,3")
     ap.add_argument("--log_dir", default=os.path.expanduser("~/trustreview/logs/p3"))
-    ap.add_argument("--exclude_tags", default="", help="这些 tag 不跑（用于重启时避开在飞的 run）")
+    ap.add_argument("--exclude_tags", default="", help='These tags are not run (used to avoid in-flight runs on restart)')
     ap.add_argument("--rebalance", action="store_true",
-                    help="重启排程：长任务（三类图+C/D）平分给前两张卡，短任务（A/B/E + 两类图无残差）全给最后一张卡")
+                    help='Restart schedule: long tasks (three types of graphs + C/D) split evenly across the first two GPUs, short tasks (A/B/E + two types of graphs without residuals) all go to the last GPU')
     args = ap.parse_args()
     os.makedirs(args.log_dir, exist_ok=True)
     gpus = [int(x) for x in args.gpus.split(",")]
     q = build_queues()
     if args.rebalance:
-        # 三类图与 D 组是长任务，短任务（2 类图）很快 —— 让短任务独占一张卡，别被长任务挤
+        # Three-type graph and group D are long tasks; short tasks (two-type graph) finish quickly, so give short tasks a dedicated GPU so they are not blocked by long tasks
         long_jobs = q["C_3type"] + q["D"]
         short_jobs = q["short"] + q["C_2type_nores"]
         plan = [long_jobs[0::2], long_jobs[1::2], short_jobs]
@@ -185,7 +185,7 @@ def main():
     if excl:
         for queue in plan:
             queue[:] = [j for j in queue if j["tag"] not in excl]
-        print("按 --exclude_tags 排除 %d 个：%s" % (len(excl), sorted(excl)), flush=True)
+        print('Excluded %d by --exclude_tags: %s' % (len(excl), sorted(excl)), flush=True)
 
     done = existing_done({DS2, DS3})
     for queue in plan:
@@ -195,11 +195,11 @@ def main():
                     "ones" if job.get("edge_weight", "ones") == "ones"
                     else os.path.basename(job["edge_weight"]), job.get("residual", True), job["seed"])
             if want in done:
-                print("[skip] %s 已有完成的 run：%s" % (job["tag"], done[want]), flush=True)
+                print('[skip] %s already has a completed run: %s' % (job["tag"], done[want]), flush=True)
             else:
                 keep.append(job)
         queue[:] = keep
-    print("队列：%s" % {gpus[i]: len(plan[i]) for i in range(len(plan))}, flush=True)
+    print('Queue: %s' % {gpus[i]: len(plan[i]) for i in range(len(plan))}, flush=True)
 
     state, lock = [], threading.Lock()
     threads = [threading.Thread(target=worker, args=(i, gpus[i], plan[i], state, lock, args.log_dir),
@@ -209,7 +209,7 @@ def main():
     for t in threads:
         t.join()
     ok = [r for r in state if r["rc"] == 0 and r["auroc"]]
-    print("=== 全部结束：%d 个 run，成功 %d / 失败 %d ===" % (len(state), len(ok), len(state) - len(ok)),
+    print('=== All finished: %d runs, %d succeeded / %d failed ===' % (len(state), len(ok), len(state) - len(ok)),
           flush=True)
 
 

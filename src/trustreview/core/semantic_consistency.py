@@ -1,12 +1,12 @@
-# 内部一致性的语义版：用闸门 2 缓存里的句向量（bge-base）替代 TF-IDF，算同族的几个量。
-# 与 make_feature_arms.py 的 claim/segment 口径一致（claim=评审分句 min_words=5，segment=论文分句 min_words=3），
-# 顺序也必须一致，脚本会核对数量（claim 48447、segment 2529）。
-#   sem_halfsim 两半平均向量的余弦（位置切分）
-#   sem_gap     两半各自"与论文最佳匹配余弦"的均值之差（位置切分）
-#   sem_oddgap  奇数句与偶数句两组的"与论文最佳匹配余弦"均值之差（非位置切分）
-#   sem_spread  本条评审内部 claim 两两余弦的均值（非位置切分，衡量整条评审内部是否同质）
-# 输出 npz 供图上注入（列名即键名），并打印按来源的分布做机制核对。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Semantic version of internal consistency: use the sentence vectors cached in gate 2 (bge-base) instead of TF-IDF, and compute the same-family quantities.
+# Matches the claim/segment rules in make_feature_arms.py (claim = review sentence, min_words=5; segment = paper sentence, min_words=3),
+# Order must also match; the script checks the counts (claim 48447, segment 2529).
+# sem_halfsim cosine between the mean vectors of the two halves (positional split)
+# sem_gap difference between the two halves' mean "best-match cosine with the paper" (positional split)
+# sem_oddgap difference between the mean "best-match cosine with the paper" of the odd-sentence and even-sentence groups (non-positional split)
+# sem_spread mean pairwise cosine among the claims within this review (non-positional split; measures whether the whole review is homogeneous)
+# Output npz for graph injection (column names are the keys), and print the distribution by source for mechanism checks.
+# Usage (server, working dir ~/trustreview/proj):
 #   python semantic_consistency.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --paper_list /workspace/trustreview/results/small400-sample.txt \
 #       --cache_dir data/gate2_cache --lex_npz data/arm_weights/feat1.npz \
@@ -53,9 +53,9 @@ def z_within_paper(vals, paper_ids, eps=1e-6):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", required=True)
-    ap.add_argument("--paper_list", default=None, help="论文 id 清单；不给则用全库")
+    ap.add_argument("--paper_list", default=None, help='Paper id list; if not given, use the full database')
     ap.add_argument("--cache_dir", default="data/full_cache")
-    ap.add_argument("--lex_npz", default=None, help="词法版 feat npz，用来把 z 等列一起带出去做组合臂")
+    ap.add_argument("--lex_npz", default=None, help='Lexical-version feat npz, used to carry out columns such as z together for the combined arm')
     ap.add_argument("--out", required=True)
     ap.add_argument("--min_claim_words", type=int, default=5)
     args = ap.parse_args()
@@ -84,16 +84,16 @@ def main():
 
     cand = sorted(glob.glob(os.path.join(args.cache_dir, "emb_BAAI_bge*.npz")))
     if not cand:
-        raise SystemExit("缓存里没有 bge 句向量")
+        raise SystemExit('No bge sentence vectors in cache')
     emb_path = cand[0]
     E = np.load(emb_path, allow_pickle=False)
     C, S = E["claims"].astype(np.float32), E["segments"].astype(np.float32)
-    print("句向量缓存 %s：claims %s / segments %s" % (os.path.basename(emb_path), C.shape, S.shape))
+    print('Sentence-vector cache %s: claims %s / segments %s' % (os.path.basename(emb_path), C.shape, S.shape))
     if C.shape[0] != len(claims) or S.shape[0] != len(seg_list):
-        raise SystemExit("缓存与重建的 claim/segment 数量不一致（%d/%d 对 %d/%d），拒绝继续"
+        raise SystemExit('Cache and rebuild claim/segment counts mismatch (%d/%d vs %d/%d), refusing to continue'
                          % (C.shape[0], S.shape[0], len(claims), len(seg_list)))
 
-    # 归一化后余弦就是点积
+    # After normalization, cosine is the dot product
     Cn = C / (np.linalg.norm(C, axis=1, keepdims=True) + 1e-9)
     Sn = S / (np.linalg.norm(S, axis=1, keepdims=True) + 1e-9)
     seg_by_paper = defaultdict(list)
@@ -113,7 +113,7 @@ def main():
         if not cidx:
             continue
         Sx = Sn[seg_by_paper[df.Paper_id.iat[i]]]
-        best = (Cn[cidx] @ Sx.T).max(axis=1)          # 每条 claim 与本篇论文的最佳匹配
+        best = (Cn[cidx] @ Sx.T).max(axis=1)          # Best match of each claim with this paper
         cut = max(1, len(cidx) // 2)
         if len(cidx) >= 2:
             v1 = Cn[cidx[:cut]].mean(axis=0)
@@ -139,19 +139,19 @@ def main():
     lab = df["label"].to_numpy().astype(int)
 
     print()
-    print("== 原始值按来源的中位数（与词法版的形式对齐，便于比较）==")
+    print("== Medians of raw values by source (aligned with the lexical version's format for comparison) ==")
     tmp = pd.DataFrame({"src": df["source"].astype(str), "label": lab,
                         "halfsim": sem_halfsim, "gap": sem_gap, "oddgap": sem_oddgap, "spread": sem_spread,
                         "words": df["review_text"].str.split().str.len()})
     print(tmp.groupby(["src", "label"])[["words", "halfsim", "gap", "oddgap", "spread"]].median().to_string())
     print()
-    print("== 单列判别力（roc_auc_score(y, col)，>0.5 表示该列在假评审上更高）==")
+    print('== Single-column discriminative power (roc_auc_score(y, col), >0.5 means the column is higher on fake reviews) ==')
     for k, v in cols.items():
         raw = {"sem_halfsim": sem_halfsim, "sem_gap": sem_gap, "sem_oddgap": sem_oddgap,
                "sem_spread": sem_spread}[k]
         s = float(roc_auc_score(lab, raw))
-        print("  %-12s 判别力 %.4f（signed %+0.3f，%s）| 与词长 Spearman %+0.3f"
-              % (k, max(s, 1 - s), s, "假更高" if s > 0.5 else "真更高",
+        print('  %-12s discriminability %.4f (signed %+0.3f, %s) | Spearman with word length %+0.3f'
+              % (k, max(s, 1 - s), s, 'false higher' if s > 0.5 else 'true is higher',
                  pd.Series(raw).corr(pd.Series(tmp["words"]), method="spearman")))
 
     payload = {"row_id": df["_row_id"].to_numpy().astype(np.int64)}
@@ -164,7 +164,7 @@ def main():
                 payload[k] = L[k][idx]
     for k, v in cols.items():
         payload[k] = v.astype(np.float32)
-    # 未标准化的原始量：掺半压力集要同时报 raw 与论文内 z 两版
+    # Unstandardized raw quantities: the half-mixed stress set must report both raw and in-paper z versions.
     raws = {"sem_halfsim": sem_halfsim, "sem_gap": sem_gap, "sem_oddgap": sem_oddgap,
             "sem_spread": sem_spread}
     for k, v in raws.items():
@@ -182,13 +182,13 @@ def main():
                              "min": float(np.min(v)), "max": float(np.max(v)),
                              "auc_true_first": float(roc_auc_score(1 - lab, v))}
                          for k, v in list(cols.items()) + [(k + "_raw", v) for k, v in raws.items()]},
-        "note": "语义版内部一致性；bge-base 句向量，余弦用归一化点积；z 列按论文内 z 标准化，_raw 列为原始量",
+        "note": 'Semantic-version internal consistency; bge-base sentence vectors, cosine via normalized dot product; z columns standardized within paper, _raw columns are raw quantities',
     }
     payload["meta_json"] = np.array(json.dumps(meta, ensure_ascii=False))
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     np.savez_compressed(args.out, **payload)
     print()
-    print("写出 %s（%.1f KB）" % (os.path.abspath(args.out), os.path.getsize(args.out) / 1e3))
+    print('Write out %s (%.1f KB)' % (os.path.abspath(args.out), os.path.getsize(args.out) / 1e3))
 
 
 if __name__ == "__main__":

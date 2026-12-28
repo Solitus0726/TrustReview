@@ -1,6 +1,6 @@
 {
   "method": "sbert",
-  "method_label": "SBERT（all-MiniLM-L6-v2，frozen encoder + task head）",
+  "method_label": "SBERT(all-MiniLM-L6-v2,frozen encoder + task head)",
   "implementation_type": "official sentence-transformers v6.3.0 frozen encoder + E10 task head",
   "context": "original_fixed",
   "protocol": "original",
@@ -51,7 +51,7 @@
   "embedding_cache_sha256": "cb8b1e9e6d34a30230d20ce2fe088d1c1ed44383f9b46626fe6f2be6e388a3f7",
   "config": {
     "method": "sbert",
-    "method_label": "SBERT（all-MiniLM-L6-v2，frozen encoder + task head）",
+    "method_label": "SBERT(all-MiniLM-L6-v2,frozen encoder + task head)",
     "context": "original_fixed",
     "protocol": "original",
     "seed": 0,

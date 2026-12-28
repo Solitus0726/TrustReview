@@ -1,11 +1,11 @@
-# P3/T3.5 超参数网格跑批（单变量，各 3 seed，主案口径）：
-#   口径 = all_2type_paper + 按论文分组划分 + `--residual true` + 主案列 `z,gap_q1,halfsim_q1,gap_q3,halfsim_q3`
-#          （即在 M4 的配置上单变量扫描；这样曲线描述的就是论文要报的那套配置）
-#   旋钮与档位（非基准档；基准 = lr 0.005 / hidden 64 / n_layers 2 / dropout 0.5 / wd 0.001 / batch 128 / mp 4）：
-#     lr {0.001, 0.006, 0.01}、hidden {32, 96, 128}、n_layers {1, 3}、dropout {0.2, 0.7}、
-#     weight_decay {0, 0.01}、batch_size {64, 256}、max_mp_length {2, 6}  → 14 档 × 3 seed = 42 个 run
-#   覆盖论文原结论点：lr 0.006 与 hidden 96 都在档位里。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P3/T3.5 hyperparameter grid batch runs (single variable, 3 seeds each, main protocol):
+# Protocol = all_2type_paper + split grouped by paper + `--residual true` + main case columns `z,gap_q1,halfsim_q1,gap_q3,halfsim_q3`
+# (i.e. a single-variable sweep on the M4 config; this way the curve describes the config the paper reports)
+# Knobs and levels (non-baseline levels; baseline = lr 0.005 / hidden 64 / n_layers 2 / dropout 0.5 / wd 0.001 / batch 128 / mp 4):
+# lr {0.001, 0.006, 0.01}, hidden {32, 96, 128}, n_layers {1, 3}, dropout {0.2, 0.7},
+# weight_decay {0, 0.01}, batch_size {64, 256}, max_mp_length {2, 6} -> 14 settings × 3 seeds = 42 runs
+# Covers the paper's original conclusion points: lr 0.006 and hidden 96 are both in the grid.
+# Usage (server, working dir ~/trustreview/proj):
 #   nohup python -u hp_driver.py --gpus 2,1 > ~/trustreview/logs/p3/hp_driver.log 2>&1 &
 
 import argparse
@@ -65,7 +65,7 @@ def read_result(d):
 
 
 def level_matches(a, knob, level):
-    # 数值型旋钮要按数值比（--weight_decay 0 会存成 0.0，字符串比 "0" 会漏认账）
+    # Numeric knobs must be compared numerically (--weight_decay 0 is stored as 0.0, so a string comparison against "0" misses it)
     v = a.get(knob, None)
     if v is None:
         return False
@@ -124,11 +124,11 @@ def main():
     os.makedirs(args.log_dir, exist_ok=True)
     gpus = [int(x) for x in args.gpus.split(",")]
     all_jobs = jobs()
-    # 按旋钮轮转分配，避免同一旋钮全挤在一张卡上
+    # Rotate assignment by knob to avoid piling all of one knob onto a single card
     queues = [[] for _ in gpus]
     for i, j in enumerate(all_jobs):
         queues[i % len(gpus)].append(j)
-    print("队列：%s（共 %d 个 run）" % ({gpus[i]: len(queues[i]) for i in range(len(gpus))}, len(all_jobs)),
+    print('Queue: %s (%d runs in total)' % ({gpus[i]: len(queues[i]) for i in range(len(gpus))}, len(all_jobs)),
           flush=True)
     state, lock = [], threading.Lock()
     threads = [threading.Thread(target=worker, args=(i, gpus[i], queues[i], state, lock, args.log_dir))
@@ -138,7 +138,7 @@ def main():
     for t in threads:
         t.join()
     ok = [r for r in state if r["rc"] == 0 and r["auroc"]]
-    print("=== 超参网格结束：%d 个 run，成功 %d / 失败 %d ===" % (len(state), len(ok), len(state) - len(ok)),
+    print('=== Hyperparameter grid finished: %d runs, %d succeeded / %d failed ===' % (len(state), len(ok), len(state) - len(ok)),
           flush=True)
 
 

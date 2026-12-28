@@ -147,7 +147,7 @@ def build_per_seed():
 
     t21_path = REPO / "Full Experiments/results/t21_main_table.json"
     t21 = json.loads(t21_path.read_text(encoding="utf-8"))
-    tsv_path = REPO / "Full Experiments/results/T7.4-run总表.tsv"
+    tsv_path = REPO / 'Full Experiments/results/T7.4-run Summary Table.tsv'
     tsv = pd.read_csv(tsv_path, sep="\t")
     tsv_idx = tsv.set_index("dir", drop=False)
     assert not tsv_idx.index.duplicated().any()
@@ -314,8 +314,8 @@ def build_frozen():
         align_metrics[(split, "primary")] = e2_repro[split]["metrics_first"]
         align_metrics[(split, "repeat2")] = e2_repro[split]["metrics_repeat2"]
     add_local("frozen_alignscore_large", "AlignScore-large", e2_lock["threshold"],
-              "论文返修/E2/results/thresholds_lock.json#threshold", align_metrics,
-              "论文返修/E2/results/reproducibility_alignscore.json", "论文返修/E2/results/reproducibility_alignscore.json",
+              'paper_revision/E2/results/thresholds_lock.json#threshold', align_metrics,
+              'paper_revision/E2/results/reproducibility_alignscore.json', 'paper_revision/E2/results/reproducibility_alignscore.json',
               e2_score_files)
     for split in ("validation", "test"):
         rr = e2_repro[split]
@@ -344,9 +344,9 @@ def build_frozen():
             ("test", "repeat2"): "E3/scores/{}_test_repeat2.csv".format(prefix),
         }
         add_local(mid, name, e3_lock["methods"][name]["threshold"],
-                  "论文返修/E3/results/thresholds_lock.json#methods.{}".format(name), metrics_by,
-                  "论文返修/E3/results/E3_reproducibility_summary.json",
-                  "论文返修/E3/results/E3_reproducibility_summary.json", score_names)
+                  'paper_revision/E3/results/thresholds_lock.json#methods.{}'.format(name), metrics_by,
+                  'paper_revision/E3/results/E3_reproducibility_summary.json',
+                  'paper_revision/E3/results/E3_reproducibility_summary.json', score_names)
 
     dove_summary = json.loads((PAPER / "E2/results/dovescore_evaluation_summary.json").read_text(encoding="utf-8"))
     dove_repro = json.loads((PAPER / "E2/results/dovescore_reproducibility.json").read_text(encoding="utf-8"))
@@ -359,15 +359,15 @@ def build_frozen():
     methods["frozen_dovescore_deepseek"] = {
         "method_id": "frozen_dovescore_deepseek", "method_display_name": "DoveScore (DeepSeek-V4.1-Flash-1214 API backend)",
         "source_experiment": "E2", "method_type": "frozen_api_scorer", "threshold": dove_lock["threshold"],
-        "threshold_source": "论文返修/E2/results/dovescore_thresholds_lock.json#threshold",
+        "threshold_source": 'paper_revision/E2/results/dovescore_thresholds_lock.json#threshold',
         "stability_check": dove_repro["stability_check"],
-        "metrics_source": "论文返修/E2/results/dovescore_reproducibility.json",
+        "metrics_source": 'paper_revision/E2/results/dovescore_reproducibility.json',
         "max_abs_score_diff_kind": "total_score",
         "max_abs_score_diff_validation": dove_repro["splits"]["validation"]["max_abs_diff"]["total_score"],
         "max_abs_score_diff_test": dove_repro["splits"]["test"]["max_abs_diff"]["total_score"],
         "prediction_flips_validation": dove_repro["splits"]["validation"]["prediction_flips_at_locked_threshold"],
         "prediction_flips_test": dove_repro["splits"]["test"]["prediction_flips_at_locked_threshold"],
-        "metrics_by": metrics_by, "stability_source": "论文返修/E2/results/dovescore_reproducibility.json",
+        "metrics_by": metrics_by, "stability_source": 'paper_revision/E2/results/dovescore_reproducibility.json',
         "score_names": None, "provenance": dove_prov,
     }
 
@@ -390,9 +390,9 @@ def build_frozen():
                     p = m["provenance"]["passes"]["{}_{}".format(split, run)]
                     assert p["n"] == (2051 if split == "validation" else 2067)
                     row = {"generated_at_start": p["first_generated_at"], "generated_at_end": p["last_generated_at"],
-                           "generated_at_source": "论文返修/E2/results/dovescore_provenance.json#passes.{}_{}".format(split, run),
+                           "generated_at_source": 'paper_revision/E2/results/dovescore_provenance.json#passes.{}_{}'.format(split, run),
                            "generated_at_type": "source_row_generated_at_range_from_provenance",
-                           "score_file": "论文返修/E2/" + p["path"], "score_file_sha256": p["sha256"]}
+                           "score_file": 'paper_revision/E2/' + p["path"], "score_file_sha256": p["sha256"]}
                 detail_rows.append({
                     "method_id": mid, "method_display_name": m["method_display_name"], "method_type": m["method_type"],
                     "split": split, "run": run, "n": 2051 if split == "validation" else 2067,
@@ -440,7 +440,7 @@ def build_register(summary_rows, methods, detail_rows):
             "stability_check": "", "max_abs_score_diff_kind": "", "max_abs_score_diff_validation": "", "max_abs_score_diff_test": "",
             "prediction_flips_validation": "", "prediction_flips_test": "",
             "primary_validation_generated_at": "", "primary_test_generated_at": "", "repeat2_validation_generated_at": "", "repeat2_test_generated_at": "",
-            "metrics_source_file": "", "stability_source_file": "", "generated_at_detail_file": "论文返修/E5/results/E5_multiseed_per_seed.csv",
+            "metrics_source_file": "", "stability_source_file": "", "generated_at_detail_file": 'paper_revision/E5/results/E5_multiseed_per_seed.csv',
         }
         out.append(od)
     for mid in ["frozen_alignscore_large", "frozen_cosine_full", "frozen_cosine_single_window",
@@ -462,7 +462,7 @@ def build_register(summary_rows, methods, detail_rows):
             "max_abs_score_diff_validation": m["max_abs_score_diff_validation"], "max_abs_score_diff_test": m["max_abs_score_diff_test"],
             "prediction_flips_validation": m["prediction_flips_validation"], "prediction_flips_test": m["prediction_flips_test"],
             "metrics_source_file": m["metrics_source"], "stability_source_file": m["stability_source"],
-            "generated_at_detail_file": "论文返修/E5/results/E5_frozen_evaluation_runs.csv",
+            "generated_at_detail_file": 'paper_revision/E5/results/E5_frozen_evaluation_runs.csv',
         }
         for split in ("validation", "test"):
             for run in ("primary", "repeat2"):

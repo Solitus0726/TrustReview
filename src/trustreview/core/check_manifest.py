@@ -1,4 +1,4 @@
-# 只读：清单最终核对
+# Read-only: final checklist verification
 import os
 
 MAN = os.path.join("..", "results", "server_archive_manifest.tsv")
@@ -20,8 +20,8 @@ for p in files:
         tot += int(p[1])
     except ValueError:
         pass
-print("文件行 %d 条 | 校验 ok %d | MISMATCH %d" % (len(files), ok, len(mis)))
+print('File rows %d | check ok %d | MISMATCH %d' % (len(files), ok, len(mis)))
 if mis:
-    print("  未通过：%s" % mis)
-print("合计 %.1f MB" % (tot / 1048576.0))
-print("symlink 行 %d 条；异常行 %d 条" % (links, other))
+    print('  Failed: %s' % mis)
+print('Total %.1f MB' % (tot / 1048576.0))
+print('symlink lines %d; abnormal lines %d' % (links, other))

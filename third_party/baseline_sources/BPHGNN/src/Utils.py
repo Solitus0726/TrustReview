@@ -23,9 +23,9 @@ def load_our_data(dataset_str, cuda=True):
     data = loadmat('data/' + dataset_str + '.mat')
     # label
     try:
-        labels = data['label']  # 鏌愪竴绫昏妭鐐圭殑label
+        labels = data['label']  # label of a certain type of node
     except:
-        labels = data['labelmat']  # 鏌愪竴绫昏妭鐐圭殑label
+        labels = data['labelmat']  # label of a certain type of node
     N = labels.shape[0]
     try:
         labels = labels.todense()

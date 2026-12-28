@@ -40,13 +40,13 @@ def main():
         assert abs(praw - r["p_raw_two_sided"]) < 1e-15
         assert r["p_holm_m12"] >= r["p_raw_two_sided"] - 1e-15
         if r["ci_low"] > 0.01 and r["p_holm_m12"] < 0.05:
-            want = "前者优越"
+            want = 'The former is superior'
         elif r["ci_high"] < -0.01 and r["p_holm_m12"] < 0.05:
-            want = "后者优越"
+            want = 'The latter is superior'
         elif r["ci_low"] > -0.01 and r["ci_high"] < 0.01:
-            want = "等价"
+            want = 'equivalent'
         else:
-            want = "不确定"
+            want = 'Uncertain'
         assert r["verdict"] == want
         assert r["n_seed_pairs"] == 5 and r["n_boot_valid"] == 1000
     with (E4 / "results/E4_confirmatory_12.csv").open(encoding="utf-8") as f:

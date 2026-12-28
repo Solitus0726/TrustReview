@@ -1,6 +1,6 @@
 {
   "method": "dcmgnn",
-  "method_label": "DCMGNN（task-adapted）",
+  "method_label": "DCMGNN(task-adapted)",
   "implementation_type": "official DCMGNN model with E10 single-relation/text/binary-head adapter",
   "context": "original_fixed",
   "protocol": "original",
@@ -49,7 +49,7 @@
   "graph_meta_sha256": "aa317c013f40cebdbb6f2562b4e07be4c1602717abe74681ffe6b8f12cf0f589",
   "config": {
     "method": "dcmgnn",
-    "method_label": "DCMGNN（task-adapted）",
+    "method_label": "DCMGNN(task-adapted)",
     "context": "original_fixed",
     "protocol": "original",
     "seed": 4,

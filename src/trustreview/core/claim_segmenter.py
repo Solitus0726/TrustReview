@@ -1,19 +1,19 @@
-# claim 切分器规格（T1.6）：这是整个特征族的地基，规则写死在这里，两个实现在同一文件里给出。
+# claim segmenter spec (T1.6): this is the foundation of the whole feature family; the rules are fixed here and both implementations are given in the same file.
 #
-# v1（主线，全项目默认；edge_weight.py 自 2026-09 起就是这一版）：
-#   1) 按正则 (?<=[.!?])\s+ 切分（句末标点后跟空白）；
-#   2) 去掉首尾空白；
-#   3) 丢弃词数 < min_words 的片段（主案 min_words=5；论文侧段落 min_words=3）；
-#   4) 若过滤后为空，整段文本作为一条（不产生空列表）；
-#   5) **无长度上限**：不做截断，超长片段原样参与 TF-IDF。语义版（bge，max_seq_length=512 subword）
-#      会静默截断超长片段，脚本给出 >400 词的片段占比供记录。
-# v2（稳健性对照，不是主口径）：
-#   1) 先把常见缩写里的句点替成等长占位符（et al. / e.g. / i.e. / Fig. / Eq. / Sec. / Tab. / vs. /
-#      cf. / Dr. / Mr. / Ms. / No. / approx. / etc.），避免在缩写处误切；
-#   2) 按 (?<=[.!?])\s+ 或换行符切开（评审常用换行分条，v1 不认换行）；
-#   3) 其余同 v1（同一 min_words 过滤、同一空回退、同一无长度上限）。
-# 判据：v1 与 v2 的边界重合率与下游 AUC 差在 results/T1.6-claim切分器规格.md 里报数；
-# 只要下游 AUC 差不超过 ±0.01（等效界），就**以 v1 为准**（主线不动，v2 只作稳健性）。
+# v1 (main line, project default; edge_weight.py has been this version since 2026-09):
+# 1) Split with the regex (?<=[.!?])\s+ (sentence-final punctuation followed by whitespace);
+# 2) Strip leading and trailing whitespace;
+# 3) Drop segments with word count < min_words (main case min_words=5; paper-side paragraphs min_words=3);
+# 4) If the result after filtering is empty, use the whole text as one segment (no empty list);
+# 5) No length limit: no truncation; overlong segments go into TF-IDF as-is. Semantic version (bge, max_seq_length=512 subword)
+# Silently truncates overly long segments; the script reports the share of segments with >400 words for the record.
+# v2 (robustness control, not the main definition):
+# 1) First replace the periods in common abbreviations with equal-length placeholders (et al. / e.g. / i.e. / Fig. / Eq. / Sec. / Tab. / vs. /
+# cf. / Dr. / Mr. / Ms. / No. / approx. / etc.) to avoid splitting at abbreviations;
+# 2) Split on (?<=[.!?])\s+ or newlines (reviews often use newlines to separate items; v1 does not recognize newlines);
+# 3) Otherwise same as v1 (same min_words filter, same empty fallback, same no length limit).
+# Criterion: report the boundary overlap rate and downstream AUC difference between v1 and v2 in results/T1.6-claimsegmenter_specification.md;
+# As long as the downstream AUC difference is within ±0.01 (equivalence bound), use v1 as the reference (main line unchanged, v2 only for robustness).
 
 import re
 
@@ -23,15 +23,15 @@ SUPPORTED = ("v1", "v2")
 SENT_SPLIT_V1 = re.compile(r"(?<=[.!?])\s+")
 SENT_SPLIT_V2 = re.compile(r"(?<=[.!?])\s+|\n+")
 
-# 缩写里的句点：只在词边界上匹配"缩写 + 句点"，替换时把句点换成等长占位符，保证偏移量与原文一致。
-# 注意不能用变宽 lookbehind（Python 3.8 的 re 不支持），改成匹配整段再改末字符。
+# Periods in abbreviations: match "abbreviation + period" only at word boundaries; on replacement, swap the period for an equal-length placeholder so offsets stay aligned with the original text.
+# Note: variable-width lookbehind cannot be used (Python 3.8 re does not support it); match the whole segment and then change the last character.
 ABBREV = r"\b(?:et al|e\.g|i\.e|Fig|Eq|Sec|Tab|vs|cf|Dr|Mr|Ms|No|approx|etc|Ref|Vol|pp)\."
 ABBREV_DOT = re.compile(ABBREV)
 PLACEHOLDER = "\x01"
 
 
 def piece_offsets(text, version=VERSION_DEFAULT):
-    # 返回切分片段的 (start, end) 偏移（未做 min_words 过滤），偏移对原文有效
+    # Return the (start, end) offsets of the split segments (no min_words filtering); offsets are valid against the original text
     s = str(text)
     if version == "v1":
         protected = s
@@ -40,7 +40,7 @@ def piece_offsets(text, version=VERSION_DEFAULT):
         protected = ABBREV_DOT.sub(lambda m: m.group(0)[:-1] + PLACEHOLDER, s)
         pat = SENT_SPLIT_V2
     else:
-        raise ValueError("未知切分器版本：%s（支持 %s）" % (version, "/".join(SUPPORTED)))
+        raise ValueError('Unknown splitter version: %s (supported: %s)' % (version, "/".join(SUPPORTED)))
     spans = []
     pos = 0
     for m in pat.finditer(protected):
@@ -59,14 +59,14 @@ def piece_offsets(text, version=VERSION_DEFAULT):
 
 
 def sentences(text, min_words=5, version=VERSION_DEFAULT):
-    # 与 edge_weight.sentences 同语义：过滤后为空则整段回退为一条
+    # Same semantics as edge_weight.sentences: if the filtered result is empty, fall back to the whole paragraph as one entry
     s = str(text)
     parts = [s[a:b] for a, b in piece_offsets(s, version) if len(s[a:b].split()) >= min_words]
     return parts if parts else [s]
 
 
 def offset_overlap(offsets_a, offsets_b, tol=1):
-    # 边界（片段起点）重合率：A、B 的起点集合按 ±tol 字符匹配，返回 (matched, jaccard)
+    # Boundary (segment start) overlap rate: match the start sets of A and B within ±tol characters, return (matched, jaccard)
     a = sorted(o[0] for o in offsets_a)
     b = sorted(o[0] for o in offsets_b)
     used = [False] * len(b)

@@ -1,9 +1,9 @@
 
-2026-12-16 08:46:22 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E2/code/evaluate_e2.py']
+2026-12-16 08:46:22 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E2/code/evaluate_e2.py']
 Traceback (most recent call last):
-  File "/workspace/trustreview/论文返修/E2/code/evaluate_e2.py", line 90, in <module>
+  File "/workspace/trustreview/paper_revision/E2/code/evaluate_e2.py", line 90, in <module>
     main()
-  File "/workspace/trustreview/论文返修/E2/code/evaluate_e2.py", line 50, in main
+  File "/workspace/trustreview/paper_revision/E2/code/evaluate_e2.py", line 50, in main
     bc.write_csv(pred_path, ["row_id", "label", "raw_consistency", "fake_score", "threshold", "pred"], [{"row_id": r["row_id"], "label": r["label"], "raw_consistency": r["raw_consistency"], "fake_score": r["fake_score"], "threshold": repr(t), "pred": p} for r, p in zip(test_inputs, pred)])
                                                                                                                                                                         ~^^^^^^^^^^^^^^^^^^^
 KeyError: 'raw_consistency'

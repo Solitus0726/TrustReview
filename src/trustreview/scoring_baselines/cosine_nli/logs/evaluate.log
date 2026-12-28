@@ -1,5 +1,5 @@
 
-2026-12-16 09:02:30 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E3/code/evaluate_e3.py']
+2026-12-16 09:02:30 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E3/code/evaluate_e3.py']
 E3_METRIC Cosine-full {'macro_f1': 0.520543, 'accuracy': 0.527334, 'auroc': 0.554323} {'macro_f1': [0.501458, 0.538785], 'accuracy': [0.508115, 0.54585], 'auroc': [0.533686, 0.572835]}
 E3_METRIC NLI-sentence-mean {'macro_f1': 0.56985, 'accuracy': 0.569908, 'auroc': 0.58765} {'macro_f1': [0.55018, 0.589024], 'accuracy': [0.550413, 0.589127], 'auroc': [0.567157, 0.607921]}
 E3_METRIC AlignScore-large {'macro_f1': 0.550072, 'accuracy': 0.550073, 'auroc': 0.559368} {'macro_f1': [0.532099, 0.568227], 'accuracy': [0.532354, 0.568312], 'auroc': [0.540109, 0.579431]}

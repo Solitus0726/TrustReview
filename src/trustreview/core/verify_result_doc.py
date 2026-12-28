@@ -1,10 +1,10 @@
-# 复核《实验结果.md》的数字是否都与入库产物一致（含新增的 Table 1 与 Figure 5 两块）。
+# Verify that all numbers in "experiment_results.md" match the stored artifacts (including the new Table 1 and Figure 5 sections).
 import io
 import json
 import os
 
 R = "Full Experiments/results"
-t = io.open("初次投稿/完整改进实验/实验结果.md", encoding="utf-8").read()
+t = io.open('initial_submission/full_revision_experiments/experiment_results.md', encoding="utf-8").read()
 bad = 0
 
 
@@ -22,74 +22,77 @@ def chk(name, ok, detail=""):
 
 st = L("t23_stats_v2.json")["comparisons"]
 for c in st:
-    chk("确认性对比 %s-%s" % (c["a"], c["b"]),
+    chk('Confirmatory comparison %s-%s' % (c["a"], c["b"]),
         ("%+.4f" % c["diff_mean"]) in t and ("%+.4f" % c["ci95"][0]) in t
         and ("%+.4f" % c["ci95"][1]) in t,
         "%+.4f [%+.4f, %+.4f]" % (c["diff_mean"], c["ci95"][0], c["ci95"][1]))
 
 f5 = L("t36_fig5.json")
-# 图 5 的参考线现在取主表 M4（10 个种子，与论文表 2 同源），不再用 t36_fig5 的 n=13 混合值
+# The reference line in Figure 5 now uses main-table M4 (10 seeds, same source as paper Table 2), no longer the n=13 mixed value from t36_fig5
 _m4a = L("t21_main_table.json")["summary"]["M4"]["argmax_auroc"]
-chk("Figure 5 参考线 = 主表 M4 %.4f±%.4f" % (_m4a["mean"], _m4a["sd"]),
+chk('Figure 5 reference line = main table M4 %.4f±%.4f' % (_m4a["mean"], _m4a["sd"]),
     "%.4f" % _m4a["mean"] in t and "%.4f" % _m4a["sd"] in t,
-    "产物 %.4f±%.4f；文档里不应再出现 0.9326 作参考线：%s"
-    % (_m4a["mean"], _m4a["sd"], "否" if "相对默认档 0.9326" not in t else "是"))
+    'Product %.4f±%.4f; 0.9326 should no longer appear in the document as a reference line: %s'
+    % (_m4a["mean"], _m4a["sd"], 'No' if 'relative to default tier 0.9326' not in t else 'Yes'))
 for knob, vals in f5["curves"].items():
     ok = all(("%.4f" % v["mean"]) in t for v in vals.values())
     chk("Figure 5 %s" % knob, ok,
         " | ".join("%s %.4f±%.4f" % (k, v["mean"], v["sd"]) for k, v in vals.items()))
 
 sb = L("t36_redraw.json")["setting_table_blocks"]["blocks"]
-chk("编码器块 minilm/bgebase/bgelarge",
+chk('Encoder block minilm/bgebase/bgelarge',
     all(("%.4f" % sb[k]["auroc"]["mean"]) in t for k in ["enc_minilm", "enc_bgebase", "enc_bgelarge"]),
     " / ".join("%.4f" % sb[k]["auroc"]["mean"] for k in ["enc_minilm", "enc_bgebase", "enc_bgelarge"]))
-chk("训练集比例三档",
+chk('Three levels of train set ratio',
     all(("%.4f" % sb[k]["auroc"]["mean"]) in t
-        for k in ["all_2type_paper_r6020", "all_2type_paper_r8010", "all_2type_paper(主口径,同 3 seed)"]),
+        for k in ["all_2type_paper_r6020", "all_2type_paper_r8010", 'all_2type_paper (main setting, same 3 seeds)']),
     " / ".join("%.4f" % sb[k]["auroc"]["mean"]
-               for k in ["all_2type_paper(主口径,同 3 seed)", "all_2type_paper_r6020",
+               for k in ['all_2type_paper (main setting, same 3 seeds)', "all_2type_paper_r6020",
                          "all_2type_paper_r8010"]))
 
-# Table 1 的数（直接查 CSV）
+# Table 1 numbers (read directly from the CSV)
 import pandas as pd
 df = pd.read_csv("Full Experiments/code/data/rebu_reviews/dataset0416_rebuttal.csv")
 ct = pd.crosstab(df["source"], df["label"])
 t1_ok = all(str(x) in t for x in ["6,359", "3,650", "10,009", "796", "2,942", "3,738",
                                  "7,155", "6,592", "13,747", "2,896"])
-chk("Table 1 全部九个数与篇数", t1_ok and int(ct.loc["LLM", 0]) == 796
+chk('Table 1 all nine numbers and paper counts', t1_ok and int(ct.loc["LLM", 0]) == 796
     and int(ct.loc["LLM", 1]) == 2942 and int(ct.loc["concatenate", 1]) == 3650,
-    "LLM 真 %d 假 %d / 拼接假 %d" % (ct.loc["LLM", 0], ct.loc["LLM", 1], ct.loc["concatenate", 1]))
-chk("划分规模 2,027/434/435 篇 与 9,629/2,051/2,067 行",
+    'LLM real %d fake %d / concatenated fake %d' % (ct.loc["LLM", 0], ct.loc["LLM", 1], ct.loc["concatenate", 1]))
+chk('Split sizes 2,027/434/435 papers and 9,629/2,051/2,067 rows',
     all(x in t for x in ["2,027", "434", "435", "9,629", "2,051", "2,067"]))
 
-# 新跑的消融（T7.6）：块一文本表示已完成，块三注意力还在跑
+# Newly run ablation (T7.6): block one text representation is done, block three attention is still running
 import os as _os
 _t76 = _os.path.join(R, "t76_result.json")
 if _os.path.exists(_t76):
     d76 = json.load(io.open(_t76, encoding="utf-8"))
     b = d76["blocks"].get("t76_notext")
     if b:
-        chk("T7.6 块一 文本消融 配对差 −0.2996 [−0.3138, −0.2851]",
+        chk('T7.6 Block 1 text ablation paired difference −0.2996 [−0.3138, −0.2851]',
             "−0.2996" in t and "−0.3138" in t and "−0.2851" in t,
             "%+.4f [%+.4f, %+.4f] %s" % (b["delta_mean"], b["ci95_by_paper"][0],
                                          b["ci95_by_paper"][1], b["verdict_vs_equiv"]))
-        chk("T7.6 块一 塌缩数字 0.5201 / 0.5000 / 0.3421",
+        chk('T7.6 Block 1 collapse numbers 0.5201 / 0.5000 / 0.3421',
             all(x in t for x in ["0.5201", "0.5000", "0.3421"]))
     attn = d76["blocks"].get("t76_attn")
-    chk("T7.6 块三 注意力聚合 Δ+0.0023 [−0.0039, +0.0081] 等价",
+    chk('T7.6 Block 3 attention aggregation Δ+0.0023 [−0.0039, +0.0081] equivalent',
         attn is not None and all(x in t for x in ["+0.0023", "−0.0039", "+0.0081"]),
         ("%+.4f [%+.4f, %+.4f] %s" % (attn["delta_mean"], attn["ci95_by_paper"][0],
                                       attn["ci95_by_paper"][1], attn["verdict_vs_equiv"])
-         if attn else "块三缺失"))
-    chk("T7.6 块三 逐 seed 变体 AUROC 0.8000 / 0.8038 / 0.8025",
+         if attn else 'Block 3 missing'))
+    chk('T7.6 Block 3 per-seed variant AUROC 0.8000 / 0.8038 / 0.8025',
         all(x in t for x in ["0.8000", "0.8038", "0.8025"]))
-    chk("T7.6 表 3 三块齐备（7.1/7.2/7.3）",
-        all(x in t for x in ["### 7.1 文本表示", "### 7.2 逐个关系", "### 7.3 注意力聚合"]))
-    chk("不再有「跑批中」占位", "跑批中" not in t)
+    chk('T7.6 Table 3 all three blocks complete (7.1/7.2/7.3)',
+        all(x in t for x in ["""### 7.1 Text representation
+""", """### 7.2 Relation by relation
+""", """### 7.3 Attention aggregation
+"""]))
+    chk('No longer has the "running" placeholder', 'Batch running' not in t)
 
-    # 7.1 的基准三列（Acc/AUROC/Macro-F1）不在 t76_result.json 里（那份只存了 AUROC），
-    # 来源是 run 总表里同一批基准 run（目录 2/5/6，三类图 + 残差 + 不注入特征）。
-    _tsv = os.path.join(R, "T7.4-run总表.tsv")
+    # 7.1 The three baseline columns (Acc/AUROC/Macro-F1) are not in t76_result.json (that file stores only AUROC),
+    # Source is the same batch of baseline runs in the run summary table (directories 2/5/6, three graph types + residual + no feature injection).
+    _tsv = os.path.join(R, 'T7.4-run summary table.tsv')
     if os.path.exists(_tsv):
         _rows = [l.rstrip("\r\n").split("\t") for l in io.open(_tsv, encoding="utf-8")]
         _h = {k: n for n, k in enumerate(_rows[0])}
@@ -101,23 +104,24 @@ if _os.path.exists(_t76):
         _ok = all(k in _base and _base[k][_h["acc"]][:6] == v[0]
                   and _base[k][_h["auroc"]][:6] == v[1]
                   and _base[k][_h["macro_f1"]][:6] == v[2] for k, v in _want.items())
-        chk("T7.6 块一 基准三列（run 总表 2/5/6）", _ok and all(
+        chk('T7.6 Block 1 baseline three columns (run summary table 2/5/6)', _ok and all(
             x in t for v in _want.values() for x in v),
             " / ".join("%s AUROC %s" % (k, _base[k][_h["auroc"]][:6])
                        for k in sorted(_want) if k in _base))
 
-# 论文表图 ↔ 本文档的导航块（项目组问过「以哪个表为准」，故把它做成可检查的断言）
+# Navigation block linking the paper tables/figures to this document (the project team asked which table is authoritative, so it is made into a checkable assertion)
 _m4 = L("t21_main_table.json")["summary"]["M4"]
-chk("导航块：论文表 1/表 2/表 3/图 5 各自对应到哪一节",
-    all(x in t for x in ["表 1** → 第一节", "表 2 的 TrustReview 行** → 第二节的 M4 行",
-                         "表 3** → 第七节", "图 5** → 第六节"])
-    and "## 二、主表（对应论文表 2" in t,
-    "表 2 行：Macro-F1 %.4f / Acc %.4f / AUROC %.4f"
+chk("navigation block: which section each of the paper's Table 1/Table 2/Table 3/Figure 5 corresponds to",
+    all(x in t for x in ['Table 1** → Section 1', "Table 2's TrustReview row** → Section 2's M4 row",
+                         'Table 3** → Section 7', 'Figure 5** → Section 6'])
+    and """## II. Main table (corresponds to paper Table 2
+""" in t,
+    'Table 2 row: Macro-F1 %.4f / Acc %.4f / AUROC %.4f'
     % (_m4["argmax_macro_f1"]["mean"], _m4["argmax_acc"]["mean"], _m4["argmax_auroc"]["mean"]))
-chk("导航块：两条防混用提醒（第七节↔第二节不可比、第五节只有首行是主表）",
-    all(x in t for x in ["两处不要混着用", "第七节跑在三类图上", "第五节只有第一行是主表"]))
+chk('navigation block: two anti-confusion reminders (Section 7 ↔ Section 2 not comparable, only the first row of Section 5 is the main table)',
+    all(x in t for x in ['Do not mix the two usages', 'Section 7 runs on three types of graphs', 'Section 5 has only the first row as the main table']))
 
-# 表格结构（转义竖线 \| 不计入列分隔）
+# Table structure (escaped pipes \| do not count as column separators)
 LINES = t.split("\n")
 i = 0
 tb = badtb = 0
@@ -131,14 +135,15 @@ while i < len(LINES):
         tb += 1
         c = {}
         for x in b:
-            n = x.replace("\\|", "").count("|")   # 扣掉转义竖线
+            n = x.replace("\\|", "").count("|")   # Strip escaped vertical bars
             c[n] = c.get(n, 0) + 1
         if len(c) > 1:
             badtb += 1
-            print("   !! 表格%d 列数不一: %s" % (tb, c))
+            print('   !! table %d has inconsistent column counts: %s' % (tb, c))
         i = j
     else:
         i += 1
-chk("表格列数一致（共 %d 张）" % tb, badtb == 0, "不一致 %d 张" % badtb)
+chk('Table column counts match (total %d tables)' % tb, badtb == 0, 'Inconsistent %d images' % badtb)
 
-print("\nFAIL 共 %d 项；行数 %d" % (bad, len(LINES)))
+print("""
+FAIL total %d items; row count %d""" % (bad, len(LINES)))

@@ -127,7 +127,7 @@ def main():
         "residual": False, "layer_norm": True,
     }
     run_config = {
-        "method": "mecch", "method_label": "MECCH（official code，E8-adapted）",
+        "method": "mecch", "method_label": 'MECCH(official code, E8-adapted)',
         "context": context, "protocol": protocol, "seed": int(args.seed),
         "epochs": int(args.epochs), "patience": int(args.patience), "lr": float(args.lr),
         "weight_decay": float(args.weight_decay), "batch_size": int(args.batch_size),

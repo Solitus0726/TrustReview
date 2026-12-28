@@ -1,4 +1,4 @@
-# 把 manifest 里已完成补跑的两个日志行更新为最新哈希与 ok（其余行原样保留）
+# Update the two log lines for completed reruns in the manifest to the latest hash and ok (keep the other lines unchanged)
 import hashlib
 import os
 
@@ -32,10 +32,10 @@ for ln in lines:
         changed += 1
     out.append(ln)
 open(MAN, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
-print("更新行数: %d" % changed)
+print('Updated rows: %d' % changed)
 
-# 复核：仍非 ok 的行
+# Recheck: rows still not ok
 rest = [l for l in out if l.count("\t") >= 4 and l.split("\t")[3] == "MISMATCH"]
-print("仍标 MISMATCH 的行: %d 条" % len(rest))
+print('Rows still marked MISMATCH: %d' % len(rest))
 for r in rest:
     print("  " + r.split("\t")[0])

@@ -1,9 +1,9 @@
-# 造"全文版"词法臂的 npz：与 W1_lexical 同一套口径，只把论文侧文本从 title+abstract 换成带正文。
-#   paper_text = title + abstract [+ 正文前 budget 个词；budget=0 表示整篇正文]
-# 正文 = 按章节顺序拼接，剔除标题命中 abstract/references/bibliography/acknowledg/appendix/supplement 的章节。
-# 拿不到正文的论文退回 title+abstract（比例会写进 meta 与 stdout）。
-# 输出 schema 与 data/arm_weights/*.npz 一致（row_id/s/z/w/meta_json），可直接喂 --edge_feature 或 --edge_weight。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Build the npz for the "full-text" lexical arm: same definition as W1_lexical, only the paper-side text changes from title+abstract to include the body.
+# paper_text = title + abstract [+ first budget words of the body; budget=0 means the whole body]
+# Body text = concatenated in section order, dropping sections whose titles match abstract/references/bibliography/acknowledg/appendix/supplement.
+# Papers whose full text is unavailable fall back to title+abstract (the proportion is written to meta and stdout).
+# Output schema matches data/arm_weights/*.npz (row_id/s/z/w/meta_json), so it can be fed directly to --edge_feature or --edge_weight.
+# Usage (server, working dir ~/trustreview/proj):
 #   python make_fulltext_arm.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --paper_list /workspace/trustreview/results/small400-sample.txt \
 #       --sections data/sections/sections.jsonl --out data/arm_weights/W1full.npz --budget 0
@@ -53,7 +53,7 @@ def main():
     ap.add_argument("--sections", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--arm", default="W1full")
-    ap.add_argument("--budget", type=int, default=0, help="正文取前多少词，0 表示整篇")
+    ap.add_argument("--budget", type=int, default=0, help='How many words to take from the body text; 0 means the whole text')
     ap.add_argument("--tau", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--min_claim_words", type=int, default=5)
@@ -120,7 +120,7 @@ def main():
         sim = (X_claim[cidx] @ X_seg[sidx].T).toarray()
         s[i] = sim.max(axis=1).mean()
 
-    # 论文内相对化与 softmax（与 edge_weight.py 完全一致）
+    # Within-paper relativization and softmax (identical to edge_weight.py)
     z = np.zeros(len(df), dtype=np.float64)
     w = np.ones(len(df), dtype=np.float64)
     single = 0
@@ -152,7 +152,7 @@ def main():
         "paper_list_sha256": sha256_file(args.paper_list),
         "sections": os.path.abspath(args.sections), "sections_sha256": sha256_file(args.sections),
         "paper_text": "title+abstract+body" if args.budget <= 0 else "title+abstract+body_head%d" % args.budget,
-        "body_rule": "按章节顺序拼接，剔除 abstract/references/bibliography/acknowledg/appendix/supplement",
+        "body_rule": 'Concatenate in section order, removing abstract/references/bibliography/acknowledg/appendix/supplement',
         "budget": args.budget, "tau": args.tau, "seed": args.seed,
         "min_claim_words": args.min_claim_words,
         "fit_scope": "train", "split": "paper",
@@ -162,22 +162,22 @@ def main():
         "body_words_median": float(np.median(body_words)) if body_words else 0.0,
         "single_review_papers": single,
         "s_mean": float(s.mean()), "z_mean": float(z.mean()), "w_mean": float(w.mean()),
-        "direction": "一致性分（越高越可信）",
+        "direction": 'Consistency score (higher = more credible)',
         "auc_s_true_first_full": float(roc_auc_score(1 - lab, s)),
         "auc_z_true_first_full": float(roc_auc_score(1 - lab, z)),
         "auc_z_true_first_rows_with_body": float(roc_auc_score(1 - lab[rows_with_body], z[rows_with_body])),
-        "note": "论文侧换成全文的词法档；与 W1_lexical 只差 paper_text",
+        "note": 'Paper-side lexical profile switched to full text; differs from W1_lexical only in paper_text',
     }
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     np.savez_compressed(args.out, row_id=df["_row_id"].to_numpy().astype(np.int64),
                         s=s.astype(np.float32), z=z.astype(np.float32), w=w.astype(np.float32),
                         meta_json=np.array(json.dumps(meta, ensure_ascii=False)))
-    print("写出 %s（%.1f KB）" % (os.path.abspath(args.out), os.path.getsize(args.out) / 1e3))
-    print("论文 %d 篇（有正文 %d 篇）/ 行 %d（有正文行 %d）/ 段落 %d / 词表 %d"
+    print('Write out %s (%.1f KB)' % (os.path.abspath(args.out), os.path.getsize(args.out) / 1e3))
+    print('%d papers (%d with body text) / %d rows (%d rows with body text) / %d paragraphs / %d vocabulary'
           % (len(papers), int(has_body.sum()), len(df), int(rows_with_body.sum()),
              len(seg_list), len(vec.vocabulary_)))
-    print("离线 AUC（正类=真）：s 全子集 %.4f | z 全子集 %.4f | z 有正文行 %.4f"
+    print('Offline AUC (positive class=true): s all subsets %.4f | z all subsets %.4f | z with body lines %.4f'
           % (meta["auc_s_true_first_full"], meta["auc_z_true_first_full"],
              meta["auc_z_true_first_rows_with_body"]))
 

@@ -20,7 +20,7 @@ def node_classification_minibatch(model, g, train_nid_dict, val_nid_dict, test_n
     assert len(g.ndata["y"].keys()) == 1
     target_ntype = list(g.ndata["y"].keys())[0]
 
-    # F 组（T3.3）：在优化器建立之前把可学习参照系挂到 model 上
+    # Group F (T3.3): attach the learnable reference frame to model before the optimizer is created
     utils.attach_refframe(model, g, args)
 
     # Use GPU-based neighborhood sampling if possible
@@ -77,7 +77,7 @@ def node_classification_minibatch(model, g, train_nid_dict, val_nid_dict, test_n
         with tqdm.tqdm(train_dataloader) as tq:
             for iteration, (input_nodes, output_nodes, blocks) in enumerate(tq):
                 input_features = blocks[0].srcdata["x"]
-                # F 组（T3.3）：把评审节点最后 k 维原始量换成可学习参照系在全图上算出的结果
+                # Group F (T3.3): replace the last k raw dimensions of review nodes with the result computed by the learnable reference frame over the full graph
                 input_features = utils.apply_refframe_block(model, g, blocks, input_features)
                 output_labels = blocks[-1].dstdata["y"]
 
@@ -102,7 +102,7 @@ def node_classification_minibatch(model, g, train_nid_dict, val_nid_dict, test_n
             y_true_list = []
             for iteration, (input_nodes, output_nodes, blocks) in enumerate(tq):
                 input_features = blocks[0].srcdata["x"]
-                # F 组（T3.3）：把评审节点最后 k 维原始量换成可学习参照系在全图上算出的结果
+                # Group F (T3.3): replace the last k raw dimensions of review nodes with the result computed by the learnable reference frame over the full graph
                 input_features = utils.apply_refframe_block(model, g, blocks, input_features)
                 output_labels = blocks[-1].dstdata["y"]
 
@@ -159,7 +159,7 @@ def node_classification_minibatch(model, g, train_nid_dict, val_nid_dict, test_n
         node_id_list = []
         for iteration, (input_nodes, output_nodes, blocks) in enumerate(tq):
             input_features = blocks[0].srcdata["x"]
-            # F 组（T3.3）：把评审节点最后 k 维原始量换成可学习参照系在全图上算出的结果
+            # Group F (T3.3): replace the last k raw dimensions of review nodes with the result computed by the learnable reference frame over the full graph
             input_features = utils.apply_refframe_block(model, g, blocks, input_features)
             output_labels = blocks[-1].dstdata["y"]
 
@@ -191,7 +191,7 @@ def node_classification_minibatch(model, g, train_nid_dict, val_nid_dict, test_n
             print("BinF1: {:.4f}".format(test_bin_f1))
             print("BinAUC: {:.4f}".format(test_bin_auc))
 
-        # save evaluation results（另记真实轮数与墙钟，供 run 总表用）
+        # save evaluation results (also record real epoch count and wall clock for the run summary table)
         with dir_path.joinpath("result.txt").open("w") as f:
             f.write("Acc: {:.4f}\n".format(test_acc))
             f.write("AUROC: {:.4f}\n".format(test_auroc))
@@ -204,7 +204,7 @@ def node_classification_minibatch(model, g, train_nid_dict, val_nid_dict, test_n
             f.write("Epochs: {}\n".format(epochs_ran))
             f.write("WallSeconds: {:.1f}\n".format(time.time() - train_t0))
 
-        # 落盘每个测试节点的 id、logits 与概率、标签：分型与配对分析要用，只看 result.txt 复现不出来
+        # Write each test node's id, logits and probabilities, and label to disk: needed for subtype and paired analysis, not reproducible from result.txt alone
         probs = np.exp(logits - logits.max(axis=1, keepdims=True))
         probs = probs / probs.sum(axis=1, keepdims=True)
         with dir_path.joinpath("test_predictions.npz").open("wb") as f:
@@ -223,7 +223,7 @@ def node_classification_fullbatch(model, g, train_nid_dict, val_nid_dict, test_n
     assert len(g.ndata["y"].keys()) == 1
     target_ntype = list(g.ndata["y"].keys())[0]
 
-    # F 组（T3.3）：在优化器建立之前把可学习参照系挂到 model 上
+    # Group F (T3.3): attach the learnable reference frame to model before the optimizer is created
     utils.attach_refframe(model, g, args)
 
     optimizer = th.optim.Adam(
@@ -330,7 +330,7 @@ def node_classification_fullbatch(model, g, train_nid_dict, val_nid_dict, test_n
             print("BinAcc: {:.4f}".format(test_bin_acc))
             print("BinF1: {:.4f}".format(test_bin_f1))
             print("BinAUC: {:.4f}".format(test_bin_auc))
-        # save evaluation results（另记真实轮数与墙钟，供 run 总表用）
+        # save evaluation results (also record real epoch count and wall clock for the run summary table)
         with dir_path.joinpath("result.txt").open("w") as f:
             f.write("Acc: {:.4f}\n".format(test_acc))
             f.write("AUROC: {:.4f}\n".format(test_auroc))
@@ -343,7 +343,7 @@ def node_classification_fullbatch(model, g, train_nid_dict, val_nid_dict, test_n
             f.write("Epochs: {}\n".format(epochs_ran))
             f.write("WallSeconds: {:.1f}\n".format(time.time() - train_t0))
 
-        # 落盘每个测试节点的 id、logits 与概率、标签（与 minibatch 分支同口径）
+        # Write each test node's id, logits and probabilities, and label to disk (same convention as the minibatch branch)
         probs = th.softmax(logits, dim=-1).cpu().numpy()
         with dir_path.joinpath("test_predictions.npz").open("wb") as f:
             np.savez(f, node_id=test_nid_dict[target_ntype].cpu().numpy().astype(np.int64),

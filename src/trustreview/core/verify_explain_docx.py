@@ -1,14 +1,14 @@
-# 复核《实验讲解.docx》：字体是否全为微软雅黑、字色是否全黑、表格与正文是否与 markdown 一致。
-# 用法：在仓库根目录执行  D:\Python\python.exe "Full Experiments/code/verify_explain_docx.py"
+# Verify "experiment_notes.docx": whether all fonts are Microsoft YaHei, all text color is black, and tables and body text match the markdown.
+# Usage: run from the repository root: D:\Python\python.exe "Full Experiments/code/verify_explain_docx.py"
 import html
 import io
 import re
 import sys
 import zipfile
 
-MD = "初次投稿/完整改进实验/实验讲解.md"
-DX = "初次投稿/完整改进实验/实验讲解.docx"
-FONT = "微软雅黑"
+MD = 'initial_submission/full_revision_experiments/experiment_notes.md'
+DX = 'initial_submission/full_revision_experiments/experiment_notes.docx'
+FONT = 'Microsoft YaHei'
 
 bad = 0
 
@@ -25,24 +25,24 @@ doc = z.read("word/document.xml").decode("utf-8")
 sty = z.read("word/styles.xml").decode("utf-8")
 both = doc + sty
 
-# 1. 字体：所有 rFonts 的四个属性都必须是我们指定的字体
+# 1. Fonts: all four attributes of every rFonts must be the font we specified
 attrs = re.findall(r"<w:rFonts([^/>]*)/?>", both)
 fonts = set()
 for a in attrs:
     fonts.update(re.findall(r'w:(?:ascii|eastAsia|hAnsi|cs)="([^"]+)"', a))
-chk("字体取值只有「%s」" % FONT, fonts == {FONT}, "实际：%s" % sorted(fonts))
+chk('Font value can only be "%s"' % FONT, fonts == {FONT}, 'actual: %s' % sorted(fonts))
 
-# 2. 颜色：docs 里出现的 w:color 必须全是黑；且不得引用主题色（Word 默认标题蓝就是这么来的）
+# 2. Color: every w:color in docs must be black, and theme colors must not be referenced (this is where Word's default heading blue comes from)
 colors = set(re.findall(r'<w:color w:val="([^"]+)"', both))
-chk("字色只有黑色 000000", colors <= {"000000", "auto"}, "实际：%s" % sorted(colors))
-chk("无主题色引用（w:themeColor / w:themeFill）",
+chk('Font color can only be black 000000', colors <= {"000000", "auto"}, 'actual: %s' % sorted(colors))
+chk('No theme color references (w:themeColor / w:themeFill)',
     "w:themeColor" not in both and "w:themeFill" not in both)
 
-# 2b. 版式：只要文字和表格，不要横线与背景（用户要求）
-chk("无段落边框/横线（w:pBdr）", "<w:pBdr" not in doc and "<w:pBdr" not in sty)
-chk("无底纹/背景（w:shd）", "<w:shd" not in doc and "<w:shd" not in sty)
+# 2b. Layout: text and tables only, no horizontal rules or backgrounds (user requirement)
+chk('No paragraph borders/horizontal lines (w:pBdr)', "<w:pBdr" not in doc and "<w:pBdr" not in sty)
+chk('No shading/background (w:shd)', "<w:shd" not in doc and "<w:shd" not in sty)
 
-# 3. 表格结构与 markdown 对齐
+# 3. Table structure matches the markdown
 def md_tables():
     tables, cur = [], None
     for line in io.open(MD, encoding="utf-8").read().split("\n"):
@@ -61,7 +61,7 @@ def md_tables():
 
 
 mt = md_tables()
-# docx 里每个表格的行数/列数
+# number of rows/columns of each table in the docx
 xml_tables = re.findall(r"<w:tbl>.*?</w:tbl>", doc, re.S)
 dx_shape = []
 for tb in xml_tables:
@@ -69,12 +69,12 @@ for tb in xml_tables:
     cols = [len(re.findall(r"<w:tc>", r)) for r in rows]
     dx_shape.append((len(rows), cols))
 md_shape = [(len(t), [len(r) for r in t]) for t in mt]
-chk("表格数量一致", len(dx_shape) == len(md_shape), "docx %d 张 / md %d 张" % (len(dx_shape), len(md_shape)))
-chk("每张表的行列数与 markdown 一致", dx_shape == md_shape,
-    "不一致处：%s" % [(i, dx_shape[i], md_shape[i]) for i in range(min(len(dx_shape), len(md_shape)))
+chk('Table counts match', len(dx_shape) == len(md_shape), 'docx %d images / md %d images' % (len(dx_shape), len(md_shape)))
+chk('The row and column counts of each table match the markdown', dx_shape == md_shape,
+    'Inconsistent places: %s' % [(i, dx_shape[i], md_shape[i]) for i in range(min(len(dx_shape), len(md_shape)))
                     if dx_shape[i] != md_shape[i]][:3])
 
-# 4. 正文覆盖：markdown 里每个非空行的可见文字都要能在 docx 文本里找到
+# 4. Body coverage: the visible text of every non-empty markdown line must be found in the docx text
 def plain(s):
     s = re.sub(r"\*\*|`", "", s)
     s = re.sub(r"^[#>\-\s]+", "", s)
@@ -94,15 +94,16 @@ for line in io.open(MD, encoding="utf-8").read().split("\n"):
         piece = piece.strip()
         if len(piece) < 4:
             continue
-        # 行内代码与粗体已去掉标记，直接比原文
+        # Inline code and bold markers are stripped, so compare directly against the original text
         if piece not in dx_text:
             missing.append(piece[:40])
-chk("markdown 每行文字都在 docx 里", not missing,
-    "缺失 %d 处：%s" % (len(missing), missing[:5]))
+chk('every line of text in markdown is in the docx', not missing,
+    'Missing %d places: %s' % (len(missing), missing[:5]))
 
-# 5. 结构计数
-chk("页脚有页码域", "PAGE" in z.read("word/footer1.xml").decode("utf-8")
+# 5. Structure counts
+chk('The footer has a page number field', "PAGE" in z.read("word/footer1.xml").decode("utf-8")
     if "word/footer1.xml" in z.namelist() else False)
 
-print("\nFAIL 共 %d 项" % bad)
+print("""
+FAIL total %d items""" % bad)
 sys.exit(1 if bad else 0)

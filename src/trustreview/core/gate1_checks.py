@@ -1,16 +1,16 @@
-"""闸门 1：机制与管线（不训练）。
+"""Gate 1: mechanism and pipeline (no training).
 
-按 小样本实验方案.md §3 的五条：
-  1. 向后兼容：实例权重全 1 时，新代码路径与旧代码路径逐元素一致（容差 1e-6）
-  2. 权重生效：改一条评审的权重，目标节点表示必须变化，且不是等比例缩放
-  3. 权重非均匀：真实图上统计 metapath_g 的实例权重方差与每类模板的分布
-  4. 二部图奇偶检查：终点为 review 的模板起点随长度奇偶翻转，max_mp_length 必须是偶数
-  5. 前置代码：build_merged_graph.py 产出的两类节点图可用（规模与划分与方案一致）
+Per the five items in small_sample_experiment_plan.md §3:
+  1. Backward compatibility: when all instance weights are 1, the new code path matches the old code path element by element (tolerance 1e-6)
+  2. Weights take effect: changing one review's weight must change the target node representation, and not by proportional scaling
+  3. Non-uniform weights: on the real graph, compute the variance of instance weights of metapath_g and the distribution of each template type
+  4. Bipartite parity check: for templates ending at review, the start flips with length parity; max_mp_length must be even
+  5. Prerequisite code: the two node-graph types produced by build_merged_graph.py are usable (scale and split consistent with the plan)
 
-旧路径直接从归档目录 `初次投稿/unpacked/Experiments/MECCH_rebuttal/model/MECCH.py` 载入，
-比的是"改动前的原始实现"，不是自己手写的等价式。
+The old path is loaded directly from the archive directory `initial_submission/unpacked/Experiments/MECCH_rebuttal/model/MECCH.py`,
+comparing against "the original implementation before changes", not a hand-written equivalent.
 
-用法（工作目录为本目录）：
+Usage (working directory is this directory):
   python gate1_checks.py --dataset small400 --scores data/small400/scores_A_tau1.npz --out_dir ../results
 """
 
@@ -30,7 +30,7 @@ import utils as U
 from model.MECCH import MetapathContextEncoder
 from utils import get_all_metapaths, metapath_dict2list, get_metapath_g, select_metapaths
 
-LEGACY_DEFAULT = r"/workspace/trustreview\初次投稿\unpacked\Experiments\MECCH_rebuttal"
+LEGACY_DEFAULT = '/workspace/trustreview\\initial_submission\\unpacked\\Experiments\\MECCH_rebuttal'
 TOL = 1e-6
 REL_TOL = 1e-3
 
@@ -45,7 +45,7 @@ def record(check, item, passed, detail):
 def load_legacy_encoder(legacy_dir):
     path = os.path.join(legacy_dir, "model", "MECCH.py")
     if not os.path.isfile(path):
-        raise FileNotFoundError("找不到原目录的 model/MECCH.py: {}".format(path))
+        raise FileNotFoundError('Cannot find model/MECCH.py in the original directory: {}'.format(path))
     spec = importlib.util.spec_from_file_location("legacy_mecch", path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules["legacy_mecch"] = mod
@@ -54,8 +54,8 @@ def load_legacy_encoder(legacy_dir):
 
 
 def load_graph(dataset):
-    # 走真实加载器：它负责 feat -> x、掩码 -> nid 字典；直接 dgl.load_graphs 拿不到 "x" 字段，
-    # 而 DGL 对缺失字段返回空字典不报错，会让后面的 srcdata["x"] 变成莫名的 KeyError
+    # Use the real loader: it handles feat -> x and masks -> nid dict; calling dgl.load_graphs directly does not give the "x" field,
+    # DGL returns an empty dict for missing fields instead of raising, so a later srcdata["x"] turns into an unexplained KeyError
     g, in_dim_dict, out_dim, train_nid_dict, val_nid_dict, test_nid_dict = \
         U._load_review_node_classification_data(Path("data") / dataset, edge_weight="ones")
     meta = {}
@@ -67,7 +67,7 @@ def load_graph(dataset):
 
 
 def set_encoder_inputs(block):
-    # 与 MECCHLayer.forward 一致：把源/目标节点表示写成 h_src / h_dst
+    # Consistent with MECCHLayer.forward: write the source/target node representations as h_src / h_dst
     for ntype in block.srctypes:
         if block.num_src_nodes(ntype) > 0:
             x = block.srcdata["x"][ntype].float()
@@ -81,7 +81,7 @@ def first_block(g, ntype, nids, n_layers, batch_size=16):
                                             drop_last=False, num_workers=0)
     for input_nodes, output_nodes, blocks in loader:
         return blocks[0]
-    raise RuntimeError("没有取到 batch")
+    raise RuntimeError('No batch obtained')
 
 
 def long_metapaths(g, max_mp_length):
@@ -94,7 +94,7 @@ def check_backward_compat(g, train_nids, legacy_cls, legacy_path, max_mp_length,
     mp_g, selected = get_metapath_g(g, types.SimpleNamespace(max_mp_length=max_mp_length))
     review_mps = selected.get("review", [])
     if not review_mps:
-        record("1 向后兼容", "终点为 review 的模板存在", False, "selected_metapaths 里没有 review 终点模板")
+        record('1 Backward compatible', 'template with endpoint review exists', False, 'selected_metapaths has no review endpoint template')
         return None
     mp_str = review_mps[0]
     block = first_block(mp_g, "review", train_nids, n_layers)
@@ -104,9 +104,9 @@ def check_backward_compat(g, train_nids, legacy_cls, legacy_path, max_mp_length,
     new = MetapathContextEncoder(in_dim, "mean", False, n_heads).eval()
 
     w_all = mp_g.edges[mp_str].data["w"]
-    record("1 向后兼容", "该模板的实例权重全为 1（旧口径的等价前提）",
+    record('1 Backward compatible', 'All instance weights of this template are 1 (the equivalence premise of the old convention)',
            bool(th.allclose(w_all, th.ones_like(w_all))),
-           "模板 `{}`，实例 {} 条，权重 min {:.6f} max {:.6f}".format(mp_str, w_all.shape[0],
+           'Template `{}`, {} instances, weight min {:.6f} max {:.6f}'.format(mp_str, w_all.shape[0],
                                                                      float(w_all.min()), float(w_all.max())))
     with th.no_grad():
         set_encoder_inputs(block)
@@ -115,8 +115,8 @@ def check_backward_compat(g, train_nids, legacy_cls, legacy_path, max_mp_length,
         out_new = new(block, None, mp_str)
     diff = (out_legacy - out_new).abs().max().item()
     scale = max(out_legacy.abs().max().item(), 1e-12)
-    record("1 向后兼容", "全 1 权重下新旧路径逐元素一致", diff <= TOL,
-           "max|Δ| = {:.3e}（阈值 {:.0e}），相对 {:.3e}；旧实现 {}".format(diff, TOL, diff / scale, legacy_path))
+    record('1 Backward compatible', 'Under all-1 weights, the new and old paths are element-wise identical', diff <= TOL,
+           'max|Δ| = {:.3e} (threshold {:.0e}), relative {:.3e}; old implementation {}'.format(diff, TOL, diff / scale, legacy_path))
     return diff
 
 
@@ -150,13 +150,13 @@ def check_weight_effect(max_mp_length, n_heads, n_layers, in_dim=8):
     out_b, _ = forward_with([0.3, 0.1])
     delta = (out_b - out_a).abs().max().item()
     rel = delta / max(out_a.abs().max().item(), 1e-12)
-    record("2 权重生效", "改一条评审的权重后目标表示变化", rel > REL_TOL,
-           "模板 `{}`；最大相对变化 {:.3e}（阈值 {:.0e}）".format(mp_str, rel, REL_TOL))
+    record('2 weights take effect', "Target representation change after changing one review's weight", rel > REL_TOL,
+           'Template `{}`; max relative change {:.3e} (threshold {:.0e})'.format(mp_str, rel, REL_TOL))
 
     ratio = (out_b.abs() + 1e-12) / (out_a.abs() + 1e-12)
     spread = (ratio.max() - ratio.min()).item()
-    record("2 权重生效", "变化不是等比例缩放", spread > REL_TOL,
-           "逐维缩放比的极差 {:.3e}（等比例缩放时该值应为 0）".format(spread))
+    record('2 weights take effect', 'The change is not proportional scaling', spread > REL_TOL,
+           'Range of per-dimension scaling ratios {:.3e} (should be 0 under proportional scaling)'.format(spread))
     return rel, spread
 
 
@@ -182,23 +182,23 @@ def check_weight_nonuniform(g, scores_path, max_mp_length):
     g_w = U._apply_edge_weight(g, scores_path)
     mp_g, selected = get_metapath_g(g_w, types.SimpleNamespace(max_mp_length=max_mp_length))
     stats = template_weight_stats(mp_g, max_mp_length)
-    # 模型实际用的是 select_metapaths 选出的 max-length 模板；这里按 (起点, 终点, 跳数) 精确挑，
-    # 不能只按终点筛，否则会拿 2 跳的 paper->review 模板（按规则权重恒为 1）当断言对象
+    # The model actually uses the max-length template selected by select_metapaths; here it is picked exactly by (start, end, hop count).
+    # Do not filter by endpoint only, otherwise the 2-hop paper->review template (rule weight always 1) would be taken as the assertion target
     used = [s for s in stats if s["src"] == "review" and s["dst"] == "review"
             and s["mp"].count("=>") == 2 * max_mp_length]
     if not used:
-        record("3 权重非均匀", "模型使用的 review 终点模板存在", False, "没找到起点 review、{} 跳、终点 review 的模板".format(
+        record('3 weights non-uniform', 'The review endpoint template used by the model exists', False, 'No template found with start review, {} hops, end review'.format(
             max_mp_length))
         return stats, None
     worst = used[0]
-    record("3 权重非均匀", "模型使用的模板实例权重方差大于 0", worst["w_std"] > 1e-6,
-           "`{}` 实例 {} 条，std {:.6f}，非 1 比例 {:.3f}".format(worst["mp"], worst["n_instances"],
+    record('3 weights non-uniform', 'The template instance weight variance used by the model is greater than 0', worst["w_std"] > 1e-6,
+           '`{}` instances {}, std {:.6f}, non-1 ratio {:.3f}'.format(worst["mp"], worst["n_instances"],
                                                                 worst["w_std"], 1 - worst["frac_eq_1"]))
     paper_src = [s for s in stats if s["src"] == "paper" and s["n_instances"] > 0]
     if paper_src:
-        record("3 权重非均匀", "起点为论文的模板权重恒为 1（按规则取 1）",
+        record('3 weights non-uniform', 'The template weight starting from the paper is always 1 (taken as 1 by rule)',
                all(abs(s["frac_eq_1"] - 1.0) < 1e-9 for s in paper_src),
-               "；".join("`{}` n={} frac_eq_1={:.3f}".format(s["mp"], s["n_instances"], s["frac_eq_1"])
+               ';'.join("`{}` n={} frac_eq_1={:.3f}".format(s["mp"], s["n_instances"], s["frac_eq_1"])
                          for s in paper_src))
     return stats, worst
 
@@ -209,19 +209,19 @@ def check_parity(g, max_mp_length):
     detail = {}
     for ln in range(1, max_mp_length + 1):
         detail["len{}".format(ln)] = {dst: mps for dst, mps in select_metapaths(mp_list, length=ln).items()}
-    # 起点/终点直接取元路径元组，不从字符串解析（mp:review=>about=>... 里第二段是边类型，不是节点类型）
+    # Take start/end nodes directly from the metapath tuple rather than parsing the string (in mp:review=>about=>... the second segment is an edge type, not a node type)
     long_mps = [mp for mp in mp_list if len(mp) == max_mp_length]
     review_long = [mp for mp in long_mps if mp[-1][-1] == "review"]
     starts = sorted(set(mp[0][0] for mp in review_long))
-    record("4 奇偶检查", "max_mp_length 为偶数", max_mp_length % 2 == 0, "max_mp_length = {}".format(max_mp_length))
-    record("4 奇偶检查", "终点为 review 的 {} 跳模板起点是 review".format(max_mp_length), starts == ["review"],
-           "模板 {} 条，起点集合 {}".format(len(review_long), starts))
+    record('4 parity checks', 'max_mp_length is even', max_mp_length % 2 == 0, "max_mp_length = {}".format(max_mp_length))
+    record('4 parity checks', 'template with endpoint review has {} hops and starts at review'.format(max_mp_length), starts == ["review"],
+           '{} templates, starting set {}'.format(len(review_long), starts))
     if max_mp_length >= 3:
         odd = [mp for mp in mp_list if len(mp) == 3 and mp[-1][-1] == "review"]
         odd_starts = sorted(set(mp[0][0] for mp in odd))
-        record("4 奇偶检查", "长度 3 的 review 终点模板起点是 paper（奇数长度会静默退化成全 1，故不采用）",
+        record('4 parity checks', 'Length-3 review endpoint template starts at paper (odd lengths silently degenerate to all 1s, so not adopted)',
                odd_starts == ["paper"],
-               "长度 3 的 review 终点模板 {} 条，起点集合 {}".format(len(odd), odd_starts))
+               'Length-3 review endpoint templates: {} items, start set {}'.format(len(odd), odd_starts))
     return detail
 
 
@@ -238,17 +238,17 @@ def main():
 
     th.set_num_threads(4)
     g, meta, in_dim_dict, train_nid_dict = load_graph(args.dataset)
-    record("5 前置代码", "两类节点图存在且规模与方案一致",
+    record('5 prerequisite code', 'Two-type node graph exists and its scale matches the plan',
            bool(meta) and meta.get("num_papers") == 400 and meta.get("num_reviews") == 2171,
-           "papers={} reviews={} split={} 特征 {} 维（fit={}）".format(
+           'papers={} reviews={} split={} features {} dims (fit={})'.format(
                meta.get("num_papers"), meta.get("num_reviews"), meta.get("split"),
                meta.get("feature", {}).get("dim"), meta.get("feature", {}).get("fit_scope")))
-    record("5 前置代码", "划分与方案一致（280/60/60 篇，1542/313/316 行）",
+    record('5 prerequisite code', 'Split consistent with the plan (280/60/60 papers, 1542/313/316 rows)',
            meta.get("split_sizes", {}).get("train_rows") == 1542
            and meta.get("split_sizes", {}).get("val_rows") == 313
            and meta.get("split_sizes", {}).get("test_rows") == 316,
            json.dumps(meta.get("split_sizes", {}), ensure_ascii=False))
-    record("5 前置代码", "build_merged_graph.py 与 edge_weight.py 就位",
+    record('5 prerequisite code', 'build_merged_graph.py and edge_weight.py in place',
            os.path.isfile("build_merged_graph.py") and os.path.isfile("edge_weight.py"),
            "build_merged_graph.py / edge_weight.py")
 
@@ -273,16 +273,17 @@ def main():
         json.dump(summary, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    md = ["# 闸门 1 报告（机制与管线）", "",
-          "生成时间 {}；数据集 `{}`；权重缓存 `{}`；旧实现 `{}`。".format(
+    md = ['# Gate 1 report (mechanism and pipeline)', "",
+          'generation time {}; dataset `{}`; weight cache `{}`; old implementation `{}`.'.format(
               summary["created_at"], args.dataset, os.path.relpath(summary["scores"]), legacy_path), "",
-          "通过 {}/{} 条。".format(summary["n_pass"], summary["n_total"]), "",
-          "| 检查 | 项 | 结果 | 详情 |", "|---|---|---|---|"]
+          'Passed {}/{} items.'.format(summary["n_pass"], summary["n_total"]), "",
+          '| Check | Item | Result | Details |', "|---|---|---|---|"]
     for r in RESULTS:
-        md.append("| {} | {} | {} | {} |".format(r["check"], r["item"], "通过" if r["passed"] else "未通过",
+        md.append("| {} | {} | {} | {} |".format(r["check"], r["item"], 'Pass' if r["passed"] else 'Failed',
                                                  r["detail"]))
-    md += ["", "## 每类模板的实例数与权重分布（真实权重：" + os.path.basename(args.scores) + "）", "",
-           "| 模板 | 起点 | 终点 | 实例数 | 权重均值 | 标准差 | 最小 | 最大 | 等于 1 的比例 |",
+    md += ["", """## Number of instances and weight distribution for each template type (true weights:
+""" + os.path.basename(args.scores) + ')', "",
+           '| Template | Start | End | Instance count | Mean weight | Std | Min | Max | Proportion equal to 1 |',
            "|---|---|---|---|---|---|---|---|---|"]
     for s in stats:
         md.append("| `{}` | {} | {} | {} | {:.6f} | {:.6f} | {:.6f} | {:.6f} | {:.3f} |".format(
@@ -292,9 +293,9 @@ def main():
     with open(md_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(md) + "\n")
 
-    print("报告: {} / {}".format(os.path.abspath(json_path), os.path.abspath(md_path)))
+    print('Report: {} / {}'.format(os.path.abspath(json_path), os.path.abspath(md_path)))
     failed = [r for r in RESULTS if not r["passed"]]
-    print("闸门 1 通过 {}/{}".format(summary["n_pass"], summary["n_total"]))
+    print('Gate 1 passed {}/{}'.format(summary["n_pass"], summary["n_total"]))
     sys.exit(1 if failed else 0)
 
 

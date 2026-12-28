@@ -74,14 +74,16 @@ def main():
     summary = {"method": "AlignScore-large", "repo_id": "yzha/AlignScore", "revision": "8509e78d25bb914939fc585c626500c9b2944249", "evaluation_mode": "nli_sp", "threshold": t, "validation_metrics": vm, "test_metrics": tm, "test_confidence_intervals": ci, "bootstrap": meta, "n_validation": len(val_inputs), "n_test": len(test_inputs), "n_validation_windows": None, "score_range": [float(min(raw)), float(max(raw))], "threshold_lock_sha256": bc.sha256_file(E2_ROOT / "results" / "thresholds_lock.json")}
     bc.write_json(E2_ROOT / "results" / "E2_summary.json", summary)
     report = [
-        "# E2 实验结果：AlignScore 阶段", "",
-        "本文件记录已完成的 AlignScore-large 冻结 nli_sp 正式结果。DoveScore 的旧 API 快照下线后，项目组已批准改用 DeepSeek 官方 API 的 `deepseek-flash`（当前服务版本 DeepSeek-V4.1-Flash-1214）。DoveScore 已完成官方代码核对、接口冒烟与 validation 工程 pilot，记录见 `E2_dovescore_api_pilot.md`。DoveScore 正式全量评分尚未执行，DoveScore 未写入本阶段正式主表。", "",
-        "| 方法 | validation 阈值 | Macro-F1（95% 区间） | Accuracy（95% 区间） | AUROC（95% 区间） |",
+        '# E2 experiment results: AlignScore stage', "",
+        'This file records the completed formal results of frozen AlignScore-large nli_sp. After the old API snapshot of DoveScore went offline, the project team approved switching to the official DeepSeek API `deepseek-flash` (current service version DeepSeek-V4.1-Flash-1214). DoveScore has completed official code verification, interface smoke testing, and a validation engineering pilot, recorded in `E2_dovescore_api_pilot.md`. Formal full-scale DoveScore scoring has not yet been executed, and DoveScore has not been written into the formal main table of this stage.', "",
+        '| Method | validation threshold | Macro-F1 (95% interval) | Accuracy (95% interval) | AUROC (95% interval) |',
         "|---|---:|---:|---:|---:|",
-        f"| AlignScore-large（nli_sp） | {t:.8f} | {ci['macro_f1']['point']:.4f} [{ci['macro_f1']['ci_low']:.4f}, {ci['macro_f1']['ci_high']:.4f}] | {ci['accuracy']['point']:.4f} [{ci['accuracy']['ci_low']:.4f}, {ci['accuracy']['ci_high']:.4f}] | {ci['auroc']['point']:.4f} [{ci['auroc']['ci_low']:.4f}, {ci['auroc']['ci_high']:.4f}] |",
-        "", "test n=2067。区间为按 435 篇论文聚类、1000 次有放回重采样的 percentile 95% 区间，固定 validation 阈值。冻结评分单次点估计，没有训练 seed 方差。", "",
-        "## Validation 选阈值", "", f"validation n=2051，Macro-F1={vm['macro_f1']:.6f}，Accuracy={vm['accuracy']:.6f}，AUROC={vm['auroc']:.6f}，判假率={vm['pred_fake_rate']:.6f}。规则为最大化 Macro-F1，Accuracy 破并列，再取更大阈值。候选与混淆计数见 validation_threshold_curve.csv，锁定记录见 thresholds_lock.json。", "",
-        "## 说明", "", "本表的 M4 差值及统一 m=15 Holm 比较在 E3 汇总产物中，不在 E2 单独做 m=3 校正。DoveScore 恢复完成后将作为另一行进入 E2 正式主表，并使用独立预声明的新三项 family，不复用或改动 E3 已锁定的 m=15。", ""]
+        f"| AlignScore-large(nli_sp) | {t:.8f} | {ci['macro_f1']['point']:.4f} [{ci['macro_f1']['ci_low']:.4f}, {ci['macro_f1']['ci_high']:.4f}] | {ci['accuracy']['point']:.4f} [{ci['accuracy']['ci_low']:.4f}, {ci['accuracy']['ci_high']:.4f}] | {ci['auroc']['point']:.4f} [{ci['auroc']['ci_low']:.4f}, {ci['auroc']['ci_high']:.4f}] |",
+        "", 'test n=2067. The interval is the percentile 95% interval from clustering by 435 papers and 1000 bootstrap resamples with replacement, fixed validation threshold. Frozen scoring is a single point estimate, with no training seed variance.', "",
+        """## Validation threshold selection
+""", "", f"validation n=2051, Macro-F1={vm['macro_f1']:.6f}, Accuracy={vm['accuracy']:.6f}, AUROC={vm['auroc']:.6f}, false-positive rate={vm['pred_fake_rate']:.6f}. The rule is to maximize Macro-F1, break ties by Accuracy, then choose the larger threshold. Candidate and confusion counts are in validation_threshold_curve.csv, and lock records are in thresholds_lock.json.", "",
+        """## Notes
+""", "", 'The M4 differences and unified m=15 Holm comparisons for this table are in the E3 summary artifacts; m=3 correction is not done separately in E2. After DoveScore recovery is complete, it will enter the formal E2 main table as another row, using an independently pre-declared new three-item family, without reusing or modifying the m=15 already locked in E3.', ""]
     (E2_ROOT / "results" / "E2_report.md").write_text("\n".join(report), encoding="utf-8", newline="\n")
     print("E2_EVAL_OK", {k: round(ci[k]["point"], 6) for k in ci}, "threshold", t, flush=True)
 

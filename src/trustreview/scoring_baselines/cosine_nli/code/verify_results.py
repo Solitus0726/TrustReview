@@ -106,7 +106,7 @@ def main():
     for r in mod["comparisons"]:
         if not (r["n_boot_valid"] == 1000 and abs(r["delta_m4_minus_baseline"] - (r["m4_mean"] - r["baseline_point"])) < 1e-12):
             errors.append("m15 arithmetic")
-        if r["verdict_method_level"] == "M4优越" and not (r["ci_low"] > 0.01 and r["p_holm_m15"] < 0.05):
+        if r["verdict_method_level"] == 'M4 superior' and not (r["ci_low"] > 0.01 and r["p_holm_m15"] < 0.05):
             errors.append("verdict rule")
     report["checks"].append("m=15 comparison has 15 rows, M4 point means match, delta arithmetic and two-window verdicts hold")
     report["errors"] = errors

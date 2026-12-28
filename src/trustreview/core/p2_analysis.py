@@ -1,12 +1,12 @@
-# T2.1/T2.2 主表与分析：两版阈值（argmax / 验证集选阈值）+ 四条互补类 AUC + 误差分解。
-# 输入：run 总表（index_runs.py）、每个 run 的 test_predictions.npz（训练时落盘）、
-#       dump_run_probs.py 产出的全节点概率（验证集选阈值用）。
-# 口径（照方案 §6.1）：
-#   * 主表 Acc/F1 用 logits.argmax；另设"验证集选阈值"版，阈值在**验证集**上最大化 Macro-F1（不分 venue/来源），
-#     测试集只评一次；两版分别标注 argmax 与 val-threshold，不混列。
-#   * 分型一律用"子集 vs 互补类"的二类 AUC，正类写明（这里正类 = 假的那一方）。
-#   * 输出 JSON + 屏幕上的 markdown 表；阈值扫描明细另存 CSV。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T2.1/T2.2 main tables and analysis: two threshold versions (argmax / validation-selected threshold) + four complementary-class AUCs + error decomposition.
+# Input: run master table (index_runs.py), each run's test_predictions.npz (saved during training),
+# all-node probabilities produced by dump_run_probs.py (used to select the threshold on the validation set).
+# Protocol (per plan §6.1):
+# * Main-table Acc/F1 uses logits.argmax; a separate "validation-selected threshold" version maximizes Macro-F1 on the validation set (not split by venue/source),
+# The test set is evaluated only once; the two versions are labeled argmax and val-threshold separately, not mixed in one column.
+# * Typing always uses a two-class AUC of "subset vs complementary class", with the positive class stated (here positive = the false side).
+# * Output JSON + a markdown table on screen; threshold sweep details are saved separately to CSV.
+# Usage (server, working dir ~/trustreview/proj):
 #   python p2_analysis.py --index ~/trustreview/results/p2_run_index.tsv --dataset all_2type_paper \
 #       --probs_dir ~/trustreview/results/p2_probs --out ~/trustreview/results/t21_main_table.json \
 #       --sweep_out ~/trustreview/results/t22_threshold_sweep.csv
@@ -24,12 +24,12 @@ import pandas as pd
 from sklearn.metrics import f1_score, roc_auc_score
 
 ARMS = ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7"]
-# 四条互补类（名字沿用方案 §2.3/§5.5）；正类逐条写明，一律取"假"的那一方，保证 AUC 越大越好：
-#   ORIG vs CONCAT → 正类 CONCAT；ORIG vs LLM假 → 正类 LLM假；
-#   LLM真 vs LLM假 → 正类 LLM假；CONCAT vs LLM假 → 正类 LLM假（难假 vs 易假，越大表示越能把易假排在难假之上）
-PAIRS = [("ORIG", "CONCAT"), ("ORIG", "LLM假"), ("LLM真", "LLM假"), ("CONCAT", "LLM假")]
-POSITIVE = {("ORIG", "CONCAT"): "CONCAT", ("ORIG", "LLM假"): "LLM假",
-            ("LLM真", "LLM假"): "LLM假", ("CONCAT", "LLM假"): "LLM假"}
+# Four complementary classes (names follow plan §2.3/§5.5); the positive class is stated explicitly for each, always taking the "false" side so that higher AUC is better:
+# ORIG vs CONCAT → positive class CONCAT; ORIG vs LLM fake → positive class LLM fake;
+# LLM real vs LLM fake → positive class LLM fake; CONCAT vs LLM fake → positive class LLM fake (hard fake vs easy fake; higher means easy fakes are ranked above hard fakes)
+PAIRS = [("ORIG", "CONCAT"), ("ORIG", 'LLM fake'), ('LLM real', 'LLM fake'), ("CONCAT", 'LLM fake')]
+POSITIVE = {("ORIG", "CONCAT"): "CONCAT", ("ORIG", 'LLM fake'): 'LLM fake',
+            ('LLM real', 'LLM fake'): 'LLM fake', ("CONCAT", 'LLM fake'): 'LLM fake'}
 
 
 def positive_of(pos, neg):
@@ -41,8 +41,8 @@ AUTHOR_RE = re.compile(r"(?i)(\bwe (would like to |sincerely )?thank (the |all )
 def kinds_of(df):
     lab = df["label"].to_numpy().astype(int)
     src = df["source"].astype(str).to_numpy()
-    kind = np.where(lab == 0, np.where(src == "LLM", "LLM真", "ORIG"),
-                    np.where(src == "LLM", "LLM假", "CONCAT"))
+    kind = np.where(lab == 0, np.where(src == "LLM", 'LLM real', "ORIG"),
+                    np.where(src == "LLM", 'LLM fake', "CONCAT"))
     return kind
 
 
@@ -105,7 +105,7 @@ def main():
             if r["arm"] in ARMS:
                 runs[r["arm"]][int(r["seed"])] = r["dir"]
 
-    # 逐 run 指标
+    # Per-run metrics
     per_run = defaultdict(list)
     sweep_rows = []
     for arm in ARMS:
@@ -133,40 +133,40 @@ def main():
                     mtr, mva, mte = d["mask_train"], d["mask_val"], d["mask_test"]
                     thr, val_v = best_threshold(Y[mva], P[mva], "macro_f1")
                     thr_acc, val_a = best_threshold(Y[mva], P[mva], "acc")
-                    # 验证集概率与训练时落盘的测试概率一致性自查（应逐位接近）
+                    # Self-check that validation-set probabilities match the test probabilities saved during training (should be close bit by bit)
                     same = np.max(np.abs(P[mte] - prob[np.argsort(nid)]) ) if mte.sum() == len(prob) else None
                     rec["val_threshold"] = metrics_at(Y[mte], P[mte], thr)
                     rec["val_threshold"]["thr_val_macro_f1"] = val_v
                     rec["val_threshold"]["max_acc"] = metrics_at(Y[mte], P[mte], thr_acc)
                     rec["val_threshold"]["thr_val_acc"] = val_a
                     rec["sanity_max_abs_diff_val_prob_vs_test_prob"] = None if same is None else float(same)
-                    # 阈值扫描（测试集曲线只用于画图与诊断，不做选择）
+                    # Threshold sweep (the test-set curve is only for plotting and diagnostics, not for selection)
                     for t in np.arange(0.05, 0.951, 0.05):
                         mm = metrics_at(Y[mte], P[mte], float(t))
                         sweep_rows.append({"arm": arm, "seed": seed, "thr": float(t), **{
                             k: mm[k] for k in ("acc", "macro_f1", "bin_f1", "tpr", "fpr")}})
-                    # 误差分解（val-threshold 版，用测试行）
+                    # Error breakdown (val-threshold version, using test rows)
                     te_idx = np.where(mte)[0]
                     pred = (P[mte] > thr).astype(int)
                     yte = Y[mte]
                     kte = kind[te_idx]
                     decomp = {}
-                    for name, mask in (("拼接假", kte == "CONCAT"), ("LLM假", kte == "LLM假"),
-                                       ("其余真", kte == "ORIG"), ("LLM真", kte == "LLM真"),
-                                       ("疑似作者回复", author[te_idx]), ("极短(<100词)", short[te_idx])):
+                    for name, mask in (('Spliced fake', kte == "CONCAT"), ('LLM fake', kte == 'LLM fake'),
+                                       ('remaining true', kte == "ORIG"), ('LLM real', kte == 'LLM real'),
+                                       ('suspected author reply', author[te_idx]), ('Very short (<100 words)', short[te_idx])):
                         if mask.sum() == 0:
                             continue
-                        if name in ("拼接假", "LLM假"):
-                            err = float((pred[mask] == 0).mean())     # 漏检率
-                            other = "漏检率"
+                        if name in ('Spliced fake', 'LLM fake'):
+                            err = float((pred[mask] == 0).mean())     # miss rate
+                            other = 'miss rate'
                         else:
-                            err = float((pred[mask] == 1).mean())     # 误伤率
-                            other = "误伤率"
+                            err = float((pred[mask] == 1).mean())     # False positive rate
+                            other = 'False-positive rate'
                         decomp[name] = {"n": int(mask.sum()), other: err}
                     rec["error_decomposition_val_threshold"] = decomp
             per_run[arm].append(rec)
 
-    # 按臂汇总
+    # Aggregate by arm
     summary = {}
     for arm in ARMS:
         recs = per_run.get(arm, [])
@@ -198,19 +198,19 @@ def main():
         if "error_decomposition_val_threshold" in recs[0]:
             dec = {}
             for name in recs[0]["error_decomposition_val_threshold"]:
-                v = np.array([r["error_decomposition_val_threshold"][name].get("漏检率",
-                              r["error_decomposition_val_threshold"][name].get("误伤率"))
+                v = np.array([r["error_decomposition_val_threshold"][name].get('miss rate',
+                              r["error_decomposition_val_threshold"][name].get('False-positive rate'))
                               for r in recs if name in r.get("error_decomposition_val_threshold", {})], dtype=float)
                 n = recs[0]["error_decomposition_val_threshold"][name]["n"]
-                kindn = "漏检率" if ("漏检率" in recs[0]["error_decomposition_val_threshold"][name]) else "误伤率"
+                kindn = 'miss rate' if ('miss rate' in recs[0]["error_decomposition_val_threshold"][name]) else 'False-positive rate'
                 dec[name] = {"n_rows": n, kindn: float(v.mean()), "sd": float(v.std(ddof=1)) if len(v) > 1 else 0.0}
             row["error_decomposition"] = dec
         summary[arm] = row
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"),
            "dataset": args.dataset, "index": os.path.abspath(args.index),
-           "note": "argmax = logits.argmax 口径；val-threshold = 验证集最大化 Macro-F1 的阈值，测试集只评一次；"
-                   "分型 AUC 正类 = 假的那一方（CONCAT / LLM假）",
+           "note": 'argmax = logits.argmax setting; val-threshold = threshold that maximizes Macro-F1 on the validation set, test set evaluated only once;'
+                   'Subtype AUC positive class = the fake side (CONCAT / LLM-fake)',
            "summary": summary, "per_run": {k: v for k, v in per_run.items()}}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     json.dump(out, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -221,10 +221,10 @@ def main():
             w.writeheader()
             w.writerows(sweep_rows)
 
-    # 打印 markdown 表
+    # Print a markdown table
     def ms(d, k):
         return "%.4f±%.4f" % (d[k]["mean"], d[k]["sd"]) if k in d else "—"
-    print("| 臂 | n | Acc (argmax) | AUROC | Macro-F1 | Acc (val-thr) | Macro-F1 (val-thr) | BinF1 (val-thr) | 阈值 |")
+    print('| Arm | n | Acc (argmax) | AUROC | Macro-F1 | Acc (val-thr) | Macro-F1 (val-thr) | BinF1 (val-thr) | Threshold |')
     print("|---|---|---|---|---|---|---|---|---|")
     for arm in ARMS:
         if arm not in summary:
@@ -235,8 +235,8 @@ def main():
             ms(s, "valthr_acc"), ms(s, "valthr_macro_f1"), ms(s, "valthr_bin_f1"),
             ("%.3f±%.3f" % (s["valthr_thr"]["mean"], s["valthr_thr"]["sd"])) if "valthr_thr" in s else "—"))
     print()
-    print("| 臂 | ORIG vs CONCAT | ORIG vs LLM假 | LLM真 vs LLM假 | CONCAT vs LLM假 |")
-    print("| 正类 → | CONCAT | LLM假 | LLM假 | LLM假 |")
+    print('| Arm | ORIG vs CONCAT | ORIG vs LLM fake | LLM real vs LLM fake | CONCAT vs LLM fake |')
+    print('| Positive class → | CONCAT | LLM fake | LLM fake | LLM fake |')
     print("|---|---|---|---|---|")
     for arm in ARMS:
         if arm not in summary:
@@ -248,11 +248,11 @@ def main():
             cells.append("%.4f±%.4f" % (s[k]["auc_mean"], s[k]["sd"]) if k in s else "—")
         print("| %s | %s |" % (arm, " | ".join(cells)))
     print()
-    print("误差分解（val-threshold 口径，均值）：")
+    print('Error decomposition (val-threshold convention, mean):')
     for arm in ("M0", "M4"):
         if arm in summary and "error_decomposition" in summary[arm]:
             print("  %s: %s" % (arm, json.dumps(summary[arm]["error_decomposition"], ensure_ascii=False)))
-    print("写出 %s" % os.path.abspath(args.out))
+    print('Write out %s' % os.path.abspath(args.out))
 
 
 if __name__ == "__main__":

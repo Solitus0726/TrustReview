@@ -90,7 +90,7 @@ def main():
         lo, hi = np.quantile(d, [0.025, 0.975])
         assert close(lo, r["ci_low"]) and close(hi, r["ci_high"]) and close(p, r["p_holm_m3"])
         assert int(np.sum(d > 0)) == r["n_positive"] == r["n_boot_valid"] == 1000
-        assert r["verdict"] == "M4 优越"
+        assert r["verdict"] == 'M4 superior'
     checks.append("M4-minus-DoveScore three-metric m=3 family recomputed")
     rp = bc.metrics_at_threshold(y, s2, lock["threshold"])
     for k in METRICS:

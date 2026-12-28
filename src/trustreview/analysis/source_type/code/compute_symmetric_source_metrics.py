@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 计算四类来源的对称二分类口径：每个子型对全部相反标签的评审。
+# Symmetric binary classification over the four source types: each subtype against all reviews with the opposite label.
 import sys
 from pathlib import Path
 

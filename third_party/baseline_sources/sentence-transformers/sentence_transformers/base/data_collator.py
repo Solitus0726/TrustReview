@@ -134,7 +134,7 @@ class BaseDataCollator:
             prompt = self._get_prompt_for_column(prompts, column_name)
             inputs = [row[column_name] for row in features]
             max_length = self._get_max_length_for_task(task)
-            # Only forward the override when set, so preprocess_fns without **kwargs keep working.
+            # Only forward the override when set, so preprocess_fns without kwargs keep working.
             if max_length is not None:
                 preprocessed = self.preprocess_fn(inputs, prompt=prompt, task=task, max_length=max_length)
             else:

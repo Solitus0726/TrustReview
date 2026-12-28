@@ -104,7 +104,7 @@ def build_examples(args):
             "paper_text": paper_text,
         })
 
-    # The E8 graph target block is ordered by review_uid.  Use exactly that order.
+    # The E8 graph target block is ordered by review_uid. Use exactly that order.
     target_order = sorted(target_by_uid_manifest.keys())
     for uid in target_order:
         row = target_by_uid_manifest[uid]
@@ -322,7 +322,7 @@ def main():
         raise ValueError("SBERT target order does not match E8 graph metadata")
 
     run_config = {
-        "method": "sbert", "method_label": "SBERT（all-MiniLM-L6-v2，frozen encoder + task head）",
+        "method": "sbert", "method_label": 'SBERT(all-MiniLM-L6-v2, frozen encoder + task head)',
         "context": context, "protocol": protocol, "seed": int(args.seed),
         "model": args.model, "revision": args.revision,
         "epochs": int(args.epochs), "patience": int(args.patience),

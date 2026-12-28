@@ -12,7 +12,7 @@ from .sparse_multiple_negatives_ranking import SparseMultipleNegativesRankingLos
 from .sparse_triplet import SparseTripletLoss
 from .splade import SpladeLoss
 
-from .cached_splade import CachedSpladeLoss  # isort: skip  # Avoid circular import with SpladeLoss -> FlopsLoss
+from .cached_splade import CachedSpladeLoss  # isort: skip # Avoid circular import with SpladeLoss -> FlopsLoss
 
 __all__ = [
     "CachedSpladeLoss",

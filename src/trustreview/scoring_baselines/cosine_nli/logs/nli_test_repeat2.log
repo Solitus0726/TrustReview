@@ -1,5 +1,5 @@
 
-2026-12-16 08:59:11 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E3/code/score_nli.py', '--split', 'test', '--repeat-id', '2']
+2026-12-16 08:59:11 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E3/code/score_nli.py', '--split', 'test', '--repeat-id', '2']
 nli_single test 32/2067 t=4.1s
 nli_single test 64/2067 t=4.5s
 nli_single test 96/2067 t=4.8s

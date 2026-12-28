@@ -2,7 +2,7 @@
   "methods": {
     "Cosine-full": {
       "family": "cosine",
-      "role": "主口径",
+      "role": "Main protocol",
       "checkpoint": "sentence-transformers/all-MiniLM-L6-v2@1110a24",
       "threshold": 0.3924502861665476,
       "validation_metrics": {
@@ -52,7 +52,7 @@
     },
     "NLI-sentence-mean": {
       "family": "nli",
-      "role": "主口径",
+      "role": "Main protocol",
       "checkpoint": "cross-encoder/nli-deberta-v3-base@6c749ce",
       "threshold": 0.0020625303619529094,
       "validation_metrics": {
@@ -102,7 +102,7 @@
     },
     "AlignScore-large": {
       "family": "alignscore",
-      "role": "主口径",
+      "role": "Main protocol",
       "checkpoint": "yzha/AlignScore@8509e78",
       "threshold": 0.8177047222852707,
       "validation_metrics": {
@@ -152,7 +152,7 @@
     },
     "Cosine-single-window": {
       "family": "cosine",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "checkpoint": "sentence-transformers/all-MiniLM-L6-v2@1110a24",
       "threshold": 0.28491707468355865,
       "validation_metrics": {
@@ -202,7 +202,7 @@
     },
     "NLI-single-window": {
       "family": "nli",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "checkpoint": "cross-encoder/nli-deberta-v3-base@6c749ce",
       "threshold": 0.00036652004928328097,
       "validation_metrics": {

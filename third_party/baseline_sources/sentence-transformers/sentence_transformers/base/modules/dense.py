@@ -159,7 +159,7 @@ class Dense(Module):
                 )
                 del config["activation_function"]
         # Drop config keys this constructor doesn't accept, so a newer/foreign save (e.g. a PyLate `Dense`)
-        # with an extra parameter loads instead of crashing in `cls(**config)`. No-op for well-formed ST saves.
+        # with an extra parameter loads instead of crashing in `cls(config)`. No-op for well-formed ST saves.
         accepted_params = set(inspect.signature(cls).parameters)
         unexpected_keys = set(config) - accepted_params
         if unexpected_keys:

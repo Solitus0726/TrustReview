@@ -1,11 +1,11 @@
-// 把《实验讲解.md》转成 Word（.docx）。排版自己定：全篇微软雅黑、全部黑色字、A4、表头浅灰底、口播句带左侧灰条。
+// Convert "experiment_notes.md" to Word (.docx). Layout is up to us: Microsoft YaHei throughout, all black text, A4, light gray table header background, spoken-script sentences with a gray bar on the left.
 //
-// 运行（仓库根目录）：
+// Run (from repository root):
 //   $env:NODE_PATH = (npm root -g); node "Full Experiments/code/make_explain_docx.js"
-// 依赖全局安装的 docx 包（npm i -g docx），所以要先设 NODE_PATH。
+// Depends on the globally installed docx package (npm i -g docx), so NODE_PATH must be set first.
 //
-// 输入：初次投稿/完整改进实验/实验讲解.md
-// 输出：初次投稿/完整改进实验/实验讲解.docx
+// Input: initial_submission/full_revision_experiments/experiment_notes.md
+// Output: initial_submission/full_revision_experiments/experiment_notes.docx
 
 const fs = require("fs");
 const path = require("path");
@@ -15,19 +15,19 @@ const {
   ShadingType, VerticalAlign, Footer, PageNumber,
 } = require("docx");
 
-const SRC = path.join("初次投稿", "完整改进实验", "实验讲解.md");
-const OUT = path.join("初次投稿", "完整改进实验", "实验讲解.docx");
+const SRC = path.join("initial submission", "complete improved experiments", "experiment walkthrough.md");
+const OUT = path.join("initial submission", "complete improved experiments", "experiment walkthrough.docx");
 
-const FONT = { ascii: "微软雅黑", eastAsia: "微软雅黑", hAnsi: "微软雅黑", cs: "微软雅黑" };
+const FONT = { ascii: "Microsoft YaHei", eastAsia: "Microsoft YaHei", hAnsi: "Microsoft YaHei", cs: "Microsoft YaHei" };
 const BLACK = "000000";
 
-// A4 纵向，左右各 2 厘米（1134 DXA = 2cm），正文宽度 = 11906 - 2*1134
+// A4 portrait, 2 cm left and right margins (1134 DXA = 2cm), body width = 11906 - 2*1134
 const PAGE_W = 11906, PAGE_H = 16838, MARGIN = 1134;
 const CONTENT_W = PAGE_W - MARGIN * 2;
 
 const md = fs.readFileSync(SRC, "utf8").replace(/\r\n/g, "\n").split("\n");
 
-// 中文按 2 个字宽算，用来给表格分列宽度
+// Count Chinese characters as 2 character widths, used to allocate table column widths
 function width(s) {
   let w = 0;
   for (const ch of s.replace(/\*\*/g, "").replace(/`/g, "")) {
@@ -36,7 +36,7 @@ function width(s) {
   return w;
 }
 
-// 行内解析：**粗体**、`代码`（去掉反引号后按普通正文排，不加底色）
+// Inline parsing: **bold**, `code` (strip backticks and set as normal body text, no background color)
 function runs(text, base = {}) {
   const out = [];
   const parts = String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -53,13 +53,13 @@ function runs(text, base = {}) {
   return out.length ? out : [new TextRun({ ...base, text: "", color: BLACK })];
 }
 
-const BODY = { font: FONT, size: 21 };            // 10.5 磅（五号）
+const BODY = { font: FONT, size: 21 };            // 10.5 pt (size 5)
 const paraOpts = { spacing: { line: 320, before: 40, after: 100 } };
 
 const children = [];
 const numbering = { config: [] };
-let numSeq = 0;          // 每个有序列表单独一个 reference，保证从 1 重新编号
-let inNumbered = false;  // 用来判断是否要新开一个有序列表
+let numSeq = 0;          // each ordered list gets its own reference so numbering restarts at 1
+let inNumbered = false;  // tracks whether a new ordered list must be started
 
 numbering.config.push({
   reference: "bullets",
@@ -81,21 +81,21 @@ function newNumRef() {
   return ref;
 }
 
-// 表格只留细黑框线，表头不加底色（用户要求：只要文字和表格，不要背景）
+// Tables keep only thin black borders, no header background (user request: only text and tables, no background)
 const cellBorder = { style: BorderStyle.SINGLE, size: 4, color: BLACK };
 const cellBorders = { top: cellBorder, bottom: cellBorder, left: cellBorder, right: cellBorder };
 
 function makeTable(rows) {
   const head = rows[0];
   const cols = head.length;
-  // 列宽按内容长度分配：每列取全表最长内容，再按比例缩放，最小 640 DXA
+  // Column widths allocated by content length: take the longest content in each column across the table, then scale proportionally, minimum 640 DXA
   const weights = [];
   for (let c = 0; c < cols; c++) {
     weights.push(Math.max(6, Math.max(...rows.map((r) => width(r[c] || "")))));
   }
   const total = weights.reduce((a, b) => a + b, 0);
   let widths = weights.map((w) => Math.max(640, Math.round((CONTENT_W * w) / total)));
-  // 修正到正好等于正文宽度
+  // Adjust to exactly match the body width
   const diff = CONTENT_W - widths.reduce((a, b) => a + b, 0);
   widths[widths.length - 1] += diff;
 
@@ -125,7 +125,7 @@ while (i < md.length) {
 
   if (!s) { i++; continue; }
 
-  // 表格
+  // Table
   if (s.startsWith("|")) {
     const rows = [];
     while (i < md.length && md[i].trim().startsWith("|")) {
@@ -140,7 +140,7 @@ while (i < md.length) {
     continue;
   }
 
-  // 分隔线：不画线，只留一点段间距（用户要求去掉横线）
+  // Separator: no line drawn, only a small paragraph spacing (user requested removing the horizontal line)
   if (/^-{3,}$/.test(s)) {
     children.push(new Paragraph({ spacing: { before: 60, after: 60 }, children: [] }));
     inNumbered = false;
@@ -148,7 +148,7 @@ while (i < md.length) {
     continue;
   }
 
-  // 标题
+  // Heading
   let m;
   if ((m = s.match(/^(#{1,3})\s+(.*)$/))) {
     const lvl = m[1].length, text = m[2];
@@ -177,7 +177,7 @@ while (i < md.length) {
     continue;
   }
 
-  // 口播 / 引用块：只缩进，不加底色也不加竖线
+  // Spoken script / quote block: indent only, no background color and no vertical bar
   if (s.startsWith(">")) {
     const buf = [];
     while (i < md.length && md[i].trim().startsWith(">")) {
@@ -193,7 +193,7 @@ while (i < md.length) {
     continue;
   }
 
-  // 有序列表
+  // Ordered list
   if ((m = s.match(/^(\d+)\.\s+(.*)$/))) {
     if (!inNumbered) { numbering.current = newNumRef(); inNumbered = true; }
     children.push(new Paragraph({
@@ -205,7 +205,7 @@ while (i < md.length) {
     continue;
   }
 
-  // 无序列表（两级）
+  // Unordered list (two levels)
   if ((m = s.match(/^(\s*)-\s+(.*)$/))) {
     const lvl = m[1].length >= 2 ? 1 : 0;
     children.push(new Paragraph({
@@ -218,7 +218,7 @@ while (i < md.length) {
     continue;
   }
 
-  // 普通段落：把连续的正文行并成一段
+  // Normal paragraph: merge consecutive body lines into one paragraph
   const buf = [s];
   i++;
   while (i < md.length) {
@@ -234,7 +234,7 @@ while (i < md.length) {
 
 const doc = new Document({
   creator: "TrustReview",
-  title: "实验讲解：现在的方法、消融实验、超参数实验",
+  title: "Experiment walkthrough: current method, ablation experiments, hyperparameter experiments",
   styles: {
     default: {
       document: { run: { font: FONT, size: 21, color: BLACK }, paragraph: { spacing: { line: 320 } } },
@@ -245,8 +245,8 @@ const doc = new Document({
       heading5: { run: { font: FONT, size: 22, bold: true, color: BLACK } },
       heading6: { run: { font: FONT, size: 21, bold: true, color: BLACK } },
     },
-    // docx-js 自带的 Heading4/5/6 是 Word 默认的蓝色、Hyperlink 是蓝色，一并改成黑色，
-    // 这样整包 styles.xml 里只有 000000 一种字色（复核脚本会查这一条）。
+    // docx-js built-in Heading4/5/6 use Word's default blue, and Hyperlink is blue; change both to black,
+    // so that the entire styles.xml package has only one text color, 000000 (the review script checks this).
     paragraphStyles: [
       { id: "Heading4", name: "Heading 4", basedOn: "Normal", next: "Normal", quickFormat: true,
         run: { size: 24, bold: true, font: FONT, color: BLACK },
@@ -276,9 +276,9 @@ const doc = new Document({
         children: [new Paragraph({
           alignment: AlignmentType.CENTER,
           children: [
-            new TextRun({ font: FONT, size: 18, color: BLACK, text: "第 " }),
+            new TextRun({ font: FONT, size: 18, color: BLACK, text: "Page " }),
             new TextRun({ font: FONT, size: 18, color: BLACK, children: [PageNumber.CURRENT] }),
-            new TextRun({ font: FONT, size: 18, color: BLACK, text: " 页" }),
+            new TextRun({ font: FONT, size: 18, color: BLACK, text: " page" }),
           ],
         })],
       }),
@@ -289,8 +289,8 @@ const doc = new Document({
 
 Packer.toBuffer(doc).then((buf) => {
   fs.writeFileSync(OUT, buf);
-  console.log("写出 " + OUT + "（" + buf.length + " 字节，" + children.length + " 个块）");
-  // 第二步：把 docx-js 自带样式的默认蓝字色归一成黑色（否则 Heading4-6 / Hyperlink 仍是蓝的）
+  console.log("Wrote " + OUT + " (" + buf.length + " bytes, " + children.length + " blocks)");
+  // Step 2: normalize the default blue text color of docx-js built-in styles to black (otherwise Heading4-6 / Hyperlink remain blue)
   const { execFileSync } = require("child_process");
   execFileSync("D:\\Python\\python.exe",
     [path.join("Full Experiments", "code", "fix_docx_allblack.py"), OUT],

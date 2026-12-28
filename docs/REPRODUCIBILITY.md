@@ -2,7 +2,7 @@
 
 ## Environment
 
-The repository uses two Python stacks from the original experiments:
+The original experiments used two Python environments:
 
 - The graph stack used for the main-model experiments and the trainable graph baselines: Python 3.8.20, PyTorch 1.10.2, DGL 0.7.2, NumPy 1.21.6, scikit-learn 1.3.2, and SciPy 1.10.1. The local default paths assume installation under `/opt/conda/envs/e4`. Environment details are recorded in `src/trustreview/training/main_reference/results/E4_environment.txt`.
 - The scoring and SBERT stack: Python 3.12.7, PyTorch 2.7.1, transformers 4.51.3, NumPy 2.2.4, and scikit-learn 1.6.1. The model-specific provenance files record the exact libraries and devices used.
@@ -34,11 +34,11 @@ export DEEPSEEK_API_KEY="your-key"
 python src/trustreview/scoring_baselines/alignscore_dovescore/code/score_dovescore.py --split validation --pass-name primary
 ```
 
-The public version of the scoring code reads `DEEPSEEK_API_KEY`. It does not contain a default key path. An optional `--key-file` points to a file outside the repository. Never commit a credential. The scoring service returned slightly different answers across repeated calls at temperature 0. The manuscript uses the archived frozen scores in `src/trustreview/scoring_baselines/alignscore_dovescore/scores/dovescore/`. New calls should be reported with their date and returned model identifier.
+The public scoring code reads `DEEPSEEK_API_KEY` and has no default key path. An optional `--key-file` points to a file outside the repository. Do not commit credentials. The scoring service returned slightly different answers on repeated calls at temperature 0. The manuscript uses the archived frozen scores in `src/trustreview/scoring_baselines/alignscore_dovescore/scores/dovescore/`. Report the date and returned model identifier for any new call.
 
 ## Recomputing the RQ2 table
 
-The fastest end-to-end numerical check is the RQ2 ablation. It uses the published predictions, without retraining:
+The RQ2 ablation is the fastest end-to-end numerical check. It uses the published predictions and requires no retraining:
 
 ```bash
 python src/trustreview/analysis/component_ablation/code/recompute_rq2_reuse_e4.py
@@ -48,7 +48,7 @@ The script reads the original M4 Full five-seed predictions from `src/trustrevie
 
 ## Full experiments
 
-The source, configurations and per-seed artifacts for all current experiments are grouped by role under `src/trustreview/scoring_baselines/`, `src/trustreview/training/`, `src/trustreview/baselines/`, `src/trustreview/analysis/`, and `src/trustreview/evaluation/`. Historical RoBERTa baseline directories are not included. Use the following entry points to navigate:
+Code, configurations and per-seed artifacts for the experiments in the paper are grouped under `src/trustreview/scoring_baselines/`, `src/trustreview/training/`, `src/trustreview/baselines/`, `src/trustreview/analysis/` and `src/trustreview/evaluation/`. Historical RoBERTa baseline directories are not included. The following entry points cover the main parts:
 
 - Main M4 model code: `src/trustreview/core/main.py` and `src/trustreview/core/README.md`.
 - Graph construction: `src/trustreview/core/build_merged_graph.py` and the experiment-specific build scripts in `src/trustreview/training/main_reference/code`, `src/trustreview/analysis/zero_shot_reviewcritique/code`, `src/trustreview/training/reviewcritique/code`, `src/trustreview/baselines/trainable/code`, `src/trustreview/analysis/sensitivity/code`.
@@ -64,6 +64,6 @@ Each script exposes its command-line options with `--help`. The per-run `run_arg
 
 `docs/RESULTS_INDEX.md` maps each reported experiment to its canonical files. Per-seed predictions are stored as `.npz` files with `node_id`, `logits`, `prob`, and `label`, so the reported metrics can be recomputed without rerunning a model. Aggregate CSVs and audit JSON files are included alongside them. Bootstrap arrays that are shared across analyses are stored once and referenced by path.
 
-## What is deliberately not included
+## Excluded materials
 
 Model checkpoints, optimizer states, large graph and window caches, repeated archive bundles, and superseded experimental versions are not distributed in Git. Their deterministic construction is covered by the code and configuration records. The unconfirmed-license upstream baselines are included only as adapted versions with attribution, and their files remain subject to their original terms as stated in `THIRD_PARTY_NOTICES.md`.

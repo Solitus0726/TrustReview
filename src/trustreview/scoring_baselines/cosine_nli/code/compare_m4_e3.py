@@ -20,7 +20,7 @@ M4_SEEDS = list(range(10))
 # The primary order is the main-table order followed by the official single-window references.
 ORDER = ["Cosine-full", "NLI-sentence-mean", "AlignScore-large", "Cosine-single-window", "NLI-single-window"]
 SLUG = {"Cosine-full": "cosine_full", "NLI-sentence-mean": "nli_sentence", "AlignScore-large": "alignscore", "Cosine-single-window": "cosine_single", "NLI-single-window": "nli_single"}
-ROLE = {"Cosine-full": "主口径", "NLI-sentence-mean": "主口径", "AlignScore-large": "主口径", "Cosine-single-window": "官方默认参照", "NLI-single-window": "官方默认参照"}
+ROLE = {"Cosine-full": 'Main protocol', "NLI-sentence-mean": 'Main protocol', "AlignScore-large": 'Main protocol', "Cosine-single-window": 'Official default reference', "NLI-single-window": 'Official default reference'}
 FAMILY = {"Cosine-full": "cosine", "NLI-sentence-mean": "nli", "AlignScore-large": "alignscore", "Cosine-single-window": "cosine", "NLI-single-window": "nli"}
 
 
@@ -38,12 +38,12 @@ def holm(pvals):
 
 def verdict_path(delta, lo, hi, p_holm):
     if lo > bc.BOOTSTRAP_OFFSET and p_holm < 0.05:
-        return "M4优越"
+        return 'M4 superior'
     if hi < -bc.BOOTSTRAP_OFFSET and p_holm < 0.05:
-        return "基线优越"
+        return 'Baseline superior'
     if lo > -bc.BOOTSTRAP_OFFSET and hi < bc.BOOTSTRAP_OFFSET:
-        return "等价"
-    return "不确定"
+        return 'equivalent'
+    return 'Uncertain'
 
 
 def main():
@@ -128,7 +128,7 @@ def main():
         frows = [r for r in rows if r["family"] == fam]
         for m in METRICS:
             vr = [r["verdict_path"] for r in frows if r["metric"] == m]
-            method_verdicts[fam][m] = vr[0] if len(set(vr)) == 1 else "不确定（双口径不一致）"
+            method_verdicts[fam][m] = vr[0] if len(set(vr)) == 1 else 'Uncertain (dual-setting inconsistency)'
     for r in rows:
         r["verdict_method_level"] = method_verdicts[r["family"]][r["metric"]]
     fields = ["method", "family", "role", "metric", "m4_mean", "baseline_point", "delta_m4_minus_baseline", "ci_low", "ci_high", "p_raw_two_sided", "p_holm_m15", "n_boot_valid", "n_bootstrap_diffs_positive", "k_m4_seeds_above_baseline", "n_m4_seeds", "verdict_path", "verdict_method_level"]
@@ -139,11 +139,11 @@ def main():
     e2view = {"source": "E3/results/E3_vs_M4_summary.json", "source_sha256": bc.sha256_file(E3_ROOT / "results" / "E3_vs_M4_summary.json"), "scope": "the three AlignScore rows of the single unified five-path x three-metric m=15 Holm family", "m": 15, "alpha": 0.05, "equivalence_margin": bc.BOOTSTRAP_OFFSET, "note": "p Holm values are the unified m=15 values and must not be recomputed as a separate m=3 family", "comparisons": e2_rows}
     bc.write_json(bc.E2_ROOT / "results" / "E2_vs_M4_summary.json", e2view)
     # Also produce a compact markdown table for the report.
-    lines = ["# E3 与 M4 统一比较", "", "差值方向为十个 M4 seed 指标均值减该路径指标。15 个原始双侧 bootstrap p 统一做 Holm step-down，m=15，α=0.05。95% 区间为未校正 percentile 区间。", "", "| 方法 | 指标 | Δ(M4−基线) | 95% 区间 | p_raw | p_holm | k/10 | 路径判读 | 方法层判读 |", "|---|---|---:|---:|---:|---:|---:|---|---|"]
+    lines = ['# Unified comparison of E3 and M4', "", 'The difference direction is the mean of the ten M4 seed metrics minus the metric for that path. The 15 original two-sided bootstrap p-values are uniformly subjected to Holm step-down, m=15, α=0.05. The 95% intervals are uncorrected percentile intervals.', "", '| Method | Metric | Δ(M4−baseline) | 95% interval | p_raw | p_holm | k/10 | Path interpretation | Method-level interpretation |', "|---|---|---:|---:|---:|---:|---:|---|---|"]
     for r in rows:
         fp = lambda q: "<0.001" if q == 0.0 else f"{q:.4f}"
         lines.append(f"| {r['method']} | {r['metric']} | {r['delta_m4_minus_baseline']:+.4f} | [{r['ci_low']:+.4f}, {r['ci_high']:+.4f}] | {fp(r['p_raw_two_sided'])} | {fp(r['p_holm_m15'])} | {r['k_m4_seeds_above_baseline']}/10 | {r['verdict_path']} | {r['verdict_method_level']} |")
-    lines += ["", "原始双侧 p 由 1,000 次 bootstrap 差值的符号比例给出。全同号时原始 p 记 0，JSON/CSV 保留数值 0，本表按报告分辨率下限写 `p<0.001`。Holm 校正后同样显示为 <0.001。", "", "路径判读：区间下限高于 +0.01 且 Holm p<0.05 为 M4 优越；区间上限低于 −0.01 且 Holm p<0.05 为基线优越；区间整体落在 ±0.01 内为等价；其余不确定。方法层只有在 cosine 或 NLI 的全文覆盖与官方单窗两条路径一致时才采用该判读。", ""]
+    lines += ["", "The raw two-sided p is given by the sign proportion of 1,000 bootstrap differences. When all signs are the same, the raw p is recorded as 0; JSON/CSV retain the numeric value 0, and this table writes `p<0.001` at the lower limit of the report's resolution. After Holm correction it is likewise shown as <0.001.", "", 'Path interpretation: interval lower bound above +0.01 and Holm p<0.05 means M4 is superior; interval upper bound below −0.01 and Holm p<0.05 means the baseline is superior; interval entirely within ±0.01 means equivalence; otherwise uncertain. At the method level, this interpretation is adopted only when the full-text coverage and the official single-window paths of cosine or NLI agree.', ""]
     (E3_ROOT / "results" / "E3_vs_M4_report.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print("E3_M4_COMPARE_OK", method_verdicts, flush=True)
 

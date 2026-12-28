@@ -26,11 +26,11 @@ def archived_path(relpath):
     path = REPO / relpath
     if path.exists():
         return path
-    if relpath.startswith("论文返修/"):
-        tail = relpath[len("论文返修/"):]
-        if tail in ("E5实验方案.md", "E6实验方案.md"):
-            tail = "实验方案/" + tail
-        path = REPO / "论文返修" / "第一阶段" / tail
+    if relpath.startswith('Paper revision/'):
+        tail = relpath[len('Paper revision/'):]
+        if tail in ('E5experiment_plan.md', 'E6experiment_plan.md'):
+            tail = 'experiment_plan/' + tail
+        path = REPO / 'Paper revision' / 'Stage 1' / tail
     return path
 
 
@@ -108,21 +108,21 @@ def boot_extra(y, pred, score, W):
 def write_provenance(meta, manifest):
     inputs = {}
     for relpath in [
-        "论文返修/E6实验方案.md", "论文返修/E1/results/test_metrics_per_seed.csv",
-        "论文返修/E1/results/test_predictions/deberta_v3_large__seed-0.csv",
-        "论文返修/E1/results/test_predictions/deberta_v3_large__seed-1.csv",
-        "论文返修/E1/results/test_predictions/deberta_v3_large__seed-2.csv",
-        "论文返修/E1/results/test_predictions/deberta_v3_large__seed-3.csv",
-        "论文返修/E1/results/test_predictions/deberta_v3_large__seed-4.csv",
-        "论文返修/E1/results/test_predictions/roberta_large__seed-0.csv",
-        "论文返修/E1/results/test_predictions/roberta_large__seed-1.csv",
-        "论文返修/E1/results/test_predictions/roberta_large__seed-2.csv",
-        "论文返修/E1/results/test_predictions/roberta_large__seed-3.csv",
-        "论文返修/E1/results/test_predictions/roberta_large__seed-4.csv",
-        "论文返修/E2/results/bootstrap_test_weights.npz", "论文返修/E4/results/E4_reuse_audit.json",
-        "论文返修/E4/results/E4_per_seed.csv", "论文返修/E6/results/E6_type_manifest.csv",
-        "论文返修/E6/results/E6_type_scope_audit.json", "论文返修/E6/results/E6_evaluation_metadata.json",
-        "Full Experiments/code/data/rebu_reviews/dataset0416_rebuttal.csv", "论文返修/E1/data/e1_split.csv",
+        'paper_revision/E6experiment_plan.md', 'Paper revision/E1/results/test_metrics_per_seed.csv',
+        'Paper revision/E1/results/test_predictions/deberta_v3_large__seed-0.csv',
+        'Paper revision/E1/results/test_predictions/deberta_v3_large__seed-1.csv',
+        'Paper revision/E1/results/test_predictions/deberta_v3_large__seed-2.csv',
+        'paper_revision/E1/results/test_predictions/deberta_v3_large__seed-3.csv',
+        'paper_revision/E1/results/test_predictions/deberta_v3_large__seed-4.csv',
+        'paper_revision/E1/results/test_predictions/roberta_large__seed-0.csv',
+        'paper_revision/E1/results/test_predictions/roberta_large__seed-1.csv',
+        'paper_revision/E1/results/test_predictions/roberta_large__seed-2.csv',
+        'paper_revision/E1/results/test_predictions/roberta_large__seed-3.csv',
+        'paper_revision/E1/results/test_predictions/roberta_large__seed-4.csv',
+        'paper_revision/E2/results/bootstrap_test_weights.npz', 'paper_revision/E4/results/E4_reuse_audit.json',
+        'paper_revision/E4/results/E4_per_seed.csv', 'paper_revision/E6/results/E6_type_manifest.csv',
+        'paper_revision/E6/results/E6_type_scope_audit.json', 'paper_revision/E6/results/E6_evaluation_metadata.json',
+        "Full Experiments/code/data/rebu_reviews/dataset0416_rebuttal.csv", 'Paper revision/E1/data/e1_split.csv',
     ]:
         inputs[relpath] = sha256(archived_path(relpath))
     audit = json.loads((PAPER / "E4/results/E4_reuse_audit.json").read_text(encoding="utf-8"))
@@ -150,14 +150,14 @@ def write_provenance(meta, manifest):
         "code_sha256": {x: sha256(E6 / "code" / x) for x in ["build_e6_manifest.py", "evaluate_e6_breakdown.py", "verify_e6.py"]},
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "numpy": np.__version__,
                         "pandas": pd.__version__, "scikit_learn": sklearn.__version__},
-        "final_audit": {"path": "论文返修/E6/results/E6_final_audit.json", "passed": True, "n_checks": len(TESTS), "errors": len(ERRORS)},
+        "final_audit": {"path": 'paper_revision/E6/results/E6_final_audit.json', "passed": True, "n_checks": len(TESTS), "errors": len(ERRORS)},
         "notes": ["CPU-only local analysis. No model training, no new inference, no threshold tuning by type.",
                   "Primary model is M4 with seeds 0-9. E1 DeBERTa-v3-large and RoBERTa-large are predeclared secondary descriptive baselines with seeds 0-4; the secondary M4 scope is its own seed 0-4 subset.",
                   "Secondary text comparisons are descriptive only. No model superiority or equivalence tests were run.",
                   "Injected is absent from CSV and XLSX and was not constructed. E6 current-data breakdown is not an E7 external human-labelled evaluation."],
-        "commands": ["D:\\Python\\python.exe 论文返修\\E6\\code\\build_e6_manifest.py",
-                     "D:\\Python\\python.exe 论文返修\\E6\\code\\evaluate_e6_breakdown.py",
-                     "D:\\Python\\python.exe 论文返修\\E6\\code\\verify_e6.py"],
+        "commands": ['D:\\Python\\python.exe paper_revision\\E6\\code\\build_e6_manifest.py',
+                     'D:\\Python\\python.exe paper_revision\\E6\\code\\evaluate_e6_breakdown.py',
+                     'D:\\Python\\python.exe paper_revision\\E6\\code\\verify_e6.py'],
     }
     (RESULTS / "E6_provenance.json").write_text(json.dumps(prov, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

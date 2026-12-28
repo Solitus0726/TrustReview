@@ -1,32 +1,31 @@
-"""离线一致性打分与边权计算（信号 A：词法档，对应臂 W1）。
+"""Offline consistency scoring and edge weight computation (Signal A: lexical tier, corresponding to arm W1).
 
-按 边权重计算改进方案.md 的定义：
+As defined in edge_weight_computation_revision_plan.md:
 
-    s(r,p)  = (1/m) · Σ_i [ cos_i · q_i · P_i(支撑) − λ · P_i(矛盾) ]
-    z(r,p)  = ( s(r,p) − μ_p ) / ( σ_p + ε )          # 论文内相对化
-    w(r→p)  = exp(z/τ) / Σ_{r'∈p} exp(z(r')/τ)         # 论文内 softmax；w(p→r) = 1
+    s(r,p)  = (1/m) · Σ_i [ cos_i · q_i · P_i(support) − λ · P_i(contradiction) ]
+    z(r,p)  = ( s(r,p) − μ_p ) / ( σ_p + ε )          # within-paper relativization
+    w(r→p)  = exp(z/τ) / Σ_{r'∈p} exp(z(r')/τ)         # within-paper softmax; w(p→r) = 1
 
-符号跟 实验方案.md §4.3/§4.4 对齐：`cos_i` 是第 i 条 claim 与它最佳匹配论文段落的余弦，
-`q_i` 是检索质量权重（默认 1），`P_i(支撑)`/`P_i(矛盾)` 是 NLI 的蕴含/矛盾概率。
-本脚本实现的是**信号 A（词法档）**：没有 NLI，`cos_i` 用 TF-IDF 余弦，`P_i(支撑)`/`P_i(矛盾)`
-两项都不参与，`q_i` 全 1；对应臂 W1。信号 B（稠密档，`cos_i` 换成句向量）对应 W2，
-由 build_arm_weights.py 从缓存导出，本脚本不产出；信号 C（NLI）见 实验方案.md §4.4。
+Notation aligns with experiment_plan.md §4.3/§4.4: `cos_i` is the cosine between the i-th claim and its best-matching paper paragraph,
+`q_i` is the retrieval quality weight (default 1), `P_i(support)`/`P_i(contradiction)` are the NLI entailment/contradiction probabilities.
+This script implements **Signal A (lexical tier)**: no NLI, `cos_i` uses TF-IDF cosine, neither `P_i(support)`/`P_i(contradiction)`
+term participates, `q_i` is all 1; corresponds to arm W1. Signal B (dense tier, `cos_i` replaced by sentence vectors) corresponds to W2,
+exported from cache by build_arm_weights.py, not produced by this script; Signal C (NLI) see experiment_plan.md §4.4.
 
-方向约定：输出里的 `s`/`z` 是**一致性分**（越高越可信）。本子集上词法余弦与标签是**弱同向**的
-（可信那一类的词法重合反而略高：s 的 AUC 正类=真 0.5935、正类=假 0.4065），但判别力弱，
-所以本档只能当"下界基线"，不能拿它当主信号；转成边权前按方向标记决定符号（见 实验方案.md §4.5）。
+Direction convention: `s`/`z` in the output are **consistency scores** (higher = more credible). On this subset, lexical cosine and labels are **weakly aligned**
+(the credible class actually has slightly higher lexical overlap: s AUC positive=true 0.5935, positive=false 0.4065), but discriminative power is weak,
+so this tier can only serve as a "lower-bound baseline" and cannot be used as the main signal; before converting to edge weights, the sign is determined by the direction flag (see experiment_plan.md §4.5).
 
-输出 npz（供 build_merged_graph.py 与 main.py 读取），键：
-    row_id  评审对应的 CSV 行号（对齐用）
-    s       一致性原始分
-    z       论文内相对化分
-    z_loo   留一版相对化分（算 μ/σ 时排除自己）
-    w       review→paper 边权
-    meta_json  元信息（档位、τ、λ、ε、k、拟合范围、CSV 与脚本哈希等）
+Output npz (read by build_merged_graph.py and main.py), keys:
+    row_id  CSV row number corresponding to the review (for alignment)
+    s       raw consistency score
+    z       within-paper relativized score
+    z_loo   leave-one-out relativized score (exclude self when computing μ/σ)
+    w       review→paper edge weight
+    meta_json  metadata (tier, τ, λ, ε, k, fitting range, CSV and script hashes, etc.)
 
-用法（工作目录为本目录）：
-  python edge_weight.py --csv <只读 CSV 路径> --paper_list ../results/small400-sample.txt \
-      --out data/small400/scores_A.npz --tau 1.0
+Usage (working directory is this directory):
+  python edge_weight.py --csv <read-only CSV path> --paper_list ../results/small400-sample.txt       --out data/small400/scores_A.npz --tau 1.0
 """
 
 import argparse
@@ -50,10 +49,10 @@ SEGMENTER_VERSION = CS.VERSION_DEFAULT
 
 
 def set_segmenter(version):
-    # claim 切分器规格见 claim_segmenter.py；默认 v1（主线），v2 只作稳健性对照
+    # claim segmenter spec in claim_segmenter.py; default v1 (main line), v2 only as a robustness control
     global SEGMENTER_VERSION
     if version not in CS.SUPPORTED:
-        raise ValueError("未知切分器版本：%s" % version)
+        raise ValueError('Unknown splitter version: %s' % version)
     SEGMENTER_VERSION = version
 
 
@@ -93,20 +92,20 @@ def sentences(text, min_words=5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", required=True)
-    ap.add_argument("--out", required=True, help="输出 npz 路径")
+    ap.add_argument("--out", required=True, help='Output npz path')
     ap.add_argument("--paper_list", default=None)
     ap.add_argument("--tier", choices=["A"], default="A")
-    ap.add_argument("--tau", type=float, default=1.0, help="论文内 softmax 温度")
-    ap.add_argument("--lam", type=float, default=0.0, help="矛盾项权重（信号 A 固定 0，本档不含 NLI）")
+    ap.add_argument("--tau", type=float, default=1.0, help='Within-paper softmax temperature')
+    ap.add_argument("--lam", type=float, default=0.0, help='contradiction item weight (signal A fixed at 0, this tier excludes NLI)')
     ap.add_argument("--eps", type=float, default=1e-6)
-    ap.add_argument("--k", type=int, default=0, help="检索 top-k（信号 A 取 1，即每句最佳匹配段落）")
+    ap.add_argument("--k", type=int, default=0, help='Retrieve top-k (signal A takes 1, i.e., the best-matching paragraph per sentence)')
     ap.add_argument("--fit_scope", choices=["train", "all"], default="train",
-                    help="TF-IDF 的拟合语料：train=只用训练侧论文的段落与训练侧评审的 claim")
+                    help='TF-IDF fitting corpus: train=only paragraphs of training-side papers and claims of training-side reviews')
     ap.add_argument("--split", choices=["paper", "row"], default="paper")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--min_claim_words", type=int, default=5)
     ap.add_argument("--segmenter", choices=list(CS.SUPPORTED), default=CS.VERSION_DEFAULT,
-                    help="claim 切分器版本：v1=主线（句末标点空白），v2=稳健性对照（另认换行、保护缩写）")
+                    help='claim segmenter version: v1=main line (sentence-ending punctuation + whitespace), v2=robustness control (also recognizes line breaks, protects abbreviations)')
     args = ap.parse_args()
     set_segmenter(args.segmenter)
 
@@ -132,7 +131,7 @@ def main():
         train_rows, temp = train_test_split(idx, test_size=0.30, random_state=args.seed, stratify=y_all)
         train_papers = set(df.loc[train_rows, "Paper_id"])
 
-    # 论文段落：小样本主口径用 title + abstract（章节文本是另一个轴，见小样本实验方案 §4）
+    # Paper paragraphs: the small-sample main definition uses title + abstract (section text is a separate axis, see small-sample experiment plan §4)
     paper_segments = {}
     for pid, txt in df.drop_duplicates("Paper_id")[["Paper_id", "paper_text"]].values:
         paper_segments[pid] = sentences(txt, min_words=3)
@@ -170,12 +169,12 @@ def main():
         if not cidx:
             continue
         sidx = seg_by_paper[df.Paper_id.iat[i]]
-        sim = (X_claim[cidx] @ X_seg[sidx].T).toarray()  # 每条 claim 对所有段落的余弦
+        sim = (X_claim[cidx] @ X_seg[sidx].T).toarray()  # Cosine of each claim against all paragraphs
         best = sim.max(axis=1)
         s[i] = best.mean()
         n_claims[i] = len(cidx)
 
-    # 论文内相对化：分组划分下整篇论文同侧，取该论文全部评审的 μ/σ，无标签泄漏
+    # Within-paper relativization: under grouped splits a whole paper is on one side, so take μ/σ over all reviews of that paper; no label leakage
     z = np.zeros(len(df), dtype=np.float64)
     z_loo = np.zeros(len(df), dtype=np.float64)
     w = np.ones(len(df), dtype=np.float64)
@@ -201,7 +200,7 @@ def main():
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "git_commit": git_commit(),
         "tier": args.tier,
-        "tier_note": "信号 A（词法档，对应臂 W1）：cos_i 用 TF-IDF 余弦，P_i(支撑)/P_i(矛盾) 两项不参与，检索质量权重 q_i 全 1；输出 s/z 按一致性方向（越高越可信），本子集 s 的 AUC 正类=真 0.5935",
+        "tier_note": 'Signal A (lexical tier, corresponding to arm W1): cos_i uses TF-IDF cosine, the two terms P_i(support)/P_i(contradiction) do not participate, retrieval quality weight q_i is all 1; output s/z follows the consistency direction (higher is more credible), AUC positive class = true for s in this subset 0.5935',
         "tau": args.tau, "lambda": args.lam, "eps": args.eps, "k": args.k,
         "min_claim_words": args.min_claim_words,
         "segmenter": args.segmenter,
@@ -226,15 +225,15 @@ def main():
                         z=z.astype(np.float32), z_loo=z_loo.astype(np.float32), w=w.astype(np.float32),
                         meta_json=np.array(json.dumps(meta, ensure_ascii=False)))
 
-    print("写出: {}（{:.1f} KB）".format(os.path.abspath(args.out), os.path.getsize(args.out) / 1e3))
-    print("评审 {} 条 / 论文 {} 篇 / claim {} 条 / 段落 {} 条".format(len(df), len(papers), len(claims),
+    print('Write out: {} ({:.1f} KB)'.format(os.path.abspath(args.out), os.path.getsize(args.out) / 1e3))
+    print('Reviews {} / papers {} / claims {} / paragraphs {}'.format(len(df), len(papers), len(claims),
                                                                      len(seg_list)))
     print("s: mean {:.4f} std {:.4f} | z: mean {:.4f} std {:.4f} | w: mean {:.6f} std {:.6f}".format(
         s.mean(), s.std(), z.mean(), z.std(), w.mean(), w.std()))
-    print("只有 1 条评审的论文: {} 篇（其 z 记 0）".format(single_review_papers))
+    print('Papers with only 1 review: {} (their z is recorded as 0)'.format(single_review_papers))
     if "label" in df.columns:
         from sklearn.metrics import roc_auc_score
-        print("sanity（非闸门 2 口径，仅供核对方向）：s 的 AUC 正类=假 {:.4f}（等价 正类=真 {:.4f}）/ z 的 AUC 正类=假 {:.4f}（等价 正类=真 {:.4f}）".format(
+        print('sanity (non-gate 2 definition, for direction checking only): AUC of s with positive class=false {:.4f} (equivalent positive class=true {:.4f}) / AUC of z with positive class=false {:.4f} (equivalent positive class=true {:.4f})'.format(
             roc_auc_score(df.label, s), 1 - roc_auc_score(df.label, s),
             roc_auc_score(df.label, z), 1 - roc_auc_score(df.label, z)))
 

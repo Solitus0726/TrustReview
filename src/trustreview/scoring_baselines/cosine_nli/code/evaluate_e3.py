@@ -13,11 +13,11 @@ import baseline_common as bc
 
 ORDER = ["Cosine-full", "NLI-sentence-mean", "AlignScore-large", "Cosine-single-window", "NLI-single-window"]
 SPEC = {
-    "Cosine-single-window": {"family": "cosine", "role": "官方默认参照", "checkpoint": "sentence-transformers/all-MiniLM-L6-v2@1110a24", "scores": "E3/scores/cosine_single_{split}.csv"},
-    "Cosine-full": {"family": "cosine", "role": "主口径", "checkpoint": "sentence-transformers/all-MiniLM-L6-v2@1110a24", "scores": "E3/scores/cosine_full_{split}.csv"},
-    "NLI-single-window": {"family": "nli", "role": "官方默认参照", "checkpoint": "cross-encoder/nli-deberta-v3-base@6c749ce", "scores": "E3/scores/nli_single_{split}.csv"},
-    "NLI-sentence-mean": {"family": "nli", "role": "主口径", "checkpoint": "cross-encoder/nli-deberta-v3-base@6c749ce", "scores": "E3/scores/nli_sentence_{split}.csv"},
-    "AlignScore-large": {"family": "alignscore", "role": "主口径", "checkpoint": "yzha/AlignScore@8509e78", "scores": "E2/scores/alignscore_{split}.csv"},
+    "Cosine-single-window": {"family": "cosine", "role": 'Official default reference', "checkpoint": "sentence-transformers/all-MiniLM-L6-v2@1110a24", "scores": "E3/scores/cosine_single_{split}.csv"},
+    "Cosine-full": {"family": "cosine", "role": 'Main protocol', "checkpoint": "sentence-transformers/all-MiniLM-L6-v2@1110a24", "scores": "E3/scores/cosine_full_{split}.csv"},
+    "NLI-single-window": {"family": "nli", "role": 'Official default reference', "checkpoint": "cross-encoder/nli-deberta-v3-base@6c749ce", "scores": "E3/scores/nli_single_{split}.csv"},
+    "NLI-sentence-mean": {"family": "nli", "role": 'Main protocol', "checkpoint": "cross-encoder/nli-deberta-v3-base@6c749ce", "scores": "E3/scores/nli_sentence_{split}.csv"},
+    "AlignScore-large": {"family": "alignscore", "role": 'Main protocol', "checkpoint": "yzha/AlignScore@8509e78", "scores": "E2/scores/alignscore_{split}.csv"},
 }
 METRICS = ["macro_f1", "accuracy", "auroc"]
 
@@ -90,10 +90,10 @@ def main():
     bc.write_csv(E3_ROOT / "results" / "E3_metric_ci.csv", ["method", "metric", "point", "ci_low", "ci_high", "valid_replicates"], all_ci_rows)
     np.savez_compressed(E3_ROOT / "results" / "E3_bootstrap_values.npz", **boot_saved)
     bc.write_json(E3_ROOT / "results" / "E3_summary.json", summary)
-    lines = ["# E3 实验结果", "", "本表为冻结的简单 paper-aware 基线。Cosine 与 NLI 的全文覆盖版本是预先定义的简单聚合主口径，官方单窗为参照。AlignScore 直接复用 E2。所有数值来自固定阈值与连续 fake_score，不训练分类器。", "", "| 方法 | 定位 | validation 阈值 | Macro-F1（95% 区间） | Accuracy（95% 区间） | AUROC（95% 区间） |", "|---|---|---:|---:|---:|---:|"]
+    lines = ['# E3 experiment results', "", 'This table is a frozen simple paper-aware baseline. The full-text coverage versions of Cosine and NLI are the predefined simple-aggregation main protocol, with the official single-window as reference. AlignScore directly reuses E2. All values come from fixed thresholds and continuous fake_score, with no classifier training.', "", '| Method | Positioning | validation threshold | Macro-F1 (95% interval) | Accuracy (95% interval) | AUROC (95% interval) |', "|---|---|---:|---:|---:|---:|"]
     for r in wide:
         lines.append(f"| {r['method']} | {r['role']} | {float(r['validation_threshold']):.8f} | {r['macro_f1']:.4f} [{r['macro_f1_ci_low']:.4f}, {r['macro_f1_ci_high']:.4f}] | {r['accuracy']:.4f} [{r['accuracy_ci_low']:.4f}, {r['accuracy_ci_high']:.4f}] | {r['auroc']:.4f} [{r['auroc_ci_low']:.4f}, {r['auroc_ci_high']:.4f}] |")
-    lines += ["", "test n=2067。区间为按 435 篇 test 论文聚类、1000 次有放回重采样的 percentile 95% 区间，重采样种子 20261216，固定 validation 阈值。四种冻结评分路径不报训练 seed 标准差。", "", "主口径与官方单窗口径都成立的 M4 差值及 m=15 Holm 结果见 E3_vs_M4_summary.json。DoveScore 不属于 E3 的 m=15 family，其恢复状态见 E2。正式结果不改动本表或已锁定的 m=15 校正。", ""]
+    lines += ["", 'test n=2067. The interval is the percentile 95% interval from clustering by 435 test papers and 1000 bootstrap resamples with replacement, resampling seed 20261216, fixed validation threshold. The four frozen scoring paths do not report training seed standard deviation.', "", "The M4 differences and m=15 Holm results that hold under both the main protocol and the official single-window protocol are in E3_vs_M4_summary.json. DoveScore is not part of E3's m=15 family; its recovery status is in E2. Formal results do not change this table or the locked m=15 correction.", ""]
     (E3_ROOT / "results" / "E3_report.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print("E3_EVAL_OK", flush=True)
 

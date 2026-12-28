@@ -1,13 +1,13 @@
-# T5.3 廉价事实核查对照（方案 §4.2 的"廉价事实核查"一行）。
-# 规格（照抄方案）：
-#   * 技术词 = 论文侧语料 IDF **高于中位数**的词 + 连续大写/驼峰/含数字的模型名式 token；
-#   * 在论文侧文本里做**精确与去复数匹配**（token 级精确，外加 s/es/ies 去复数变体）；
-#   * 分数 = **未命中词数 / 技术词总数**（越大越可疑；无技术词的行记 0 并单独计数）；
-#   * 两个版本：`ta` = title+abstract（覆盖全库）；`tab` = title+abstract+正文章节
-#     （只覆盖有章节的论文，覆盖率必须一并报）；
-#   * 阈值在**验证集**上定（0.05–0.95 网格取准确率最高），**测试集只评一次**；
-#   * 产出逐行分数，供 T2.3 第 9 条确认性对比（M4 vs 廉价事实核查）做配对 bootstrap。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T5.3 cheap fact-check control (the "cheap fact-check" row in plan §4.2).
+# Spec (copied from the plan):
+# * Technical terms = words whose IDF in the paper-side corpus is above the median + model-name-style tokens that are all-caps, camelCase, or contain digits;
+# * On the paper-side text, do exact and de-pluralized matching (token-level exact, plus s/es/ies de-pluralized variants);
+# * Score = unmatched word count / total technical words (higher is more suspicious; rows with no technical words are scored 0 and counted separately);
+# * Two versions: `ta` = title+abstract (covers the whole corpus); `tab` = title+abstract+body sections
+# (covers only papers with sections; coverage must be reported alongside);
+# * Thresholds are set on the validation set (highest accuracy on a 0.05, 0.95 grid), and the test set is evaluated only once;
+# * Outputs per-row scores for the paired bootstrap in confirmatory comparison 9 of T2.3 (M4 vs cheap fact-checking).
+# Usage (server, working dir ~/trustreview/proj):
 #   python cheap_factcheck.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --sections data/sections/sections.jsonl --dataset all_2type_paper \
 #       --out ~/trustreview/results/t53_factcheck.json --scores_out ~/trustreview/results/t53_factcheck_scores.npz
@@ -42,7 +42,7 @@ def norm(s):
 
 
 def variants(t):
-    # 精确 + 去复数（方案 §4.2 明确要求"精确与去复数匹配"）
+    # Exact + depluralized (plan §4.2 explicitly requires "exact and depluralized matching")
     w = norm(t)
     out = {w} if w else set()
     if w.endswith("ies") and len(w) > 4:
@@ -55,7 +55,7 @@ def variants(t):
 
 
 def load_body(path):
-    # 正文章节：剔除 abstract/references/... （与 build_merged_graph、t47 同规则）
+    # Body sections: drop abstract/references/... (same rule as build_merged_graph and t47)
     out = {}
     for line in open(path, encoding="utf-8"):
         line = line.strip()
@@ -99,12 +99,12 @@ def main():
     glist, _ = dgl.load_graphs("data/%s/graph.bin" % args.dataset)
     g = glist[0]
     row_id = g.nodes["review"].data["row_id"].numpy().astype(np.int64)
-    assert np.array_equal(row_id, np.arange(len(row_id))), "图里评审节点下标与 CSV 行号不一致"
+    assert np.array_equal(row_id, np.arange(len(row_id))), 'The review node indices in the graph are inconsistent with the CSV row numbers'
     side = np.full(len(row_id), "?", dtype=object)
     for nm in ("train", "val", "test"):
         side[g.nodes["review"].data["%s_mask" % nm].numpy().astype(bool)] = nm
 
-    # 论文侧语料的 IDF（以论文为单位，title+abstract）
+    # IDF of the paper-side corpus (per paper, title+abstract)
     first = df.drop_duplicates("Paper_id")
     docs = (first["title"].fillna("").astype(str) + " " + first["abstract"].fillna("").astype(str)).tolist()
     dfcount = Counter()
@@ -115,9 +115,9 @@ def main():
     thr = float(np.quantile(list(idf.values()), args.idf_quantile))
 
     def tech_terms_typed(text):
-        # 按词型分开返回，供敏感性用：模型名式（驼峰/全大写/含数字）与 IDF 词（按分位阈值）。
-        # 必须分开看——IDF 分布的中位数落在 df≈1 上，所以"高出中位数"实际上≈"只在 1 篇论文里出现过"，
-        # 这个定义可能退化；只报合并口径会让人以为基线本来就这么弱（T4.7 踩过同类坑）。
+        # Return separately by word type for sensitivity: model-name style (camelCase/all caps/contains digits) and IDF words (by quantile threshold).
+        # Must be viewed separately: the median of the IDF distribution falls at df≈1, so "above the median" is effectively ≈"appears in only 1 paper",
+        # This definition may degenerate; reporting only the merged figure makes it look like the baseline was always this weak (the same pitfall was hit in T4.7).
         ml = set()
         for rx in (CAMEL, ACRONYM, WITHNUM):
             ml |= {m for m in rx.findall(str(text))}
@@ -138,9 +138,9 @@ def main():
         return tech_terms_typed(text) | idf_terms(text, args.idf_quantile)
 
     body = load_body(args.sections) if args.sections else {}
-    print("论文 %d 篇；正文章节覆盖 %d 篇；IDF 阈值 %.4f（分位 %.2f）" % (N, len(body), thr, args.idf_quantile))
+    print('%d papers; body sections cover %d papers; IDF threshold %.4f (quantile %.2f)' % (N, len(body), thr, args.idf_quantile))
 
-    # 每篇论文的 token 集：ta = title+abstract；tab = 再加正文章节（没有章节的论文等同 ta）
+    # Token set per paper: ta = title+abstract; tab = ta plus body sections (papers without sections are equivalent to ta)
     tok_ta, tok_tab = {}, {}
     for _, r in first.iterrows():
         p = r["Paper_id"]
@@ -149,7 +149,7 @@ def main():
         tok_tab[p] = ta | token_set(body[p]) if p in body else ta
 
     n = len(df)
-    # 逐行算三种词型口径的未命中数：combined（方案口径）、model_like（只要模型名式）、idf_only（只要 IDF 词）
+    # Per row, count misses for the three word-type definitions: combined (scheme definition), model_like (model-name style only), idf_only (IDF words only)
     MODES = {"combined": lambda t: tech_terms(t),
              "model_like": tech_terms_typed,
              "idf_only": lambda t: idf_terms(t, args.idf_quantile)}
@@ -171,10 +171,10 @@ def main():
                               out=np.zeros(n), where=n_terms_by_mode[m] > 0)
                  for v in ("ta", "tab")} for m in MODES}
     score_ta, score_tab = score["combined"]["ta"], score["combined"]["tab"]
-    print("逐行打分完成；无技术词的行 %d（占 %.4f），其分数记 0" % (int((n_terms == 0).sum()),
+    print('Row-by-row scoring complete; rows with no technical words: %d (%.4f), their score is recorded as 0' % (int((n_terms == 0).sum()),
                                                      float((n_terms == 0).mean())))
     for m in MODES:
-        print("  词型 %-11s 有词的行 %d，每条中位词数 %.0f"
+        print('  Word type %-11s rows with words %d, median words per row %.0f'
               % (m, int((n_terms_by_mode[m] > 0).sum()), float(np.median(n_terms_by_mode[m][n_terms_by_mode[m] > 0])) if (n_terms_by_mode[m] > 0).any() else 0))
 
     def val_thr(s):
@@ -184,8 +184,8 @@ def main():
         return float(cand[int(np.argmax(accs))])
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "dataset": args.dataset,
-           "spec": "方案 §4.2：技术词 = 论文侧 IDF 高于中位数的词 + 连续大写/驼峰/含数字 token；"
-                   "精确与去复数匹配；分数 = 未命中词数 / 技术词总数；阈值在验证集定；测试集只评一次",
+           "spec": 'Plan §4.2: technical words = words whose paper-side IDF is above the median + consecutive uppercase/camelCase/token containing digits;'
+                   'Exact and de-pluralized matching; score = number of unmatched words / total technical words; threshold set on validation set; test set evaluated only once',
            "idf_quantile": args.idf_quantile, "idf_threshold": thr,
            "n_papers": N, "n_section_papers": len(body),
            "section_coverage": round(len(body) / N, 6) if N else None,
@@ -204,7 +204,7 @@ def main():
                "score_mean_fake": round(float(s[mte][(lab[mte] == 1)].mean()), 6),
                "score_mean_real": round(float(s[mte][(lab[mte] == 0)].mean()), 6),
                "subsets": {}}
-        # 分型子集：与 T4.9 / T2.2 的口径一致（正类 = 后者）
+        # Typing subset: consistent with T4.9 / T2.2 (positive class = the latter)
         for k, (a, b) in PAIRS.items():
             if k == "llmr_llmf":
                 m = mte & (src == "LLM")
@@ -220,19 +220,19 @@ def main():
 
     out["versions"]["ta"] = evaluate("ta", score_ta)
     out["versions"]["tab"] = evaluate("tab", score_tab)
-    # 敏感性：词型口径（方案口径 vs 只要模型名式 vs 只要 IDF 词）。IDF 中位数落在 df≈1 上，
-    # "高出中位数"≈"只在 1 篇论文里出现过"，因此必须给这两列，否则无法判断基线弱是不是定义造成的。
+    # Sensitivity: word-type definition (scheme definition vs model-name style only vs IDF words only). The IDF median falls at df≈1,
+    # "above median" ≈ "appeared in only 1 paper", so both columns are required; otherwise you cannot tell whether a weak baseline comes from the definition.
     out["sensitivity_term_type"] = {
         "%s|%s" % (m, v): {k: val for k, val in evaluate("%s|%s" % (m, v), score[m][v]).items()
                            if k in ("val_threshold", "test_accuracy", "test_auroc", "test_tpr", "test_fpr")}
         for m in MODES for v in ("ta", "tab")}
-    out["sensitivity_note"] = ("`model_like` 只保留驼峰/全大写/含数字 token（即 LLM 被要求编造的"
-                               "'方法/模块名'），`idf_only` 只保留 IDF 高于中位数的词；两列都只是诊断，"
-                               "方案口径是 `combined`。中位 IDF 对应的文档频率一并记在 idf_df_at_threshold。")
+    out["sensitivity_note"] = ('`model_like` keeps only camelCase/all-caps/tokens containing digits (i.e., what the LLM was asked to fabricate'
+                               "'method/module name'), `idf_only` keeps only words with IDF above the median; both columns are diagnostics only,"
+                               "The plan's convention is `combined`. The document frequency corresponding to the median IDF is also recorded in idf_df_at_threshold.")
     out["idf_median_df"] = float(np.median([c for c in dfcount.values()]))
-    out["note"] = ("`ta` = title+abstract，覆盖全库；`tab` = 再加正文章节，只在有章节的论文上有区别"
-                   "（其余论文两版相同），所以 tab 的成绩被 238 篇的覆盖限制，结论要连覆盖率一起读。"
-                   "分歧处理按方案 §4.3：若它在 **LLM-F 子集**上与我们的 M4 等效，那条主张要改写。")
+    out["note"] = ('`ta` = title+abstract, covering the whole corpus; `tab` = additionally includes body sections, differs only on papers that have sections'
+                   "(the other papers are the same in both versions), so tab's performance is limited by the coverage of 238 papers; the conclusion must be read together with the coverage."
+                   'Disagreement handling per plan §4.3: if it is equivalent to our M4 on the **LLM-F subset**, that claim must be rewritten.')
 
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
@@ -244,15 +244,15 @@ def main():
                             label=lab, mask_val=(side == "val"), mask_test=(side == "test"))
     for k in ("ta", "tab"):
         r = out["versions"][k]
-        print("[%s] val 阈值 %.2f | 测试 Acc %.4f AUROC %.4f TPR %.4f FPR %.4f | 假均分 %.4f / 真均分 %.4f"
+        print('[%s] val threshold %.2f | test Acc %.4f AUROC %.4f TPR %.4f FPR %.4f | fake mean score %.4f / real mean score %.4f'
               % (k, r["val_threshold"], r["test_accuracy"], r["test_auroc"], r["test_tpr"], r["test_fpr"],
                  r["score_mean_fake"], r["score_mean_real"]))
         for sk, sv in r["subsets"].items():
-            print("     %-12s n=%-5d AUROC %.4f  Acc@阈值 %.4f" % (sk, sv["n"], sv["auroc"], sv["accuracy_at_val_thr"]))
-    print("--- 词型敏感性（测试 AUROC；orig_concat / orig_llmf 见 json）---")
+            print('     %-12s n=%-5d AUROC %.4f  Acc@threshold %.4f' % (sk, sv["n"], sv["auroc"], sv["accuracy_at_val_thr"]))
+    print('--- Word-type sensitivity (test AUROC; see json for orig_concat / orig_llmf) ---')
     for k, v in out["sensitivity_term_type"].items():
         print("  %-18s AUROC %.4f  TPR %.4f  FPR %.4f" % (k, v["test_auroc"], v["test_tpr"], v["test_fpr"]))
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

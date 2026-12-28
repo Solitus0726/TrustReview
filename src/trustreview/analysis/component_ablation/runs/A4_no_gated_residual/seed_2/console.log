@@ -1,7 +1,7 @@
 E13 variant A4_no_gated_residual {'label': 'w/o gated residual', 'change': 'set residual=False so h=u at both layers'} seed 2
 EFFECTIVE_SUBSET
 edge weight: ones | mean 1.000000 std 0.000000 min 1.000000 max 1.000000
-edge feature: /workspace/trustreview/src/trustreview/analysis/component_ablation/data/arm_weights/feat_all.npz 的 z+gap_q1+halfsim_q1+gap_q3+halfsim_q3 列拼到评审特征，dim 5000 -> 5005
+edge feature: concatenate the z+gap_q1+halfsim_q1+gap_q3+halfsim_q3 columns of /workspace/trustreview/src/trustreview/analysis/component_ablation/data/arm_weights/feat_all.npz onto the review features, dim 5000 -> 5005
     z            mean +0.0000 std 1.0000 min -2.1957 max +3.1391
     gap_q1       mean +0.0000 std 1.0000 min -2.2657 max +3.2643
     halfsim_q1   mean +0.0000 std 1.0000 min -2.1713 max +2.6050

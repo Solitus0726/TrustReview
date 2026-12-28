@@ -1,6 +1,6 @@
-# P4 跑批驱动。跳过键 = (dataset, 特征文件, 注入列, model, residual, seed, patience, 消融开关)
-# —— 含 model 与 patience，避免与已有臂撞键（P3 踩过两次：超参 run 撞 M4、patience500 撞 patience50）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P4 batch driver. Skip key = (dataset, feature file, injection column, model, residual, seed, patience, ablation switch)
+# -- include model and patience to avoid key collisions with existing arms (P3 hit this twice: a hyperparameter run collided with M4, and patience500 collided with patience50).
+# Usage (server, working dir ~/trustreview/proj):
 #   setsid nohup python -u p4_driver.py --gpus 2,3 > ~/trustreview/logs/p4/driver_p4.log 2>&1 &
 
 import argparse
@@ -19,12 +19,12 @@ MIN_EPOCHS = 10
 
 def jobs():
     out = []
-    # T4.3 语义版臂：M5（z,sem_gap）已在 P2 主表跑过 5 seed，这里补"加 sem_spread"的版本 5 seed
+    # T4.3 semantic arm: M5 (z,sem_gap) already ran 5 seeds in the P2 main table; here add the "with sem_spread" version, 5 seeds
     for seed in range(5):
         out.append({"tag": "T43_sem_spread_s%d" % seed, "kind": "main", "dataset": "all_2type_paper",
                     "seed": seed, "feat": FEAT_SEM, "cols": "z,sem_gap,sem_spread",
                     "model": "MECCH", "residual": "true", "patience": 50, "abl": []})
-    # T4.2 长度匹配：在匹配子集图（all_2type_paper_lmatch，7300 行）上端到端重训 M0 与 M4 各 3 seed
+    # T4.2 length matching: end-to-end retrain M0 and M4, 3 seeds each, on the matched-subset graph (all_2type_paper_lmatch, 7300 rows)
     LM = "all_2type_paper_lmatch"
     for seed in range(3):
         out.append({"tag": "T42_lm_M0_s%d" % seed, "kind": "main", "dataset": LM, "seed": seed,
@@ -143,16 +143,16 @@ def main():
     todo, reused = [], []
     for j in all_jobs:
         (reused if job_key(j) in done else todo).append(j)
-    print("总任务 %d；已完成可复用 %d；待跑 %d" % (len(all_jobs), len(reused), len(todo)), flush=True)
+    print('Total tasks %d; completed and reusable %d; to run %d' % (len(all_jobs), len(reused), len(todo)), flush=True)
     for j in reused:
-        print("  复用 %-22s <- %s" % (j["tag"], done[job_key(j)]), flush=True)
+        print('  Reuse %-22s <- %s' % (j["tag"], done[job_key(j)]), flush=True)
     if not todo:
-        print("=== P4 跑批：队列已全部完成 ===", flush=True)
+        print('=== P4 batch run: queue fully completed ===', flush=True)
         return
     queues = [[] for _ in gpus]
     for i, j in enumerate(todo):
         queues[i % len(gpus)].append(j)
-    print("队列：%s" % {gpus[i]: [x["tag"] for x in queues[i]] for i in range(len(gpus))}, flush=True)
+    print('Queue: %s' % {gpus[i]: [x["tag"] for x in queues[i]] for i in range(len(gpus))}, flush=True)
     state, lock = [], threading.Lock()
     threads = [threading.Thread(target=worker, args=(gpus[i], queues[i], state, lock, args.log_dir))
                for i in range(len(gpus))]
@@ -162,7 +162,7 @@ def main():
         t.join()
     ok = [r for r in state if r["rc"] == 0 and r["auroc"]]
     walls = sorted(r["wall_s"] for r in ok)
-    print("=== P4 跑批结束：%d 个 run，成功 %d / 失败 %d；单 run 墙钟中位 %.0f 秒 ==="
+    print('=== P4 batch run finished: %d runs, %d succeeded / %d failed; median wall clock per run %.0f seconds ==='
           % (len(state), len(ok), len(state) - len(ok), walls[len(walls) // 2] if walls else 0), flush=True)
 
 

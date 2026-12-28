@@ -1,8 +1,8 @@
-# P3/B 组用：把 M4 的五列合成一个标量一致性分，再按 edge_weight 通路做成边权 npz。
-# 组合规则（方案 §5.2 B 组的"同一份信息走另一条通路"，组合方式方案未指定，这里写死并记录）：
-#   s_M4 = 五列（都已是论文内 z 标准化）的等权平均 → z_M4 = s_M4 的论文内 z → w = 论文内 softmax(z_M4 / tau)
-#   只有 1 条评审的论文：z 记 0、w 记 1（与 edge_weight.py 口径一致）
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# For P3/B group: combine the five M4 columns into one scalar consistency score, then build an edge-weight npz via the edge_weight path.
+# Combination rule (plan §5.2 group B, "the same information through another pathway"; the plan does not specify the combination, so it is hardcoded here and recorded):
+# s_M4 = equal-weight average of five columns (all already z-standardized within paper) -> z_M4 = within-paper z of s_M4 -> w = within-paper softmax(z_M4 / tau)
+# Papers with only 1 review: z is 0, w is 1 (matches edge_weight.py)
+# Usage (server, working dir ~/trustreview/proj):
 #   python make_edge_weight_arm.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --feat data/arm_weights/feat_all.npz --cols z,gap_q1,halfsim_q1,gap_q3,halfsim_q3 \
 #       --out data/arm_weights/w_M4.npz --tau 1.0
@@ -44,11 +44,11 @@ def main():
     cols = [c.strip() for c in args.cols.split(",") if c.strip()]
     missing = [c for c in cols if c not in z]
     if missing:
-        raise SystemExit("feat npz 里没有这些列：%s" % missing)
+        raise SystemExit('feat npz does not have these columns: %s' % missing)
     s = np.mean([z[c].astype(np.float64) for c in cols], axis=0)
     row_id = z["row_id"].astype(np.int64)
     if not np.array_equal(row_id, np.arange(len(df))):
-        raise SystemExit("feat npz 的 row_id 不是 0..n-1，与不过滤的全库 CSV 对不上")
+        raise SystemExit("feat npz's row_id is not 0..n-1, does not match the unfiltered full-database CSV")
 
     zz = np.zeros(len(s))
     w = np.ones(len(s))
@@ -71,9 +71,9 @@ def main():
         "script_sha256": sha256_file(os.path.abspath(__file__)),
         "source_feat": os.path.abspath(args.feat), "source_feat_sha256": sha256_file(args.feat),
         "csv_sha256": sha256_file(args.csv),
-        "cols": cols, "combination": "五列的等权平均（列本身已论文内 z 标准化）",
+        "cols": cols, "combination": 'Equal-weight average of the five columns (the columns themselves are already z-standardized within the paper)',
         "tau": args.tau, "eps": args.eps, "single_review_papers": single,
-        "note": "B 组『M4 当边权』与『两路同开』用；z 为 s 的论文内 z，w 为论文内 softmax(z/tau)",
+        "note": "Used by Group B's 'M4 as edge weight' and 'both paths on'; z is the within-paper z of s, w is the within-paper softmax(z/tau)",
         "sanity": {"s_mean": float(s.mean()), "s_std": float(s.std()),
                    "z_mean": float(zz.mean()), "z_std": float(zz.std()),
                    "w_mean": float(w.mean()), "per_paper_w_sum_mean": float(w.mean() * len(s) / df.Paper_id.nunique())},
@@ -81,7 +81,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     np.savez_compressed(args.out, row_id=row_id, s=s.astype(np.float32), z=zz.astype(np.float32),
                         w=w.astype(np.float32), meta_json=np.array(json.dumps(meta, ensure_ascii=False)))
-    print("写出 %s | 列 %s | s 均值 %+.4f | z 均值 %+.4f 标准差 %.4f | w 均值 %.6f | 单评审论文 %d 篇"
+    print('Write out %s | column %s | s mean %+.4f | z mean %+.4f std %.4f | w mean %.6f | single-reviewer papers %d'
           % (os.path.abspath(args.out), ",".join(cols), meta["sanity"]["s_mean"],
              meta["sanity"]["z_mean"], meta["sanity"]["z_std"], meta["sanity"]["w_mean"], single))
 

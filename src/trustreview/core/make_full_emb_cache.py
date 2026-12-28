@@ -1,8 +1,8 @@
-# 全量句向量缓存：给语义版内部一致性特征（sem_*）用。
-# claim = 评审分句（min_words=5，与 edge_weight.sentences 同口径）；segment = 论文分句（title+abstract, min_words=3）。
-# 模型 BAAI/bge-base-en-v1.5，normalize_embeddings=True（余弦=点积），float32。
-# 输出 npz：claims / segments / row_claim_ptr（每条评审的 claim 在 claims 里的区间）+ meta_json。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Full sentence-vector cache: used for the semantic version of the internal consistency feature (sem_*).
+# claim = review sentence (min_words=5, same definition as edge_weight.sentences); segment = paper sentence (title+abstract, min_words=3).
+# Model BAAI/bge-base-en-v1.5, normalize_embeddings=True (cosine = dot product), float32.
+# Output npz: claims / segments / row_claim_ptr (each review's claim range in claims) + meta_json.
+# Usage (server, working dir ~/trustreview/proj):
 #   HF_ENDPOINT=https://hf-mirror.com python make_full_emb_cache.py \
 #       --csv data/rebu_reviews/dataset0416_rebuttal.csv --out data/full_cache/emb_BAAI_bge_base_en_v1_5.npz
 
@@ -68,14 +68,14 @@ def main():
             claims.append(c)
             claim_row.append(i)
 
-    print("论文 %d 篇 / 评审 %d 条 / segment %d / claim %d" % (len(papers), len(df), len(seg_list), len(claims)))
-    print("每篇论文 segment 中位 %.1f；每条评审 claim 中位 %.1f" % (
+    print('%d papers / %d reviews / %d segments / %d claims' % (len(papers), len(df), len(seg_list), len(claims)))
+    print('Per-paper segment median %.1f; per-reviewer-claim median %.1f' % (
         np.median([sum(1 for o in seg_owner if o == p) for p in papers]),
         np.median([b - a for a, b in ptr])))
 
     from sentence_transformers import SentenceTransformer
     model = SentenceTransformer(args.model, device=args.device)
-    print("模型 %s | 设备 %s | batch %d" % (args.model, args.device, args.batch_size))
+    print('Model %s | device %s | batch %d' % (args.model, args.device, args.batch_size))
     C = model.encode(claims, batch_size=args.batch_size, normalize_embeddings=True,
                      show_progress_bar=True, convert_to_numpy=True).astype(np.float32)
     S = model.encode(seg_list, batch_size=args.batch_size, normalize_embeddings=True,
@@ -92,7 +92,7 @@ def main():
         "n_papers": len(papers), "n_reviews": int(len(df)),
         "n_claims": len(claims), "n_segments": len(seg_list),
         "dim": int(C.shape[1]),
-        "note": "claim=评审分句 min_words=5（与 edge_weight.sentences 同口径）；segment=title+abstract 分句 min_words=3；float32 已归一化",
+        "note": 'claim=review split into sentences min_words=5 (same setting as edge_weight.sentences); segment=title+abstract split into sentences min_words=3; float32 already normalized',
         "versions": {"python": sys.version.split()[0], "numpy": np.__version__},
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
@@ -103,8 +103,8 @@ def main():
                         claim_row=np.array(claim_row, dtype=np.int64),
                         row_claim_ptr=np.array(ptr, dtype=np.int64),
                         meta_json=np.array(json.dumps(meta, ensure_ascii=False)))
-    print("写出 %s（%.1f MB）" % (os.path.abspath(args.out), os.path.getsize(args.out) / 1e6))
-    print("自检：claim 范数中位 %.6f，segment 范数中位 %.6f（应≈1）"
+    print('Write out %s (%.1f MB)' % (os.path.abspath(args.out), os.path.getsize(args.out) / 1e6))
+    print('self-check: claim norm median %.6f, segment norm median %.6f (should be ≈1)'
           % (float(np.median(np.linalg.norm(C, axis=1))), float(np.median(np.linalg.norm(S, axis=1)))))
 
 

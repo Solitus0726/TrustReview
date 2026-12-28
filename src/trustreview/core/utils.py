@@ -11,12 +11,12 @@ import torch as th
 
 
 class UnsupportedGraphError(ValueError):
-    # 只有"节点类型不认识"才用这个异常，避免把其它 ValueError（例如权重对齐失败）也包成"数据集不支持"
+    # Use this exception only for "unknown node type", so other ValueErrors (e.g. weight alignment failure) are not wrapped as "dataset not supported"
     pass
 
 
 def load_score_npz(path):
-    # edge_weight.py 产出的缓存：row_id/w/s/z 四个数组 + meta_json 元信息
+    # cache produced by edge_weight.py: four arrays row_id/w/s/z plus meta_json metadata
     path = os.path.abspath(path)
     z = np.load(path, allow_pickle=False)
     meta = json.loads(str(z["meta_json"])) if "meta_json" in z else {}
@@ -25,7 +25,7 @@ def load_score_npz(path):
 
 def _score_lookup(z, key):
     if "row_id" not in z or key not in z:
-        raise ValueError("npz 需要含 row_id 与 {} 两个数组，实际有 {}".format(key, list(z.keys())))
+        raise ValueError('npz needs to contain the two arrays row_id and {}, actually has {}'.format(key, list(z.keys())))
     return dict(zip(z["row_id"].astype(np.int64).tolist(), z[key].astype(np.float32).tolist()))
 
 
@@ -34,18 +34,18 @@ def _review_scores_for_graph(g, path, key):
     ndata = g.nodes["review"].data
     if "row_id" not in ndata.keys():
         raise ValueError(
-            "图里没有 review 节点的 row_id 字段，无法把 {} 对齐到评审；请用 build_merged_graph.py 重建".format(path))
+            'The graph has no row_id field for review nodes, so {} cannot be aligned to reviews; please rebuild with build_merged_graph.py'.format(path))
     row_id = ndata["row_id"]
     lookup = _score_lookup(z, key)
     missing = [int(r) for r in row_id.tolist() if int(r) not in lookup]
     if missing:
-        raise ValueError("{} 缺 {} 行的 {}，例如 {}".format(path, len(missing), key, missing[:5]))
+        raise ValueError('{} missing {} rows of {}, e.g. {}'.format(path, len(missing), key, missing[:5]))
     return th.tensor([lookup[int(r)] for r in row_id.tolist()], dtype=th.float32), meta
 
 
 def _apply_edge_weight(g, edge_weight):
-    # "none" 保持图自带权重（未指定时为全 1）；"ones" 强制全 1（W0 与工程对照）；
-    # 其余当作 npz 路径，按 row_id 对齐取 w。纸-评审方向恒为 1（实验方案.md §4.5）。
+    # "none" keeps the graph's own weights (all 1 when unspecified); "ones" forces all 1 (W0 and the engineering control);
+    # Treat the rest as npz paths and take w aligned by row_id. The paper-review direction is always 1 (experiment_plan.md §4.5).
     if edge_weight in (None, "none"):
         return g
     if edge_weight == "ones":
@@ -56,19 +56,19 @@ def _apply_edge_weight(g, edge_weight):
         src = "{} (tier={}, tau={})".format(edge_weight, meta.get("tier"), meta.get("tau"))
     etype = ("review", "about", "paper")
     if etype not in g.canonical_etypes:
-        raise ValueError("图里没有 {} 这条边，无法注入边权".format(etype))
-    # 消融把某条关系删掉后，该边类型可能一条边都没有（例如 --no_eabout 之于 review→paper）：
-    # 这时既不该写权重（DGL 会报 "Expect number of features to match number of edges"），
-    # 也不影响其它关系的训练，跳过即可。评测口径里这属于"该关系已被移除"，不是错误。
+        raise ValueError('The graph has no {} edge, so edge weights cannot be injected'.format(etype))
+    # After an ablation removes a relation, that edge type may have no edges at all (e.g. --no_eabout for review→paper):
+    # In this case no weights should be written (DGL raises "Expect number of features to match number of edges"),
+    # It also does not affect training of other relations; just skip it. Under the evaluation rule this counts as "the relation has been removed", not an error.
     n_e = g.num_edges(etype)
     if n_e == 0:
-        print("edge weight: 跳过 {}（该关系已被消融移除，0 条边）".format(etype))
+        print('edge weight: skipping {} (this relation has been removed by ablation, 0 edges)'.format(etype))
         if ("paper", "has", "review") in g.canonical_etypes and g.num_edges(("paper", "has", "review")) > 0:
             g.edges[("paper", "has", "review")].data["w"] = th.ones(
                 g.num_edges(("paper", "has", "review")), dtype=th.float32)
         return g
     if n_e != int(w.shape[0]):
-        raise ValueError("权重长度 {} 与 {} 的边数 {} 不一致".format(int(w.shape[0]), etype, n_e))
+        raise ValueError('Weight length {} does not match edge count {} of {}'.format(int(w.shape[0]), etype, n_e))
     g.edges[etype].data["w"] = w
     if ("paper", "has", "review") in g.canonical_etypes and g.num_edges(("paper", "has", "review")) > 0:
         g.edges[("paper", "has", "review")].data["w"] = th.ones(
@@ -79,8 +79,8 @@ def _apply_edge_weight(g, edge_weight):
 
 
 def _apply_edge_feature(g, edge_feature, cols="z"):
-    # --edge_feature <npz 路径>：把该 npz 的若干列拼成评审节点的附加特征（分数当特征那条通路）
-    # cols 默认 "z"（与旧路径逐位一致）；要注入多列时传逗号分隔的键名，例如 "z,z_tail,z_halves"
+    # --edge_feature <npz path>: concatenate several columns of the npz as extra features for review nodes (the scores-as-features path)
+    # cols defaults to "z" (bit-for-bit identical to the old path); to inject multiple columns, pass comma-separated key names, e.g. "z,z_tail,z_halves"
     if edge_feature in (None, "none"):
         return g
     if isinstance(cols, str):
@@ -96,7 +96,7 @@ def _apply_edge_feature(g, edge_feature, cols="z"):
     block = th.cat(mats, dim=1) if len(mats) > 1 else mats[0]
     x = g.nodes["review"].data["x"]
     g.nodes["review"].data["x"] = th.cat([x, block], dim=1)
-    print("edge feature: {} 的 {} 列拼到评审特征，dim {} -> {}".format(
+    print("edge feature: {}'s {} columns concatenated to review features, dim {} -> {}".format(
         edge_feature, "+".join(cols), x.shape[1], x.shape[1] + len(cols)))
     for m in metas:
         print("    {:<12} mean {:+.4f} std {:.4f} min {:+.4f} max {:+.4f}".format(
@@ -139,7 +139,7 @@ def _load_review_node_classification_data(load_path, no_text=False, no_ewrite=Fa
                                           edge_weight="ones", edge_feature="none", edge_feature_cols="z"):
     glist, _ = dgl.load_graphs(str(load_path / "graph.bin"))
     g = glist[0]
-    # 两类节点图（合并 reviewer 后，边权实验的主结构）与三类节点图（历史结构）都接受
+    # Accepts both the two-node-type graph (after merging reviewers, the main structure for edge-weight experiments) and the three-node-type graph (historical structure)
     supported_ntypes = {"paper", "review", "reviewer"}
     if not {"paper", "review"}.issubset(set(g.ntypes)) or not set(g.ntypes).issubset(supported_ntypes):
         raise UnsupportedGraphError(
@@ -164,7 +164,7 @@ def _load_review_node_classification_data(load_path, no_text=False, no_ewrite=Fa
     val_mask = review_data.pop("val_mask")
     test_mask = review_data.pop("test_mask")
 
-    # g.long() 会把浮点边权截成整数，先把图自带的 w 存下来再恢复，避免 --edge_weight none 时权重被静默清零
+    # g.long() truncates float edge weights to integers; save the graph's own w first and restore it afterwards, so weights are not silently zeroed when --edge_weight none
     keep_w = {}
     for et in (("review", "about", "paper"), ("paper", "has", "review")):
         if et in g.canonical_etypes and "w" in g.edges[et].data.keys():
@@ -176,7 +176,7 @@ def _load_review_node_classification_data(load_path, no_text=False, no_ewrite=Fa
         g.nodes[ntype].data["x"] = (th.zeros_like(x[ntype]) if no_text else x[ntype]).float()
     g.nodes["review"].data["y"] = y_review.long()
 
-    # 边权与分数特征都要在 g.long() 之后注入，否则 float 权重会被截成整数
+    # Edge weights and score features must be injected after g.long(), otherwise float weights get truncated to integers
     g = _apply_edge_weight(g, edge_weight)
     g = _apply_edge_feature(g, edge_feature, edge_feature_cols)
 
@@ -249,7 +249,7 @@ def metapath2str(metapath):
 
 
 def review_to_paper_weights(g):
-    # 边权实验用：每条评审的 w(r->p)。图里没有该边特征时退化为全 1（等价于不加权）
+    # For the edge-weight experiment: w(r->p) for each review. If the graph has no feature for that edge, fall back to all 1s (equivalent to no weighting)
     etype = ("review", "about", "paper")
     if etype in g.canonical_etypes and "w" in g.edges[etype].data:
         w = g.edges[etype].data["w"].float()
@@ -260,8 +260,8 @@ def review_to_paper_weights(g):
 
 
 # Assume metapath_g already contains all the nodes
-# 权重规则（实验方案.md §4.6 第 2 条）：实例权重取实例起点的边权；起点是评审时取 w(r->p)，起点是论文时取 1。
-# metapath_g 只保存端点，取不到路径中间节点，所以只能用起点这一条。
+# Weight rule (experiment_plan.md §4.6 item 2): instance weight takes the edge weight of the instance's start; w(r->p) when the start is a review, 1 when the start is a paper.
+# metapath_g only stores endpoints and cannot retrieve intermediate path nodes, so only the start point can be used.
 def add_metapath_connection(g, metapath, metapath_g, add_reverse=False, w_rp=None, w_dict=None):
     if metapath_g is not None:
         graph_data = {e: metapath_g.edges(etype=e) for e in metapath_g.canonical_etypes}
@@ -599,7 +599,7 @@ def get_save_path(args, prefix="./saves", effective_config=None):
     shutil.copy("./configs/base.json", dir_path)
     shutil.copy(args.config, dir_path)
 
-    # 存档 CLI 开关与 seed 的有效值：两个 config 副本里都不含 CLI 参数，实测 40 个历史 run 无一含 no_* 字段
+    # Archive the effective values of CLI switches and seed: neither config copy contains CLI parameters, and none of the 40 historical runs actually has a no_* field.
     payload = effective_config if effective_config is not None else vars(args)
     with dir_path.joinpath("run_args.json").open("w", encoding="utf-8", newline="\n") as f:
         json.dump(_jsonable(payload), f, ensure_ascii=False, indent=2, sort_keys=True)

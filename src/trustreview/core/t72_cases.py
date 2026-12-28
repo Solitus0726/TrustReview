@@ -1,6 +1,6 @@
-# T7.2 定性案例候选池抽取：M4（run 18, seed 3）在测试集上的逐行分数 + 论文/评审文本
-# 输出 JSON 回本地，由人工/审计逐条核「哪条论断对不上论文哪一处」
-# 用法：python t72_cases.py --run_dir <run 目录> --out <json> [--per_cell N]
+# T7.2 qualitative case candidate pool extraction: per-row scores of M4 (run 18, seed 3) on the test set plus paper/review text
+# Output JSON back to local, for manual/audit review of which claim does not match which part of the paper
+# Usage: python t72_cases.py --run_dir <run directory> --out <json> [--per_cell N]
 
 import argparse
 import json
@@ -31,22 +31,22 @@ def main():
     node_id, prob, label = d["node_id"], d["prob"][:, 1], d["label"]
     print("test nodes", len(node_id), "target_ntype", d["target_ntype"])
 
-    # 不变式：评审节点下标 == CSV 行号（P6 已验证 row_id == arange）
-    assert node_id.max() < len(df), "node_id 越界，行号映射不成立"
+    # Invariant: reviewer node index == CSV row number (P6 verified row_id == arange)
+    assert node_id.max() < len(df), 'node_id out of range, row-number mapping does not hold'
     sub = df.iloc[node_id].copy()
     sub["prob_fake"] = prob
     sub["y"] = label
-    # 与 CSV 自带 label 逐位核对，确认映射无误
+    # Check bit by bit against the label in the CSV to confirm the mapping is correct
     mism = int((sub["label"].values != label).sum())
-    print("label 与 CSV 不一致数 =", mism)
-    assert mism == 0, "行号映射与 CSV 标签对不上，停止"
+    print('number of label vs CSV mismatches =', mism)
+    assert mism == 0, 'line number mapping does not match CSV labels, stopping'
 
     pool = []
     for src in ["LLM", "concatenate", "original_review"]:
         for y in [1, 0]:
             m = sub[(sub["source"] == src) & (sub["y"] == y)].sort_values("prob_fake", ascending=False)
             if src == "original_review" and y == 1:
-                continue  # 原始评审没有假标签
+                continue  # The original review has no fake label
             head = m.head(a.per_cell)
             tail = m.tail(a.per_cell)
             sel = pd.concat([head, tail]).drop_duplicates(subset=["Paper_id", "review"])
@@ -66,7 +66,7 @@ def main():
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
-    print("写出", a.out, len(pool), "条候选")
+    print('Write out', a.out, len(pool), 'candidates')
     from collections import Counter
     print(Counter((p["source"], p["y_true"]) for p in pool))
 

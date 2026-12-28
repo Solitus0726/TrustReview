@@ -1,15 +1,15 @@
-# P3/T3.3 F 组可学习参照系的验收测试（不训练，纯数值核对）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P3/T3.3 F group acceptance test for the learnable reference frame (no training, numeric check only).
+# Usage (server, working dir ~/trustreview/proj):
 #   python test_refframe.py --dataset all_2type_paper \
 #       --edge_feature data/arm_weights/feat_all.npz \
 #       --cols s_raw,gap_q1_raw,halfsim_q1_raw,gap_q3_raw,halfsim_q3_raw
-# 检六件事：
-#   1 分组索引 group_padding 在不规则论文规模下正确（含空位、乱序输入）
-#   2 只有一条评审的论文不出 NaN，且基准记 0
-#   3 注意力确实排除了自身（两条评审的论文里，甲的基准只由乙决定）
-#   4 在真实图上，模块输出与"独立手算"逐元素一致（这是接线对不对的关键）
-#   5 模块参数能拿到梯度（挂到 model 上后 Adam(model.parameters()) 覆盖得到）
-#   6 输出无 NaN/Inf，且确实改变了输入（不是恒等映射）
+# Check six things:
+# 1 group index group_padding is correct for irregular paper sizes (including empty slots and out-of-order input)
+# 2 Papers with only one review do not produce NaN, and the baseline is recorded as 0
+# 3 Attention does exclude self (in a paper with two reviews, A's baseline is determined only by B)
+# 4 On the real graph, module output matches the "independent hand calculation" element by element (this is the key check that the wiring is correct)
+# 5 Module parameters receive gradients (once attached to the model, Adam(model.parameters()) covers them)
+# 6. Output has no NaN/Inf and actually changes the input (not an identity mapping)
 
 import argparse
 
@@ -22,13 +22,13 @@ FAIL = []
 
 
 def check(name, cond, detail=""):
-    print("%s %s%s" % ("[通过]" if cond else "[失败]", name, ("  " + detail) if detail else ""))
+    print("%s %s%s" % ('[passed]' if cond else '[failed]', name, ("  " + detail) if detail else ""))
     if not cond:
         FAIL.append(name)
 
 
 def test_group_padding():
-    # 论文 0..4，评审 0..10，故意乱序且规模不规则
+    # Papers 0..4, reviews 0..10, deliberately shuffled and irregular in size
     por = th.tensor([2, 0, 2, 4, 1, 4, 0, 2, 4, 3, 4])
     n_papers = 5
     padded, mask, rows, pos = group_padding(por, n_papers)
@@ -38,14 +38,14 @@ def test_group_padding():
         slot = [int(padded[p, j]) for j in range(padded.shape[1]) if bool(mask[p, j])]
         if sorted(slot) != want:
             ok = False
-    # 反查 rows/pos 必须自洽：padded[rows[i], pos[i]] == i
+    # The reverse lookup rows/pos must be self-consistent: padded[rows[i], pos[i]] == i
     ok = ok and all(int(padded[rows[i], pos[i]]) == i for i in range(len(por)))
-    check("1 分组索引在不规则规模+乱序输入下正确", ok,
+    check('1 Grouping index is correct under irregular sizes + out-of-order input', ok,
           "padded=%s" % (padded.shape,))
 
 
 def test_singleton_and_self_exclusion():
-    # 论文 0 只有 1 条评审（节点 0）；论文 1 有 2 条（节点 1、2）
+    # Paper 0 has 1 review (node 0); paper 1 has 2 (nodes 1, 2)
     por = th.tensor([0, 1, 1])
     n_papers = 2
     th.manual_seed(0)
@@ -53,33 +53,33 @@ def test_singleton_and_self_exclusion():
     rf.prepare(por, n_papers)
     x = th.randn(3, 3)
     out = rf(x)
-    check("2 单评审论文不出 NaN", bool(th.isfinite(out).all()))
-    # 单评审论文没有同篇参照：输出必须整行为 0（与固定 z 的口径一致）
-    check("2b 单评审论文输出记 0（与既有 z 口径一致）", bool(th.allclose(out[0], th.zeros_like(out[0]), atol=1e-6)),
+    check('2 single-review papers do not produce NaN', bool(th.isfinite(out).all()))
+    # Single-review papers have no same-paper reference: the output row must be all 0 (consistent with the fixed-z rule)
+    check('2b single-review papers output 0 (consistent with the existing z convention)', bool(th.allclose(out[0], th.zeros_like(out[0]), atol=1e-6)),
           "max|out[0]|=%.2e" % float(out[0].abs().max()))
-    # 手算节点 1（两条评审）：基准只能由节点 2 决定（自身被排除），且 v 初始为恒等 ⇒ 基准就是 x2
+    # Hand calculation for node 1 (two reviews): the baseline can only be determined by node 2 (itself is excluded), and v is initially the identity ⇒ the baseline is x2
     scale = th.nn.functional.softplus(rf.log_scale) + 1e-3
     q1 = rf.q(x[1]); k2 = rf.k(x[2]); v2 = rf.v(x[2])
     att = th.softmax(th.stack([q1.dot(k2) / np.sqrt(4.0)]), dim=0)
     base1 = att[0] * v2
-    check("3a v 初始为恒等（基准起点=同篇加权平均）", bool(th.allclose(v2, x[2], atol=1e-6)),
+    check('3a v is initially identity (baseline starting point = weighted average within the same paper)', bool(th.allclose(v2, x[2], atol=1e-6)),
           "max|Δ|=%.2e" % float((v2 - x[2]).abs().max()))
     g1 = th.sigmoid(rf.gate(x))[1]
     want1 = ((x[1] - base1) / scale) * g1 + x[1] * (1 - g1)
-    check("3 注意力排除自身（甲的基准只由乙决定）", bool(th.allclose(out[1], want1, atol=1e-6)),
+    check("3 attention excludes self (A's baseline is determined only by B)", bool(th.allclose(out[1], want1, atol=1e-6)),
           "max|Δ|=%.2e" % float((out[1] - want1).abs().max()))
 
 
 def test_real_graph(args):
     import dgl
-    import utils as RU                      # 项目根 utils.py：load_data_nc 在这里
-    from experiment import utils as U       # experiment/utils.py：参照系接线在这里
+    import utils as RU                      # Project root utils.py: load_data_nc is here
+    from experiment import utils as U       # experiment/utils.py: the reference-frame wiring is here
 
     g, in_dim, out_dim, tr, va, te = RU.load_data_nc(
         args.dataset, no_text=False, no_ewrite=False, no_eabout=False, no_ereview=False,
         edge_weight="ones", edge_feature=args.edge_feature, edge_feature_cols=args.cols)
     k = len([c for c in args.cols.split(",") if c.strip()])
-    print("    图：paper=%d review=%d；注入 %d 列 → review 特征 dim=%d"
+    print('    graph: paper=%d review=%d; injected %d columns → review feature dim=%d'
           % (g.num_nodes("paper"), g.num_nodes("review"), k, g.nodes["review"].data["x"].shape[1]))
 
     class _M(th.nn.Module):
@@ -94,25 +94,25 @@ def test_real_graph(args):
     rf = U.attach_refframe(model, g, _Args())
     x_all = g.nodes["review"].data["x"]
     x_raw = x_all[:, -k:]
-    # 注意力是 (论文数, 最大同篇评审数, 最大同篇评审数)，先确认规模不会炸显存
+    # Attention is (number of papers, max reviews per paper, max reviews per paper); first confirm the size will not blow up GPU memory
     padded = rf._cache[0]
     P, L = int(padded.shape[0]), int(padded.shape[1])
-    print("    注意力张量规模: %d 篇 x %d 槽 x %d 槽 = %.1f M 个浮点（约 %.0f MB）"
+    print('    attention tensor size: %d papers x %d slots x %d slots = %.1f M floats (about %.0f MB)'
           % (P, L, L, P * L * L / 1e6, P * L * L * 4 / 1048576))
-    check("0 注意力张量规模可接受（< 200 MB）", P * L * L * 4 / 1048576 < 200)
+    check('0 Attention tensor size is acceptable (< 200 MB)', P * L * L * 4 / 1048576 < 200)
     out = rf(x_raw)
-    check("6a 输出无 NaN/Inf", bool(th.isfinite(out).all()))
+    check('6a output has no NaN/Inf', bool(th.isfinite(out).all()))
     nd = float((out - x_raw).abs().max())
-    check("6b 确实改变了输入（不是恒等映射）", nd > 1e-4, "max|Δ|=%.4f" % nd)
+    check('6b actually changes the input (not an identity mapping)', nd > 1e-4, "max|Δ|=%.4f" % nd)
 
-    # 4. 独立手算：挑一篇有 >= 3 条评审的论文，逐条按定义重算
+    # 4. Independent hand calculation: pick a paper with >= 3 reviews and recompute each one by definition
     src, dst = g.edges(etype=("paper", "has", "review"))
     por = th.zeros(g.num_nodes("review"), dtype=th.long)
     por[dst] = src
     counts = th.bincount(por, minlength=g.num_nodes("paper"))
     cand = [int(p) for p in th.argsort(counts, descending=True)[:20].tolist() if int(counts[p]) >= 3]
     if not cand:
-        check("4 独立手算一致", False, "找不到 >=3 条评审的论文")
+        check('4 consistent with independent hand calculation', False, 'No papers with >=3 reviews found')
         return
     p = cand[0]
     idx = [i for i in range(len(por)) if int(por[i]) == p]
@@ -131,16 +131,16 @@ def test_real_graph(args):
         manual.append(((xs[a] - base) / scale) * gate[a] + xs[a] * (1 - gate[a]))
     manual = th.stack(manual)
     d = float((manual - out[idx]).abs().max())
-    check("4 真实图上与独立手算逐元素一致", d < 1e-5, "论文 %d 的 %d 条评审，max|Δ|=%.2e" % (p, len(idx), d))
+    check('4 element-wise consistent with independent hand calculation on the real graph', d < 1e-5, "Paper %d's %d reviews, max|Δ|=%.2e" % (p, len(idx), d))
 
-    # 5. 梯度：把模块挂到一个小模型上，确认参数能拿到梯度
+    # 5. Gradients: attach the module to a small model and confirm the parameters receive gradients
     for prm in rf.parameters():
         prm.grad = None
     rf(x_raw).sum().backward()
     got = {n: (p_.grad is not None and float(p_.grad.abs().sum()) > 0) for n, p_ in rf.named_parameters()}
-    check("5 所有参数都能拿到梯度", all(got.values()),
-          "缺梯度: %s" % ([n for n, v in got.items() if not v] or "无"))
-    print("    尺度初始化后 softplus(log_scale)=%s" %
+    check('5 all parameters can get gradients', all(got.values()),
+          'Missing gradient: %s' % ([n for n, v in got.items() if not v] or 'None'))
+    print('    after scale initialization softplus(log_scale)=%s' %
           ", ".join("%.4g" % float(v) for v in (th.nn.functional.softplus(rf.log_scale) + 1e-3)))
 
 
@@ -150,15 +150,15 @@ def main():
     ap.add_argument("--edge_feature", default="data/arm_weights/feat_all.npz")
     ap.add_argument("--cols", default="s_raw,gap_q1_raw,halfsim_q1_raw,gap_q3_raw,halfsim_q3_raw")
     args = ap.parse_args()
-    print("===== F 组参照系验收测试 =====")
+    print('===== Group F reference-frame acceptance test =====')
     test_group_padding()
     test_singleton_and_self_exclusion()
     test_real_graph(args)
     print()
     if FAIL:
-        print("===== 未通过 %d 项：%s =====" % (len(FAIL), FAIL))
+        print('===== %d items failed: %s =====' % (len(FAIL), FAIL))
         raise SystemExit(1)
-    print("===== 六项全部通过 =====")
+    print('===== All six items passed =====')
 
 
 if __name__ == "__main__":

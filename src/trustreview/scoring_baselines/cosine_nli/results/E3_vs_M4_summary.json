@@ -48,26 +48,26 @@
   },
   "method_verdicts": {
     "cosine": {
-      "macro_f1": "M4优越",
-      "accuracy": "M4优越",
-      "auroc": "M4优越"
+      "macro_f1": "M4 superior",
+      "accuracy": "M4 superior",
+      "auroc": "M4 superior"
     },
     "nli": {
-      "macro_f1": "M4优越",
-      "accuracy": "M4优越",
-      "auroc": "M4优越"
+      "macro_f1": "M4 superior",
+      "accuracy": "M4 superior",
+      "auroc": "M4 superior"
     },
     "alignscore": {
-      "macro_f1": "M4优越",
-      "accuracy": "M4优越",
-      "auroc": "M4优越"
+      "macro_f1": "M4 superior",
+      "accuracy": "M4 superior",
+      "auroc": "M4 superior"
     }
   },
   "comparisons": [
     {
       "method": "Cosine-full",
       "family": "cosine",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "macro_f1",
       "m4_mean": 0.86146316411846,
       "baseline_point": 0.5205432228554171,
@@ -79,14 +79,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "Cosine-full",
       "family": "cosine",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "accuracy",
       "m4_mean": 0.8619254958877601,
       "baseline_point": 0.5273343009192066,
@@ -98,14 +98,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "Cosine-full",
       "family": "cosine",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "auroc",
       "m4_mean": 0.9345519504876219,
       "baseline_point": 0.5543229557389346,
@@ -117,14 +117,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "NLI-sentence-mean",
       "family": "nli",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "macro_f1",
       "m4_mean": 0.86146316411846,
       "baseline_point": 0.5698500882391566,
@@ -136,14 +136,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "NLI-sentence-mean",
       "family": "nli",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "accuracy",
       "m4_mean": 0.8619254958877601,
       "baseline_point": 0.5699080793420416,
@@ -155,14 +155,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "NLI-sentence-mean",
       "family": "nli",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "auroc",
       "m4_mean": 0.9345519504876219,
       "baseline_point": 0.5876500375093773,
@@ -174,14 +174,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "AlignScore-large",
       "family": "alignscore",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "macro_f1",
       "m4_mean": 0.86146316411846,
       "baseline_point": 0.5500724636324315,
@@ -193,14 +193,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "AlignScore-large",
       "family": "alignscore",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "accuracy",
       "m4_mean": 0.8619254958877601,
       "baseline_point": 0.5500725689404935,
@@ -212,14 +212,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "AlignScore-large",
       "family": "alignscore",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "auroc",
       "m4_mean": 0.9345519504876219,
       "baseline_point": 0.559367966991748,
@@ -231,14 +231,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "Cosine-single-window",
       "family": "cosine",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "metric": "macro_f1",
       "m4_mean": 0.86146316411846,
       "baseline_point": 0.4971112640447267,
@@ -250,14 +250,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "Cosine-single-window",
       "family": "cosine",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "metric": "accuracy",
       "m4_mean": 0.8619254958877601,
       "baseline_point": 0.49733913884857284,
@@ -269,14 +269,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "Cosine-single-window",
       "family": "cosine",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "metric": "auroc",
       "m4_mean": 0.9345519504876219,
       "baseline_point": 0.5059977494373593,
@@ -288,14 +288,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "NLI-single-window",
       "family": "nli",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "metric": "macro_f1",
       "m4_mean": 0.86146316411846,
       "baseline_point": 0.5074571735678332,
@@ -307,14 +307,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "NLI-single-window",
       "family": "nli",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "metric": "accuracy",
       "m4_mean": 0.8619254958877601,
       "baseline_point": 0.5074987905176584,
@@ -326,14 +326,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "NLI-single-window",
       "family": "nli",
-      "role": "官方默认参照",
+      "role": "Official default reference",
       "metric": "auroc",
       "m4_mean": 0.9345519504876219,
       "baseline_point": 0.5248668417104275,
@@ -345,9 +345,9 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     }
   ],
   "bootstrap_seed": 20261216,

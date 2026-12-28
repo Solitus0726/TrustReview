@@ -7,7 +7,7 @@
     "commit": "9ccdc7510fd1e57e12a88d2cec58fd6f47bbdae2",
     "version": "0.1.0",
     "license": "Apache-2.0",
-    "vendored_at": "论文返修/E2/third_party/DoveScore"
+    "vendored_at": "paper_revision/E2/third_party/DoveScore"
   },
   "api": {
     "provider": "DeepSeek official API",
@@ -175,7 +175,7 @@
     "verify_dovescore.py": "36c95180d44b66d3683c0dffb22c307e8637a2d92909549ed529c07abc410587",
     "make_dovescore_provenance.py": "beac09a597aff3fded50029f840de9fb51b89e94b9578b519d5cef0360615b74"
   },
-  "raw_jsonl_git_policy": "论文返修/E2/scores/dovescore/*.jsonl is ignored by .gitignore and kept in the local archive; hashes are recorded above.",
+  "raw_jsonl_git_policy": "paper_revision/E2/scores/dovescore/*.jsonl is ignored by .gitignore and kept in the local archive; hashes are recorded above.",
   "final_audit_passed": true,
   "training_seed_variance_applicable": false,
   "operational_repeat": {
@@ -183,5 +183,5 @@
     "stability_check": "differences_observed_report_and_investigate",
     "note": "Two calls at temperature 0 differed. Primary remains the main result; repeat2 is sensitivity, not training seed variance."
   },
-  "approval": "项目组 approved domestic API for DoveScore. API key stored only in ignored the DEEPSEEK_API_KEY environment variable and never committed."
+  "approval": "Project team approved domestic API for DoveScore. API key stored only in ignored the DEEPSEEK_API_KEY environment variable and never committed."
 }

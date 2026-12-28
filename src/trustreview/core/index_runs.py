@@ -1,8 +1,8 @@
-# 从 run 目录本身生成 run 总表（不靠"目录新旧"推断，避免并发时张冠李戴）：
-# 逐 run 读 run_args.json（seed/注入列/残差/patience）、result.txt（四项指标 + 真实轮数与墙钟）、
-# provenance.json（命令行、git commit、创建时间），并给出臂标签。
-# 可选 --log_pattern 从日志里补真实轮数（P1 的 run 是在 result.txt 加上轮数之前跑的）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Generate the run summary table from the run directories themselves (do not infer from directory age, to avoid mix-ups under concurrency):
+# Per run, read run_args.json (seed / injection column / residual / patience) and result.txt (four metrics + actual epochs and wall clock),
+# provenance.json (command line, git commit, creation time), and give the arm label.
+# Optional --log_pattern to recover actual epoch counts from logs (P1 runs were run before epoch counts were added to result.txt).
+# Usage (server, working dir ~/trustreview/proj):
 #   python index_runs.py --datasets all_2type_paper,all_2type_paper_ft \
 #       --out ~/trustreview/results/run_index.tsv --log_dir ~/trustreview/logs/p1 \
 #       --log_pattern "t13_{ds}_{arm}_s{seed}.log"
@@ -26,7 +26,7 @@ def read_result(path):
     return out
 
 
-# 臂标签：按"注入文件 + 列组合"映射到方案 §5.1 的臂名；认不出来的写成 C:<文件>|<列>
+# Arm labels: map "injection file + column combination" to the arm names in plan §5.1; unrecognized ones are written as C:<file>|<col>
 ARM_MAP = {
     ("none", ""): "M0",
     ("feat_all.npz", "z"): "M1",
@@ -47,16 +47,16 @@ def arm_label(ef, cols):
     return "C:%s|%s" % (ef_name, key[1])
 
 
-# 非主口径的变体：把数据集、残差、消融开关与模型并进标签，
-# 否则"三类图 + 无残差"与"三类图关系消融"会被标成和主口径一样的 M0（P3 的 C/D 组就是这个坑）。
+# Non-primary variants: merge dataset, residual, ablation switch and model into the label,
+# Otherwise "three graph types + no residual" and "three graph types relation ablation" would be labeled M0 like the main definition (this is the trap in P3 groups C/D).
 DS_TAG = {"all_2type_paper": "2t", "all_3type_paper": "3t", "all_2type_paper_ft": "2tft",
           "all_2type_paper_fitall": "2tfitall", "myreviews": "myrev"}
 ABL = ("no_text", "no_ewrite", "no_eabout", "no_ereview")
 
 
 def variant_label(a, dataset, base):
-    # 标签 = 基础臂名 + 所有"非主口径"的标记（数据集 / 无残差 / 消融开关 / 模型 / 自定义边权）
-    # 主口径（all_2type_paper、residual true、MECCH、ones、无消融）保持纯 M0–M7 不加后缀。
+    # Label = base arm name + all "non-primary" markers (dataset / no residual / ablation switch / model / custom edge weight).
+    # Under the main rule (all_2type_paper, residual true, MECCH, ones, no ablation), keep pure M0, M7 with no suffix.
     parts = []
     if dataset != "all_2type_paper":
         parts.append(DS_TAG.get(dataset, dataset))
@@ -82,9 +82,9 @@ def main():
     ap.add_argument("--log_dir", default="")
     ap.add_argument("--log_pattern", default="")
     ap.add_argument("--exclude_probe_below_epochs", type=int, default=0,
-                    help="把 n_epochs 配置小于该值的 run 当冒烟/计时探针排除（0=不排除）")
+                    help='Exclude runs whose n_epochs config is less than this value as smoke/timing probes (0=do not exclude)')
     ap.add_argument("--tag_indices", default="",
-                    help="跑批驱动写的 jsonl（含 tag 与 dir），给了就用驱动里的 tag 当臂标签（P3 的 A/B/E/C/D 组靠它区分）")
+                    help='The jsonl written by the batch driver (contains tag and dir); if provided, use the tag in the driver as the arm label (the A/B/E/C/D groups of P3 rely on it for distinction)')
     args = ap.parse_args()
 
     tag_of_dir = {}
@@ -101,7 +101,7 @@ def main():
             if rec.get("dir"):
                 tag_of_dir[os.path.normpath(rec["dir"])] = rec.get("tag")
     if tag_of_dir:
-        print("从驱动索引里载入 %d 个 tag 映射" % len(tag_of_dir))
+        print('Loaded %d tag mappings from the driver index' % len(tag_of_dir))
 
     rows = []
     for ds in [d.strip() for d in args.datasets.split(",") if d.strip()]:
@@ -119,7 +119,7 @@ def main():
                 continue
             arm = arm_label(a.get("edge_feature"), a.get("edge_feature_cols"))
             arm = variant_label(a, ds, arm)
-            # tag 只作为附加列保留（驱动的 tag 可能因简写而撞名，标签一律由 run_args.json 推导，保证唯一）
+            # tag is kept only as an extra column (the driving tag may collide due to abbreviations; labels are always derived from run_args.json to guarantee uniqueness)
             tag = tag_of_dir.get(os.path.normpath(d)) or tag_of_dir.get(os.path.normpath(os.path.abspath(d))) or ""
             res = read_result(os.path.join(d, "result.txt"))
             prov = {}
@@ -152,7 +152,7 @@ def main():
         f.write("\t".join(keys) + "\n")
         for r in rows:
             f.write("\t".join(str(r.get(k, "")) for k in keys) + "\n")
-    print("写出 %s（%d 个 run）" % (os.path.abspath(args.out), len(rows)))
+    print('Write out %s (%d runs)' % (os.path.abspath(args.out), len(rows)))
     print("%-22s %-4s %-6s %-4s %8s %8s %8s %7s %8s %6s" %
           ("dataset", "run", "arm", "seed", "Acc", "AUROC", "MacroF1", "epochs", "wall_s", "status"))
     for r in rows:

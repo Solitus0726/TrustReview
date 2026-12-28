@@ -1,9 +1,9 @@
-# T2.2 的阈值扫描图（本机画，数据来自服务器 p2_analysis.py 的 t22_threshold_sweep.csv）。
-# 出两张图：
-#   ① 阈值-指标曲线：各臂在测试集上的 Acc / Macro-F1 / 正类 F1（BinF1）随阈值变化（跨 seed 均值，带 ±1sd 带）；
-#   ② 阈值-精度-召回：主案 M4 与基线 M0 的 TPR / FPR / 精度随阈值变化（用来说明"阈值往哪边挪会怎样"）。
-# 注意：曲线只用于画图与诊断；阈值本身是在**验证集**上选的（方案 §6.1），测试集只评一次。
-# 用法（本机，工作目录 /workspace/trustreview）：
+# T2.2 threshold sweep plot (drawn locally, data from the server's p2_analysis.py t22_threshold_sweep.csv).
+# Produce two figures:
+# 1 Threshold-metric curves: Acc / Macro-F1 / positive-class F1 (BinF1) vs threshold for each arm on the test set (mean across seeds, with ±1sd band);
+# 2 Threshold-precision-recall: TPR / FPR / precision vs threshold for main case M4 and baseline M0 (to show what happens when the threshold is moved either way).
+# Note: the curve is only for plotting and diagnostics; the threshold itself is selected on the validation set (plan §6.1), and the test set is evaluated only once.
+# Usage (local, working dir /workspace/trustreview):
 #   python "Full Experiments/code/plot_threshold_sweep.py" --csv "Full Experiments/results/t22_threshold_sweep.csv" \
 #       --out_dir "Full Experiments/results/figs"
 
@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-plt.rcParams["font.family"] = "DejaVu Sans"   # 图里只用英文标签，避免中文字体缺失
+plt.rcParams["font.family"] = "DejaVu Sans"   # Use only English labels in figures to avoid missing Chinese fonts.
 
 
 def load(path):
@@ -49,7 +49,7 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     arms = [a for a in ("M0", "M1", "M2", "M3", "M4", "M6", "M7") if a in data]
 
-    # ① 阈值-指标曲线
+    # 1 Threshold-metric curves
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), sharex=True)
     for ax, metric, title in zip(axes, ("acc", "macro_f1", "bin_f1"),
                                  ("Accuracy", "Macro-F1", "Positive-class F1 (fake)")):
@@ -70,9 +70,9 @@ def main():
     fig.tight_layout()
     p1 = os.path.join(args.out_dir, "t22_threshold_metrics.png")
     fig.savefig(p1, dpi=160)
-    print("写出", p1)
+    print('Write out', p1)
 
-    # ② 主案 vs 基线的 TPR/FPR/精度
+    # 2 TPR/FPR/precision of the main case vs the baseline
     fig, ax = plt.subplots(figsize=(6.6, 4.6))
     for arm, style in (("M0", "--"), ("M4", "-")):
         if arm not in data:
@@ -88,7 +88,7 @@ def main():
     fig.tight_layout()
     p2 = os.path.join(args.out_dir, "t22_threshold_tpr_fpr.png")
     fig.savefig(p2, dpi=160)
-    print("写出", p2)
+    print('Write out', p2)
 
 
 if __name__ == "__main__":

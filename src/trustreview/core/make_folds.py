@@ -1,16 +1,16 @@
-# P6 的四种侧别指派生成器（供 `build_merged_graph.py --side_json` 使用）。
-# 模式：
-#   main          复刻主口径划分（用于 --side_json 的**中性核对**：给同样的侧别应建出与主图逐项一致的图）
-#   kfold         T6.1 分组 5 折：每折 test 20% / val 10% / train 70%（用户 2026-09-23 定）
-#   source_group  T6.2 按 file_source 并查集：把拼接行与它的两个来源论文绑进同侧
-#   paired_oof    T6.5 配对 OOF：796 篇配对论文上 5 折，两版训练集定义
+# P6's four side-assignment generators (for `build_merged_graph.py --side_json`).
+# Mode:
+# main reproduces the main split (used for the neutral check of --side_json: given the same side, it should build a graph item-by-item identical to the main graph)
+# kfold T6.1 grouped 5-fold: each fold test 20% / val 10% / train 70% (decided by user 2026-09-23)
+# source_group T6.2 union-find by file_source: bind the spliced row and its two source papers to the same side
+# paired_oof T6.5 paired OOF: 5-fold on 796 paired papers, two training-set definitions
 #
-# 关键口径（来源见 p6_recon.py 的实测）：
-#   * file_source 的 stem 两种命名并存——ICLR/ACL 是数字（104.json <-> ICLR2017_104），
-#     NIPS 是 MD5 哈希（01386bd6….json <-> NIPS2013_01386bd6…），解析必须按 stem 而非数字；
-#   * 拼接是**严格成对**的（并查集最大组 2 篇），两个方向各一条，共 1415 对 + 66 单篇；
-#   * 配对论文 796 篇在主口径里是 train 561 / val 124 / test 111。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Key conventions (sources: measurements in p6_recon.py):
+# * Two naming conventions coexist for the file_source stem: ICLR/ACL use numbers (104.json <-> ICLR2017_104),
+# NIPS uses an MD5 hash (01386bd6....json <-> NIPS2013_01386bd6...); parsing must use the stem, not digits;
+# * Pairing is strictly pairwise (largest union-find group is 2 papers), one entry per direction, 1415 pairs + 66 singletons in total;
+# * The 796 paired papers split in the main protocol as train 561 / val 124 / test 111.
+# Usage (server, working dir ~/trustreview/proj):
 #   python make_folds.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --main_meta data/all_2type_paper/meta.json --out_dir ~/trustreview/results/p6_sides
 
@@ -34,7 +34,7 @@ def load_csv(path):
 
 
 def source_pairs(df):
-    # 并查集：把每条拼接行与它引用的两篇论文绑在一起。返回 (pairs, 统计)
+    # Union-find: bind each concatenated row to the two papers it references. Returns (pairs, stats)
     papers = set(df.Paper_id)
     by_stem = defaultdict(list)
     for p in papers:
@@ -77,7 +77,7 @@ def source_pairs(df):
 
 
 def assign_groups(groups, ratios, seed):
-    # 按**组**（而非论文）整体指派，保证同组不跨侧；用贪心让各侧论文数贴近目标比例
+    # Assign whole groups (not papers) to keep a group from spanning sides; use a greedy method to bring each side's paper count close to the target ratio
     rng = np.random.RandomState(seed)
     order = rng.permutation(len(groups))
     total = sum(len(g) for g in groups)
@@ -86,7 +86,7 @@ def assign_groups(groups, ratios, seed):
     side_of = {}
     for i in order:
         g = groups[i]
-        # 指派给"当前缺口最大"的一侧
+        # Assign to the side with the "largest current gap"
         best = max(target, key=lambda k: target[k] - cur[k])
         cur[best] += len(g)
         for p in g:
@@ -97,7 +97,7 @@ def assign_groups(groups, ratios, seed):
 def emit(path, side_of, papers, extra=None):
     missing = [p for p in papers if p not in side_of]
     if missing:
-        raise SystemExit("侧别未覆盖 %d 篇论文，例如 %s" % (len(missing), missing[:3]))
+        raise SystemExit('Side not covered for %d papers, e.g. %s' % (len(missing), missing[:3]))
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump({p: side_of[p] for p in papers}, fh, ensure_ascii=False, indent=0, sort_keys=True)
         fh.write("\n")
@@ -133,7 +133,7 @@ def main():
     manifest = {"created_at": datetime.now().isoformat(timespec="seconds"), "seed": args.seed,
                 "n_papers": len(papers), "n_rows": int(len(df)), "files": []}
 
-    # ---- main：复刻主口径，供中性核对 ----
+    # ---- main: replicate the main protocol for the neutral check ----
     with open(args.main_meta, encoding="utf-8") as fh:
         mm = json.load(fh)["split_manifest"]
     side_main = {}
@@ -144,17 +144,17 @@ def main():
     for p in mm["test_papers"]:
         side_main[p] = "test"
     f = os.path.join(args.out_dir, "main.json")
-    manifest["files"].append(emit(f, side_main, papers, {"purpose": "中性核对：应与主图逐项一致"}))
+    manifest["files"].append(emit(f, side_main, papers, {"purpose": 'Neutral check: should match the main figure item by item'}))
     manifest["main_stat"] = stat(df, side_main, "main")
 
-    # ---- T6.1：分组 5 折 ----
+    # ---- T6.1: grouped 5-fold ----
     rng = np.random.RandomState(args.seed)
     perm = rng.permutation(len(papers))
     folds = [sorted(np.array(papers)[f].tolist()) for f in np.array_split(perm, args.folds)]
     for k in range(args.folds):
         test_p = set(folds[k])
         rest = [p for p in papers if p not in test_p]
-        # 余下 80% 再按 87.5/12.5 切 -> train 70% / val 10%
+        # Split the remaining 80% again at 87.5/12.5 -> train 70% / val 10%
         rr = np.random.RandomState(args.seed + 100 + k)
         rest_arr = np.array(rest)[rr.permutation(len(rest))]
         n_val = int(round(len(rest_arr) * 0.125))
@@ -163,10 +163,10 @@ def main():
         for p in papers:
             side[p] = "test" if p in test_p else ("val" if p in val_p else "train")
         fp = os.path.join(args.out_dir, "t61_fold%d.json" % k)
-        manifest["files"].append(emit(fp, side, papers, {"purpose": "T6.1 第 %d 折" % k}))
+        manifest["files"].append(emit(fp, side, papers, {"purpose": 'T6.1 Fold %d' % k}))
         manifest.setdefault("t61", []).append(stat(df, side, "fold%d" % k))
 
-    # ---- T6.2：来源分组 ----
+    # ---- T6.2: source grouping ----
     groups, ginfo = source_pairs(df)
     side_sg = assign_groups(groups, (0.70, 0.15, 0.15), args.seed)
     fp = os.path.join(args.out_dir, "t62_source_group.json")
@@ -174,21 +174,21 @@ def main():
     for g in groups:
         gside[side_sg[g[0]]] += 1
     manifest["files"].append(emit(fp, side_sg, papers,
-                                  {"purpose": "T6.2 来源分组（并查集 %d 组：%d 对 + %d 单篇）"
+                                  {"purpose": 'T6.2 Source grouping (union-find %d groups: %d pairs + %d single papers)'
                                               % (len(groups), sum(1 for g in groups if len(g) > 1),
                                                  sum(1 for g in groups if len(g) == 1)),
                                    "groups_per_side": dict(gside), "n_edges": ginfo["n_edges"],
                                    "unresolved_stems": ginfo["unresolved"]}))
     manifest["t62_stat"] = stat(df, side_sg, "source_group")
-    # 主口径下"来源配对跨侧"的泄漏面（T6.2 要报的第一个数）
+    # Leakage surface of "source pairing crosses sides" under the main rule (the first number T6.2 must report)
     cross_main = sum(1 for g in groups if len(g) > 1 and len({side_main[p] for p in g}) > 1)
     cross_sg = sum(1 for g in groups if len(g) > 1 and len({side_sg[p] for p in g}) > 1)
     manifest["t62_leakage"] = {"n_pairs": sum(1 for g in groups if len(g) > 1),
                                "cross_side_pairs_main": cross_main,
                                "cross_side_pairs_source_group": cross_sg,
-                               "note": "来源配对跨侧 = 一篇拼接假的来源论文落在另一侧，是结构性泄漏面"}
+                               "note": 'Source pairs across sides = a spliced fake source paper falls on the other side, which is a structural leakage surface'}
 
-    # ---- T6.5：配对 OOF ----
+    # ---- T6.5: paired OOF ----
     lab = df["label"].to_numpy().astype(int)
     src = df["source"].astype(str).to_numpy()
     pap = df.Paper_id.to_numpy()
@@ -206,8 +206,8 @@ def main():
         test_p = set(pfolds[k])
         val_p = {p for p in paired_val_pool if p not in test_p}
         rest_paired = {p for p in paired if p not in test_p and p not in val_p}
-        for ver, train_extra in ((1, "主口径训练集 + 其余配对论文"),
-                                 (2, "只在配对论文上训练")):
+        for ver, train_extra in ((1, 'Main-protocol training set + remaining paired papers'),
+                                 (2, 'Train only on paired papers')):
             base = main_train if ver == 1 else set()
             side = {}
             for p in papers:
@@ -221,7 +221,7 @@ def main():
                     side[p] = "unused"
             fp = os.path.join(args.out_dir, "t65_v%d_fold%d.json" % (ver, k))
             manifest["files"].append(emit(fp, side, papers,
-                                          {"purpose": "T6.5 第 %d 折 v%d（train = %s）" % (k, ver, train_extra)}))
+                                          {"purpose": 'T6.5 Fold %d v%d (train = %s)' % (k, ver, train_extra)}))
             manifest.setdefault("t65_v%d" % ver, []).append(stat(df, side, "v%d_fold%d" % (ver, k)))
     manifest["t65_info"] = {"n_paired_papers": len(paired),
                             "paired_in_main": {"train": sum(1 for p in paired if p in main_train),
@@ -233,16 +233,16 @@ def main():
         json.dump(manifest, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
-    print("侧别文件写到 %s（共 %d 个）" % (args.out_dir, len(manifest["files"])))
+    print('Side files written to %s (%d in total)' % (args.out_dir, len(manifest["files"])))
     print("[main]      %s" % manifest["main_stat"]["sides"])
-    print("[T6.1]      折论文数 %s；每折行数 %s"
+    print('[T6.1]      papers per fold %s; rows per fold %s'
           % ([x["sides"]["test"]["papers"] for x in manifest["t61"]],
              [x["sides"]["test"]["rows"] for x in manifest["t61"]]))
-    print("[T6.2]      并查集 %d 组；主口径跨侧配对 %d 个 -> 来源分组后 %d 个"
+    print('[T6.2]      union-find %d groups; main-definition cross-side pairs %d -> after source grouping %d'
           % (len(groups), cross_main, cross_sg))
-    print("[T6.5]      配对论文 %d 篇（主口径 %s）；每折 test %s 篇"
+    print('[T6.5]      paired papers %d (main definition %s); per-fold test %s papers'
           % (len(paired), manifest["t65_info"]["paired_in_main"], [len(f) for f in pfolds]))
-    print("写出 %s" % os.path.join(args.out_dir, "manifest.json"))
+    print('Write out %s' % os.path.join(args.out_dir, "manifest.json"))
 
 
 if __name__ == "__main__":

@@ -1,12 +1,12 @@
-# T4.6 离线改写下界（方案 §5 的 T4.6）。
-# 在 T4.1 的 300 组自造拼接上做两类扰动，看四个一致性量的分离度衰减多少：
-#   syn  = 同义词替换（**语料驱动的分布式近邻**：用 claim 语料 fit 词级 TF-IDF，
-#          取词-词余弦最相似的非同词作替代——服务器装了 nltk 但 WordNet 语料没下、外网可能不通）
-#   rand = 随机 token 替换（从语料词表按频率抽同长度量级的词替掉）
-# 对照组同时扰动 original（只为看"扰动本身"是否损伤分离度）。
-# **必须写成"下界、不是 paraphrase 测试"**：syn 用的是词表替换、不保证语义等价，也不覆盖语序重排与
-# 真模型改写；所以实测衰减是**下界**（真实改写只会更难）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T4.6 offline rewrite lower bound (T4.6 in plan §5).
+# Apply two types of perturbation to the 300 self-made spliced sets in T4.1 and measure how much the separation of the four consistency quantities decays:
+# syn = synonym replacement (corpus-driven distributional neighbors: fit word-level TF-IDF on the claim corpus,
+# Use the most cosine-similar non-identical word as a substitute (the server has nltk installed but the WordNet corpus is not downloaded, and external network access may be unavailable)
+# rand = random token replacement (replace with words of similar length drawn by frequency from the corpus vocabulary)
+# The control group also perturbs original (only to see whether "the perturbation itself" damages separation).
+# Must be written as "a lower bound, not a paraphrase test": syn uses vocabulary substitution, does not guarantee semantic equivalence, and does not cover word-order permutation or
+# Real model rewrites, so the measured degradation is a lower bound (real rewrites are only harder).
+# Usage (server, working dir ~/trustreview/proj):
 #   python t46_rewrite.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --paper_list ~/trustreview/results/small400-sample.txt \
 #       --ratios 0.1,0.3 --out ~/trustreview/results/t46_rewrite.json
@@ -35,7 +35,7 @@ WORD = re.compile(r"[A-Za-z][A-Za-z\-']{2,}")
 
 
 def build_synonyms(texts, max_features=5000, topk=8):
-    # 词-词分布式近邻：claim 语料 fit 词级 TF-IDF，再算 term-term 余弦
+    # Word-word distributional neighbors: fit word-level TF-IDF on the claim corpus, then compute term-term cosine
     v = TfidfVectorizer(lowercase=True, max_features=max_features, min_df=5, stop_words="english")
     X = v.fit_transform(texts)
     vocab = v.get_feature_names_out()
@@ -131,12 +131,12 @@ def main():
     for j, r in enumerate(claim_row):
         row_claims[int(r)].append(j)
 
-    # 向量器与原 T4.1 一致：fit 在**原始** claim 上（扰动只改文本、不改参照系）
+    # The vectorizer matches the original T4.1: fit on the original claims (perturbation changes only the text, not the reference frame)
     tvec = TfidfVectorizer(stop_words="english", sublinear_tf=True, min_df=2)
     tvec.fit(claims)
-    print("构造同义词表（语料驱动）...", flush=True)
+    print('Construct synonym table (corpus-driven)...', flush=True)
     syn, vocab = build_synonyms(claims)
-    print("  同义词表 %d 词；词表 %d" % (len(syn), len(vocab)), flush=True)
+    print('  Synonym table %d words; vocabulary %d' % (len(syn), len(vocab)), flush=True)
 
     real = df[(df.label == 0) & (df.source.astype(str) == "original_review")].copy()
     real["n_claim"] = [len(row_claims.get(int(i), [])) for i in real.index]
@@ -152,12 +152,12 @@ def main():
         pairs.append((int(ra.name), int(rb.name)))
         if len(pairs) >= args.n_pairs:
             break
-    print("构造 %d 组（与 T4.1 同 seed 同规则）" % len(pairs), flush=True)
+    print('Construct %d groups (same seed and rules as T4.1)' % len(pairs), flush=True)
 
     out = {"created_at": pd.Timestamp.now().isoformat(timespec="seconds"),
            "n_pairs": len(pairs), "seed": args.seed,
-           "note": "下界、不是 paraphrase 测试：syn 是词表级分布式近邻替换，不保证语义等价，"
-                   "也不覆盖语序重排与真模型改写；真实改写只会更难",
+           "note": 'Lower bound, not a paraphrase test: syn is vocabulary-level distributed nearest-neighbor substitution, does not guarantee semantic equivalence,'
+                   'It also does not cover word-order rearrangement and real-model rewriting; real rewriting will only be harder',
            "results": {}}
 
     for mode in ("none", "syn", "rand", "synB", "randB"):
@@ -165,8 +165,8 @@ def main():
         for ratio in ratios:
             key = "%s@%.2f" % (mode, ratio)
             prng = np.random.RandomState(args.seed + 7)
-            # syn/rand：扰动**全部**文本（度量"对比是否经得起扰动"）
-            # synB/randB：只扰动拼接变体里**来自 B 的那一半**（这才是"改写假评审来逃避检测"的下界）
+            # syn/rand: perturb all text (measures whether the comparison survives perturbation)
+            # synB/randB: perturb only the half from B in the spliced variant (this is the lower bound for "rewriting fake reviews to evade detection")
             cl_all = ([perturb(c, mode, ratio, syn, vocab, prng) for c in claims]
                       if mode in ("syn", "rand") else None)
             rows = []
@@ -209,7 +209,7 @@ def main():
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
-# 用句向量编码器（all-MiniLM / bge-base / bge-large）替换 TF-IDF 作为节点文本特征，建同构的两类图。
-# 用途：P3/T3.5 的编码器消融（实验方案 §5.3），回答"增益是否只来自更强的编码器"。
-# 图结构、划分、掩码、边权与 build_merged_graph.py 逐项一致（划分函数直接从那里 import，保证可比），
-# 唯一差别是 paper/review 节点的 "feat"：TF-IDF 5000 维 → 编码器句向量（384/768/1024 维）。
-# 口径：paper = title + " " + abstract；review = review 正文；normalize_embeddings=True（余弦=点积）。
-# 不建 reviewer 节点（与主口径两类图一致）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Replace TF-IDF with a sentence-embedding encoder (all-MiniLM / bge-base / bge-large) as node text features, and build two isomorphic graph types.
+# Purpose: encoder ablation for P3/T3.5 (experiment plan §5.3), to answer "does the gain come only from a stronger encoder".
+# Graph structure, split, mask, and edge weights must match build_merged_graph.py item by item (the split function is imported directly from there to keep results comparable).
+# The only difference is the "feat" of paper/review nodes: TF-IDF 5000-dim → encoder sentence vectors (384/768/1024-dim).
+# Protocol: paper = title + " " + abstract; review = review body; normalize_embeddings=True (cosine = dot product).
+# Do not build reviewer nodes (consistent with the two-type graph in the main definition).
+# Usage (server, working dir ~/trustreview/proj):
 #   HF_ENDPOINT=https://hf-mirror.com python make_encoder_graph.py \
 #       --csv data/rebu_reviews/dataset0416_rebuttal.csv --model BAAI/bge-large-en-v1.5 \
 #       --dataset_name enc_bgelarge --split paper --seed 0 --device cuda:0 \
@@ -34,7 +34,7 @@ ENCODERS = {
 def parse_ratios(s):
     parts = [float(x) for x in str(s).replace(" ", "").split(",")]
     if len(parts) != 3 or abs(sum(parts) - 1.0) > 1e-6:
-        raise ValueError("--ratios 需要三个和为 1 的数，例如 0.6,0.2,0.2；实际 %r" % s)
+        raise ValueError('--ratios requires three numbers summing to 1, e.g. 0.6,0.2,0.2; actual %r' % s)
     return tuple(parts)
 
 
@@ -44,22 +44,22 @@ def encode(model_name, texts, device, batch_size, dim_hint=None):
     X = model.encode(texts, batch_size=batch_size, normalize_embeddings=True,
                      show_progress_bar=True, convert_to_numpy=True).astype(np.float32)
     if dim_hint is not None and X.shape[1] != dim_hint:
-        raise ValueError("维度与缓存不一致：编码器 %d，缓存 %d" % (X.shape[1], dim_hint))
+        raise ValueError('Dimension mismatch with cache: encoder %d, cache %d' % (X.shape[1], dim_hint))
     return X
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", required=True)
-    ap.add_argument("--dataset_name", required=True, help="输出到 ./data/<dataset_name>/")
-    ap.add_argument("--out", default=None, help="显式输出目录，给定则覆盖 --dataset_name")
-    ap.add_argument("--model", required=True, help="编码器名（HF 名或 %s 里的短名）" % "/".join(ENCODERS))
+    ap.add_argument("--dataset_name", required=True, help='Output to ./data/<dataset_name>/')
+    ap.add_argument("--out", default=None, help='Explicit output directory; if given, overrides --dataset_name')
+    ap.add_argument("--model", required=True, help='Encoder name (HF name or short name in %s)' % "/".join(ENCODERS))
     ap.add_argument("--split", choices=["paper", "row"], default="paper")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--ratios", default="0.70,0.15,0.15", help="训练/验证/测试比例，按论文分组划分时生效")
+    ap.add_argument("--ratios", default="0.70,0.15,0.15", help='Train/validation/test ratio, effective when splitting by paper group')
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--batch_size", type=int, default=128)
-    ap.add_argument("--emb_cache", default=None, help="句向量缓存 npz；存在则读、不存在则写（避免重复编码）")
+    ap.add_argument("--emb_cache", default=None, help='Sentence-vector cache npz; read if it exists, write if it does not (to avoid repeated encoding)')
     args = ap.parse_args()
 
     model_name = ENCODERS.get(args.model, args.model)
@@ -73,7 +73,7 @@ def main():
     df["label"] = df["label"].astype(int)
     missing = [c for c in REQUIRED_COLS if c not in df.columns]
     if missing:
-        raise ValueError("CSV 缺少列: %s" % missing)
+        raise ValueError('CSV missing column: %s' % missing)
     df["_row_id"] = np.arange(len(df))
 
     paper_ids = sorted(df.Paper_id.unique().tolist())
@@ -102,26 +102,26 @@ def main():
     else:
         train_idx, val_idx, test_idx = split_rows(np.arange(num_review), y, args.seed, ratios=ratios)
         split_manifest = {"train_papers": None, "val_papers": None, "test_papers": None,
-                          "note": "行级划分，论文可跨侧"}
+                          "note": 'row-level split, paper may cross sides'}
 
     cache_hit = False
     if args.emb_cache and os.path.exists(args.emb_cache):
         z = np.load(args.emb_cache)
         X_paper, X_review = z["X_paper"].astype(np.float32), z["X_review"].astype(np.float32)
         cache_hit = True
-        print("读句向量缓存 %s：paper %s / review %s" % (args.emb_cache, X_paper.shape, X_review.shape))
+        print('Read sentence vector cache %s: paper %s / review %s' % (args.emb_cache, X_paper.shape, X_review.shape))
     else:
-        print("编码 paper %d 篇 / review %d 条，模型 %s，设备 %s" % (len(paper_texts), len(review_texts),
+        print('Encoded %d papers / %d reviews, model %s, device %s' % (len(paper_texts), len(review_texts),
                                                                    model_name, args.device))
         X_paper = encode(model_name, paper_texts, args.device, args.batch_size)
         X_review = encode(model_name, review_texts, args.device, args.batch_size)
         if args.emb_cache:
             os.makedirs(os.path.dirname(os.path.abspath(args.emb_cache)), exist_ok=True)
             np.savez_compressed(args.emb_cache, X_paper=X_paper, X_review=X_review)
-            print("写出句向量缓存 %s" % args.emb_cache)
+            print('Write out sentence vector cache %s' % args.emb_cache)
     feat_dim = int(X_paper.shape[1])
     if X_review.shape[1] != feat_dim:
-        raise ValueError("paper/review 维度不一致")
+        raise ValueError('paper/review dimensions do not match')
 
     g.nodes["paper"].data["feat"] = th.from_numpy(X_paper)
     g.nodes["review"].data["feat"] = th.from_numpy(X_review)
@@ -132,7 +132,7 @@ def main():
         mask[idx] = True
         g.nodes["review"].data["%s_mask" % name] = th.from_numpy(mask)
 
-    # 边权与主口径一致：两边都写 1（新代码路径始终有 "w"）
+    # Edge weights match the main definition: both sides write 1 (the new code path always has "w")
     g.edges[("review", "about", "paper")].data["w"] = th.ones(num_review, dtype=th.float32)
     g.edges[("paper", "has", "review")].data["w"] = th.ones(num_review, dtype=th.float32)
 
@@ -179,9 +179,9 @@ def main():
         json.dump(meta, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    print("写出: %s（%.1f MB）" % (graph_path, os.path.getsize(graph_path) / 1e6))
-    print("节点: paper=%d review=%d；特征: %s %d 维" % (len(paper_ids), num_review, model_name, feat_dim))
-    print("划分: %s" % meta["split_sizes"])
+    print('Write out: %s (%.1f MB)' % (graph_path, os.path.getsize(graph_path) / 1e6))
+    print('nodes: paper=%d review=%d; features: %s %d-dim' % (len(paper_ids), num_review, model_name, feat_dim))
+    print('Split: %s' % meta["split_sizes"])
 
 
 if __name__ == "__main__":

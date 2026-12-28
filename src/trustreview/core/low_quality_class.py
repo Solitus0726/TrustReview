@@ -1,14 +1,14 @@
-# T1.5 低质量但一致的对照类：定义写死 + 从 ORIG 里筛 + 用 LLM 辅助审计的 200 条锚点修正。
-# 用途（方案 §2.5）：只报模型在这个类上的**误伤率**——它质量低但不是假评审，判它假就是误伤。
+# T1.5 low-quality but consistent control class: fixed definition + filtered from ORIG + 200 anchor corrections audited with LLM assistance.
+# Purpose (plan §2.5): report only the model's false-positive rate on this class. It is low quality but not a fake review, so labeling it fake is a false positive.
 #
-# 定义（先按启发式写死，再用审计锚点校正；定义与规模都要存档）：
-#   候选 = ORIG 真评审里同时满足
-#     (a) 无具体依据：`n_evidence == 0`（评审里没有数字、没有 table/fig/eq/section/appendix 指代、
-#         没有指标名与实验类词、没有 [12] 式引用）；
-#     (b) 泛泛而谈或只复述摘要：`words < 150` 或 `abs_overlap >= 0.40`（与 title+abstract 的实词 Jaccard）。
-#   锚点校正：拿 `llm_audit.py --task quality` 的 200 条 ORIG 结果当锚点（quality ∈ {generic, summary_only,
-#   off_topic} 记为"审计判低质量"），报启发式与锚点的 precision / recall / 一致率，据此决定最终定义。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Definition (hardcoded heuristically first, then corrected with audit anchors; both definition and scale must be archived):
+# Candidates = ORIG real reviews that simultaneously satisfy
+# (a) No concrete basis: `n_evidence == 0` (no numbers in the review, no table/fig/eq/section/appendix reference,
+# no metric names or experiment-type words, and no [12]-style citations);
+# (b) Vague or only restating the abstract: `words < 150` or `abs_overlap >= 0.40` (content-word Jaccard with title+abstract).
+# Anchor calibration: use the 200 ORIG results from `llm_audit.py --task quality` as the anchor (quality ∈ {generic, summary_only,
+# off_topic} is recorded as "audit judged low quality"), report precision / recall / agreement of the heuristic and the anchor, and decide the final definition from that.
+# Usage (server, working dir ~/trustreview/proj):
 #   python low_quality_class.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --audit ../results/audit_quality.jsonl --out ../results/t15_low_quality.json \
 #       --samples ../results/t15_low_quality_samples.csv
@@ -39,9 +39,9 @@ def content_words(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", required=True)
-    ap.add_argument("--audit", default="", help="quality 审计结果 JSONL（锚点）")
+    ap.add_argument("--audit", default="", help='quality audit result JSONL (anchor)')
     ap.add_argument("--out", required=True)
-    ap.add_argument("--samples", default="", help="给人工读的抽样清单 CSV")
+    ap.add_argument("--samples", default="", help='Sampling list CSV for human reading')
     ap.add_argument("--words_max", type=int, default=150)
     ap.add_argument("--overlap_min", type=float, default=0.40)
     args = ap.parse_args()
@@ -67,7 +67,7 @@ def main():
                      "n_evidence": int(n_ev), "abs_overlap": float(ov),
                      "low_quality_heuristic": bool(lowq), "low_quality_core": bool(core)})
     R = pd.DataFrame(rows)
-    print("ORIG 真评审 %d 条；启发式判低质量 %d 条（%.2f%%）；核心档（无依据且 <100 词）%d 条（%.2f%%）"
+    print('ORIG true reviews %d; heuristic low-quality %d (%.2f%%); core tier (no evidence and <100 words) %d (%.2f%%)'
           % (len(R), int(R.low_quality_heuristic.sum()), 100.0 * R.low_quality_heuristic.mean(),
              int(R.low_quality_core.sum()), 100.0 * R.low_quality_core.mean()))
 
@@ -75,9 +75,9 @@ def main():
            "csv": os.path.abspath(args.csv),
            "definition": {
                "rule": "n_evidence == 0 AND (words < %d OR abs_overlap >= %.2f)" % (args.words_max, args.overlap_min),
-               "n_evidence": "数字 / table|fig|eq|section|appendix|algorithm|theorem 指代 / 指标名与实验类词 / [12] 式引用",
-               "abs_overlap": "评审与 title+abstract 的实词 Jaccard",
-               "scope": "label==0 且 source==original_review（全库 6,359 条）",
+               "n_evidence": 'Numbers / table|fig|eq|section|appendix|algorithm|theorem references / metric names and experiment-type words / [12]-style citations',
+               "abs_overlap": 'Content-word Jaccard between review and title+abstract',
+               "scope": 'label==0 and source==original_review (6,359 entries in the full database)',
            },
            "pool": {"orig_rows": int(len(R)),
                     "low_quality_rows": int(R.low_quality_heuristic.sum()),
@@ -109,10 +109,10 @@ def main():
             "precision": prec, "recall": rec,
             "agreement": float((tp + tn) / max(1, len(sub))),
         }
-        print("锚点核对（%d 条审计真评审，其中判低质量 %d 条）：TP %d / FP %d / FN %d / TN %d | precision %s recall %s"
+        print('Anchor check (%d audited true reviews, of which %d judged low quality): TP %d / FP %d / FN %d / TN %d | precision %s recall %s'
               % (len(sub), int(sub.anchor_low.sum()), tp, fp, fn, tn,
                  ("%.3f" % prec) if prec is not None else "-", ("%.3f" % rec) if rec is not None else "-"))
-        # 审计判低质量但启发式漏掉的（用于写"用锚点修正"的说明）
+        # Items the audit judged low quality but the heuristic missed (used to write the "corrected with anchors" explanation)
         miss = sub[(~sub.low_quality_heuristic) & sub.anchor_low]
         res["anchor_missed_examples"] = [
             {"row_id": int(r.row_id), "words": int(r.words), "n_evidence": int(r.n_evidence),
@@ -122,7 +122,7 @@ def main():
     picked = R[R.low_quality_heuristic]
     res["class_rows"] = sorted(int(x) for x in picked.row_id)
     json.dump(res, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("写出 %s（对照类 %d 条）" % (os.path.abspath(args.out), len(res["class_rows"])))
+    print('Write out %s (control class %d entries)' % (os.path.abspath(args.out), len(res["class_rows"])))
 
     if args.samples:
         s = picked.sample(min(10, len(picked)), random_state=0)
@@ -132,7 +132,7 @@ def main():
             for _, r in s.iterrows():
                 w.writerow([int(r.row_id), r.paper_id, int(r.words), int(r.n_evidence), "%.3f" % r.abs_overlap,
                             str(df.loc[int(r.row_id), "review"])[:600].replace("\n", " ")])
-        print("抽样清单 %s（10 条，供自查可读性）" % os.path.abspath(args.samples))
+        print('Sampling list %s (10 items, for self-checking readability)' % os.path.abspath(args.samples))
 
 
 if __name__ == "__main__":

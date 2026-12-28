@@ -1,12 +1,12 @@
-# P3 剩余收口跑批（T3.5 的编码器块与训练集比例块），口径与 hp_driver 一致：
-#   主案配置 = 按论文分组划分 + `--residual true` + 主案五列 `z,gap_q1,halfsim_q1,gap_q3,halfsim_q3`
-#             + `--edge_weight ones`，只变"节点文本特征来源"或"训练/验证/测试比例"。
-#   编码器块：all-MiniLM-L6-v2 / bge-base / bge-large 三张图 × 3 seed = 9 run
-#   划分块  ：60/20/20、70/15/15、80/10/10 三档 × 3 seed = 9 run
-#             （70/15/15 就是主口径图 all_2type_paper，主表 M4 已有 seed 0-9，会被跳过逻辑自动复用）
-#   跳过逻辑：扫描 saves/MECCH/<dataset>/*/run_args.json，(数据集, 边特征文件, 注入列, 残差, seed)
-#             五元组相同且已有 result.txt 的 run 一律跳过 —— 重跑驱动不会白跑。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P3 remaining closing batch runs (T3.5 encoder block and train-set ratio block), same protocol as hp_driver:
+# Main case config = split grouped by paper + `--residual true` + main case's five columns `z,gap_q1,halfsim_q1,gap_q3,halfsim_q3`
+# + `--edge_weight ones`, varying only "node text feature source" or "train/validation/test ratio".
+# Encoder blocks: all-MiniLM-L6-v2 / bge-base / bge-large, three graphs × 3 seeds = 9 runs
+# Split blocks: 60/20/20, 70/15/15, 80/10/10 × 3 seeds = 9 runs
+# (70/15/15 is the primary graph all_2type_paper; main table M4 already has seeds 0-9, which the skip logic reuses automatically)
+# Skip logic: scan saves/MECCH/<dataset>/*/run_args.json for (dataset, edge feature file, injection column, residual, seed)
+# Any run with the same 5-tuple and an existing result.txt is skipped, so the rerun driver does not waste work.
+# Usage (server, working dir ~/trustreview/proj):
 #   setsid nohup python -u enc_split_driver.py --gpus 2,3 > ~/trustreview/logs/p3/driver3.log 2>&1 &
 
 import argparse
@@ -19,7 +19,7 @@ import time
 
 PROJ = os.path.expanduser("~/trustreview/proj")
 COLS = "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
-# F 组（T3.3）：同样五列的**原始量**，交给可学习参照系（替代固定的论文内 z）
+# Group F (T3.3): the raw values of the same five columns, passed to the learnable reference frame (replacing the fixed within-paper z)
 RAW_COLS = "s_raw,gap_q1_raw,halfsim_q1_raw,gap_q3_raw,halfsim_q3_raw"
 FEAT = "data/arm_weights/feat_all.npz"
 ENC_GRAPHS = ["enc_minilm", "enc_bgebase", "enc_bgelarge"]
@@ -55,9 +55,9 @@ def key_of(a):
 
 
 def existing_done():
-    # 已完成（有 result.txt 且轮数 >= MIN_EPOCHS）的 run 的五元组集合。
-    # 轮数门槛用来排除冒烟/计时探针（patience 50 的真实 run 不可能少于 50 轮），
-    # 否则一个 2 轮的探针会让对应 seed 被误判成"已完成"而永远不跑。
+    # Set of 5-tuples for runs that are complete (result.txt exists and epochs >= MIN_EPOCHS).
+    # The epoch threshold excludes smoke/timing probes (a real run with patience 50 cannot have fewer than 50 epochs),
+    # Otherwise a 2-epoch probe would make the corresponding seed be misjudged as "completed" and never run.
     done = set()
     for ds in set(ENC_GRAPHS + SPLIT_GRAPHS):
         for d in run_dirs(ds):
@@ -143,7 +143,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gpus", default="2,3")
     ap.add_argument("--log_dir", default=os.path.expanduser("~/trustreview/logs/p3"))
-    ap.add_argument("--smoke", action="store_true", help="只跑 2 轮，验证编码器图能训练")
+    ap.add_argument("--smoke", action="store_true", help='Only run 2 rounds to verify the encoder graph can be trained')
     args = ap.parse_args()
     os.makedirs(args.log_dir, exist_ok=True)
     gpus = [int(x) for x in args.gpus.split(",")]
@@ -152,18 +152,18 @@ def main():
     done = existing_done()
     todo = [j for j in all_jobs if job_key(j) not in done]
     reused = [j for j in all_jobs if job_key(j) in done]
-    print("总任务 %d；已完成可复用 %d（%s）；待跑 %d"
+    print('Total tasks %d; completed and reusable %d (%s); to run %d'
           % (len(all_jobs), len(reused), ", ".join(j["tag"] for j in reused), len(todo)), flush=True)
     if not todo:
-        print("=== P3 剩余收口：队列已全部完成 ===", flush=True)
+        print('=== P3 remaining wrap-up: queue fully completed ===', flush=True)
         return
 
     queues = [[] for _ in gpus]
     for i, j in enumerate(todo):
         queues[i % len(gpus)].append(j)
-    print("队列：%s（共 %d 个 run）" % ({gpus[i]: len(queues[i]) for i in range(len(gpus))}, len(todo)), flush=True)
+    print('Queue: %s (%d runs in total)' % ({gpus[i]: len(queues[i]) for i in range(len(gpus))}, len(todo)), flush=True)
     if args.smoke:
-        print("（--smoke 模式：每个队列只跑第 1 个）", flush=True)
+        print('(--smoke mode: run only the 1st of each queue)', flush=True)
         queues = [q[:1] for q in queues]
 
     state, lock = [], threading.Lock()
@@ -175,7 +175,7 @@ def main():
         t.join()
     ok = [r for r in state if r["rc"] == 0 and r["auroc"]]
     walls = [r["wall_s"] for r in ok]
-    print("=== P3 剩余收口结束：%d 个 run，成功 %d / 失败 %d；单 run 墙钟中位 %.0f 秒 ==="
+    print('=== P3 remaining wrap-up finished: %d runs, %d succeeded / %d failed; median wall clock per run %.0f seconds ==='
           % (len(state), len(ok), len(state) - len(ok), sorted(walls)[len(walls) // 2] if walls else 0), flush=True)
 
 

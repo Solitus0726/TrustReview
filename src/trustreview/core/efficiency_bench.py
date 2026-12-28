@@ -1,9 +1,9 @@
-# T5.1 效率表（方案 §5.6）：**只测我们自己**（基线不重跑）。
-# 两档必须分开报，不得混：
-#   * `forward` = 仅前向（模型推理，图已建好、特征已算好）；
-#   * `offline` = 含离线特征计算（词法档 -> 特征档 -> 建图），由调用方的 ops 脚本另行计时后并入本文件。
-# A100 与本机 CPU 各跑一列：本脚本用 `--device` 切换，同一份代码、同一张图、同一个 checkpoint。
-# 用法（服务器 / 本机，工作目录 Full Experiments/code）：
+# T5.1 efficiency table (plan §5.6): measure only our own system (baselines are not rerun).
+# The two tiers must be reported separately, not mixed:
+# * `forward` = forward pass only (model inference, graph already built, features already computed);
+# * `offline` = includes offline feature computation (lexical tier -> feature tier -> graph build); the caller's ops script times it separately and merges it into this file.
+# Run one column on A100 and one on local CPU: this script switches with `--device`, using the same code, the same graph, and the same checkpoint.
+# Usage (server / local, working dir Full Experiments/code):
 #   python efficiency_bench.py --dataset all_2type_paper --feat data/arm_weights/feat_all.npz \
 #       --cols z,gap_q1,halfsim_q1,gap_q3,halfsim_q3 --run saves/MECCH/all_2type_paper/15 \
 #       --device cuda --limit 0 --repeat 3 --out ../results/t51_forward_a100.json
@@ -53,12 +53,12 @@ def main():
     ap.add_argument("--cols", default="z,gap_q1,halfsim_q1,gap_q3,halfsim_q3")
     ap.add_argument("--run", default="saves/MECCH/all_2type_paper/15")
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
-    ap.add_argument("--limit", type=int, default=0, help="只用前 N 个测试节点（0=全部）；两台机器要取同一个 N 才可比")
+    ap.add_argument("--limit", type=int, default=0, help='Only use the first N test nodes (0=all); both machines must use the same N to be comparable')
     ap.add_argument("--batch_size", type=int, default=4096)
     ap.add_argument("--repeat", type=int, default=3)
     ap.add_argument("--warmup", type=int, default=1)
     ap.add_argument("--threads", type=int, default=0,
-                    help="torch CPU 线程数（0=用默认）。CPU 那一列必须显式对齐线程数，否则两台机器不可比")
+                    help='torch CPU thread count (0=use default). The CPU column must explicitly align the thread count, otherwise the two machines are not comparable')
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -80,7 +80,7 @@ def main():
         sel = test_nodes[:args.limit]
     else:
         sel = test_nodes
-    print("device=%s | 测试节点 %d（本次用 %d）| 参数量 %d | 建图+载入 %.1f 秒"
+    print('device=%s | test nodes %d (using %d this time) | parameter count %d | graph build + load %.1f seconds'
           % (note_dev, len(test_nodes), len(sel), n_params, load_s))
 
     sampler = dgl.dataloading.MultiLayerFullNeighborSampler(a.n_layers)
@@ -128,9 +128,9 @@ def main():
         "ms_per_sample_median": round(1000.0 * med / n, 4),
         "throughput_samples_per_second": round(n / med, 2),
         "peak_memory": None,
-        "note": ("仅前向（模型推理）：图已建好、一致性特征已算好。"
-                 "批处理前提——`z` 需要同篇其他评审，单条到达时不可算，"
-                 "所以部署上必须整篇投稿一起进来做批处理。"),
+        "note": ('Forward only (model inference): the graph is already built and the consistency features are already computed.'
+                 'Batch prerequisite — `z` needs other reviews of the same paper, so it cannot be computed when a single item arrives,'
+                 'So deployment must bring in the entire submission for batch processing.'),
     }
     if device.type == "cuda":
         out["peak_memory"] = {
@@ -143,11 +143,11 @@ def main():
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("  中位 %.4f 秒/轮 | %.3f ms/样本 | %.1f 样本/秒%s"
+    print('  median %.4f seconds/round | %.3f ms/sample | %.1f samples/second%s'
           % (med, out["ms_per_sample_median"], out["throughput_samples_per_second"],
-             (" | 峰值显存 %.1f MB（allocated）/ %.1f MB（reserved）"
+             (' | peak GPU memory %.1f MB (allocated) / %.1f MB (reserved)'
               % (out["peak_memory"]["allocated_mb"], out["peak_memory"]["reserved_mb"])) if out["peak_memory"] else ""))
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

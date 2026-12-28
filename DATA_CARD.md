@@ -2,9 +2,9 @@
 
 ## Summary
 
-The constructed dataset is a binary review-authenticity benchmark with paper metadata and peer-review text. It contains 13,747 review records linked to 2,896 papers.
+This data card describes a binary review-authenticity benchmark. Each record combines paper metadata with peer-review text. The dataset contains 13,747 review records linked to 2,896 papers.
 
-The public file is `data/constructed_reviews.csv` (52,519,318 bytes, SHA256 `e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8`).
+The public file is `data/constructed_reviews.csv` (52,519,290 bytes, SHA256 `aaab888ce805da3aa0f590dc46c6579fbc9727c4d89871bedc17eb7cb971f46f`).
 
 ## Fields
 
@@ -19,7 +19,7 @@ The public file is `data/constructed_reviews.csv` (52,519,318 bytes, SHA256 `e10
 | `source` | `original_review`, `LLM`, or `concatenate` |
 | `file_source` | Original file reference where available. It is empty for the LLM-source rows. |
 
-The reviewer field contains anonymous identifiers, not reviewer names. Abstract is empty for three records. `file_source` is empty for the 3,738 rows with `source=LLM`.
+The public CSV differs from the internal working copy only in 14 ASCII normalizations: 13 full-width punctuation characters and one full-width Latin letter in review text. The reviewer field contains anonymous identifiers, not reviewer names. Abstract is empty for three records. `file_source` is empty for the 3,738 rows with `source=LLM`.
 
 ## Counts
 
@@ -34,10 +34,10 @@ The fixed paper-level split is in `data/splits/e1_split.csv`. It has 13,747 rows
 
 ## Provenance
 
-The data was constructed from the research use of scholarly paper and peer-review material, including PeerRead-derived content. Original PeerRead source material is not redistributed in this repository. PeerRead's official repository, https://github.com/allenai/PeerRead, states that its data are subject to a Creative Commons Public License and that some sections can only be obtained following the original access instructions. The source composition is recorded by the `source` field. No third-party raw archive is included.
+The dataset was built for research use from scholarly paper and peer-review material, including PeerRead-derived content. The repository does not redistribute the original PeerRead materials. PeerRead's official repository, https://github.com/allenai/PeerRead, states that its data are subject to a Creative Commons Public License and that some sections require the original access instructions. The `source` field records the composition of each row. No third-party raw archive is included.
 
-The main feature snapshot is `data/arm_weights/feat_all.npz` (1,483,089 bytes, SHA256 `00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a`). It contains one row per review with the final consistency features used by the main experiments and their generator metadata.
+The main feature snapshot, `data/arm_weights/feat_all.npz` (1,483,089 bytes, SHA256 `00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a`), contains one row per review with the final consistency features and the metadata of the generator that produced them.
 
 ## Intended use and license
 
-This is a research benchmark for fake peer review detection. The project's original code and constructed dataset are released under the Apache License 2.0. This does not relicense third-party text, weights, or source code, which retain the terms described in `THIRD_PARTY_NOTICES.md`. Users should respect the original access conditions of review and manuscript text and should not use the data to identify reviewers or authors.
+The benchmark is intended for research on fake peer review detection. The project's original code and constructed dataset are released under the Apache License 2.0. Third-party text, weights and source code keep their own terms, as described in `THIRD_PARTY_NOTICES.md`. Users should follow the original access conditions for review and manuscript text and should not use the data to identify reviewers or authors.

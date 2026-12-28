@@ -1,14 +1,14 @@
-# T4.4/T4.5 汇总。口径（方案 §5 的 T4.4/T4.5）：
-#   * 阈值 = **每个冻结 run 在验证集上自己选定的那个阈值**（0.05~0.95 网格上取验证集准确率最高的点），
-#     同一阈值同时用于该 run 在该格上的变体行与对照行 —— 即"验证集上选定的同一个阈值"；
-#   * 对照 = **同一批 base_id 上未被改动的原始行**，其概率取同一冻结 run 在**主图**上的预测，因此
-#     对照与变体只差"文本是否被替换"。六主格与合法异质格的 base 行都是测试侧原始真评审（label=0/original_review），
-#     对照率即误伤率；**allfake_paper 格例外**：它把"有基础评审的论文"的**全部行**都替换，base 行里混着
-#     既有假评审与 LLM 行，故那格的对照率不是误伤率，必须同时报 base 行的标签/来源构成与"仅 label0/original"子集；
-#   * 区间按**基础评审**重采样（配对设计；另给按论文重采样的稳健性版本）；
-#   * 四个内部一致性量（gap/halfsim/spread/oddgap）在每个格上报 raw 与论文内 z 两版分布（变体行与对照行并列）；
-#   * 10% 档只如实报数，不写"有效"；合法异质格单独给结论。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T4.4/T4.5 summary. Protocol (plan §5 T4.4/T4.5):
+# * Threshold = the threshold each frozen run selected on the validation set (the point with the highest validation accuracy on a 0.05~0.95 grid),
+# The same threshold is used for both the variant row and the control row of that run in that cell, i.e. "the same threshold selected on the validation set";
+# * Control = the unmodified original rows on the same base_id, whose probabilities come from the same frozen run on the main graph, so
+# The control and variant differ only in "whether the text is replaced". The base rows of the six main cells and the valid heterogeneous cells are the original test-side true reviews (label=0/original_review),
+# The control rate is the false-hit rate; the allfake_paper cell is an exception: it replaces all rows of "papers with a base review", so the base rows mix in
+# Both fake reviews and LLM rows are present, so the control rate for that cell is not a false-positive rate; must also report the label/source composition of base rows and the "label0/original only" subset;
+# * Intervals resample by base review (paired design; a robustness version resampling by paper is also given);
+# * The four internal consistency measures (gap/halfsim/spread/oddgap) report both raw and within-paper z distributions per cell (variant rows alongside control rows);
+# * The 10% tier reports counts as-is, without writing "effective"; legitimate heterogeneous cells get their own conclusion.
+# Usage (server, working dir ~/trustreview/proj):
 #   python t44_analyze.py --probs ~/trustreview/results/t44_probs --mix ~/trustreview/results/graded_mix.jsonl \
 #       --p2_probs ~/trustreview/results/p2_probs --p3_probs ~/trustreview/results/p3_probs \
 #       --csv data/rebu_reviews/dataset0416_rebuttal.csv --feat_dir data/arm_weights \
@@ -33,7 +33,7 @@ FNAME = re.compile(r"^(?P<cell>[a-z0-9_]+)(?:@(?P<arm>[a-z0-9_]+))?__(?P<dir>.+)
 
 
 def val_threshold(prob, mask_val, label):
-    # 在 0.05~0.95 的网格上取验证集准确率最高的阈值（与主表/主图口径一致）
+    # Take the threshold with the highest validation accuracy on a 0.05~0.95 grid (same definition as the main table and main figure).
     p, y = prob[mask_val], label[mask_val]
     cand = np.linspace(0.05, 0.95, 91)
     accs = [accuracy_score(y, (p >= t).astype(int)) for t in cand]
@@ -41,7 +41,7 @@ def val_threshold(prob, mask_val, label):
 
 
 def boot_ci(d, c, n_boot=1000, seed=0):
-    # d/c: dict[簇] -> 该簇（跨 seed 平均后）的检测率 / 对照率；返回 Δ 的 95% 区间
+    # d/c: dict[cluster] -> detection rate / control rate for that cluster (after averaging across seeds); returns the 95% interval of Δ
     ks = sorted(d)
     dv, cv = np.array([d[k] for k in ks], float), np.array([c[k] for k in ks], float)
     rng = np.random.RandomState(seed)
@@ -53,8 +53,8 @@ def boot_ci(d, c, n_boot=1000, seed=0):
 
 
 def thr_src(arm, seed, dirname, args):
-    # 该臂这次冻结 run 的"主图概率 + 三侧掩码"来源：M4 走 p2_probs（按 seed 命名），
-    # E 组两臂走 p3_probs（命名是 t44_score.py 的 <tag>__<目录号>.npz）
+    # Source of the "main graph probabilities + three-side masks" for this arm's frozen run: M4 uses p2_probs (named by seed),
+    # Group E both arms use p3_probs (named <tag>__<dir number>.npz by t44_score.py)
     if arm in ("", None):
         return os.path.join(args.p2_probs, "M4_s%d.npz" % seed)
     return os.path.join(args.p3_probs, "%s__%s.npz" % (arm, dirname))
@@ -87,7 +87,7 @@ def main():
     lab_row = df["label"].astype(int).tolist()
     src_row = df["source"].astype(str).tolist()
 
-    # 目录号 -> seed（一律从 run_args.json 认领，不看目录新旧）
+    # Directory number -> seed (always taken from run_args.json, not from directory age)
     seed_of_dir = {}
     for d in sorted(glob.glob("saves/MECCH/%s/*" % args.main_dataset)):
         ra = os.path.join(d, "run_args.json")
@@ -95,7 +95,7 @@ def main():
             with open(ra, encoding="utf-8") as fh:
                 seed_of_dir[os.path.basename(d)] = int(json.load(fh).get("seed", -1))
 
-    # 掺半集：每格的 base_id（= 被替换的那一行）与它所属论文
+    # Half-mixed set: the base_id of each cell (= the row being replaced) and the paper it belongs to
     cell_base, cell_paper, seen = defaultdict(list), {}, defaultdict(set)
     for ln in open(args.mix, encoding="utf-8"):
         if not ln.strip():
@@ -110,12 +110,12 @@ def main():
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"),
            "protocol": {
-               "threshold": "每个冻结 run 在验证集上选定的同一阈值（0.05~0.95 网格取 val 准确率最高）",
-               "control": "同一批 base_id 上未改动的原始行，概率取同一 run 在**主图**上的预测",
-               "interval": "按基础评审 cluster bootstrap 1000 次（配对）；另给按论文聚类的稳健性区间",
-               "label_caveat": "格内变体行的 CSV 标签仍是 0（只换文本不换标签），因此'检测率'是"
-                               "**内容被改动后被判假的比例**；净效应看 Δ。allfake_paper 格的 base 行混有 "
-                               "label=1 与 LLM 行，其对照率不是误伤率，须连同 base_row_composition 一起读"},
+               "threshold": 'The same threshold selected on the validation set for each frozen run (highest val accuracy on a 0.05~0.95 grid)',
+               "control": "Unmodified original rows on the same batch of base_id, with probabilities taken from the same run's predictions on the **main graph**",
+               "interval": 'Cluster bootstrap 1000 times by base review (paired); also give a robustness interval clustered by paper',
+               "label_caveat": "The CSV label of variant rows within the cell is still 0 (only text is replaced, not the label), so the 'detection rate' is"
+                               '**Proportion judged fake after content is modified**; see Δ for the net effect. The base row of the allfake_paper cell is mixed with '
+                               'for label=1 and LLM rows, their comparison rate is not a false-positive rate and must be read together with base_row_composition'},
            "cells": {}, "T4_5_paper_level": {}}
 
     ctrl_cache = {}
@@ -123,7 +123,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(args.probs, "*.npz"))):
         m = FNAME.match(os.path.basename(f))
         if not m:
-            print("  [跳过] 文件名不合规 %s" % f)
+            print('  [skipped] non-compliant filename %s' % f)
             continue
         groups[(m.group("cell"), m.group("arm") or "")].append((m.group("dir"), f))
 
@@ -132,14 +132,14 @@ def main():
             continue
         bids = list(cell_base.get(cell, []))
         if not bids:
-            out["cells"]["%s@%s" % (cell, arm)] = {"status": "掺半集里没有这一格"}
+            out["cells"]["%s@%s" % (cell, arm)] = {"status": 'This cell is not in the half-mixed set'}
             continue
         det_seed, ctrl_seed, thr_seed, used, miss = {}, {}, {}, None, []
         for dname, f in groups[(cell, arm)]:
             seed = seed_of_dir.get(dname, -1)
             src = thr_src(arm, seed, dname, args)
             if not os.path.exists(src):
-                miss.append("阈值来源缺失 %s" % src)
+                miss.append('Threshold source missing %s' % src)
                 continue
             if src not in ctrl_cache:
                 z = np.load(src, allow_pickle=False)
@@ -156,9 +156,9 @@ def main():
             ctrl_seed[seed] = np.array([1 if cp[b] >= thr else 0 for b in used], float)
             thr_seed[seed] = round(thr, 6)
         if not det_seed:
-            rec = {"status": "缺可用打分产物", "missing": miss[:3], "n_variants": len(bids)}
+            rec = {"status": 'Missing usable scoring artifacts', "missing": miss[:3], "n_variants": len(bids)}
             out["cells"]["%s@%s" % (cell, arm)] = rec
-            print("  %-22s [跳过] 缺阈值来源（%d 个 run），例如 %s"
+            print('  %-22s [skipped] missing threshold source (%d runs), e.g. %s'
                   % ("%s@%s" % (cell, arm), len(miss), miss[0] if miss else "-"), flush=True)
             continue
 
@@ -170,7 +170,7 @@ def main():
         det_rate = {s: float(v.mean()) for s, v in det_seed.items()}
         ctrl_rate = {s: float(v.mean()) for s, v in ctrl_seed.items()}
         rates, crates = np.array(list(det_rate.values())), np.array(list(ctrl_rate.values()))
-        # 按基础评审配对：先对 seed 求平均，再按簇重采样
+        # Pair by base review: average over seeds first, then resample by cluster
         db = {b: float(np.mean([det_seed[s][i] for s in det_seed])) for i, b in enumerate(used)}
         cb = {b: float(np.mean([ctrl_seed[s][i] for s in ctrl_seed])) for i, b in enumerate(used)}
         lo, hi = boot_ci(db, cb, args.n_boot)
@@ -194,7 +194,7 @@ def main():
                "delta_paired_mean": round(float(rates.mean() - crates.mean()), 6),
                "delta_ci95_by_base_review": [round(lo, 6), round(hi, 6)],
                "delta_ci95_by_paper": [round(plo, 6), round(phi, 6)]}
-        # 只有 base 行不全是 label0/original 时（目前只有 allfake_paper），另给"仅原始真"子集的净效应
+        # Only when the base rows are not all label0/original (currently only allfake_paper), also report the net effect on the "original-true-only" subset
         if not keep_sub.all() and keep_sub.any():
             dsub = np.array([det_seed[s][keep_sub].mean() for s in det_seed])
             csub = np.array([ctrl_seed[s][keep_sub].mean() for s in ctrl_seed])
@@ -206,14 +206,14 @@ def main():
         if miss:
             rec["missing"] = miss[:3]
         out["cells"]["%s@%s" % (cell, arm)] = rec
-        msg = ("  %-22s n=%-4d 检测 %.4f  对照 %.4f  Δ=%+.4f [%+.4f, %+.4f]  %d seed"
+        msg = ('  %-22s n=%-4d detection %.4f  control %.4f  Δ=%+.4f [%+.4f, %+.4f]  %d seeds'
                % ("%s@%s" % (cell, arm), len(used), rec["detection_rate_mean"], rec["control_rate_mean"],
                   rec["delta_paired_mean"], lo, hi, len(det_seed)))
         if "orig_real_subset" in rec:
-            msg += "  仅原始真(n=%d) Δ=%+.4f" % (rec["orig_real_subset"]["n"], rec["orig_real_subset"]["delta_mean"])
+            msg += '  original real only (n=%d) Δ=%+.4f' % (rec["orig_real_subset"]["n"], rec["orig_real_subset"]["delta_mean"])
         print(msg, flush=True)
 
-        # 格内四个量的 raw/z 分布（变体行与对照行并列）
+        # raw/z distributions of the four quantities in the cell (variant row and control row side by side)
         fp = os.path.join(args.feat_dir, "t44_%s.npz" % cell)
         if os.path.exists(fp):
             zz = np.load(fp, allow_pickle=False)
@@ -227,9 +227,9 @@ def main():
                         q["%s_%s" % (k, tag)] = qstats(zz[key].astype(np.float64)[idx])
             rec["quantity_distribution_on_variants"] = q
         else:
-            rec["quantity_distribution_on_variants"] = {"status": "缺 %s" % fp}
+            rec["quantity_distribution_on_variants"] = {"status": 'Missing %s' % fp}
 
-    # T4.5：全假论文格 —— 论文级（该投稿至少一条评审被判假）与行级同时给出，逐臂各算一遍
+    # T4.5: all-fake paper cell. Report both paper level (at least one review of the submission judged fake) and row level, computed separately for each arm.
     pvout = {}
     for (cell, arm) in sorted(groups):
         if cell != "allfake_paper":
@@ -273,13 +273,13 @@ def main():
                 "paper_level_mean": round(float(np.mean([r["paper_level_detection"] for r in rows])), 6),
                 "paper_level_control_mean": round(float(np.mean([r["paper_level_control"] for r in rows])), 6),
                 "row_level_mean": round(float(np.mean([r["row_level_detection"] for r in rows])), 6),
-                "threshold_rule": "该论文任一评审概率 >= 该 run 的验证集阈值即视为被标出"}
+                "threshold_rule": "If any review probability for the paper >= the run's validation-set threshold, it is considered flagged"}
     out["T4_5_paper_level"] = pvout
 
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

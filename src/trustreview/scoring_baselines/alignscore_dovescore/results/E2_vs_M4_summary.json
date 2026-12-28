@@ -10,7 +10,7 @@
     {
       "method": "AlignScore-large",
       "family": "alignscore",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "macro_f1",
       "m4_mean": 0.86146316411846,
       "baseline_point": 0.5500724636324315,
@@ -22,14 +22,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "AlignScore-large",
       "family": "alignscore",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "accuracy",
       "m4_mean": 0.8619254958877601,
       "baseline_point": 0.5500725689404935,
@@ -41,14 +41,14 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     },
     {
       "method": "AlignScore-large",
       "family": "alignscore",
-      "role": "主口径",
+      "role": "Main protocol",
       "metric": "auroc",
       "m4_mean": 0.9345519504876219,
       "baseline_point": 0.559367966991748,
@@ -60,9 +60,9 @@
       "n_bootstrap_diffs_positive": 1000,
       "k_m4_seeds_above_baseline": 10,
       "n_m4_seeds": 10,
-      "verdict_path": "M4优越",
+      "verdict_path": "M4 superior",
       "p_holm_m15": 0.0,
-      "verdict_method_level": "M4优越"
+      "verdict_method_level": "M4 superior"
     }
   ]
 }

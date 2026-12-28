@@ -1,9 +1,9 @@
-# 从 run 存档直接读数的对照脚本（不信任何 JSONL 索引）：
-#   - seed / edge_weight / edge_feature 取自 run_args.json，指标取自 result.txt，并用 test_predictions.npz 重算核对
-#   - 每个 run 按自己的 dataset 载入图，把测试节点映射到 CSV 行号与论文分组；跨图比较时按行号取交集配对
-#   - 另给"只在能取到正文的那些测试行上"的指标（正文覆盖率不均匀时必须分开报）
-#   - 给定比较对时，按论文分组做重采样区间
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Comparison script that reads numbers directly from run archives (trusts no JSONL index):
+# - seed / edge_weight / edge_feature come from run_args.json, metrics come from result.txt, and are cross-checked by recomputing from test_predictions.npz
+# - Each run loads the graph for its own dataset and maps test nodes to CSV row numbers and paper groups; cross-graph comparisons take the intersection by row number for pairing
+# - Also report metrics "only on test rows where the body text is available" (must be reported separately when body-text coverage is uneven)
+# - When comparison pairs are given, compute resampling intervals grouped by paper
+# Usage (server, working dir ~/trustreview/proj):
 #   python arm_compare.py --csv data/rebu_reviews/dataset0416_rebuttal.csv --sections data/sections/sections.jsonl \
 #       --paper_list /workspace/trustreview/results/small400-sample.txt \
 #       --arms "W1f=saves/MECCH/tune400_2type_paper/40,saves/MECCH/tune400_2type_paper/45" \
@@ -33,7 +33,7 @@ def row_has_body_map(csv, sections, paper_list):
     df = pd.read_csv(csv)
     df["Paper_id"] = df.Paper_id.astype(str)
     want = [ln.strip() for ln in open(paper_list, encoding="utf-8") if ln.strip()]
-    # 保留原始 CSV 行号：图里的 review.row_id 是过滤前分配的原始行号，这里不能 reset_index 后再编号
+    # Keep the original CSV row number: review.row_id in the graph is the original row number assigned before filtering; do not renumber after reset_index here
     df = df[df.Paper_id.isin(want)]
     secs = PTP.load_papers(sections)
     body_papers = {p for p, v in secs.items() if len(v["body"].split()) > 0}
@@ -41,7 +41,7 @@ def row_has_body_map(csv, sections, paper_list):
 
 
 def row_meta_map(csv, paper_list):
-    # row_id -> (是否拼接假分型的成员, 该行是否属于"原始真 vs 拼接假"这一对, 是否属于"原始真 vs LLM 假")
+    # row_id -> (whether the row is a member of a spliced fake split, whether the row belongs to the "original real vs spliced fake" pair, whether it belongs to "original real vs LLM fake")
     df = pd.read_csv(csv)
     df["Paper_id"] = df.Paper_id.astype(str)
     want = [ln.strip() for ln in open(paper_list, encoding="utf-8") if ln.strip()]
@@ -77,7 +77,7 @@ def load_run(run_dir, row_has_body, row_meta):
             nid = z[cand].astype(np.int64)
             break
     if nid is None:
-        raise SystemExit("%s 的 test_predictions.npz 没有节点 id（键 %s）" % (run_dir, list(z.keys())))
+        raise SystemExit("%s's test_predictions.npz has no node id (keys %s)" % (run_dir, list(z.keys())))
     row_of_node, paper_of_node = graph_of(dataset)
     row_ids = row_of_node[nid]
     groups = paper_of_node[nid]
@@ -106,27 +106,27 @@ def metrics(labels, scores):
 
 
 def mask_of(run, scope):
-    if scope == "全测试集":
+    if scope == 'Full test set':
         return np.ones(len(run["label"]), dtype=bool)
-    if scope == "有正文行":
+    if scope == 'Has body-text rows':
         return run["has_body"]
-    if scope == "拼接假分型":
+    if scope == 'Spliced fake subtype':
         return run["in_concat"]
     raise ValueError(scope)
 
 
-SCOPES = ("全测试集", "有正文行", "拼接假分型")
+SCOPES = ('Full test set', 'Has body-text rows', 'Spliced fake subtype')
 
 
 def aligned(A, B, scope):
-    # 按 CSV 行号取交集，并检查标签一致；再按 scope 同时过滤两侧
+    # Intersect by CSV row number and check label consistency; then filter both sides by scope at the same time
     ia = {int(r): i for i, r in enumerate(A["row_ids"])}
     ib = {int(r): i for i, r in enumerate(B["row_ids"])}
     shared = sorted(set(ia) & set(ib))
     ka = np.array([ia[r] for r in shared], dtype=np.int64)
     kb = np.array([ib[r] for r in shared], dtype=np.int64)
     if not np.array_equal(A["label"][ka], B["label"][kb]):
-        raise SystemExit("两个 run 在共同行上的标签不一致，拒绝配对")
+        raise SystemExit('The two runs have inconsistent labels on common rows; pairing refused')
     keep = mask_of(A, scope)[ka] & mask_of(B, scope)[kb]
     return ka[keep], kb[keep]
 
@@ -136,8 +136,8 @@ def main():
     ap.add_argument("--csv", required=True)
     ap.add_argument("--sections", required=True)
     ap.add_argument("--paper_list", required=True)
-    ap.add_argument("--arms", nargs="+", required=True, help='形如 "W1f=saves/.../40,saves/.../45"（完整路径）')
-    ap.add_argument("--compare", nargs="*", default=[], help='形如 "A|B"')
+    ap.add_argument("--arms", nargs="+", required=True, help='In the form "W1f=saves/.../40,saves/.../45" (full paths)')
+    ap.add_argument("--compare", nargs="*", default=[], help='In the form "A|B"')
     ap.add_argument("--n_boot", type=int, default=2000)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -149,14 +149,14 @@ def main():
         name, dirs = spec.split("=", 1)
         arms[name] = [load_run(d.strip(), row_has_body, row_meta) for d in dirs.split(",") if d.strip()]
 
-    print("=== 逐个 run 的溯源与指标（result.txt 为准，重算值交叉核对）===")
+    print('=== Per-run provenance and metrics (result.txt is authoritative, recomputed values cross-checked) ===')
     out = {"arms": {}, "compare": {}}
     for name, runs in arms.items():
         for r in runs:
             m_all = metrics(r["label"], r["prob"])
             m_body = metrics(r["label"][r["has_body"]], r["prob"][r["has_body"]])
             m_concat = metrics(r["label"][r["in_concat"]], r["prob"][r["in_concat"]])
-            print("  %-10s seed=%-3s %-8s %-22s | result.txt Acc %.4f AUROC %.4f F1 %.4f | 重算 %.4f / %.4f | 拼接假AUC %s | 有正文 n=%d AUC %s"
+            print('  %-10s seed=%-3s %-8s %-22s | result.txt Acc %.4f AUROC %.4f F1 %.4f | recomputed %.4f / %.4f | concatenated fake AUC %s | with body n=%d AUC %s'
                   % (name, r["seed"], r["dataset"], str(r["feature_cols"]),
                      r["result_txt"].get("Acc", float("nan")), r["result_txt"].get("AUROC", float("nan")),
                      r["result_txt"].get("Macro-F1", float("nan")), m_all["acc"], m_all["auroc"],
@@ -169,7 +169,8 @@ def main():
                 "result_txt": r["result_txt"], "recomputed_all": m_all,
                 "recomputed_body_subset": m_body, "recomputed_concat_pair": m_concat})
 
-    print("\n=== 各臂均值（全测试集 / 有正文行 / 拼接假分型）===")
+    print("""
+=== Mean per arm (full test set / rows with body text / concatenated fake typing) ===""")
     for name, runs in arms.items():
         line = "  %-10s" % name
         for scope in SCOPES:
@@ -188,9 +189,10 @@ def main():
         A = {r["seed"]: r for r in arms[a_name]}
         B = {r["seed"]: r for r in arms[b_name]}
         shared = sorted(set(A) & set(B))
-        print("\n=== %s 对 %s（共同 seed %s）===" % (a_name, b_name, shared))
+        print("""
+=== %s vs %s (common seed %s) ===""" % (a_name, b_name, shared))
         if not shared:
-            print("   没有共同 seed")
+            print('   no common seed')
             continue
         entry = {"shared_seeds": shared}
         for scope in SCOPES:
@@ -205,7 +207,7 @@ def main():
                     d.append(ma[metric] - mb[metric])
                 if not d:
                     continue
-                print("   %-8s %-9s 逐 seed %s | 均值 %+.4f | 正号 %d/%d"
+                print('   %-8s %-9s per seed %s | mean %+.4f | positive sign %d/%d'
                       % (scope, metric, " ".join("%+.4f" % x for x in d), float(np.mean(d)),
                          sum(1 for x in d if x > 0), len(d)))
                 entry.setdefault(scope, {})[metric] = {
@@ -230,7 +232,7 @@ def main():
                              - roc_auc_score(y[idx], B[s0]["prob"][kb][idx]))
             diffs = np.array(diffs)
             lo, hi = np.percentile(diffs, [2.5, 97.5])
-            print("   %-8s AUROC 重采样(seed %s, 论文分组, n=%d) 均值 %+.4f | 区间 [%+.4f, %+.4f] | 为正 %.3f"
+            print('   %-8s AUROC resampling (seed %s, paper grouping, n=%d) mean %+.4f | interval [%+.4f, %+.4f] | positive %.3f'
                   % (scope, s0, len(y), diffs.mean(), lo, hi, (diffs > 0).mean()))
             entry.setdefault(scope, {})["bootstrap_auroc"] = {
                 "seed": s0, "n_rows": int(len(y)), "mean": float(diffs.mean()),
@@ -242,7 +244,8 @@ def main():
         with open(args.out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
             f.write("\n")
-        print("\n写出 %s" % os.path.abspath(args.out))
+        print("""
+Wrote %s""" % os.path.abspath(args.out))
 
 
 if __name__ == "__main__":

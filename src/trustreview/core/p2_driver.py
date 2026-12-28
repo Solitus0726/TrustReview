@@ -1,10 +1,10 @@
-# P2/T2.1 主表八臂跑批驱动：每张卡一个 worker、各自顺序跑队列；每个 run 结束后按 run_args.json
-# 认领存档目录（不靠目录新旧推断）。已完成且配置一致的 run（T1.3 跑过的 M0/M1 seed 0–2）自动跳过。
-# 臂定义照方案 §5.1：M0 不加特征；M1 z；M2 gap,halfsim；M3 z,gap,halfsim；
-#                          M4 z,gap_q1,halfsim_q1,gap_q3,halfsim_q3（主案）；M5 z,sem_gap；
-#                          M6 z,lenz；M7 z 的同论文内置换（feat_all_rand.npz）。
-# 训练配置照方案 §5.3 基准：mean / 500 轮上限 / patience 50 / residual true / split_by_paper / edge_weight ones。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P2/T2.1 main-table eight-arm batch driver: one worker per GPU, each running its queue sequentially; after each run, per run_args.json
+# Claim the archive directory (do not infer from directory age). Runs that are already done with matching config (M0/M1 seeds 0, 2 from T1.3) are skipped automatically.
+# Arm definitions per plan §5.1: M0 no features; M1 z; M2 gap,halfsim; M3 z,gap,halfsim;
+# M4 z,gap_q1,halfsim_q1,gap_q3,halfsim_q3 (main configuration); M5 z,sem_gap;
+# M6 z,lenz; M7 within-paper permutation of z (feat_all_rand.npz).
+# Training config per plan §5.3 baseline: mean / 500 epoch cap / patience 50 / residual true / split_by_paper / edge_weight ones.
+# Usage (server, working dir ~/trustreview/proj):
 #   nohup python -u p2_driver.py --gpus 2,3 > ~/trustreview/logs/p2/driver.log 2>&1 &
 
 import argparse
@@ -29,7 +29,7 @@ ARMS = {
 }
 SEEDS = {"M5": list(range(5))}
 DEFAULT_SEEDS = list(range(10))
-# 队列顺序：先 M0 的剩余 seed（T2.4 噪声底要用），再主案 M4，然后其余臂
+# Queue order: remaining M0 seeds first (needed for the T2.4 noise floor), then the main M4 case, then the other arms
 ORDER = ["M0", "M4", "M1", "M2", "M3", "M6", "M7", "M5"]
 
 
@@ -74,7 +74,7 @@ def read_result(d):
 
 
 def build_queue():
-    # 每个臂只展开一次；同一臂的 seed 交替分给两个 worker，避免同一臂全挤在一张卡上
+    # Each arm is expanded only once; seeds of the same arm are split alternately between two workers to avoid all of one arm crowding one GPU.
     q = [[], []]
     for arm in ORDER:
         seeds = SEEDS.get(arm, DEFAULT_SEEDS)
@@ -103,7 +103,7 @@ def worker(idx, gpu, queue, state, lock, log_dir):
             fh.flush()
             rc = subprocess.call(cmd, cwd=PROJ, stdout=fh, stderr=subprocess.STDOUT)
         wall = time.time() - t0
-        # 认领目录：在 before 之外找 run_args 与本 run 的 (feat, cols, seed) 匹配的那个
+        # Claim directory: outside before, find the one whose run_args match this run's (feat, cols, seed)
         claimed = None
         for _ in range(60):
             for d in run_dirs():
@@ -148,12 +148,12 @@ def main():
             k = (os.path.basename(feat) if feat else "none", cols or "", seed)
             if k in done:
                 skipped += 1
-                print("[skip] %s seed %d 已有完成的 run：%s" % (arm, seed, done[k]), flush=True)
+                print('[skip] %s seed %d already has a completed run: %s' % (arm, seed, done[k]), flush=True)
             else:
                 keep.append((arm, seed))
         queue[:] = keep
     total = sum(len(x) for x in q)
-    print("队列：%s（共 %d 个新 run，跳过 %d 个已完成的）"
+    print('Queue: %s (%d new runs in total, skipping %d completed)'
           % ({g: len(q[i]) for i, g in enumerate(gpus)}, total, skipped), flush=True)
 
     state, lock = [], threading.Lock()
@@ -163,9 +163,9 @@ def main():
         t.start()
     for t in threads:
         t.join()
-    print("=== 全部结束：%d 个 run ===" % len(state), flush=True)
+    print('=== All finished: %d runs ===' % len(state), flush=True)
     ok = [r for r in state if r["rc"] == 0 and r["auroc"]]
-    print("成功 %d / 失败 %d" % (len(ok), len(state) - len(ok)), flush=True)
+    print('Succeeded %d / Failed %d' % (len(ok), len(state) - len(ok)), flush=True)
 
 
 if __name__ == "__main__":

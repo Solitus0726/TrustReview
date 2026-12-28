@@ -1,8 +1,8 @@
-# T6.3 剔除 small400 子集后的敏感度（零重训，方案 §5.7 第三条）。
-# 动机：gap/halfsim 这一族特征最早是在 **400 篇小样本子集**上筛出来的。若那 400 篇与主表测试集重叠，
-# 主表成绩就带"特征族筛选出处"的选择偏差。做法：拿主表同一批 run 的测试侧预测，**直接按论文子集重算**，
-# 一个模型都不重训；给出剔除前后的 M0/M4 成绩、两臂差值、以及与主口径的差额。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T6.3 sensitivity after excluding the small400 subset (no retraining, third item in plan §5.7).
+# Motivation: the gap/halfsim feature family was first selected on a 400-paper small-sample subset. If those 400 papers overlap the main-table test set,
+# Main table scores carry selection bias from "feature-family screening provenance". Approach: take the test-side predictions of the same batch of runs as the main table and recompute directly on the paper subset,
+# No model is retrained; report M0/M4 scores before and after removal, the difference between the two arms, and the gap to the main definition.
+# Usage (server, working dir ~/trustreview/proj):
 #   python t63_subset.py --list ~/trustreview/results/small400-sample.txt --out ~/trustreview/results/t63_subset.json
 
 import argparse
@@ -19,7 +19,7 @@ EQUIV = 0.01
 
 
 def boot_ci(y, pa, pb, papers, n_boot=1000, seed=0):
-    # 按论文 cluster bootstrap，replicate 内重算 ΔAUROC（含种子维度由调用方先平均）
+    # Paper-level cluster bootstrap; recompute ΔAUROC within each replicate (the seed dimension is averaged by the caller first)
     uniq = np.unique(papers)
     grp = {p: np.where(papers == p)[0] for p in uniq}
     rng = np.random.RandomState(seed)
@@ -38,7 +38,7 @@ def boot_ci(y, pa, pb, papers, n_boot=1000, seed=0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--list", required=True, help="small400 论文清单（每行一个 Paper_id）")
+    ap.add_argument("--list", required=True, help='small400 paper list (one Paper_id per line)')
     ap.add_argument("--dataset", default="all_2type_paper")
     ap.add_argument("--csv", default="data/rebu_reviews/dataset0416_rebuttal.csv")
     ap.add_argument("--val_probs", default=os.path.expanduser("~/trustreview/results/p2_probs"))
@@ -55,7 +55,7 @@ def main():
     g = glist[0]
     row_id = g.nodes["review"].data["row_id"].numpy().astype(np.int64)
     mte = g.nodes["review"].data["test_mask"].numpy().astype(bool)
-    print("small400 清单 %d 篇；全库 %d 篇；清单命中全库 %d 篇"
+    print('small400 list %d papers; full library %d papers; list hits full library %d papers'
           % (len(small), df.Paper_id.nunique(), len(small & set(pap))))
 
     probs = {}
@@ -68,14 +68,14 @@ def main():
                 p = z["prob"].astype(np.float64)
                 ps.append(p[:, 1] if p.ndim == 2 else p)
         probs[arm] = ps
-        print("  %s：%d 个 seed" % (arm, len(ps)))
+        print('  %s: %d seeds' % (arm, len(ps)))
 
     in_small_row = np.array([p in small for p in pap])
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "dataset": args.dataset,
            "list": os.path.abspath(args.list), "n_list_papers": len(small),
            "n_list_papers_in_corpus": len(small & set(pap)),
-           "note": "零重训：同一批 run 的测试侧预测按论文子集直接重算。"
-                   "small400 是 gap/halfsim 特征族最早的筛选子集，本项量的是'特征族筛选出处'的选择偏差。",
+           "note": 'Zero-retraining: test-side predictions from the same batch of runs are recomputed directly by paper subset.'
+                   "small400 is the earliest screening subset of the gap/halfsim feature family; this item measures the selection bias of the 'feature family screening provenance'.",
            "coverage": {}, "variants": {}}
 
     for name, mask in (("all_test", mte.copy()),
@@ -98,11 +98,11 @@ def main():
                                     "per_seed": [round(x, 6) for x in d],
                                     "ci95_by_paper": [round(lo, 6), round(hi, 6)], "n_boot_used": nb}
         out["variants"][name] = rec
-        print("[%s] 行 %d / 论文 %d | M0 %.4f  M4 %.4f  Δ=%+.4f [%+.4f, %+.4f]"
+        print('[%s] rows %d / papers %d | M0 %.4f  M4 %.4f  Δ=%+.4f [%+.4f, %+.4f]'
               % (name, mask.sum(), n_paper, rec["M0"]["auroc_mean"], rec["M4"]["auroc_mean"],
                  rec["delta_M4_minus_M0"]["mean"], lo, hi))
 
-    # 覆盖情况：small400 有多少落在测试侧、剔掉了多少测试行
+    # Coverage: how many small400 rows fall on the test side, and how many test rows were dropped
     n_test_papers = len(np.unique(pap[mte]))
     hit_test = sorted(small & set(pap[mte]))
     out["coverage"] = {
@@ -113,24 +113,24 @@ def main():
         "share_of_test_rows_excluded": round(float((mte & in_small_row).sum() / max(1, mte.sum())), 6),
         "small400_in_test_examples": hit_test[:10]}
 
-    # 差额：剔除前后主口径成绩与两臂差值各变了多少
+    # Difference: how much the main-metric score and the gap between the two arms changed before and after removal
     a, b = out["variants"]["all_test"], out["variants"]["excl_small400"]
     out["difference"] = {
         "M0_auroc": round(b["M0"]["auroc_mean"] - a["M0"]["auroc_mean"], 6),
         "M4_auroc": round(b["M4"]["auroc_mean"] - a["M4"]["auroc_mean"], 6),
         "delta_M4_minus_M0": round(b["delta_M4_minus_M0"]["mean"] - a["delta_M4_minus_M0"]["mean"], 6),
-        "note": "负值=剔除后变低，说明 small400 子集对主口径有正向贡献（选择偏差方向）"}
+        "note": 'Negative value = lower after removal, indicating that the small400 subset makes a positive contribution to the main definition (selection bias direction)'}
     print()
-    print("测试侧论文 %d，其中 %d 篇属于 small400（占 %.1f%%），剔除 %d 行（%.1f%%）"
+    print('test-side papers %d, of which %d belong to small400 (%.1f%%), excluded %d rows (%.1f%%)'
           % (n_test_papers, len(hit_test), 100.0 * len(hit_test) / max(1, n_test_papers),
              out["coverage"]["test_rows_excluded"], 100.0 * out["coverage"]["share_of_test_rows_excluded"]))
-    print("剔除前后：M0 %+0.4f、M4 %+0.4f、两臂差 %+0.4f"
+    print('Before and after removal: M0 %+0.4f, M4 %+0.4f, difference between arms %+0.4f'
           % (out["difference"]["M0_auroc"], out["difference"]["M4_auroc"],
              out["difference"]["delta_M4_minus_M0"]))
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

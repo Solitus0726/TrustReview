@@ -1,13 +1,13 @@
-# T7.5 分析：去模板词后，检测器在"指纹行"上还剩多少。
+# T7.5 analysis: after removing template words, how much does the detector retain on "fingerprint rows".
 #
-# 口径（冻结协议，不重训）：
-#   * 阈值 = 各 seed 早在 T4.4 就在**验证集**上选定的那个阈值（t44_t45.json 的 val_thr_per_seed），
-#     两臂共用同一个阈值——部署时阈值不会因语料变化而改。
-#   * 指纹行 = 原始评审文本里含 11 个指纹词的测试行（由 t75_neutralize.py 的同一条规则确定）。
-#   * 原始臂的逐节点概率直接取 run 目录的 test_predictions.npz；neut 臂取 t44_score.py 的输出。
-#   * 区间按**论文**聚类 bootstrap 1,000 次；判读用三值口径与 ±0.01 等效界。
+# Protocol (frozen, no retraining):
+# * Threshold = the threshold each seed selected on the validation set back in T4.4 (val_thr_per_seed in t44_t45.json),
+# Both arms share the same threshold; at deployment the threshold does not change with the corpus.
+# * Fingerprint rows = test rows in the raw review text that contain 11 fingerprint words (determined by the same rule in t75_neutralize.py).
+# * Per-node probabilities for the raw arm come directly from test_predictions.npz in the run directory; the neut arm uses the output of t44_score.py.
+# * Intervals use a 1,000-iteration bootstrap clustered by paper; verdicts use the three-way scheme with a ±0.01 equivalence bound.
 #
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Usage (server, working dir ~/trustreview/proj):
 #   python t75_analyze.py --out ~/trustreview/out/t75_result.json
 
 import argparse
@@ -62,7 +62,7 @@ def main():
                        for x in df["review"].fillna("").astype(str)])
     paper = df["Paper_id"].values
     y_all = df["label"].values
-    print("指纹词 %d 个，命中 %d 行" % (len(fps), int(has_fp.sum())))
+    print('Fingerprint words: %d, hits: %d rows' % (len(fps), int(has_fp.sum())))
 
     thr = {}
     if os.path.exists(a.t44):
@@ -73,53 +73,53 @@ def main():
                 for s, t in cells[k]["val_thr_per_seed"].items():
                     thr[int(s)] = float(t)
                 break
-    print("冻结阈值（来自 T4.4 验证集选择，键=seed）：", thr)
+    print('Frozen thresholds (from T4.4 validation set selection, key=seed):', thr)
 
-    # run 目录 → seed 一律从各 run 自己的 run_args.json 读（不靠目录号猜）
+    # run directory -> always read seed from each run's own run_args.json (do not guess from the directory number)
     seed_of = {}
     for d in M4:
         ra = os.path.join(a.saves, d, "run_args.json")
         with open(ra, encoding="utf-8") as fh:
             seed_of[d] = int(json.load(fh)["seed"])
-    print("run→seed：", seed_of)
+    print('run→seed:', seed_of)
 
-    # ---- 读两臂的逐节点概率
-    # 原始臂：run 目录的 test_predictions.npz（node_id + prob[:,1]=判假概率）
-    # neut 臂：t44_score.py 输出（全库一维 prob + row_id + 三侧掩码），按 row_id 对齐
+    # ---- Read per-node probabilities for both arms
+    # Raw arm: test_predictions.npz in the run directory (node_id + prob[:,1] = fake probability)
+    # neut arm: t44_score.py output (one-dimensional prob for the whole library + row_id + three-side masks), aligned by row_id
     orig, neut, test_ids = {}, {}, None
     val_prob_neut, val_id_neut = None, None
     for d in M4:
         z = np.load(os.path.join(a.saves, d, "test_predictions.npz"))
         orig[d] = (z["node_id"], z["prob"][:, 1], z["label"])
-        assert int((y_all[z["node_id"]] != z["label"]).sum()) == 0, "标签与 CSV 不符（%s）" % d
+        assert int((y_all[z["node_id"]] != z["label"]).sum()) == 0, 'Label does not match CSV (%s)' % d
         if test_ids is None:
             test_ids = z["node_id"]
         else:
-            assert np.array_equal(test_ids, z["node_id"]), "测试节点集合不一致"
+            assert np.array_equal(test_ids, z["node_id"]), 'test node set mismatch'
         p = os.path.join(a.neut_dir, "neut__%s.npz" % d)
         if not os.path.exists(p):
-            print("!! 缺", p)
+            print('!! Missing', p)
             continue
         nz = np.load(p)
         pr_all, rid = nz["prob"], nz["row_id"]
-        assert len(rid) == len(df), "neut 臂行数与 CSV 不符"
+        assert len(rid) == len(df), 'neut arm row count does not match the CSV'
         pos = {int(v): i for i, v in enumerate(rid)}
         idx = np.array([pos[int(v)] for v in test_ids])
         neut[d] = pr_all[idx]
         if val_prob_neut is None:
             mv = nz["mask_val"]
             val_prob_neut, val_id_neut = pr_all[mv], rid[mv]
-            # 方向自检：一维 prob 应当是判假概率
+            # Direction self-check: the 1D prob should be the probability of being judged fake
             au = auroc(y_all[rid], pr_all)
-            print("neut 臂全库 AUC（正类=假）= %.4f（>0.5 说明 prob 是判假概率）" % au)
+            print('neut arm full-database AUC (positive class = fake) = %.4f (>0.5 means prob is the probability of being fake)' % au)
             res_dir = au
-    print("neut 臂可用 run 数 %d" % len(neut))
+    print('number of usable runs for the neut arm %d' % len(neut))
 
     sub = has_fp[test_ids]
     y = y_all[test_ids]
     pap = paper[test_ids]
     n_fp = int(sub.sum())
-    print("测试集 %d 行，其中指纹行 %d 行，指纹行真假分布 %s"
+    print('test set %d rows, of which fingerprint rows %d rows, fingerprint row true/false distribution %s'
           % (len(test_ids), n_fp, dict(collections.Counter(y[sub]))))
 
     seeds = [int(d) for d in M4 if d in neut]
@@ -141,7 +141,7 @@ def main():
             m = ~sub
             rec["fpr_orig_rest"] = float((po[m & (lab == 0)] >= t).mean())
             rec["fpr_neut_rest"] = float((pn[m & (lab == 0)] >= t).mean())
-        # AUROC：指纹行（全假）对全部测试真行
+        # AUROC: fingerprint rows (all fake) against all test real rows
         m = sub | (lab == 0)
         rec["auroc_fp_orig"] = auroc(lab[m], po[m])
         rec["auroc_fp_neut"] = auroc(lab[m], pn[m])
@@ -162,10 +162,10 @@ def main():
                        "auroc_fp_orig", "auroc_fp_neut", "auroc_fp_delta",
                        "auroc_all_orig", "auroc_all_neut", "auroc_all_delta"]}
 
-    # 指纹行上的配对区间（按论文聚类 bootstrap；逐 seed 重算均值再取区间）
+    # Paired interval on the fingerprint rows (paper-level cluster bootstrap; recompute the mean per seed, then take the interval)
     if n_fp > 0:
         rng = np.random.default_rng(a.boot_seed)
-        pap_sub = pap[sub]                      # 只用指纹行的论文做聚类
+        pap_sub = pap[sub]                      # Cluster using only papers that have fingerprint rows
         papers = np.unique(pap_sub)
         idx_by_paper = {p: np.where(pap_sub == p)[0] for p in papers}
         used = [x for x in M4 if x in neut]
@@ -185,22 +185,22 @@ def main():
             res["n_papers_in_subset"] = int(len(papers))
             res["n_negatives_in_subset_auroc"] = int((y[sub] == 0).sum())
 
-    # 判读
+    # Interpretation
     s = res["summary"]
     dd = s["det_delta_fp"]["mean"]
     ad = s["auroc_fp_delta"]["mean"]
     if ad > BOUND:
-        verdict = "优越（去模板词后反而更好）"
+        verdict = 'Superior (even better after removing template words)'
     elif ad < -BOUND:
-        verdict = "不确定（掉超过等效界）"
+        verdict = 'Uncertain (drop exceeds equivalence bound)'
     else:
-        verdict = "等价（去模板词后基本不变）"
+        verdict = 'equivalent (basically unchanged after removing template words)'
     res["verdict_auroc_fp"] = verdict
-    res["note"] = ("冻结协议：阈值两臂共用 T4.4 在验证集选定的值，模型不重训。"
-                   "指纹行 AUC = 指纹行（全为假）对全部测试真行；"
-                   "区间按论文聚类 bootstrap。")
+    res["note"] = ('Frozen protocol: the threshold is shared by both arms using the value selected on the validation set in T4.4; the model is not retrained.'
+                   'Fingerprint-row AUC = fingerprint rows (all fake) vs all test real rows;'
+                   "Intervals use the paper's clustered bootstrap.")
     res["neut_direction_check_auroc_all"] = res_dir
-    # 次口径：若在 neut 臂的验证集上重新选阈值，阈值会漂到哪、测试集差多少
+    # Secondary metric: if the threshold is re-selected on the neut arm's validation set, where does the threshold drift to and how much does the test set differ
     if val_prob_neut is not None and val_id_neut is not None:
         yv = y_all[val_id_neut]
         grid = np.arange(0.05, 0.951, 0.01)
@@ -210,16 +210,16 @@ def main():
 
     with open(a.out, "w", encoding="utf-8") as fh:
         json.dump(res, fh, ensure_ascii=False, indent=1)
-    print("指纹行检出率：原始 %.4f → 去模板词 %.4f（Δ %+.4f，区间 %s）"
+    print('Fingerprint-row detection rate: raw %.4f → template words removed %.4f (Δ %+.4f, interval %s)'
           % (s["det_orig_fp"]["mean"], s["det_neut_fp"]["mean"], dd,
              res.get("det_delta_ci_by_paper")))
-    print("指纹行 AUC ：原始 %.4f → 去模板词 %.4f（Δ %+.4f）"
+    print('Fingerprint-row AUC: raw %.4f → template words removed %.4f (Δ %+.4f)'
           % (s["auroc_fp_orig"]["mean"], s["auroc_fp_neut"]["mean"], ad))
-    print("全测试 AUC ：原始 %.4f → 去模板词 %.4f（Δ %+.4f）"
+    print('Full-test AUC: original %.4f → template words removed %.4f (Δ %+.4f)'
           % (s["auroc_all_orig"]["mean"], s["auroc_all_neut"]["mean"],
              s["auroc_all_delta"]["mean"]))
-    print("判读：", verdict)
-    print("写出", a.out)
+    print('Reading:', verdict)
+    print('Write out', a.out)
 
 
 if __name__ == "__main__":

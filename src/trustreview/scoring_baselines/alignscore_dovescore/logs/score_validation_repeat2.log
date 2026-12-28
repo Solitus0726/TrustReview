@@ -1,5 +1,5 @@
 
-2026-12-16 08:16:44 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E2/code/score_alignscore.py', '--split', 'validation', '--tag', '_repeat2']
+2026-12-16 08:16:44 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E2/code/score_alignscore.py', '--split', 'validation', '--tag', '_repeat2']
 input validation n=2051 existing=0 missing=2051
 Lightning automatically upgraded your loaded checkpoint from v1.8.0.post1 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../weights/AlignScore-large.ckpt`
 Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']

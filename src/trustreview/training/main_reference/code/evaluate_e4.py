@@ -18,10 +18,10 @@ import baseline_common as bc
 METRICS = ["macro_f1", "accuracy", "auroc"]
 NEW_ARMS = [("M4|3t", "e4_m4_3t"), ("M4|2t+writes", "e4_m4_2t_writes")]
 CONTRASTS = [
-    ("total", "M4|3t", "M4|2t", "总效应：完整恢复原版三类关系"),
-    ("add", "M4|2t+writes", "M4|2t", "加 reviewer 作者边的效应"),
-    ("extra", "M4|3t", "M4|2t+writes", "原版独有关系的增量效应"),
-    ("feature", "M4|3t", "M0|3t", "一致性特征增益"),
+    ("total", "M4|3t", "M4|2t", 'Total effect: fully recovers the original three types of relations'),
+    ("add", "M4|2t+writes", "M4|2t", 'Effect of adding the reviewer-author edge'),
+    ("extra", "M4|3t", "M4|2t+writes", 'Incremental effect of relations unique to the original version'),
+    ("feature", "M4|3t", "M0|3t", 'Consistency feature gain'),
 ]
 SEEDS = [0, 1, 2, 3, 4]
 
@@ -48,12 +48,12 @@ def holm(pvals):
 
 def verdict(lo, hi, p_holm):
     if lo > 0.01 and p_holm < 0.05:
-        return "前者优越"
+        return 'The former is superior'
     if hi < -0.01 and p_holm < 0.05:
-        return "后者优越"
+        return 'The latter is superior'
     if lo > -0.01 and hi < 0.01:
-        return "等价"
-    return "不确定"
+        return 'equivalent'
+    return 'Uncertain'
 
 
 def main():
@@ -193,12 +193,12 @@ def main():
         w.writerows(per_seed)
     table_rows = []
     table_specs = [
-        ("M4|3t", "E4 新跑", 5),
-        ("M4|2t+writes", "E4 新跑", 5),
-        ("M4|2t", "seed 0-4 配对参照", 5),
-        ("M4|2t", "全 10 seed 历史参照", 10),
-        ("M0|2t", "全 10 seed 历史参照", 10),
-        ("M0|3t", "seed 0-4 配对参照", 5),
+        ("M4|3t", 'E4 new run', 5),
+        ("M4|2t+writes", 'E4 new run', 5),
+        ("M4|2t", 'seed 0-4 paired reference', 5),
+        ("M4|2t", 'Historical reference over all 10 seeds', 10),
+        ("M0|2t", 'Historical reference over all 10 seeds', 10),
+        ("M0|3t", 'seed 0-4 paired reference', 5),
     ]
     for label, view, n in table_specs:
         seeds = sorted(records[label])[:n]

@@ -1,13 +1,13 @@
-"""闸门 3 开跑前的权重自检：从导出的各臂 npz 反算 AUC，确认权重带着该带的信号。
+"""Weight self-check before Gate 3 starts: recompute AUC from the exported per-arm npz to confirm the weights carry the signal they should.
 
-检查项：
-  1. row_id 是否与 CSV 对得上、是否覆盖全部 2,171 行且不重不漏；
-  2. 每个臂的 s 与 z 按"正类=真"算的 AUC，应复现闸门 2 的口径
-     （W1 词法 0.5935、W3 矛盾 0.6137、W4 融合 0.6060 是已知值；W2 稠密按句向量重算、W11 应≈0.5、W12 长度应≈0.5246）；
-  3. w 是否良构：同论文内和为 1、w(p→r) 恒为 1（后者由 main.py 侧保证，这里只查评审侧）；
-  4. W11 是否只置换了 z（与 W4 同分布、同论文内多重集相同）。
+Checks:
+  1. Whether row_id matches the CSV, covers all 2,171 rows, with no duplicates or omissions;
+  2. AUC of each arm's s and z computed with "positive class=true" should reproduce the Gate 2 convention
+     (W1 lexical 0.5935, W3 contradiction 0.6137, W4 fusion 0.6060 are known values; W2 dense recomputed from sentence vectors, W11 should be ≈0.5, W12 length should be ≈0.5246);
+  3. Whether w is well-formed: sums to 1 within the same paper, w(p→r) is always 1 (the latter is guaranteed by main.py; here only the review side is checked);
+  4. Whether W11 only permuted z (same distribution as W4, same multiset within the same paper).
 
-用法（服务器）：python check_arm_weights.py --csv <CSV> --arm_dir data/arm_weights
+Usage (server): python check_arm_weights.py --csv <CSV> --arm_dir data/arm_weights
 """
 
 import argparse
@@ -33,17 +33,17 @@ def main():
     wc = dict(zip(df["_row_id"].tolist(), df["review"].fillna("").astype(str).str.split().str.len().tolist()))
 
     print("{:14s} {:>5s} | {:>9s} {:>9s} | {:>9s} {:>9s} | {:>7s}".format(
-        "臂", "n", "s(正类=真)", "s(正类=假)", "z(正类=真)", "z(正类=假)", "w 行和"))
-    print("说明：模型实际吃的是 z（特征）与 w（边权）；s 只作对照。w 由 z 导出，方向必须与 z 一致。")
+        'Arm', "n", 's (positive class=true)', 's (positive class=false)', 'z (positive class=true)', 'z (positive class=false)', 'w row sum'))
+    print('Note: the model actually consumes z (features) and w (edge weights); s is only for comparison. w is derived from z, and its direction must be consistent with z.')
     rows = {}
     for name in sorted(f for f in os.listdir(args.arm_dir) if f.endswith(".npz")):
         z = np.load(os.path.join(args.arm_dir, name), allow_pickle=False)
         rid = z["row_id"]
-        y_fake = np.array([lab[int(r)] for r in rid])   # CSV 的 label：假=1
+        y_fake = np.array([lab[int(r)] for r in rid])   # CSV label: fake=1
         s, zz, w = z["s"].astype(np.float64), z["z"].astype(np.float64), z["w"].astype(np.float64)
         pids = np.array([pap[int(r)] for r in rid])
         wsum = pd.Series(w).groupby(pids).sum()
-        a_s_fake = roc_auc_score(y_fake, s)              # 正类=假
+        a_s_fake = roc_auc_score(y_fake, s)              # Positive class = fake
         a_z_fake = roc_auc_score(y_fake, zz)
         rows[name] = {"n": int(len(rid)),
                       "s_auc_real_pos": float(1 - a_s_fake), "s_auc_fake_pos": float(a_s_fake),
@@ -51,9 +51,9 @@ def main():
                       "w_row_sums_min": float(wsum.min()), "w_row_sums_max": float(wsum.max())}
         print("{:14s} {:5d} | {:9.4f} {:9.4f} | {:9.4f} {:9.4f} | {:7.4f}{}".format(
             name.replace(".npz", ""), len(rid), 1 - a_s_fake, a_s_fake, 1 - a_z_fake, a_z_fake,
-            wsum.min(), "" if abs(wsum.min() - 1) < 1e-6 and abs(wsum.max() - 1) < 1e-6 else "  !! 归一化异常"))
+            wsum.min(), "" if abs(wsum.min() - 1) < 1e-6 and abs(wsum.max() - 1) < 1e-6 else '  !! normalization anomaly'))
 
-    # W11 与 W4：模型实际吃 z（特征）与 w（边权），所以要查 z 的置换是否破坏了信号
+    # W11 and W4: the model actually consumes z (features) and w (edge weights), so check whether permuting z destroys the signal
     p4 = os.path.join(args.arm_dir, "W4_fusion.npz")
     p11 = os.path.join(args.arm_dir, "W11_random.npz")
     if os.path.isfile(p4) and os.path.isfile(p11):
@@ -64,22 +64,24 @@ def main():
         for pid, gidx in pd.Series(np.arange(len(r4))).groupby(pids).indices.items():
             if np.allclose(np.sort(z4["z"][gidx]), np.sort(z11["z"][gidx])):
                 same += 1
-        print("\nW11 与 W4 同论文内 z 的多重集一致：{}/{} 篇（置换不改分布）".format(same, len(set(pids))))
-        print("W11 与 W4 的 row_id 对齐：{}".format(bool(np.array_equal(r4, r11))))
-        print("W11 的 z 是否已被置换（与 W4 逐元素不同）：{}".format(
+        print("""
+W11 matches the multiset of within-paper z in W4: {}/{} papers (permutation does not change the distribution)""".format(same, len(set(pids))))
+        print('W11 and W4 row_id alignment: {}'.format(bool(np.array_equal(r4, r11))))
+        print("Whether W11's z has been permuted (element-wise different from W4): {}".format(
             bool(not np.allclose(z4["z"], z11["z"]))))
 
-    # W12 是否等于 +log(词数) 的论文内 z
+    # W12: whether it equals the within-paper z of +log(word count)
     p12 = os.path.join(args.arm_dir, "W12_length.npz")
     if os.path.isfile(p12):
         z12 = np.load(p12, allow_pickle=False)
         s12 = np.array([np.log(max(wc[int(r)], 1)) for r in z12["row_id"]])
-        print("W12 的 s 是否等于 +log(评审词数)：{}".format(bool(np.allclose(s12, z12["s"], atol=1e-5))))
+        print('Whether s of W12 equals +log(number of review words): {}'.format(bool(np.allclose(s12, z12["s"], atol=1e-5))))
 
     with open(os.path.join(args.arm_dir, "selfcheck.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rows, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print("\n自检结果写入 {}/selfcheck.json".format(args.arm_dir))
+    print("""
+Self-check results written to {}/selfcheck.json""".format(args.arm_dir))
 
 
 if __name__ == "__main__":

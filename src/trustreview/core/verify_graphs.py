@@ -1,10 +1,10 @@
-# 图产物核对（G1 验收用）：把若干张图的规模、划分清单、特征口径与内容摘要摆在一起比。
-# 做四件事：
-#   1. 读 meta.json，报 n_papers/行数/特征拟合范围/划分规模；
-#   2. 对论文划分清单取 SHA256（排序后拼接），跨图比较——两类图与三类图必须用同一套论文分组；
-#   3. 调 content_digest.graph_digest 取内容摘要（跨机器比对用，不用文件哈希）；
-#   4. 与 CSV 逐行核对：review 节点 i 的 label 是否等于 CSV 第 i 行的 label（全量图未过滤，应为恒等映射）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Graph artifact check (for G1 acceptance): compare the size, split list, feature definition, and content summary of several graphs side by side.
+# Do four things:
+# 1. Read meta.json and report n_papers/row count/feature fit range/split sizes;
+# 2. Take SHA256 of the paper split list (sorted and concatenated) and compare across figures: two-class and three-class figures must use the same paper grouping;
+# 3. Call content_digest.graph_digest for the content digest (for cross-machine comparison, not file hashes);
+# 4. Check row by row against the CSV: does review node i's label equal the label in CSV row i (the full graph is unfiltered, so this should be the identity mapping).
+# Usage (server, working dir ~/trustreview/proj):
 #   python verify_graphs.py --dirs data/all_2type_paper,data/all_3type_paper,data/all_2type_paper_ft \
 #       --csv data/rebu_reviews/dataset0416_rebuttal.csv
 
@@ -36,12 +36,12 @@ def main():
     if args.csv:
         df = pd.read_csv(args.csv)
         csv_labels = df["label"].to_numpy().astype(np.int64)
-        print("CSV：%d 行 / %d 篇" % (len(df), df["Paper_id"].nunique()))
+        print('CSV: %d rows / %d papers' % (len(df), df["Paper_id"].nunique()))
 
     report = {}
     for d in [x.strip() for x in args.dirs.split(",") if x.strip()]:
         meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
-        # 两个建图脚本的 meta 键名不同：合并图用 split_manifest/ntypes/num_edges，三类图用 paper_split_manifest/num_nodes/edge_types
+        # The two graph-building scripts use different meta key names: the merged graph uses split_manifest/ntypes/num_edges, the three-type graph uses paper_split_manifest/num_nodes/edge_types
         man = meta.get("paper_split_manifest") or meta.get("split_manifest") or {}
         row = {
             "dir": d,
@@ -73,15 +73,15 @@ def main():
         report[d] = row
         print(json.dumps({d: row}, ensure_ascii=False, indent=2))
 
-    # 跨图比较
+    # Cross-graph comparison
     dirs = list(report)
     if len(dirs) > 1:
-        print("== 跨图比较 ==")
+        print('== Cross-figure comparison ==')
         base = report[dirs[0]]
         for d in dirs[1:]:
             r = report[d]
             same_man = (r["manifest_sha"] == base["manifest_sha"]) if base["manifest_sha"] else None
-            print("%s vs %s：划分清单一致=%s | 行数 %s vs %s | 特征拟合 %s vs %s | 论文侧文本 %s vs %s"
+            print('%s vs %s: split manifest consistent=%s | row counts %s vs %s | feature fitting %s vs %s | paper-side text %s vs %s'
                   % (dirs[0], d, same_man,
                      (base["split_sizes"] or {}).get("train_rows"),
                      (r["split_sizes"] or {}).get("train_rows"),

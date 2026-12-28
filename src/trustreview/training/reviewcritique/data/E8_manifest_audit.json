@@ -1,5 +1,5 @@
 {
-  "source_manifest": "D:\\TrustReview\\论文返修\\第一阶段\\E7\\results\\E7_external_manifest.csv",
+  "source_manifest": "D:\\TrustReview\\paper_revision\\stage_1\\E7\\results\\E7_external_manifest.csv",
   "source_manifest_sha256": "7c7f28596780831871d18ea5926e09f2d869f879286bf362e635dfbe2c673c10",
   "rules": {
     "fixed_seed": 1088,

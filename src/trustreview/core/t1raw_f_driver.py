@@ -1,12 +1,12 @@
-# P3 补两块（用户 2026-09-22 定夺）：
-#   ① 列数对齐的 T1-raw：MLP + **5 列原始量**（与 M4 的 5 列一一对应），5 seed
-#      —— 原 T1-raw 用了 7 列，与 T1-z 的 5 列不对等，导致"参照系本身值多少"不是严格控制变量的对比
-#   ② F 组补到 5 seed（原 3 seed，F − M4 的区间下界 0.0060 未过 +0.01）
+# P3 two additional blocks (decided by user 2026-09-22):
+# 1 Column-aligned T1-raw: MLP + 5 raw columns (one-to-one with the 5 columns of M4), 5 seeds
+# -- original T1-raw used 7 columns, not matching T1-z's 5 columns, so "how much the reference frame itself is worth" was not a strictly controlled comparison
+# 2 Extend group F to 5 seeds (originally 3 seeds; the lower bound of the F − M4 interval, 0.0060, did not clear +0.01)
 #
-# **关键**：跳过键必须把 model 并进去。原驱动按 (数据集, 特征文件, 注入列, 残差, seed) 认账，
-# 而这两块用的是**同一份 5 列原始量**、只是模型不同（MLP vs MECCH），不把 model 并进键就会互相误判成"已完成"。
-# 键 = (dataset, 特征文件 basename, 注入列, model, seed)。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Key: the skip key must include model. The original driver keyed on (dataset, feature file, injection column, residual, seed),
+# Both blocks use the same 5 raw columns, only the model differs (MLP vs MECCH); without model in the key they would be misjudged as "already done".
+# Key = (dataset, feature file basename, injection column, model, seed).
+# Usage (server, working dir ~/trustreview/proj):
 #   setsid nohup python -u t1raw_f_driver.py --gpus 2,3 > ~/trustreview/logs/p3/driver5.log 2>&1 &
 
 import argparse
@@ -141,17 +141,17 @@ def main():
     todo, reused = [], []
     for j in all_jobs:
         (reused if job_key(j) in done else todo).append(j)
-    print("总任务 %d；已完成可复用 %d；待跑 %d" % (len(all_jobs), len(reused), len(todo)), flush=True)
+    print('Total tasks %d; completed and reusable %d; to run %d' % (len(all_jobs), len(reused), len(todo)), flush=True)
     for j in reused:
-        print("  复用 %-16s <- %s" % (j["tag"], done[job_key(j)]), flush=True)
+        print('  Reuse %-16s <- %s' % (j["tag"], done[job_key(j)]), flush=True)
     if not todo:
-        print("=== P3 补块：队列已全部完成 ===", flush=True)
+        print('=== P3 patch: queue fully completed ===', flush=True)
         return
 
     queues = [[] for _ in gpus]
     for i, j in enumerate(todo):
         queues[i % len(gpus)].append(j)
-    print("队列：%s" % {gpus[i]: [x["tag"] for x in queues[i]] for i in range(len(gpus))}, flush=True)
+    print('Queue: %s' % {gpus[i]: [x["tag"] for x in queues[i]] for i in range(len(gpus))}, flush=True)
 
     state, lock = [], threading.Lock()
     threads = [threading.Thread(target=worker, args=(gpus[i], queues[i], state, lock, args.log_dir))
@@ -162,7 +162,7 @@ def main():
         t.join()
     ok = [r for r in state if r["rc"] == 0 and r["auroc"]]
     walls = sorted(r["wall_s"] for r in ok)
-    print("=== P3 补块结束：%d 个 run，成功 %d / 失败 %d；单 run 墙钟中位 %.0f 秒 ==="
+    print('=== P3 patch finished: %d runs, %d succeeded / %d failed; median wall clock per run %.0f seconds ==='
           % (len(state), len(ok), len(state) - len(ok), walls[len(walls) // 2] if walls else 0), flush=True)
 
 

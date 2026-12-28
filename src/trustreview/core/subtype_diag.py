@@ -1,6 +1,6 @@
-# 分型诊断：把测试集按来源拆成 ORIG / CONCAT / LLM真 / LLM假，分别算每个臂的 AUROC，
-# 用来判断"某个臂的提升"是来自一致性（ORIG vs CONCAT）还是来自"像不像模型写的"（LLM 内部对比）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：python subtype_diag.py --jsonl /workspace/trustreview/results/gate3-arms.jsonl
+# Typing diagnostic: split the test set by source into ORIG / CONCAT / LLMreal / LLMfake and compute AUROC for each arm separately,
+# Used to determine whether "an arm's improvement" comes from consistency (ORIG vs CONCAT) or from "looking like model-written text" (LLM internal comparison).
+# Usage (server, working dir ~/trustreview/proj): python subtype_diag.py --jsonl /workspace/trustreview/results/gate3-arms.jsonl
 
 import argparse
 import json
@@ -21,8 +21,8 @@ def subtypes():
     wanted = [l.strip() for l in open(PAPER_LIST, encoding="utf-8") if l.strip()]
     sub = df[df.Paper_id.isin(wanted)]
     kind = np.where(sub.label.to_numpy() == 0,
-                    np.where(sub.source.to_numpy() == "LLM", "LLM真", "ORIG"),
-                    np.where(sub.source.to_numpy() == "LLM", "LLM假", "CONCAT"))
+                    np.where(sub.source.to_numpy() == "LLM", 'LLM real', "ORIG"),
+                    np.where(sub.source.to_numpy() == "LLM", 'LLM fake', "CONCAT"))
     return dict(zip(sub.index.to_numpy().astype(np.int64).tolist(), kind.tolist()))
 
 
@@ -32,7 +32,7 @@ def load_run(run_dir):
     return z[key].astype(np.int64), z["prob"][:, 1].astype(np.float64), z["label"].astype(np.int64)
 
 
-PAIRS = [("ORIG", "CONCAT"), ("ORIG", "LLM假"), ("LLM真", "LLM假"), ("CONCAT", "LLM假")]
+PAIRS = [("ORIG", "CONCAT"), ("ORIG", 'LLM fake'), ('LLM real', 'LLM fake'), ("CONCAT", 'LLM fake')]
 
 
 def main():
@@ -51,7 +51,7 @@ def main():
         arm, seed = tag.rsplit("_s", 1)
         by[arm][seed] = d["run_dir"]
 
-    # 把图里的评审 id 映射回 CSV 行号：meta.json 的 review_row_ids 与图内评审 id 同序
+    # Map review ids in the figure back to CSV row numbers: review_row_ids in meta.json is in the same order as the review ids in the figure
     meta = json.loads(Path("data/tune400_2type_paper/meta.json").read_text(encoding="utf-8"))
     rid = meta["review_row_ids"]
     nid2row = {i: int(r) for i, r in enumerate(rid)}
@@ -71,7 +71,7 @@ def main():
                     continue
                 vals.append(roc_auc_score(label[m], prob[m]))
             if vals:
-                print("   %-16s 测试 AUROC 均值 %.4f（逐 seed %s，n=%d 行）" % (
+                print('   %-16s test AUROC mean %.4f (per seed %s, n=%d rows)' % (
                     "%s vs %s" % pair, float(np.mean(vals)), " ".join("%.4f" % v for v in vals), int(m.sum())))
         print()
 

@@ -44,7 +44,7 @@ class BatchHardTripletLossDistanceFunction:
         square_norm = torch.diag(dot_product)
 
         # Compute the pairwise distance matrix as we have:
-        # ||a - b||^2 = ||a||^2  - 2 <a, b> + ||b||^2
+        # ||a - b||^2 = ||a||^2 - 2 <a, b> + ||b||^2
         # shape (batch_size, batch_size)
         distances = square_norm.unsqueeze(0) - 2.0 * dot_product + square_norm.unsqueeze(1)
 

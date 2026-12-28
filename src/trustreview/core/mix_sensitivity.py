@@ -1,11 +1,11 @@
-# 混合方式的敏感性实验，回答两件事：
-#   A. 数据集里的拼接假到底是"前半来自 A、后半来自 B"的整块拼接，还是交错混编？
-#      做法：file_source 里写着两个来源论文（形如 "322.json + 329.json"），把拼接评审切成两半，
-#      分别算它跟来源 A、来源 B 摘要的最佳匹配余弦，看是否呈现"前半贴 A、后半贴 B"的整块结构。
-#      同一套统计也在"随机取两篇无关论文"上跑一遍作零假设基线。
-#   B. 部分伪造的剂量-反应：把一条真评审里 p 比例的 claim 换成另一篇论文评审的 claim，
-#      两种换法（整块替换 / 均匀交错替换），p 取 0.1/0.25/0.5，看四个量各自从什么比例开始失效。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Sensitivity experiment on mixing methods, answering two questions:
+# A. Is the concatenation fake in the dataset a whole-block splice (first half from A, second half from B) or interleaved mixing?
+# Approach: file_source lists two source papers (of the form "322.json + 329.json"); split the concatenated review into two halves,
+# Compute the best-match cosine against the source A and source B abstracts separately, to see whether there is a block structure of "first half matches A, second half matches B".
+# Run the same statistics on "two randomly chosen unrelated papers" as a null baseline.
+# B. Dose-response for partial forgery: replace a p fraction of the claims in one real review with claims from another paper's review,
+# Two replacement methods (whole-block replacement / uniform interleaved replacement), p = 0.1/0.25/0.5, to see at what ratio each of the four quantities starts to fail.
+# Usage (server, working dir ~/trustreview/proj):
 #   python mix_sensitivity.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --paper_list /workspace/trustreview/results/small400-sample.txt --n_pairs 200
 
@@ -28,7 +28,7 @@ def sentences_min(text, n):
 
 
 def best_cos(vec, ca, sa):
-    # a 组向量对 b 组向量的"每行最佳匹配"均值
+    # mean of the "best match per row" between the a-group vectors and the b-group vectors
     A = vec.transform(ca)
     B = vec.transform(sa)
     if A.shape[0] == 0 or B.shape[0] == 0:
@@ -56,8 +56,8 @@ def main():
     want = [ln.strip() for ln in open(args.paper_list, encoding="utf-8") if ln.strip()]
     sub = df[df.Paper_id.isin(want)].reset_index(drop=True)
 
-    # ---------- A. 拼接假的构造方式 ----------
-    print("=========== A. 数据集里拼接假是整块拼接还是交错混编 ===========")
+    # --- A. How the fake concatenation is constructed ---
+    print('=========== A. In the dataset, is concatenated fake a whole-block concatenation or interleaved mixing ===========')
     concat = sub[(sub.label == 1) & (sub.source.astype(str) == "concatenate")].copy()
     rows = []
     for _, r in concat.iterrows():
@@ -81,20 +81,20 @@ def main():
                      "h2_a": best_cos(vec, claims[cut:], sa), "h2_b": best_cos(vec, claims[cut:], sb)})
     R = pd.DataFrame(rows)
     if len(R):
-        R["pos_pattern"] = (R.h1_a > R.h1_b) & (R.h2_b > R.h2_a)          # 前半贴 A、后半贴 B
-        R["rev_pattern"] = (R.h1_b > R.h1_a) & (R.h2_a > R.h2_b)          # 反向整块
+        R["pos_pattern"] = (R.h1_a > R.h1_b) & (R.h2_b > R.h2_a)          # first half matches A, second half matches B
+        R["rev_pattern"] = (R.h1_b > R.h1_a) & (R.h2_a > R.h2_b)          # Reverse the whole block
         R["block_any"] = R.pos_pattern | R.rev_pattern
         R["d1"] = R.h1_a - R.h1_b
         R["d2"] = R.h2_a - R.h2_b
         R["asym"] = R.d1 - R.d2
-        print("可用样本 %d 条（file_source 有两个来源且两篇都能在 CSV 里找到摘要）" % len(R))
-        print("  前半贴 A 且后半贴 B 的比例：%.3f" % R.pos_pattern.mean())
-        print("  反向整块（前半贴 B、后半贴 A）的比例：%.3f" % R.rev_pattern.mean())
-        print("  两者合计（整块式拼接）：%.3f" % R.block_any.mean())
-        print("  不对称度 |d1 − d2| 中位：%.4f；d1 中位 %.4f，d2 中位 %.4f" % (
+        print("Usable samples: %d (file_source has two sources and both papers' abstracts can be found in the CSV)" % len(R))
+        print('  Proportion with A in the first half and B in the second half: %.3f' % R.pos_pattern.mean())
+        print('  Proportion of reverse whole-block (B in the first half, A in the second half): %.3f' % R.rev_pattern.mean())
+        print('  both combined (whole-block concatenation): %.3f' % R.block_any.mean())
+        print('  asymmetry |d1 − d2| median: %.4f; d1 median %.4f, d2 median %.4f' % (
             R.asym.abs().median(), R.d1.median(), R.d2.median()))
 
-    # 零假设：随机取两篇无关论文做同样统计
+    # Null hypothesis: randomly pick two unrelated papers and run the same statistic
     rng = np.random.RandomState(args.seed)
     pids = [p for p in ab if p in set(sub.Paper_id)]
     zero = []
@@ -114,14 +114,14 @@ def main():
         zero.append({"d1": d1, "d2": d2, "asym": d1 - d2})
     Z = pd.DataFrame(zero)
     if len(Z):
-        print("  零假设（真评审 + 两篇随机论文，n=%d）：不对称度中位 %.4f" % (len(Z), Z.asym.abs().median()))
-        print("  判读：拼接假的不对称度中位（%.4f）若明显高于零假设（%.4f），说明是整块式；" % (
+        print('  Null hypothesis (real reviews + two random papers, n=%d): median asymmetry %.4f' % (len(Z), Z.asym.abs().median()))
+        print('  Interpretation: if the median asymmetry of the concatenated fake (%.4f) is clearly above the null hypothesis (%.4f), it indicates a whole-block pattern;' % (
             R.asym.abs().median() if len(R) else float("nan"), Z.asym.abs().median()))
-        print("        若两者接近，说明拼接至少不是前半一篇、后半另一篇的简单结构。")
+        print('        If the two are close, it indicates that concatenation is at least not a simple structure of the first half being one paper and the second half another.')
 
-    # ---------- B. 部分伪造的剂量-反应 ----------
+    # --- B. Dose-response for partial fabrication ---
     print()
-    print("=========== B. 部分伪造的剂量-反应（把 p 比例的 claim 换成别篇论文的）===========")
+    print('=========== B. Dose-response of partial fabrication (replacing a p proportion of claims with those from other papers) ===========')
     seg_list, seg_owner = [], []
     for pid, t, a in sub.drop_duplicates("Paper_id")[["Paper_id", "title", "abstract"]].values:
         for s in sentences_min(str(t) + " " + str(a), 3):
@@ -133,7 +133,7 @@ def main():
             claims.append(c)
             claim_row.append(i)
 
-    # 词法空间：claim 与论文段落一起拟合（敏感性探针用，不涉及训练/评测划分）
+    # Lexical space: fit on claims and paper paragraphs together (sensitivity probe only, no train/eval split involved)
     tvec = TfidfVectorizer(stop_words="english", sublinear_tf=True, min_df=2)
     tvec.fit(claims + seg_list)
     Xc = np.asarray(tvec.transform(claims).todense(), dtype=np.float32)
@@ -147,7 +147,7 @@ def main():
     real = sub[(sub.label == 0) & (sub.source.astype(str) == "original_review")].copy()
     real["n_claim"] = [len([j for j, r in enumerate(claim_row) if r == i]) for i in real.index]
     pool = real[real.n_claim >= 10]
-    print("可用真评审 %d 条（至少 10 条 claim）" % len(pool))
+    print('Usable real reviews: %d (at least 10 claims)' % len(pool))
     order = rng.permutation(len(pool))
     half = len(order) // 2
     pairs = [(int(pool.iloc[a].name), int(pool.iloc[b].name)) for a, b in zip(order[:half], order[half:])
@@ -183,9 +183,9 @@ def main():
         for p in (0.1, 0.25, 0.5):
             k = max(1, int(round(n * p)))
             ib_take = list(rng.permutation(B_idx)[:k])
-            # 整块替换：用别篇的 claim 覆盖尾部一段
+            # Whole-block replacement: overwrite a tail segment with another paper's claim
             block = A_idx[:n - k] + ib_take
-            # 均匀交错替换：在等间隔的位置插进别篇的 claim
+            # Uniform interleaved replacement: insert claims from other papers at evenly spaced positions.
             positions = set(np.linspace(0, n - 1, k).astype(int).tolist())
             inter, bi = [], 0
             for i, j in enumerate(A_idx):
@@ -201,8 +201,8 @@ def main():
                                  "base": base[name], "val": m[name]})
     D = pd.DataFrame(recs)
     print()
-    print("各比例下，被替换后的值与未替换值的分离度（正类=被替换；>0.5 表示该量对伪造部分有反应）：")
-    print("  %-8s %-11s %s" % ("比例", "换法", " ".join("%-9s" % m for m in ("halfsim", "gap", "oddgap", "spread"))))
+    print('At each ratio, the separability between replaced and unreplaced values (positive class = replaced; >0.5 indicates the quantity responds to the forged part):')
+    print("  %-8s %-11s %s" % ('Proportion', 'Change method', " ".join("%-9s" % m for m in ("halfsim", "gap", "oddgap", "spread"))))
     for p in (0.1, 0.25, 0.5):
         for mode in ("block", "interleave"):
             cells = []
@@ -213,8 +213,8 @@ def main():
                 cells.append("%-9.3f" % auc)
             print("  %-8.2f %-11s %s" % (p, mode, " ".join(cells)))
     print()
-    print("说明：halfsim/spread 的数值越大越同质，所以若被替换后变小，AUC 会低于 0.5（方向正确）；")
-    print("      gap/oddgap 取绝对值后越大表示两半（或奇偶句）差异越大，AUC 高于 0.5 表示方向正确。")
+    print('Note: larger halfsim/spread values mean more homogeneous, so if it becomes smaller after replacement, AUC will be below 0.5 (direction is correct);')
+    print('      After taking absolute values, a larger gap/oddgap means a larger difference between the two halves (or odd/even sentences); AUC above 0.5 indicates the direction is correct.')
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 
-2026-12-16 08:55:54 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E3/code/score_nli.py', '--split', 'validation', '--repeat-id', '2']
+2026-12-16 08:55:54 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E3/code/score_nli.py', '--split', 'validation', '--repeat-id', '2']
 nli_single validation 32/2051 t=4.1s
 nli_single validation 64/2051 t=4.5s
 nli_single validation 96/2051 t=4.8s

@@ -6,4 +6,4 @@ Collected: 2026-12-16
 
 The upstream-working-tree files are copied without modification. Python
 bytecode caches were omitted. The DeepSeek transport adapter and pilot live
-under 论文返修/E2/code and are not patched copies of the upstream modules.
+under paper_revision/E2/code and are not patched copies of the upstream modules.

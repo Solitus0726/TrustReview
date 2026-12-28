@@ -40,9 +40,9 @@ class MetapathContextEncoder(nn.Module):
 
         with block.local_scope():
             if self.encoder_type == "mean":
-                # 带权聚合（实验方案.md §4.6）：消息函数 copy_u -> u_mul_e，分母 (度数+1) -> (权重和+1)。
-                # 权重存在元路径实例边上（utils.add_metapath_connection 按"起点是评审取 w(r->p)、起点是论文取 1"写入）。
-                # 全 1 权重时 w_neigh == in_degrees，与旧路径逐元素一致。
+                # Weighted aggregation (experiment_plan.md §4.6): message function copy_u -> u_mul_e, denominator (degree+1) -> (weight sum+1).
+                # Weights are stored on metapath instance edges (utils.add_metapath_connection writes w(r->p) when the start is a review and 1 when the start is a paper).
+                # With all-1 weights, w_neigh == in_degrees, element-wise identical to the old path.
                 funcs = {}
                 for mp in mp_list:
                     funcs[mp] = (fn.u_mul_e("h_src", "w", "m"), fn.sum("m", "h_neigh"))
@@ -84,7 +84,7 @@ class MetapathContextEncoder(nn.Module):
                 for mp in mp_list:
                     block.apply_edges(fn.u_dot_v('k', 'q', 't'), etype=mp)
                     block.edges[mp].data['t'] = block.edges[mp].data['t'] / self.sqrt_dk
-                    # 带权：把实例权重乘进 edge_softmax 的输入分数（实验方案.md §4.6 第 1 条）
+                    # Weighted: multiply the instance weight into the input scores of edge_softmax (experiment_plan.md §4.6 item 1)
                     w = block.edges[mp].data['w']
                     while w.dim() < block.edges[mp].data['t'].dim():
                         w = w.unsqueeze(-1)
@@ -380,7 +380,7 @@ class khopMECCHLayer(nn.Module):
             for etype in block.canonical_etypes:
                 if block.num_edges(etype=etype):
                     _, _, ntype = etype
-                    # 边上有 "w" 就走带权聚合，没有则保持旧行为（本实验矩阵不使用 khopMECCH，闸门 1 未覆盖这一分支）
+                    # If an edge has "w", use weighted aggregation; otherwise keep the old behavior (this experiment matrix does not use khopMECCH, and gate 1 does not cover this branch)
                     if "w" in block.edges[etype].data:
                         funcs[etype] = (fn.u_mul_e("h_src", "w", "m"), fn.sum("m", "h_neigh"))
                     else:

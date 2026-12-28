@@ -1,6 +1,6 @@
-# C 组剩下的三格跑批：无图 MLP（T0 / T1-raw / T1-z）+ 同构 GCN/GAT，各 5 seed，共 25 个 run。
-# 这些 run 都很小（MLP/全图前向），放 GPU 1（他人任务空闲）跑，不挤占三类图那两个长队列。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Remaining three cells of Group C batch: graph-free MLP (T0 / T1-raw / T1-z) + isomorphic GCN/GAT, 5 seeds each, 25 runs total.
+# These runs are all small (MLP / full-graph forward pass), so run them on GPU 1 (idle, other people's tasks) to avoid competing with the two long queues for the three-class graphs.
+# Usage (server, working dir ~/trustreview/proj):
 #   nohup python -u c_nograph_driver.py --gpu 1 > ~/trustreview/logs/p3/nograph.log 2>&1 &
 import json
 import os
@@ -11,7 +11,7 @@ PROJ = os.path.expanduser("~/trustreview/proj")
 LOG = os.path.expanduser("~/trustreview/logs/p3")
 GPU = 1
 M4COLS = "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
-# T1-raw 用未标准化的原始列（方案 §5.2：无图 + 未做论文内标准化）
+# T1-raw uses unstandardized raw columns (plan §5.2: no graph + no within-paper standardization)
 RAWCOLS = "s_raw,gap_raw,halfsim_raw,gap_q1_raw,halfsim_q1_raw,gap_q3_raw,halfsim_q3_raw"
 JOBS = []
 for s in range(5):
@@ -42,4 +42,4 @@ for job in JOBS:
     with open(os.path.join(LOG, "c_nograph_index.jsonl"), "a", encoding="utf-8") as fh:
         fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print("[done] %-10s rc=%s wall=%.0fs" % (job["tag"], rc, rec["wall_s"]), flush=True)
-print("=== 全部结束：%d 个，失败 %d ===" % (len(state), sum(1 for r in state if r["rc"] != 0)), flush=True)
+print('=== All finished: %d, %d failed ===' % (len(state), sum(1 for r in state if r["rc"] != 0)), flush=True)

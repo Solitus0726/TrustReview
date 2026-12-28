@@ -1,8 +1,8 @@
-# T3.6 图 5 重画素材（完整版）：从 run_args.json 逐个 run 读全部 7 个旋钮。
-# 索引只带 lr/hidden/mp 三列，另外四个（n_layers/dropout/weight_decay/batch_size）必须读原文件，
-# 否则"基准档"会被污染（第一次跑用索引时基准 n=34、均值 0.9322，把不同旋钮的 run 混在了一起）。
-# 口径：数据集 all_2type_paper + 主案特征列 + 残差 true + MECCH 模型，且**恰好一个旋钮偏离基准档**。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T3.6 Figure 5 redraw material (full version): read all 7 knobs per run from run_args.json.
+# The index carries only the lr/hidden/mp columns; the other four (n_layers/dropout/weight_decay/batch_size) must be read from the original file
+# Otherwise the "baseline tier" would be contaminated (the first run using the index had baseline n=34, mean 0.9322, mixing runs with different knobs).
+# Protocol: dataset all_2type_paper + main case feature columns + residual true + MECCH model, with exactly one knob off the baseline setting.
+# Usage (server, working dir ~/trustreview/proj):
 #   python t36_fig5_full.py --out ~/trustreview/results/t36_fig5.json
 
 import argparse
@@ -70,7 +70,7 @@ def main():
             continue
         runs.append({"dir": d, "seed": a.get("seed"), "auroc": float(r["AUROC"]), "acc": float(r["Acc"]),
                      "epochs": ep, "knobs": {k: a.get(k) for k in BASE}})
-    print("候选 run %d 个（M4 口径）" % len(runs))
+    print('%d candidate runs (M4 protocol)' % len(runs))
 
     def deviate(knobs):
         out = []
@@ -93,8 +93,8 @@ def main():
             skipped += 1
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"),
-           "note": "论文图 5 重画素材：主案配置（all_2type_paper + 主案五列 + 残差 true + MECCH）"
-                   "上恰好一个旋钮偏离基准档；基准档 = lr0.005/hidden64/2层/dropout0.5/wd0.001/batch128/mp4",
+           "note": 'Redraw material for Figure 5 of the paper: main-case configuration (all_2type_paper + main-case five columns + residual true + MECCH)'
+                   'exactly one knob deviates from the baseline setting; baseline setting = lr0.005/hidden64/2 layers/dropout0.5/wd0.001/batch128/mp4',
            "n_candidate_runs": len(runs), "n_multi_deviate_skipped": skipped,
            "baseline": stat(baseline),
            "curves": {k: {lv: stat(v) for lv, v in sorted(curves[k].items())} for k in sorted(curves)},
@@ -103,12 +103,12 @@ def main():
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("基准档 n=%d AUROC %.4f±%s" % (out["baseline"]["n"], out["baseline"]["mean"],
+    print('Baseline tier n=%d AUROC %.4f±%s' % (out["baseline"]["n"], out["baseline"]["mean"],
                                           out["baseline"]["sd"]))
     for k in sorted(out["curves"]):
         print("  %-16s %s" % (k, " | ".join(
             "%s:%.4f(n=%d)" % (lv, s["mean"], s["n"]) for lv, s in out["curves"][k].items())))
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

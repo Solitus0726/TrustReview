@@ -1,11 +1,11 @@
-# T4.8 + T4.9：分层/论文内 AUROC/覆盖率 与 最小可检测效应（MDE）。
-# 两者都是**零重训**，全部从存档预测与 val 概率缓存补算（方案 §5 的 T4.8/T4.9）。
-#   T4.8：venue×year 分层成绩、论文内 AUROC、跨 venue/跨年用同一个验证集阈值（阈值漂移诊断）、
-#         "只有 1 条评审的论文"占比与这些行的性能。
-#         口径要求：阈值漂移只作诊断，不得进主表；差异明显时报"需按 venue 重新校准"。
-#   T4.9：按论文 cluster bootstrap 的区间宽度算分型子集的 MDE = (z_{0.975}+z_{0.84}) × SE ≈ 2.8 × SE，
-#         SE 由区间半宽 / 1.96 得到。区间跨 0 的结论不得写成"更好"。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T4.8 + T4.9: stratified / within-paper AUROC / coverage, and minimum detectable effect (MDE).
+# Both are zero-retrain, all recomputed from archived predictions and val probability caches (T4.8/T4.9 in plan §5).
+# T4.8: venue×year stratified scores, within-paper AUROC, and one validation-set threshold shared across venues and years (threshold drift diagnostic),
+# The share of "papers with only 1 review" and the performance of those rows.
+# Protocol requirement: threshold drift is diagnostic only and must not enter the main table; if the difference is clear, report "needs recalibration by venue".
+# T4.9: MDE for the typed subset from the interval width of a paper-clustered bootstrap: MDE = (z_{0.975}+z_{0.84}) × SE ≈ 2.8 × SE,
+# SE is derived from interval half-width / 1.96. A conclusion whose interval crosses 0 must not be written as "better".
+# Usage (server, working dir ~/trustreview/proj):
 #   python t48_t49_strata.py --dataset all_2type_paper --out ~/trustreview/results/t48_t49.json
 
 import argparse
@@ -22,9 +22,9 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score, accuracy_score
 
 COLS_M4 = "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
-Z = (1.959964 + 0.8416212)          # 双侧 α=0.05、power=0.8
-# **必须查全部 7 个旋钮**：只查 lr/hidden 会把 48 个超参网格 run 当成基准档
-# （它们各自只偏离一个旋钮；这个坑在 T3.6 的重画素材里踩过一次）
+Z = (1.959964 + 0.8416212)          # Two-sided α=0.05, power=0.8
+# Must check all 7 knobs: checking only lr/hidden would treat the 48 hyperparameter-grid runs as the baseline setting
+# (each deviates in only one knob; this pitfall was hit once in the T3.6 redraw material)
 BASE_KNOBS = {"lr": 0.005, "hidden_dim": 64, "n_layers": 2, "dropout": 0.5,
               "weight_decay": 0.001, "batch_size": 128, "max_mp_length": 4}
 
@@ -54,9 +54,9 @@ def m4_dirs(save_root, dataset):
         if off:
             continue
         out.append((int(a.get("seed", -1)), d))
-    # 按 seed 去重：同一 seed 的主表 M4 可能有多份（P2 主表与 T1.3 各一份），
-    # 不去重会把 seeds 0/1/2 算两遍（实测 13 个 run 里就有 0,0,1,1,2,2）。保留目录号最小的那份。
-    # 注意：目录名必须按**整数**比较——按路径字符串排会把 "137" 排在 "15" 前面，选错批次。
+    # Deduplicate by seed: the main-table M4 for the same seed may have multiple copies (one in the P2 main table and one in T1.3),
+    # Without deduplication, seeds 0/1/2 are counted twice (in the 13 measured runs there are 0,0,1,1,2,2). Keep the copy with the smallest directory number.
+    # Note: directory names must be compared as integers; sorting by path string puts "137" before "15" and selects the wrong batch.
     seen, dedup = set(), []
     for seed, d in sorted(out, key=lambda x: (x[0], int(os.path.basename(x[1])))):
         if seed in seen:
@@ -103,16 +103,16 @@ def main():
     glist, _ = dgl.load_graphs("data/%s/graph.bin" % args.dataset)
     g = glist[0]
     row_of_node = g.nodes["review"].data["row_id"].numpy().astype(np.int64)
-    # p2_probs 的 prob 是按**节点下标**存的（没存 row_id），这里必须确认节点下标与 CSV 行号一致
+    # p2_probs stores prob by node index (no row_id saved), so here we must confirm the node index matches the CSV row number
     assert np.array_equal(row_of_node, np.arange(len(row_of_node))), \
-        "主图评审节点下标与 CSV 行号不一致，按行号取 venue 会错位"
+        "The main figure's review node indices do not match the CSV row numbers; taking venue by row number will be misaligned"
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "dataset": args.dataset,
-           "note": "T4.8/T4.9；零重训，全部由存档预测与 val 概率补算"}
+           "note": 'T4.8/T4.9; zero retraining, all back-computed from archived predictions and val probabilities'}
     runs = m4_dirs(args.save_root, args.dataset)
-    print("M4 基准档 run：%d 个（seeds %s）" % (len(runs), [s for s, _ in runs]))
+    print('M4 baseline run: %d (seeds %s)' % (len(runs), [s for s, _ in runs]))
 
-    # ---------- T4.8 ----------
+    # --- T4.8 ---
     t48 = {"per_seed": [], "venue_year": {}, "within_paper": {}, "coverage": {}}
     venue_acc = defaultdict(list)
     within_auc_all = []
@@ -126,7 +126,7 @@ def main():
         papers = np.array([paper_of_row[int(r)] for r in rows])
         venues = np.array([venue_of_paper[p] for p in papers])
         years = np.array([year_of_paper[p] for p in papers])
-        # 验证集阈值（若该 seed 的 val 概率在）
+        # Validation-set threshold (if this seed's val probabilities are present)
         vp = os.path.join(args.val_probs, "M4_s%d.npz" % seed)
         thr = None
         if os.path.exists(vp):
@@ -142,7 +142,7 @@ def main():
         if thr is not None:
             rec["acc_at_val_thr"] = round(float(accuracy_score(label, (prob >= thr).astype(int))), 6)
         t48["per_seed"].append(rec)
-        # §5.6 的 PPV 讨论输入：验证集阈值这个工作点上的 TPR/FPR（整体与两个来源子集，子集口径与 T4.9 的分型对一致）
+        # input for the §5.6 PPV discussion: TPR/FPR at the validation-set threshold operating point (overall and for the two source subsets; subset definition matches the T4.9 split pairs)
         if thr is not None:
             pred = (prob >= thr).astype(int)
             srcs = np.array([src_of_row[int(r)] for r in rows])
@@ -162,7 +162,7 @@ def main():
             if len(np.unique(label[m])) < 2:
                 continue
             venue_acc[("%s|%s" % (v, years[m][0]))].append(roc_auc_score(label[m], prob[m]))
-        # 论文内 AUROC：同篇测试侧同时有两类的论文
+        # Within-paper AUROC: papers whose test side has both classes
         for p in np.unique(papers):
             m = papers == p
             if len(np.unique(label[m])) == 2:
@@ -183,9 +183,9 @@ def main():
                        "val_thr_mean": round(float(np.mean(thr_list)), 6) if thr_list else None,
                        "val_thr_sd": round(float(np.std(thr_list, ddof=1)), 6) if len(thr_list) > 1 else None}
 
-    # ---------- T4.8 附加：阈值漂移诊断（方案 §5 T4.8 要求；**只作诊断，不进主表口径**） ----------
-    # 做法：在每个 venue×year 档内部各自用"该档的验证集行"选阈值，与全局验证集阈值比较；
-    # 再看把全局阈值换成档内阈值后，该档测试集准确率怎么变。差异明显就报"需按 venue 重新校准"。
+    # --- T4.8 addendum: threshold drift diagnostic (required by plan §5 T4.8; diagnostic only, not part of the main table definition) ---
+    # Approach: within each venue×year bucket, select the threshold using that bucket's validation rows, and compare with the global validation-set threshold;
+    # Then check how the test accuracy of that bin changes when the global threshold is replaced by a within-bin threshold. If the difference is clear, report "needs recalibration by venue".
     MIN_VAL_ROWS = 100
     cand = np.linspace(0.05, 0.95, 91)
     drift_val = defaultdict(list)
@@ -246,18 +246,18 @@ def main():
                 "delta_acc_mean": round(float(np.mean([x["acc_stratum_thr"] - x["acc_global_thr"] for x in v])), 6)}
                 for k, v in sorted(byv.items())},
             "min_val_rows_per_stratum": MIN_VAL_ROWS,
-            "note": "只作诊断：档内阈值与全局阈值差多少、换成档内阈值测试准确率变多少；"
-                    "**不得进主表口径**（主表统一用全局验证集阈值）"}
+            "note": 'Diagnostic only: how much the within-bin threshold differs from the global threshold, and how much the test accuracy changes when switching to the within-bin threshold;'
+                    '**Must not enter the main-table basis** (the main table uniformly uses the global validation-set threshold)'}
     out["T4_8"] = t48
 
-    # ---------- T4.8 附加：供 §5.6 的 PPV 讨论用的工作点与先验（PPV 曲线本身归 §5.6/P5） ----------
+    # --- T4.8 addendum: operating points and priors for the §5.6 PPV discussion (the PPV curve itself belongs to §5.6/P5) ---
     n_lab1 = int((df["label"].astype(int) == 1).sum())
     ppv = {"operating_point_at_val_thr": {}, "corpus_prior": {
         "n_rows": int(len(df)), "n_fake": n_lab1, "prevalence": round(n_lab1 / len(df), 6),
-        "note": "全库先验；测试侧各子集的先验不同，PPV 曲线要按子集分别给"},
+        "note": 'Corpus-wide prior; priors differ across test-side subsets, so PPV curves must be given per subset'},
         "coverage_input": {"n_papers": int(df.Paper_id.nunique()),
                            "papers_with_single_review": int((df.groupby("Paper_id").size() == 1).sum()),
-                           "note": "只有 1 条评审的投稿会让论文内一致性线索全部失效（z 记 0），部署时需先判可否处理"}}
+                           "note": 'A submission with only 1 review invalidates all within-paper consistency cues (z recorded as 0); deployment must first determine whether it can be handled'}}
     for k, v in op.items():
         v = [x for x in v if x]
         if not v:
@@ -268,19 +268,19 @@ def main():
             "fpr_mean": round(float(np.mean([x["fpr"] for x in v])), 6),
             "tpr_sd": round(float(np.std([x["tpr"] for x in v], ddof=1)), 6) if len(v) > 1 else None,
             "fpr_sd": round(float(np.std([x["fpr"] for x in v], ddof=1)), 6) if len(v) > 1 else None}
-    ppv["note"] = ("工作点 = 各 seed 自己在验证集上选定的阈值；TPR/FPR 在测试侧算。"
-                   "子集口径与 T4.9 的分型对一致（orig_vs_concat = 原始真+跨论文拼接，llm = LLM 真+LLM 假）。"
-                   "**PPV 曲线本身是 §5.6/P5 的交付物**，这里只备输入。")
+    ppv["note"] = ('working point = the threshold each seed selects itself on the validation set; TPR/FPR are computed on the test side.'
+                   'The subset criteria are consistent with the T4.9 typing pairs (orig_vs_concat = original true + cross-paper concatenation, llm = LLM true + LLM false).'
+                   '**The PPV curve itself is a deliverable of §5.6/P5**; here we only prepare the inputs.')
     t48["ppv_inputs"] = ppv
     for k, v in ppv["operating_point_at_val_thr"].items():
-        print("  [PPV 输入] %-14s n=%-5d TPR %.4f  FPR %.4f" % (k, v["n"], v["tpr_mean"], v["fpr_mean"]))
-    print("  venue×year %d 档；论文内 AUROC %.4f（n=%d）；1 条评审的论文 %d 篇；用 run 记的 1 条评审行 %d，命中率 %s"
+        print('  [PPV input] %-14s n=%-5d TPR %.4f  FPR %.4f' % (k, v["n"], v["tpr_mean"], v["fpr_mean"]))
+    print('  venue×year %d bins; within-paper AUROC %.4f (n=%d); papers with 1 review %d; 1-review rows recorded with run %d, hit rate %s'
           % (len(t48["venue_year"]), t48["within_paper"]["auroc_mean"], t48["within_paper"]["n_paper_seed_obs"],
              t48["coverage"]["n_papers_one_review"], one_review_rows, t48["coverage"]["one_review_acc"]))
 
-    # ---------- T4.9：分型对的 MDE ----------
-    # 口径与 p2_stats.py 一致：**每个 replicate 内逐 seed 重算 AUROC 再平均**，
-    # 否则区间只含"论文重采样"一个方差源、不含种子方差，MDE 会偏小。
+    # --- T4.9: MDE for type pairs ---
+    # Protocol matches p2_stats.py: within each replicate, recompute AUROC per seed and then average,
+    # Otherwise the interval would contain only one variance source (paper resampling) and not seed variance, making the MDE too small.
     preds = []
     for seed, d in runs:
         z = np.load(os.path.join(d, "test_predictions.npz"), allow_pickle=False)
@@ -289,7 +289,7 @@ def main():
     nid0, _, lab0 = preds[0]
     for nid_k, _, lab_k in preds[1:]:
         if not (np.array_equal(nid0, nid_k) and np.array_equal(lab0, lab_k)):
-            raise SystemExit("各 seed 的测试集节点/标签不一致，无法跨 seed 平均")
+            raise SystemExit('Test set nodes/labels differ across seeds, cannot average across seeds')
     rows0 = row_of_node[nid0]
     src0 = np.array([src_of_row[int(r)] for r in rows0])
     grp0 = np.array([paper_of_row[int(r)] for r in rows0])
@@ -299,20 +299,20 @@ def main():
     llmf = (src0 == "LLM") & (lab0 == 1)
     llmr = (src0 == "LLM") & (lab0 == 0)
     pair_specs = [
-        ("ORIG vs CONCAT", orig | conc, conc, "CONCAT（拼接假）"),
-        ("ORIG vs LLM-F", orig | llmf, llmf, "LLM-F（LLM 造假）"),
-        ("LLM-R vs LLM-F", llmr | llmf, llmf, "LLM-F（LLM 造假）"),
-        ("CONCAT vs LLM-F", conc | llmf, llmf, "LLM-F（LLM 造假）"),
+        ("ORIG vs CONCAT", orig | conc, conc, 'CONCAT (concatenation false)'),
+        ("ORIG vs LLM-F", orig | llmf, llmf, 'LLM-F (LLM fabrication)'),
+        ("LLM-R vs LLM-F", llmr | llmf, llmf, 'LLM-F (LLM fabrication)'),
+        ("CONCAT vs LLM-F", conc | llmf, llmf, 'LLM-F (LLM fabrication)'),
     ]
     t49 = {}
     for name, m, pos_m, pos_name in pair_specs:
         if m.sum() < 30:
-            t49[name] = {"n": int(m.sum()), "status": "样本不足"}
+            t49[name] = {"n": int(m.sum()), "status": 'Insufficient samples'}
             continue
         y = pos_m[m].astype(np.int64)
         g = grp0[m]
         if len(np.unique(y)) < 2:
-            t49[name] = {"n": int(m.sum()), "status": "该对只有一边"}
+            t49[name] = {"n": int(m.sum()), "status": 'Only one side of this pair'}
             continue
         full = [roc_auc_score(y, p[m]) for _, p, _ in preds]
         uniq = np.unique(g)
@@ -333,18 +333,18 @@ def main():
                      "auroc_mean_over_seeds": round(float(np.mean(full)), 6),
                      "ci95": [round(lo, 6), round(hi, 6)],
                      "se": round(se, 6), "mde_80pct": round(Z * se, 6),
-                     "note": "MDE = (1.96+0.84)×SE；区间由按论文 cluster bootstrap 1,000 次得到，"
-                             "每个 replicate 内逐 seed 重算再平均（含种子方差）；"
-                             "小于 MDE 的差异无法与噪声区分，不得写成\"更好\""}
-        print("  [MDE] %-18s n=%-5d 正类=%-18s AUROC %.4f [%.4f, %.4f] SE %.4f MDE %.4f"
+                     "note": 'MDE = (1.96+0.84)×SE; intervals obtained from 1,000 cluster bootstraps per paper,'
+                             'Within each replicate, recompute per seed and then average (including seed variance);'
+                             'differences smaller than the MDE cannot be distinguished from noise and must not be written as "better"'}
+        print('  [MDE] %-18s n=%-5d positive class=%-18s AUROC %.4f [%.4f, %.4f] SE %.4f MDE %.4f'
               % (name, m.sum(), pos_name, t49[name]["auroc_mean_over_seeds"], lo, hi, se, t49[name]["mde_80pct"]))
     out["T4_9"] = {"pairs": t49, "alpha": 0.05, "power": 0.8, "n_boot": args.n_boot,
-                   "note": "分型对的 MDE；正类按来源显式写死；区间含种子方差；跨 0 的结论不得写成更好"}
+                   "note": 'MDE for subtype pairs; positive class explicitly hardcoded by source; intervals include seed variance; conclusions crossing 0 must not be written as better'}
 
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

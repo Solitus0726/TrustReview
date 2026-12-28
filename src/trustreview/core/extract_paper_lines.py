@@ -1,13 +1,13 @@
-# 从论文 PDF 抽取「行号 → 正文」映射：投稿版每页左侧有一列行号（x≈28），正文从 x≥50 起。
-# 输出 JSON，供 T7.3 的断言核对表引用论文原文位置。
-# 用法：D:\Python\python.exe "Full Experiments\code\extract_paper_lines.py"
+# Extract the "line number -> body text" mapping from paper PDFs: the submission version has a column of line numbers on the left of each page (x≈28), and body text starts at x≥50.
+# Output JSON, for the T7.3 assertion checklist to cite the original paper locations.
+# Usage: D:\Python\python.exe "Full Experiments\code\extract_paper_lines.py"
 
 import json
 import os
 
 import fitz
 
-PDF = os.path.join("初次投稿", "原始资料", "Fake_review_detection-6.pdf")
+PDF = os.path.join('Initial submission', 'Raw data', "Fake_review_detection-6.pdf")
 OUT = os.path.join("Full Experiments", "results", "t73_paper_lines.json")
 
 
@@ -22,10 +22,10 @@ def main():
             if x0 < 45 and txt.strip().isdigit() and len(txt.strip()) <= 4:
                 nums.append((float(txt), (y0 + y1) / 2))
             elif x0 > page.rect.width - 45 and txt.strip().isdigit():
-                continue  # 右侧也有一列行号，不能当正文
+                continue  # There is also a line-number column on the right; it is not body text
             elif x0 >= 50:
                 body.append((y0, y1, x0, txt))
-        # 正文按 y 聚成行；双栏排版先按栏分开，否则左右栏会并到一行
+        # Body text is grouped into rows by y; for two-column layouts, split by column first, otherwise left and right columns merge into one row.
         mid = page.rect.width / 2
         for col in (0, 1):
             colw = [t for t in body if (t[2] < mid) == (col == 0)]
@@ -50,7 +50,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(lines, fh, ensure_ascii=False, indent=1)
-    print("行号 %d 条，范围 %d–%d" % (len(lines), min(lines), max(lines)))
+    print('line numbers %d entries, range %d–%d' % (len(lines), min(lines), max(lines)))
     for k in sorted(lines)[:3]:
         print(k, "|", lines[k][0]["text"][:90])
 

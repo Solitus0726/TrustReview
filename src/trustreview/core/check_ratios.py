@@ -1,5 +1,5 @@
-# 核对 --ratios 默认值的行为中性：新建的图与现有主图 all_2type_paper 必须在划分上逐项一致。
-# 用法（工作目录 ~/trustreview/proj）：python check_ratios.py <新图目录> <参照图目录>
+# Verify that the --ratios default is behavior-neutral: the newly built graph must match the existing main graph all_2type_paper item by item on the split.
+# Usage (working dir ~/trustreview/proj): python check_ratios.py <new figure dir> <reference figure dir>
 
 import json
 import os
@@ -13,16 +13,16 @@ def main():
     keys = ["num_papers", "num_reviews", "paper_ids", "review_row_ids", "split_manifest",
             "split_sizes", "label_counts", "num_edges"]
     bad = [k for k in keys if a.get(k) != b.get(k)]
-    print("对比字段: %s" % ", ".join(keys))
+    print('comparison field: %s' % ", ".join(keys))
     if bad:
-        print("不一致字段: %s" % bad)
+        print('Inconsistent fields: %s' % bad)
         for k in bad:
-            print("  [%s] 新=%r" % (k, str(a.get(k))[:200]))
-            print("  [%s] 旧=%r" % (k, str(b.get(k))[:200]))
+            print('  [%s] new=%r' % (k, str(a.get(k))[:200]))
+            print('  [%s] old=%r' % (k, str(b.get(k))[:200]))
     else:
-        print("划分与节点映射逐项一致")
+        print('Split matches node mapping item by item')
     ra = a.get("ratios")
-    print("新图 ratios=%r（旧图无此字段，默认即 0.70,0.15,0.15）" % (ra,))
+    print('New figure ratios=%r (old figure has no such field, default is 0.70,0.15,0.15)' % (ra,))
     sys.exit(1 if bad else 0)
 
 

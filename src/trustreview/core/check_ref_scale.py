@@ -1,4 +1,4 @@
-# 只读：比较 F 组初值输出与 M4 五列的尺度（判断是否需要调尺度初始化）
+# Read-only: compare the scale of the F group initial-value output with the five M4 columns (to decide whether scale initialization is needed)
 import os
 import numpy as np
 import torch as th
@@ -19,17 +19,17 @@ def load(cols):
     return g
 
 
-print("===== M4 的五列（固定论文内 z） =====")
+print("===== M4's five columns (within-paper z, fixed) =====")
 g = load(M4)
 x = g.nodes["review"].data["x"][:, -5:]
 for j, name in enumerate(M4.split(",")):
     c = x[:, j]
-    print("  %-14s std=%.4f  min=%+.3f  max=%+.3f  |x|>3 占比 %.3f%%"
+    print('  %-14s std=%.4f  min=%+.3f  max=%+.3f  |x|>3 proportion %.3f%%'
           % (name, float(c.std()), float(c.min()), float(c.max()),
              100.0 * float((c.abs() > 3).float().mean())))
 
 print()
-print("===== F 组五列原始量 =====")
+print('===== Group F five-column raw quantities =====')
 g2 = load(RAW)
 xr = g2.nodes["review"].data["x"][:, -5:]
 for j, name in enumerate(RAW.split(",")):
@@ -52,28 +52,28 @@ rf = U.attach_refframe(m, g2, A())
 with th.no_grad():
     out = rf(xr)
 print()
-print("===== F 组初值输出（当前尺度初始化） =====")
+print('===== Group F initial-value output (current-scale initialization) =====')
 for j, name in enumerate(RAW.split(",")):
     c = out[:, j]
-    print("  %-14s std=%.4f  min=%+.3f  max=%+.3f  |x|>3 占比 %.3f%%"
+    print('  %-14s std=%.4f  min=%+.3f  max=%+.3f  |x|>3 proportion %.3f%%'
           % (name, float(c.std()), float(c.min()), float(c.max()),
              100.0 * float((c.abs() > 3).float().mean())))
-print("  五列合并 std=%.4f" % float(out.std()))
+print('  five-column merged std=%.4f' % float(out.std()))
 print()
-print("对比：M4 五列合并 std=%.4f" % float(x.std()))
+print('comparison: M4 five-column pooled std=%.4f' % float(x.std()))
 
-# 单评审论文占比（F 组对这些样本输出 0，与固定 z 口径一致；要报出占比）
+# Share of single-review papers (group F outputs 0 for these, consistent with the fixed-z setup; report the share)
 src, dst = g2.edges(etype=("paper", "has", "review"))
 por = np.zeros(g2.num_nodes("review"), dtype=np.int64)
 por[dst.numpy()] = src.numpy()
 cnt = np.bincount(por, minlength=g2.num_nodes("paper"))
 print()
-print("===== 同篇评审条数分布（F 组只在 >=2 条时有参照系） =====")
-print("  论文 %d 篇；只有 1 条评审的 %d 篇（%.2f%%）；中位 %d；最大 %d"
+print('===== Distribution of review counts per paper (Group F has a reference frame only when >=2 reviews) =====')
+print('  Papers %d; papers with only 1 review %d (%.2f%%); median %d; max %d'
       % (len(cnt), int((cnt == 1).sum()), 100.0 * float((cnt == 1).mean()),
          int(np.median(cnt)), int(cnt.max())))
 n1 = int((cnt == 1).sum())
 if n1:
-    print("  单评审论文涉及的评审行数：%d（占 %.2f%%）"
+    print('  Review rows involved in single-review papers: %d (%.2f%%)'
           % (int(cnt[cnt == 1].sum()), 100.0 * int(cnt[cnt == 1].sum()) / len(por)))
 

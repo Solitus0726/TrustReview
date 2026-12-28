@@ -34,7 +34,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     expected_hashes = {
-        "dataset0416_rebuttal.csv": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+        "dataset0416_rebuttal.csv": "aaab888ce805da3aa0f590dc46c6579fbc9727c4d89871bedc17eb7cb971f46f",
         "e1_split.csv": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
         "E8_assignment_manifest.csv": "39387af03bc6cace9ff669525e84e50f2bc8c0a92b5c56cf9525a7f2e4307ac4",
     }

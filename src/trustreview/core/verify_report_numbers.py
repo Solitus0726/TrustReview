@@ -1,10 +1,10 @@
-# 交付前关键数字复核：把报告里的数字与入库产物逐条对一遍。
+# Pre-delivery number check: compare every number in the report against the stored artifacts, one by one.
 import io
 import json
 import os
 
 R = "Full Experiments/results"
-t = io.open("初次投稿/完整改进实验/改进实验报告.md", encoding="utf-8").read()
+t = io.open('Initial submission/Complete improvement experiment/Improvement experiment report.md', encoding="utf-8").read()
 
 
 def L(n):
@@ -24,7 +24,7 @@ arc = L("t74_archive.json")["run_total"]
 t44 = L("t44_t45.json")["cells"]
 
 checks = []
-# 主表八组
+# Main table, eight groups
 for a, f1, acc, au in [("M0", 0.7305, 0.7388, 0.8169), ("M1", 0.7690, 0.7716, 0.8544),
                        ("M2", 0.8283, 0.8291, 0.9083), ("M3", 0.8501, 0.8506, 0.9248),
                        ("M4", 0.8614, 0.8619, 0.9346), ("M5", 0.7892, 0.7904, 0.8756),
@@ -34,81 +34,82 @@ for a, f1, acc, au in [("M0", 0.7305, 0.7388, 0.8169), ("M1", 0.7690, 0.7716, 0.
                    abs(s["argmax_macro_f1"]["mean"] - f1) < 5e-5
                    and abs(s["argmax_acc"]["mean"] - acc) < 5e-5
                    and abs(s["argmax_auroc"]["mean"] - au) < 5e-5,
-                   "报告 %.4f/%.4f/%.4f vs 产物 %.4f/%.4f/%.4f"
+                   'Report %.4f/%.4f/%.4f vs artifact %.4f/%.4f/%.4f'
                    % (f1, acc, au, s["argmax_macro_f1"]["mean"],
                       s["argmax_acc"]["mean"], s["argmax_auroc"]["mean"])))
 
-# 头号结论
+# Top conclusion
 c0 = st[0]
 checks.append(("M4-M0 = +0.1176 / [+0.1041, +0.1321]",
                abs(c0["diff_mean"] - 0.1176) < 5e-5 and "+0.1176" in t
                and "+0.1041, +0.1321" in t,
-               "产物 %.4f [%.4f, %.4f]" % (c0["diff_mean"], c0["ci95"][0], c0["ci95"][1])))
+               'Product %.4f [%.4f, %.4f]' % (c0["diff_mean"], c0["ci95"][0], c0["ci95"][1])))
 
-# 表 3
-checks.append(("表3 配对差 +0.0027/-0.0051/+0.0053",
+# Table 3
+checks.append(('Table 3 paired differences +0.0027/-0.0051/+0.0053',
                "+0.0027" in t and "−0.0051" in t and "+0.0053" in t,
-               "产物 %.6f / %.6f / %.6f" % (rd["M0|3t|no_ewrite"]["delta_vs_base"]["mean"],
+               'Product %.6f / %.6f / %.6f' % (rd["M0|3t|no_ewrite"]["delta_vs_base"]["mean"],
                                             rd["M0|3t|no_eabout"]["delta_vs_base"]["mean"],
                                             rd["M0|3t|no_ereview"]["delta_vs_base"]["mean"])))
 
-# PPV 三类
+# PPV three classes
 pt = {k: [p for p in ppv["curves"][k]["points"] if abs(p["threshold"] - 0.473) < 0.001][0]
       for k in ["all", "llm", "orig_concat"]}
-checks.append(("PPV 表 6.5 / 73.7 / 5.1",
+checks.append(('PPV table 6.5 / 73.7 / 5.1',
                all(x in t for x in ["6.5%", "73.7%", "5.1%"]),
-               "产物 %.4f / %.4f / %.4f" % (pt["all"]["ppv_0.01"], pt["llm"]["ppv_0.01"],
+               'Product %.4f / %.4f / %.4f' % (pt["all"]["ppv_0.01"], pt["llm"]["ppv_0.01"],
                                             pt["orig_concat"]["ppv_0.01"])))
-checks.append(("PPV 上限 45.7 / 15.4",
+checks.append(('PPV upper bound 45.7 / 15.4',
                "45.7%" in t and "15.4%" in t,
-               "产物 %.4f / %.4f" % (max(p["ppv_0.01"] for p in ppv["curves"]["all"]["points"]),
+               'Product %.4f / %.4f' % (max(p["ppv_0.01"] for p in ppv["curves"]["all"]["points"]),
                                      max(p["ppv_0.01"] for p in ppv["curves"]["orig_concat"]["points"]))))
-checks.append(("测试集假率 48%, 全库假率非 53%",
+checks.append(('test set false rate 48%, full-database false rate not 53%',
                "48%" in t and "53%" not in t,
-               "产物 %.4f" % ppv["corpus_prior"]["prevalence"]))
+               'Product %.4f' % ppv["corpus_prior"]["prevalence"]))
 
-# 模板指纹
-checks.append(("11 词 / 56.46% / 10,805 行",
+# Template fingerprint
+checks.append(('11 words / 56.46% / 10,805 lines',
                sc["n_fingerprint_tokens"] == 11 and "56.46%" in t and "10,805" in t,
-               "%d 词 / %.4f / %d 行" % (sc["n_fingerprint_tokens"], sc["coverage_llm_fake"],
+               '%d words / %.4f / %d lines' % (sc["n_fingerprint_tokens"], sc["coverage_llm_fake"],
                                          sc["n_rows"] - sc["n_llm_fake"])))
-checks.append(("0.626 / 262 行 / 0.9112 / 0.7512",
+checks.append(('0.626 / 262 rows / 0.9112 / 0.7512',
                "0.626" in t and "262" in t and "0.9112" in t and "0.7512" in t,
-               "产物 %.4f / %d / %.4f / %.4f"
+               'Product %.4f / %d / %.4f / %.4f'
                % (sc["baseline_keyword_auroc_all"], sc["arms"]["M4"]["n_test_rows_removed"],
                   sc["arms"]["M4"]["auroc_clean_mean"], sc["arms"]["M0"]["auroc_clean_mean"])))
-checks.append(("去模板词 0.9346->0.9297 (-0.0048)",
+checks.append(('Remove template words 0.9346->0.9297 (-0.0048)',
                "0.9297" in t and "0.0048" in t,
-               "产物 %.4f -> %.4f" % (nu["summary"]["auroc_all_orig"]["mean"],
+               'Product %.4f -> %.4f' % (nu["summary"]["auroc_all_orig"]["mean"],
                                       nu["summary"]["auroc_all_neut"]["mean"])))
 
-# 判读与抽检
-checks.append(("案例 5/5 与一致率 4/5、[0.38, 0.96]",
+# Interpretation and spot checks
+checks.append(('Case 5/5 and agreement rate 4/5, [0.38, 0.96]',
                "5/5" in t and "4/5" in t and "0.38, 0.96" in t,
-               "产物 %d/%d, %d/%d, [%.4f, %.4f]"
+               'Product %d/%d, %d/%d, [%.4f, %.4f]'
                % (cs["n_human_correct"], cs["n_cases"], cs["n_agree_with_model"], cs["n_cases"],
                   cs["agreement_wilson95"][0], cs["agreement_wilson95"][1])))
-checks.append(("45 条抽检 0.8667/0.9333/0.9778",
+checks.append(('45 sampled checks 0.8667/0.9333/0.9778',
                all(x in t for x in ["0.8667", "0.9333", "0.9778"]),
-               "产物 %.4f / %.4f / %.4f" % (ag["content_consistency"]["agreement"],
+               'Product %.4f / %.4f / %.4f' % (ag["content_consistency"]["agreement"],
                                             ag["quality"]["agreement"], ag["human_like"]["agreement"])))
 
-# 规模与负面数字
-checks.append(("342 run / 66.0 GPU 小时",
+# Scale and negative numbers
+checks.append(('342 runs / 66.0 GPU hours',
                "342" in t and "66" in t,
-               "产物 %d run / %.1f h" % (arc["n_runs"], arc["gpu_hours_sum"])))
-checks.append(("掺半负格 -0.1383 / -0.0985",
+               'Product %d run / %.1f h' % (arc["n_runs"], arc["gpu_hours_sum"])))
+checks.append(('Half-mixed negative cell -0.1383 / -0.0985',
                "0.1383" in t and "0.0985" in t,
-               "产物 %.4f / %.4f" % (t44["allfake_paper@"]["delta_paired_mean"],
+               'Product %.4f / %.4f' % (t44["allfake_paper@"]["delta_paired_mean"],
                                      t44["legit_hetero_p25@"]["delta_paired_mean"])))
-checks.append(("极短评审 0.1552（87 条）",
+checks.append(('Very short reviews 0.1552 (87 items)',
                "0.1552" in t and "87" in t,
-               "产物 %.4f n=%d" % (mt["M4"]["error_decomposition"]["极短(<100词)"]["误伤率"],
-                                   mt["M4"]["error_decomposition"]["极短(<100词)"]["n_rows"])))
+               'Product %.4f n=%d' % (mt["M4"]["error_decomposition"]['Very short (<100 words)']['False-positive rate'],
+                                   mt["M4"]["error_decomposition"]['Very short (<100 words)']["n_rows"])))
 
 bad = 0
 for name, ok, detail in checks:
     if not ok:
         bad += 1
     print("%-36s %s  %s" % (name, "OK  " if ok else "FAIL", detail))
-print("\n共 %d 项，FAIL %d" % (len(checks), bad))
+print("""
+Total %d items, FAIL %d""" % (len(checks), bad))

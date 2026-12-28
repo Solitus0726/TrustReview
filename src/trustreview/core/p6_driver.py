@@ -1,12 +1,12 @@
-# P6 跑批驱动：12 个"侧别配置" × 共 76 个 run。
-# 关键设计（服务器磁盘只剩 ~5.8 GB，而同分区其余 3.4 TB 是别人的、动不了）：
-#   **建一张图 -> 跑完这张图的全部 run -> 点名删掉这张图 -> 建下一张**，
-#   峰值只多占 1 张图（319 MB）而不是 17 张（5.7 GB）。图可确定性重建（约 20 秒），侧别 JSON 已入库。
-# 安全性：
-#   * 只删 `data/<本驱动自己建的名字>`，且名字必须以 `p6_` 开头（硬护栏），绝不动已有数据集；
-#   * 每个 run 的完成与否从 `run_args.json` 认领，重复拉起不会白跑；
-#   * 建图失败或任一 run 失败 -> 保留该图不删，便于事后查（宁可占空间也不丢证据）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P6 batch driver: 12 "side configurations" × 76 runs total.
+# Key design (the server disk has only ~5.8 GB left, while the other 3.4 TB on the same partition belongs to someone else and cannot be touched):
+# Build one graph -> run all runs for that graph -> delete that graph by name -> build the next,
+# The peak uses only 1 extra figure (319 MB) instead of 17 (5.7 GB). Figures can be rebuilt deterministically (about 20 s), and the side JSON is already in the repository.
+# Safety:
+# * Only delete `data/<name created by this driver>`, and the name must start with `p6_` (hard guardrail); never touch existing datasets;
+# * Whether each run is complete is claimed from `run_args.json`, so relaunching does not redo finished work;
+# * If graph building or any run fails, keep the graph and do not delete it for later inspection (prefer using space over losing evidence).
+# Usage (server, working dir ~/trustreview/proj):
 #   setsid nohup python -u p6_driver.py --gpus 2,3 > ~/trustreview/logs/p6/driver.log 2>&1 &
 
 import argparse
@@ -35,19 +35,19 @@ ARMS = {
 
 def configs():
     out = []
-    # ---- T6.1 分组 5 折：M0/M4 各 3 seed ----
+    # ---- T6.1 grouped 5-fold: M0/M4, 3 seeds each ----
     for k in range(5):
         out.append({"tag": "T61_fold%d" % k, "ds": "p6_t61_fold%d" % k,
                     "side": "%s/p6_sides/t61_fold%d.json" % (R, k),
                     "jobs": [(a, s) for a in ("M0", "M4") for s in range(3)]})
-    # ---- T6.2 来源分组划分：M0/M4 各 3 seed ----
+    # ---- T6.2 source-grouped split: M0/M4, 3 seeds each ----
     out.append({"tag": "T62_source", "ds": "p6_t62_source",
                 "side": "%s/p6_sides/t62_source_group.json" % R,
                 "jobs": [(a, s) for a in ("M0", "M4") for s in range(3)]})
-    # ---- T6.4 行级划分：M0/M1 各 10 seed（不用 side_json，用 --split row）----
+    # ---- T6.4 row-level split: M0/M1, 10 seeds each (no side_json, use --split row)----
     out.append({"tag": "T64_row", "ds": "p6_t64_row", "side": None, "row_split": True,
                 "jobs": [(a, s) for a in ("M0", "M1") for s in range(10)]})
-    # ---- T6.5 配对 OOF 两版：每折 2 臂 × 1 seed ----
+    # ---- T6.5 paired OOF, two versions: 2 arms × 1 seed per fold ----
     for ver in (1, 2):
         for k in range(5):
             out.append({"tag": "T65_v%d_fold%d" % (ver, k), "ds": "p6_t65_v%d_fold%d" % (ver, k),
@@ -68,7 +68,7 @@ def read_result(d):
 
 
 def done_map(ds):
-    # 从 run_args.json 认领已完成的 run：(臂, seed) -> 目录
+    # Claim completed runs from run_args.json: (arm, seed) -> directory
     m = {}
     for d in sorted(glob.glob(os.path.join(PROJ, "saves/MECCH", ds, "*"))):
         ra, rp = os.path.join(d, "run_args.json"), os.path.join(d, "result.txt")
@@ -104,8 +104,8 @@ def main():
     ap.add_argument("--gpus", default="2,3")
     ap.add_argument("--epochs", type=int, default=500)
     ap.add_argument("--patience", type=int, default=50)
-    ap.add_argument("--cleanup", type=int, default=1, help="跑完一张图后删掉它（1=删，0=保留）")
-    ap.add_argument("--only", default="", help="只跑匹配这个前缀的配置（调试用）")
+    ap.add_argument("--cleanup", type=int, default=1, help='Delete a figure after running it (1=delete, 0=keep)')
+    ap.add_argument("--only", default="", help='Only run configs matching this prefix (for debugging)')
     args = ap.parse_args()
     gpus = [g.strip() for g in args.gpus.split(",") if g.strip()]
     os.makedirs(LOGDIR, exist_ok=True)
@@ -114,17 +114,18 @@ def main():
     cfgs = configs()
     if args.only:
         cfgs = [c for c in cfgs if c["tag"].startswith(args.only)]
-    print("P6：%d 个配置，共 %d 个 run；GPU %s；清理=%d"
+    print('P6: %d configs, %d runs in total; GPU %s; cleanup=%d'
           % (len(cfgs), sum(len(c["jobs"]) for c in cfgs), gpus, args.cleanup), flush=True)
 
     for cfg in cfgs:
         ds = cfg["ds"]
         if not ds.startswith("p6_"):
-            raise SystemExit("护栏：拒绝操作非 p6_ 前缀的数据集 %s" % ds)
+            raise SystemExit('Guardrail: refuse to operate on datasets without the p6_ prefix %s' % ds)
         gpath = os.path.join(PROJ, "data", ds)
         dm = done_map(ds)
         todo = [j for j in cfg["jobs"] if j not in dm]
-        print("\n######## %s（%s）：已完成 %d，待跑 %d ########"
+        print("""
+######## %s (%s): completed %d, pending %d ########"""
               % (cfg["tag"], ds, len(cfg["jobs"]) - len(todo), len(todo)), flush=True)
         if not os.path.isdir(gpath):
             cmd = ["python", "-u", "build_merged_graph.py", "--csv", CSV, "--dataset_name", ds,
@@ -136,16 +137,18 @@ def main():
                 cmd += ["--side_json", cfg["side"]]
             t0 = time.time()
             r = subprocess.run(cmd, cwd=PROJ, capture_output=True, text=True)
-            print("  [build] rc=%d %.1f 秒" % (r.returncode, time.time() - t0), flush=True)
+            print('  [build] rc=%d %.1f seconds' % (r.returncode, time.time() - t0), flush=True)
             if r.returncode != 0:
-                print("  !! 建图失败，保留现场并跳过该配置\n%s\n%s" % (r.stdout[-1500:], r.stderr[-1500:]),
+                print("""  !! graph construction failed, preserving state and skipping this configuration
+%s
+%s""" % (r.stdout[-1500:], r.stderr[-1500:]),
                       flush=True)
                 continue
             for line in (r.stdout or "").strip().split("\n")[-3:]:
                 print("    " + line, flush=True)
         if not todo:
-            print("  该配置已完成", flush=True)
-        # 按 GPU 轮转发车，每轮等全部结束
+            print('  This configuration is complete', flush=True)
+        # Dispatch by GPU round, waiting for all to finish each round
         ds_root = os.path.join(PROJ, "saves/MECCH", ds)
         os.makedirs(ds_root, exist_ok=True)
 
@@ -153,8 +156,8 @@ def main():
             return {p for p in glob.glob(os.path.join(ds_root, "*")) if os.path.isdir(p)}
 
         def confirm_dir(before, seed, proc, timeout=120.0):
-            # main.py 的 get_save_path 是「iterdir 取 max+1 再 mkdir」，两个进程同时进来会撞号
-            # （撞上会 FileExistsError 崩掉）。所以发车后**等它把目录建出来**再发下一个。
+            # main.py's get_save_path is "iterdir, take max+1, then mkdir"; two processes entering at the same time will collide on the number
+            # (hitting it crashes with FileExistsError). So after launching, wait for it to create the directory before launching the next one.
             waited = 0.0
             while waited < timeout:
                 for nd in (existing_dirs() - before):
@@ -184,9 +187,9 @@ def main():
                        "-d", ds, "-g", gpu, "--seed", str(seed),
                        "--n_epochs", str(args.epochs), "--patience", str(args.patience),
                        "--residual", "true"]
-                # 行级划分的图**不能**带 --split_by_paper：main.py 的 check_split_mode 会直接拒绝
-                # （"要求按论文分组划分，但 meta.split=row"）。这是项目自带的护栏，
-                # 它在 T6.4 第一次跑时拦下了整配置 20 个 run 的失败——修的是我这里的传参，不是那个护栏。
+                # Graphs with row-level splits cannot use --split_by_paper: main.py's check_split_mode rejects it outright
+                # ("requires splitting by paper, but meta.split=row"). This is the project's built-in guardrail,
+                # On its first run in T6.4 it caught failures across all 20 runs of the config; the fix was to my argument passing, not to that guard.
                 if not cfg.get("row_split"):
                     cmd += ["--split_by_paper"]
                 if spec["feat"] != "none":
@@ -198,9 +201,9 @@ def main():
                 dpath, waited = confirm_dir(before, seed, p)
                 procs.append({"p": p, "arm": arm, "seed": seed, "gpu": gpu, "dirpath": dpath,
                               "log": logf, "t0": t0})
-                print("  -> %s %s seed=%d GPU%s 目录 %s（%.0f 秒确认建出）"
+                print('  -> %s %s seed=%d GPU%s directory %s (confirmed built in %.0f seconds)'
                       % (cfg["tag"], arm, seed, gpu,
-                         os.path.basename(dpath) if dpath else "**未确认**", waited), flush=True)
+                         os.path.basename(dpath) if dpath else '**Unconfirmed**', waited), flush=True)
             for it in procs:
                 it["p"].wait()
                 it["log"].close()
@@ -221,17 +224,18 @@ def main():
                 print("  [done] %-22s rc=%d dir=%s wall=%.0fs acc=%s auroc=%s ep=%s"
                       % (rec["tag"], rec["rc"], rec["dir_num"], rec["wall_s"], rec["acc"],
                          rec["auroc"], rec["epochs"]), flush=True)
-        # 只有全部成功才清理图；有失败就保留现场
+        # Clean up the graph only if everything succeeds; keep the state on failure
         if args.cleanup and failed == 0 and done_map(ds).keys() >= {(a, s) for a, s in cfg["jobs"]}:
             if os.path.isdir(gpath):
                 shutil.rmtree(gpath)
-                print("  [cleanup] 已删 data/%s（该配置全部 run 成功）" % ds, flush=True)
+                print('  [cleanup] deleted data/%s (all runs of this config succeeded)' % ds, flush=True)
         elif failed:
-            print("  [cleanup] 有 %d 个 run 失败 -> **保留** data/%s 便于查证" % (failed, ds), flush=True)
-        print("  剩余磁盘：%s" % subprocess.run(["df", "-h", "/home"], capture_output=True, text=True)
+            print('  [cleanup] %d runs failed -> **kept** data/%s for investigation' % (failed, ds), flush=True)
+        print('  Remaining disk: %s' % subprocess.run(["df", "-h", "/home"], capture_output=True, text=True)
               .stdout.strip().split("\n")[-1], flush=True)
 
-    print("\n############ P6 跑批结束 %s ############" % datetime.now().strftime("%F %T"), flush=True)
+    print("""
+############ P6 batch run finished %s ############""" % datetime.now().strftime("%F %T"), flush=True)
 
 
 if __name__ == "__main__":

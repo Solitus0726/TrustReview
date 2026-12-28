@@ -19,7 +19,7 @@ RAW_DATASET = E1_ROOT / "data" / "dataset0416_rebuttal.csv"
 if not RAW_DATASET.exists():
     RAW_DATASET = REPO_ROOT / "Full Experiments" / "code" / "data" / "rebu_reviews" / "dataset0416_rebuttal.csv"
 SPLIT_FILE = E1_ROOT / "data" / "e1_split.csv"
-RAW_SHA256 = "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8"
+RAW_SHA256 = "aaab888ce805da3aa0f590dc46c6579fbc9727c4d89871bedc17eb7cb971f46f"
 SPLIT_SHA256 = "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9"
 BOOTSTRAP_SEED = 20261216
 BOOTSTRAP_REPS = 1000

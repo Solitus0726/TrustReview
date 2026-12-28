@@ -1,6 +1,6 @@
-# P3 公平性补强 ①（零成本）：验证曲线对照，直接回应"三类图是不是没训够"。
-# 画三条曲线：早停判据（(Macro-F1+Micro-F1)/2，就是选点用的那个）、验证 AUROC、验证 Loss。
-# 用法（本机）：python plot_p3_valcurves.py --log_dir <logs/p3> --out ../results/figs/p3_valcurves.png
+# P3 fairness reinforcement 1 (zero cost): validation curve comparison, directly addressing "were the three-class graphs undertrained".
+# Plot three curves: the early-stopping criterion ((Macro-F1+Micro-F1)/2, the one used for checkpoint selection), validation AUROC, and validation loss.
+# Usage (local): python plot_p3_valcurves.py --log_dir <logs/p3> --out ../results/figs/p3_valcurves.png
 
 import argparse
 import os
@@ -41,10 +41,10 @@ def parse(path):
 
 
 SPECS = [
-    ("三类图 + 残差 (seed 0)", "C_3type_res_s0.log", "tab:red"),
-    ("三类图 + 无残差 (seed 0)", "C_3type_nores_s0.log", "tab:orange"),
-    ("两类图 主口径 M0 (seed 0)", "t13_all_2type_paper_M0_s0.log", "tab:blue"),
-    ("两类图 + 无残差（塌缩对照, seed 0）", "C_2type_nores_s0.log", "tab:gray"),
+    ('Three-type graphs + residual (seed 0)', "C_3type_res_s0.log", "tab:red"),
+    ('Three-type graphs + no residual (seed 0)', "C_3type_nores_s0.log", "tab:orange"),
+    ('Two-type graph main protocol M0 (seed 0)', "t13_all_2type_paper_M0_s0.log", "tab:blue"),
+    ('Two-type graph + no residual (collapse control, seed 0)', "C_2type_nores_s0.log", "tab:gray"),
 ]
 
 
@@ -58,19 +58,19 @@ def main():
     for label, fn, color in SPECS:
         p = os.path.join(args.log_dir, fn)
         if not os.path.exists(p):
-            print("  [缺] %s" % fn)
+            print('  [missing] %s' % fn)
             continue
         ep, acc, auc, loss, score = parse(p)
         if not ep:
-            print("  [空] %s" % fn)
+            print('  [empty] %s' % fn)
             continue
         i_s = max(range(len(score)), key=lambda i: score[i])
         i_a = max(range(len(auc)), key=lambda i: auc[i])
         data.append((label, ep, auc, loss, score, i_s, color))
-        print("  %-34s 共 %3d 轮 | 判据峰值@第 %-3d 轮 (%.4f→末 %.4f) | AUROC 峰值@第 %-3d 轮 (%.4f→末 %.4f) | 末轮 Loss %.4f"
+        print('  %-34s total %3d rounds | criterion peak@round %-3d (%.4f→final %.4f) | AUROC peak@round %-3d (%.4f→final %.4f) | final-round Loss %.4f'
               % (label, ep[-1], ep[i_s], score[i_s], score[-1], ep[i_a], auc[i_a], auc[-1], loss[-1]))
     if not data:
-        raise SystemExit("没有可画的数据")
+        raise SystemExit('No data available to plot')
 
     fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.6))
     for label, ep, auc, loss, score, i_s, color in data:
@@ -78,22 +78,22 @@ def main():
         axes[0].scatter([ep[i_s]], [score[i_s]], color=color, s=28, zorder=5)
         axes[1].plot(ep, auc, label=label, color=color, lw=1.7)
         axes[2].plot(ep, loss, label=label, color=color, lw=1.7)
-    axes[0].set_ylabel("早停判据 (Macro-F1+Micro-F1)/2")
-    axes[1].set_ylabel("验证集 AUROC")
-    axes[2].set_ylabel("验证集 Loss")
-    for ax, t in zip(axes, ["① 早停判据（选点用的就是它，圆点=被选中的轮）",
-                            "② 验证 AUROC（主指标）",
-                            "③ 验证 Loss（越大越过拟合）"]):
+    axes[0].set_ylabel('Early stopping criterion (Macro-F1+Micro-F1)/2')
+    axes[1].set_ylabel('Validation set AUROC')
+    axes[2].set_ylabel('Validation set Loss')
+    for ax, t in zip(axes, ['1 Early-stopping criterion (this is what was used for selection; dots = selected epochs)',
+                            '2 Validation AUROC (primary metric)',
+                            '3 Validation Loss (higher = more overfitting)']):
         ax.set_xlabel("Epoch")
         ax.set_title(t, fontsize=10)
         ax.grid(alpha=0.3)
         ax.legend(fontsize=7)
-    fig.suptitle("P3 公平性核对：三类图在第 2–4 轮见顶后单调恶化，早停不是\"没训够\"（同协议下两类图能练到第 37–56 轮）",
+    fig.suptitle('P3 fairness check: the three graph types peak at rounds 2–4 and then monotonically worsen; early stopping is not "not trained enough" (under the same protocol, two graph types can train to rounds 37–56)',
                  fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     fig.savefig(args.out, dpi=160)
-    print("写出 %s" % os.path.abspath(args.out))
+    print('Write out %s' % os.path.abspath(args.out))
 
 
 if __name__ == "__main__":

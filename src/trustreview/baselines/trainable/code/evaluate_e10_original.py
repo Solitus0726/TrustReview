@@ -14,8 +14,8 @@ from sklearn.metrics import roc_auc_score
 TRAINABLE = ["fame", "dmgi", "gcn", "gat", "bphgnn", "mecch", "dcmgnn", "sbert"]
 DISPLAY = {
     "fame": "FAME", "dmgi": "DMGI", "gcn": "GCN", "gat": "GAT", "bphgnn": "BPHGNN",
-    "mecch": "MECCH", "dcmgnn": "DCMGNN（task-adapted）",
-    "sbert": "SBERT（frozen MiniLM + task head）",
+    "mecch": "MECCH", "dcmgnn": 'DCMGNN(task-adapted)',
+    "sbert": 'SBERT(frozen MiniLM + task head)',
 }
 METRICS = ["accuracy", "macro_f1", "micro_f1", "auroc", "precision", "recall", "fpr"]
 COUNT_FIELDS = ["n", "n_pos", "n_neg", "tn", "fp", "fn", "tp"]

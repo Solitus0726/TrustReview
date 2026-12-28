@@ -92,96 +92,96 @@
     "Full Experiments/server_archive/trustreview/proj/saves/MECCH/all_3type_paper/5/test_predictions.npz": "7d8735fc6e5ed6b77968f8dc933b29e91de908720088e077ea5ca5a1e8c0e1f6",
     "Full Experiments/server_archive/trustreview/proj/saves/MECCH/all_3type_paper/6/test_predictions.npz": "93f6da96183f55938320cb0c6fe242261cb5f3b0e5c768ec5a639891f50c5ee2",
     "Full Experiments/server_archive/trustreview/proj/saves/MECCH/all_3type_paper/8/test_predictions.npz": "1efbd18774836aa2b60decea650658f6e2127fbc02ffca5989710dbf6a60fc69",
-    "论文返修/E1/results/E1_main_table.csv": "3bec9af4654d49beb09a617d838a5166f2c48fc98c5e978ee022c484ebc16311",
-    "论文返修/E1/results/test_metrics_per_seed.csv": "089288746b16bdc07007724c415dce5779c3f2fa18dbbdc2857dacfce1446ff1",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-0.csv": "a78a9b4564c40395354a7442b84ac9df80dbc3280b558a61ac47e969f2d613b0",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-1.csv": "0c839d446df87b04a7eae97e4574aaa7faa357032582efff5fea1ebfb8d12ba2",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-2.csv": "f7dd3fce1bd425689e1c674a5cc798f2d5e30836cc777e39882e7e118b9b34f7",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-3.csv": "1a61f7fa00053e696d81270aa76afe33c1aca6ed377a261259954fdac39ec6de",
-    "论文返修/E1/results/test_predictions/deberta_v3_large__seed-4.csv": "aa082443f3fece19eb7b79d52035e5a3c41f6e7759e51da4e9aa64f5efeff6f3",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-0.csv": "400e657d6e8fd477260a817e84b4b2ee77c8c0608e09ce606a976a9016a8ca9f",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-1.csv": "3b8945f13c346b2bc9192b3ad41a316d0b3c7248afa8a0ab467692d09f84613c",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-2.csv": "fceac76b8c91603ae7cc9b873c141eeef484c860f8b2030b2a2c74024fafebf3",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-3.csv": "9bde4e5923ad552ad73c66e3eeade0410281cc3db4f0ce7a5c9feaebdccb7162",
-    "论文返修/E1/results/test_predictions/roberta_large__seed-4.csv": "47bd9164d3f4aac8cba0e0264159d36fe6b551b2513f04146f1ea7bfbf8d806b",
-    "论文返修/E2/results/dovescore_evaluation_summary.json": "3057d070be037b476412bf7fc116d9a905cc59cd9de5d03b9fa624b84bb24ccd",
-    "论文返修/E2/results/dovescore_provenance.json": "41a7bfb297d72adad2699e0f628018f77a701606bfbb60fe9a02e22893b1869b",
-    "论文返修/E2/results/dovescore_reproducibility.json": "df6fa197b36dc6ebfb3e6269ac50fd8e321c4ee3f5931942c2416ec208d7148b",
-    "论文返修/E2/results/dovescore_thresholds_lock.json": "d082f2a54054df5511f71bfcf588f63d649708b94c92d56c351b3926e6e898bd",
-    "论文返修/E2/results/reproducibility_alignscore.json": "210be891cd6f8591cdce928474523561d95e1eef2255a2028c1dc688398c2a68",
-    "论文返修/E2/results/thresholds_lock.json": "ff77a68cf40733f4c9f540fbea485b41411bb2eb2edd251074f25e08e94fa113",
-    "论文返修/E2/scores/alignscore_test.csv": "6801c8102875f9e74ac837d0d523ab94d3f694714a12886fa050379d7b0e64c4",
-    "论文返修/E2/scores/alignscore_test_repeat2.csv": "6801c8102875f9e74ac837d0d523ab94d3f694714a12886fa050379d7b0e64c4",
-    "论文返修/E2/scores/alignscore_validation.csv": "3e5adda04e8df14ae5df752e5d4ff5d86519ec4316ffa899b348c7885fff592a",
-    "论文返修/E2/scores/alignscore_validation_repeat2.csv": "3e5adda04e8df14ae5df752e5d4ff5d86519ec4316ffa899b348c7885fff592a",
-    "论文返修/E2/scores/dovescore/test_primary.jsonl": "dbf361305869c7fd37e38311fb4c68a048552b155566dfd5c1e3c91519646beb",
-    "论文返修/E2/scores/dovescore/test_repeat2.jsonl": "2e6c28a0eea80e71346657760904e23bc771e29e1862d8dbb78b1b942525c690",
-    "论文返修/E2/scores/dovescore/validation_primary.jsonl": "f6be24f053ce1efd9c4755890f5d890ec01c1e042656b67df78575180fbcb1ef",
-    "论文返修/E2/scores/dovescore/validation_repeat2.jsonl": "c5063f8c44965c27d0b3b67f4c716117e89e122d70e73912662ecdea098d867e",
-    "论文返修/E3/results/E3_main_table.csv": "a87e4ebfeff04dd7f12397142c087e97d0c95ee4bfb9b5b6695f6de6d9007005",
-    "论文返修/E3/results/E3_reproducibility_summary.json": "753850c6528fcada08f83b96c58b85ba3b193d844f346f9611f65151315aa0dd",
-    "论文返修/E3/results/thresholds_lock.json": "829d72b9ad2c516bedb843afb7ae42dca91bc2f844caf32e5b890b89eb901b5f",
-    "论文返修/E3/scores/cosine_full_test.csv": "5a16893cb00dbefe41825cc41cbb1f9fdca16a699c288fe2b77ca5f1995d2049",
-    "论文返修/E3/scores/cosine_full_test_repeat2.csv": "5a16893cb00dbefe41825cc41cbb1f9fdca16a699c288fe2b77ca5f1995d2049",
-    "论文返修/E3/scores/cosine_full_validation.csv": "ca8ebd34f31fa292c0f6a0a976089f813eae6f6616732c6054545dad64dd4309",
-    "论文返修/E3/scores/cosine_full_validation_repeat2.csv": "ca8ebd34f31fa292c0f6a0a976089f813eae6f6616732c6054545dad64dd4309",
-    "论文返修/E3/scores/cosine_single_test.csv": "e43735b5024388c0a41812cd4c8f5d7c6d9d2ec5ed9b536fc68f0a96230decf1",
-    "论文返修/E3/scores/cosine_single_test_repeat2.csv": "e43735b5024388c0a41812cd4c8f5d7c6d9d2ec5ed9b536fc68f0a96230decf1",
-    "论文返修/E3/scores/cosine_single_validation.csv": "b2705250afe1be186dfff4a197423bf30d4ed7912f5d3abbf4d01ded7f8c9d41",
-    "论文返修/E3/scores/cosine_single_validation_repeat2.csv": "b2705250afe1be186dfff4a197423bf30d4ed7912f5d3abbf4d01ded7f8c9d41",
-    "论文返修/E3/scores/nli_sentence_test.csv": "93871ccb45a0c9b2c3049b618acb9457eeab3ee1bda22c828e93e30fa0b0228f",
-    "论文返修/E3/scores/nli_sentence_test_repeat2.csv": "93871ccb45a0c9b2c3049b618acb9457eeab3ee1bda22c828e93e30fa0b0228f",
-    "论文返修/E3/scores/nli_sentence_validation.csv": "9f762d5e20c85f1ecc3e115ee22e7872dd978e5940c0b454e70e404287d9dc71",
-    "论文返修/E3/scores/nli_sentence_validation_repeat2.csv": "9f762d5e20c85f1ecc3e115ee22e7872dd978e5940c0b454e70e404287d9dc71",
-    "论文返修/E3/scores/nli_single_test.csv": "b6b42182a1bb4506890582205e3ce0eb74480b1352350be751fe15bdff6111a1",
-    "论文返修/E3/scores/nli_single_test_repeat2.csv": "b6b42182a1bb4506890582205e3ce0eb74480b1352350be751fe15bdff6111a1",
-    "论文返修/E3/scores/nli_single_validation.csv": "52ae1ac5d464a25948e8a3ab2782ea41b20d1d9c7ac3c590d845d94a168c55c1",
-    "论文返修/E3/scores/nli_single_validation_repeat2.csv": "52ae1ac5d464a25948e8a3ab2782ea41b20d1d9c7ac3c590d845d94a168c55c1",
-    "论文返修/E4/results/E4_main_table.csv": "9db8282332f1359b2850d858e0a335b3057c0bc647a3e249b649112571226e9e",
-    "论文返修/E4/results/E4_per_seed.csv": "15d1889c6ebb67b6621d3785ef9790a63de89034813dac03dea112c62495ad4e",
-    "论文返修/E4/results/E4_reuse_audit.json": "92448d1509d6166363d95f4584cbd7a34fdb671f150e4a80f7f0872255a81bc7",
-    "论文返修/E4/runs/prod/e4_m4_2t_writes/seed_0/test_predictions.npz": "5959c9a2215f83050ba994b2e43eb3f27a1735f54d6a856ad8acfda1fb1f0ffc",
-    "论文返修/E4/runs/prod/e4_m4_2t_writes/seed_1/test_predictions.npz": "83ea97419591a9c35b5e54e969e4590867a5b7e9d1884d87b860349ca3e9bd5a",
-    "论文返修/E4/runs/prod/e4_m4_2t_writes/seed_2/test_predictions.npz": "c55355e4d03f87012d9736afe9789cb44853936488df1543ae9d7b10603bac11",
-    "论文返修/E4/runs/prod/e4_m4_2t_writes/seed_3/test_predictions.npz": "475a43c4086923d6ba96a05bd12414625f57783465ab5aca44b03742267aa2e1",
-    "论文返修/E4/runs/prod/e4_m4_2t_writes/seed_4/test_predictions.npz": "bc9c6ad4b26d7f966079d48df92cd3808ce8d38f50fc3a21f649627843d9ae98",
-    "论文返修/E4/runs/prod/e4_m4_3t/seed_0/test_predictions.npz": "8f7b449345d581740feac140a293a22d5c9ddc19061a8d66b07540e0b96d2a2d",
-    "论文返修/E4/runs/prod/e4_m4_3t/seed_1/test_predictions.npz": "c5a46f35b0336726ba9544c572fec18054a544cd4c330a52ab16c84035b75fc1",
-    "论文返修/E4/runs/prod/e4_m4_3t/seed_2/test_predictions.npz": "6ecc46e94c483628264932fa98cd065c94cc614a91e0ae80d2e36d2c19ed93cf",
-    "论文返修/E4/runs/prod/e4_m4_3t/seed_3/test_predictions.npz": "20eb0a9a85a6756167c4719c81773b97d7464185a68393340f3a734d4af62c02",
-    "论文返修/E4/runs/prod/e4_m4_3t/seed_4/test_predictions.npz": "380c739bf305409ad994e0b915333b6c67568a872f1c9725e40f40f1db720251",
-    "论文返修/E5实验方案.md": "57298a9c1674135f675ee9aa9f83d87f58af972727d97c49ec9c5dc55ab5cf78"
+    "Paper revision/E1/results/E1_main_table.csv": "3bec9af4654d49beb09a617d838a5166f2c48fc98c5e978ee022c484ebc16311",
+    "Paper revision/E1/results/test_metrics_per_seed.csv": "089288746b16bdc07007724c415dce5779c3f2fa18dbbdc2857dacfce1446ff1",
+    "Paper revision/E1/results/test_predictions/deberta_v3_large__seed-0.csv": "a78a9b4564c40395354a7442b84ac9df80dbc3280b558a61ac47e969f2d613b0",
+    "Paper revision/E1/results/test_predictions/deberta_v3_large__seed-1.csv": "0c839d446df87b04a7eae97e4574aaa7faa357032582efff5fea1ebfb8d12ba2",
+    "Paper revision/E1/results/test_predictions/deberta_v3_large__seed-2.csv": "f7dd3fce1bd425689e1c674a5cc798f2d5e30836cc777e39882e7e118b9b34f7",
+    "paper_revision/E1/results/test_predictions/deberta_v3_large__seed-3.csv": "1a61f7fa00053e696d81270aa76afe33c1aca6ed377a261259954fdac39ec6de",
+    "paper_revision/E1/results/test_predictions/deberta_v3_large__seed-4.csv": "aa082443f3fece19eb7b79d52035e5a3c41f6e7759e51da4e9aa64f5efeff6f3",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-0.csv": "400e657d6e8fd477260a817e84b4b2ee77c8c0608e09ce606a976a9016a8ca9f",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-1.csv": "3b8945f13c346b2bc9192b3ad41a316d0b3c7248afa8a0ab467692d09f84613c",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-2.csv": "fceac76b8c91603ae7cc9b873c141eeef484c860f8b2030b2a2c74024fafebf3",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-3.csv": "9bde4e5923ad552ad73c66e3eeade0410281cc3db4f0ce7a5c9feaebdccb7162",
+    "paper_revision/E1/results/test_predictions/roberta_large__seed-4.csv": "47bd9164d3f4aac8cba0e0264159d36fe6b551b2513f04146f1ea7bfbf8d806b",
+    "paper_revision/E2/results/dovescore_evaluation_summary.json": "3057d070be037b476412bf7fc116d9a905cc59cd9de5d03b9fa624b84bb24ccd",
+    "paper_revision/E2/results/dovescore_provenance.json": "41a7bfb297d72adad2699e0f628018f77a701606bfbb60fe9a02e22893b1869b",
+    "paper_revision/E2/results/dovescore_reproducibility.json": "df6fa197b36dc6ebfb3e6269ac50fd8e321c4ee3f5931942c2416ec208d7148b",
+    "paper_revision/E2/results/dovescore_thresholds_lock.json": "d082f2a54054df5511f71bfcf588f63d649708b94c92d56c351b3926e6e898bd",
+    "paper_revision/E2/results/reproducibility_alignscore.json": "210be891cd6f8591cdce928474523561d95e1eef2255a2028c1dc688398c2a68",
+    "paper_revision/E2/results/thresholds_lock.json": "ff77a68cf40733f4c9f540fbea485b41411bb2eb2edd251074f25e08e94fa113",
+    "paper_revision/E2/scores/alignscore_test.csv": "6801c8102875f9e74ac837d0d523ab94d3f694714a12886fa050379d7b0e64c4",
+    "paper_revision/E2/scores/alignscore_test_repeat2.csv": "6801c8102875f9e74ac837d0d523ab94d3f694714a12886fa050379d7b0e64c4",
+    "paper_revision/E2/scores/alignscore_validation.csv": "3e5adda04e8df14ae5df752e5d4ff5d86519ec4316ffa899b348c7885fff592a",
+    "paper_revision/E2/scores/alignscore_validation_repeat2.csv": "3e5adda04e8df14ae5df752e5d4ff5d86519ec4316ffa899b348c7885fff592a",
+    "paper_revision/E2/scores/dovescore/test_primary.jsonl": "dbf361305869c7fd37e38311fb4c68a048552b155566dfd5c1e3c91519646beb",
+    "paper revision/E2/scores/dovescore/test_repeat2.jsonl": "2e6c28a0eea80e71346657760904e23bc771e29e1862d8dbb78b1b942525c690",
+    "paper revision/E2/scores/dovescore/validation_primary.jsonl": "f6be24f053ce1efd9c4755890f5d890ec01c1e042656b67df78575180fbcb1ef",
+    "paper revision/E2/scores/dovescore/validation_repeat2.jsonl": "c5063f8c44965c27d0b3b67f4c716117e89e122d70e73912662ecdea098d867e",
+    "paper_revision/E3/results/E3_main_table.csv": "a87e4ebfeff04dd7f12397142c087e97d0c95ee4bfb9b5b6695f6de6d9007005",
+    "paper_revision/E3/results/E3_reproducibility_summary.json": "753850c6528fcada08f83b96c58b85ba3b193d844f346f9611f65151315aa0dd",
+    "paper_revision/E3/results/thresholds_lock.json": "829d72b9ad2c516bedb843afb7ae42dca91bc2f844caf32e5b890b89eb901b5f",
+    "paper revision/E3/scores/cosine_full_test.csv": "5a16893cb00dbefe41825cc41cbb1f9fdca16a699c288fe2b77ca5f1995d2049",
+    "paper revision/E3/scores/cosine_full_test_repeat2.csv": "5a16893cb00dbefe41825cc41cbb1f9fdca16a699c288fe2b77ca5f1995d2049",
+    "paper revision/E3/scores/cosine_full_validation.csv": "ca8ebd34f31fa292c0f6a0a976089f813eae6f6616732c6054545dad64dd4309",
+    "paper revision/E3/scores/cosine_full_validation_repeat2.csv": "ca8ebd34f31fa292c0f6a0a976089f813eae6f6616732c6054545dad64dd4309",
+    "paper revision/E3/scores/cosine_single_test.csv": "e43735b5024388c0a41812cd4c8f5d7c6d9d2ec5ed9b536fc68f0a96230decf1",
+    "paper revision/E3/scores/cosine_single_test_repeat2.csv": "e43735b5024388c0a41812cd4c8f5d7c6d9d2ec5ed9b536fc68f0a96230decf1",
+    "paper revision/E3/scores/cosine_single_validation.csv": "b2705250afe1be186dfff4a197423bf30d4ed7912f5d3abbf4d01ded7f8c9d41",
+    "paper revision/E3/scores/cosine_single_validation_repeat2.csv": "b2705250afe1be186dfff4a197423bf30d4ed7912f5d3abbf4d01ded7f8c9d41",
+    "paper revision/E3/scores/nli_sentence_test.csv": "93871ccb45a0c9b2c3049b618acb9457eeab3ee1bda22c828e93e30fa0b0228f",
+    "paper revision/E3/scores/nli_sentence_test_repeat2.csv": "93871ccb45a0c9b2c3049b618acb9457eeab3ee1bda22c828e93e30fa0b0228f",
+    "paper revision/E3/scores/nli_sentence_validation.csv": "9f762d5e20c85f1ecc3e115ee22e7872dd978e5940c0b454e70e404287d9dc71",
+    "paper revision/E3/scores/nli_sentence_validation_repeat2.csv": "9f762d5e20c85f1ecc3e115ee22e7872dd978e5940c0b454e70e404287d9dc71",
+    "paper revision/E3/scores/nli_single_test.csv": "b6b42182a1bb4506890582205e3ce0eb74480b1352350be751fe15bdff6111a1",
+    "paper revision/E3/scores/nli_single_test_repeat2.csv": "b6b42182a1bb4506890582205e3ce0eb74480b1352350be751fe15bdff6111a1",
+    "paper revision/E3/scores/nli_single_validation.csv": "52ae1ac5d464a25948e8a3ab2782ea41b20d1d9c7ac3c590d845d94a168c55c1",
+    "paper revision/E3/scores/nli_single_validation_repeat2.csv": "52ae1ac5d464a25948e8a3ab2782ea41b20d1d9c7ac3c590d845d94a168c55c1",
+    "paper_revision/E4/results/E4_main_table.csv": "9db8282332f1359b2850d858e0a335b3057c0bc647a3e249b649112571226e9e",
+    "paper_revision/E4/results/E4_per_seed.csv": "15d1889c6ebb67b6621d3785ef9790a63de89034813dac03dea112c62495ad4e",
+    "paper_revision/E4/results/E4_reuse_audit.json": "92448d1509d6166363d95f4584cbd7a34fdb671f150e4a80f7f0872255a81bc7",
+    "paper_revision/E4/runs/prod/e4_m4_2t_writes/seed_0/test_predictions.npz": "5959c9a2215f83050ba994b2e43eb3f27a1735f54d6a856ad8acfda1fb1f0ffc",
+    "paper_revision/E4/runs/prod/e4_m4_2t_writes/seed_1/test_predictions.npz": "83ea97419591a9c35b5e54e969e4590867a5b7e9d1884d87b860349ca3e9bd5a",
+    "paper_revision/E4/runs/prod/e4_m4_2t_writes/seed_2/test_predictions.npz": "c55355e4d03f87012d9736afe9789cb44853936488df1543ae9d7b10603bac11",
+    "paper_revision/E4/runs/prod/e4_m4_2t_writes/seed_3/test_predictions.npz": "475a43c4086923d6ba96a05bd12414625f57783465ab5aca44b03742267aa2e1",
+    "paper_revision/E4/runs/prod/e4_m4_2t_writes/seed_4/test_predictions.npz": "bc9c6ad4b26d7f966079d48df92cd3808ce8d38f50fc3a21f649627843d9ae98",
+    "paper_revision/E4/runs/prod/e4_m4_3t/seed_0/test_predictions.npz": "8f7b449345d581740feac140a293a22d5c9ddc19061a8d66b07540e0b96d2a2d",
+    "paper_revision/E4/runs/prod/e4_m4_3t/seed_1/test_predictions.npz": "c5a46f35b0336726ba9544c572fec18054a544cd4c330a52ab16c84035b75fc1",
+    "paper_revision/E4/runs/prod/e4_m4_3t/seed_2/test_predictions.npz": "6ecc46e94c483628264932fa98cd065c94cc614a91e0ae80d2e36d2c19ed93cf",
+    "paper_revision/E4/runs/prod/e4_m4_3t/seed_3/test_predictions.npz": "20eb0a9a85a6756167c4719c81773b97d7464185a68393340f3a734d4af62c02",
+    "paper_revision/E4/runs/prod/e4_m4_3t/seed_4/test_predictions.npz": "380c739bf305409ad994e0b915333b6c67568a872f1c9725e40f40f1db720251",
+    "paper_revision/E5experiment_plan.md": "57298a9c1674135f675ee9aa9f83d87f58af972727d97c49ec9c5dc55ab5cf78"
   },
   "outputs_sha256": {
-    "论文返修/E5/results/E5_evaluation_register.csv": {
+    "paper_revision/E5/results/E5_evaluation_register.csv": {
       "sha256": "d058e9ddc82db270c47e72ecd720dc88e2f501c563c5a20eec10c8858f472cdb",
       "bytes": 9192
     },
-    "论文返修/E5/results/E5_final_audit.json": {
+    "paper_revision/E5/results/E5_final_audit.json": {
       "sha256": "fd9544e4aff60fa182f8d75e4a71ba09b8032f41a4437c7a4598f96279ab68b5",
       "bytes": 59915
     },
-    "论文返修/E5/results/E5_frozen_evaluation_runs.csv": {
+    "paper_revision/E5/results/E5_frozen_evaluation_runs.csv": {
       "sha256": "9246283319c6ea27017c9b97df9745f5deb9dcddeab9ff52c0b0303e8c99b088",
       "bytes": 12021
     },
-    "论文返修/E5/results/E5_multiseed_per_seed.csv": {
+    "paper_revision/E5/results/E5_multiseed_per_seed.csv": {
       "sha256": "ca5a627a4c5756c857d0b46f164e3f97c7aef200f8460cf4a68579478f15f7cc",
       "bytes": 73035
     },
-    "论文返修/E5/results/E5_multiseed_summary.csv": {
+    "paper_revision/E5/results/E5_multiseed_summary.csv": {
       "sha256": "2f67f87264f088bf84171d6fc1e1d7397aa598069228394d5906aee2f771c34a",
       "bytes": 3726
     },
-    "论文返修/E5/results/E5_reference_crosswalk.csv": {
+    "paper_revision/E5/results/E5_reference_crosswalk.csv": {
       "sha256": "08cde901ad50d4bd0dbc571a613714e67c8249a317fbc0c28398f683e72dcb42",
       "bytes": 802
     },
-    "论文返修/E5/results/E5_report.md": {
+    "paper_revision/E5/results/E5_report.md": {
       "sha256": "596c2da96f311857984fc99306da798fb815910f63de3bf8e1e058d21abf4443",
       "bytes": 9437
     },
-    "论文返修/E5/README.md": {
+    "paper_revision/E5/README.md": {
       "sha256": "00557f2fbd7f60b501d519f1c2d7b7fc0c240ba2708901e1ad9c4843d82b6c56",
       "bytes": 4173
     }
@@ -198,7 +198,7 @@
     "scikit_learn": "1.3.2"
   },
   "final_audit": {
-    "path": "论文返修/E5/results/E5_final_audit.json",
+    "path": "paper_revision/E5/results/E5_final_audit.json",
     "passed": true,
     "n_checks": 1230,
     "errors": 0
@@ -210,7 +210,7 @@
     "DoveScore repeat2 is an API operational repeat, not a training seed and not represented as exact_match."
   ],
   "commands": [
-    "D:\\Anaconda3\\envs\\trustreview\\python.exe 论文返修\\E5\\code\\build_e5_multiseed.py",
-    "D:\\Anaconda3\\envs\\trustreview\\python.exe 论文返修\\E5\\code\\verify_e5.py"
+    "D:\\Anaconda3\\envs\\trustreview\\python.exe paper_revision\\E5\\code\\build_e5_multiseed.py",
+    "D:\\Anaconda3\\envs\\trustreview\\python.exe paper_revision\\E5\\code\\verify_e5.py"
   ]
 }

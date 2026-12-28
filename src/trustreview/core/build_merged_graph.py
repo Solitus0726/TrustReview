@@ -1,17 +1,16 @@
-"""构建合并后的两类节点图（paper + review），供边权实验使用。
+"""Build the merged two-type node graph (paper + review) for edge-weight experiments.
 
-与 build_dgl_for_mecch.py 的差异（改动清单见 实验方案.md §4.7）：
-  1. 不建 reviewer 节点，也不建 review<->reviewer、paper<->reviewer 四条边；不保留自环。
-  2. 支持按论文分组划分（--split paper，默认）与行级划分（--split row，复现历史口径）。
-  3. TF-IDF 默认只在训练侧文本上 fit（--tfidf_fit train），测试侧只做 transform；
-     --tfidf_fit all 复现旧脚本的全量 fit 口径（P0 用）。
-  4. 可挂边权：--edge_weight_npz 给出每个评审的 w(r->p)，写入 ("review","about","paper") 的边特征
-     "w"；("paper","has","review") 的 "w" 恒为 1。不传时两边都写 1，保证新代码路径始终有 "w"。
-  5. meta.json 记录划分清单、行号映射、CSV 与产物哈希，供复核。
+Differences from build_dgl_for_mecch.py (change list in experiment_plan.md §4.7):
+  1. Do not build reviewer nodes, nor the four edges review<->reviewer, paper<->reviewer; do not keep self-loops.
+  2. Support paper-grouped split (--split paper, default) and row-level split (--split row, reproduces historical convention).
+  3. TF-IDF by default fits only on training-side text (--tfidf_fit train), test side only transforms;
+     --tfidf_fit all reproduces the old script's full-fit convention (used for P0).
+  4. Edge weights can be attached: --edge_weight_npz gives each review's w(r->p), written into the ("review","about","paper") edge feature
+     "w"; ("paper","has","review")'s "w" is always 1. When not passed, both sides write 1, ensuring the new code path always has "w".
+  5. meta.json records the split list, row-number mapping, CSV and artifact hashes, for review.
 
-用法（工作目录为本目录）：
-  python build_merged_graph.py --csv <只读 CSV 路径> --dataset_name small400 \
-      --paper_list ../results/small400-sample.txt --split paper --seed 0
+Usage (working directory is this directory):
+  python build_merged_graph.py --csv <read-only CSV path> --dataset_name small400       --paper_list ../results/small400-sample.txt --split paper --seed 0
 """
 
 import argparse
@@ -50,8 +49,8 @@ ABSTRACT_HEAD = re.compile(r"^abstract\b")
 
 
 def load_body_text(path):
-    # 论文正文：按章节原始顺序拼接，剔除标题命中 abstract/references/bibliography/acknowledg/appendix/supplement 的章节
-    # 与 code/paper_text_probe.py 的正文规则一致（同一套规则，避免两处口径漂移）
+    # Paper body: concatenate sections in original order, dropping sections whose titles match abstract/references/bibliography/acknowledg/appendix/supplement
+    # Matches the body-text rules in code/paper_text_probe.py (same rule set, to avoid drift between the two places)
     out = {}
     for line in open(path, encoding="utf-8"):
         line = line.strip()
@@ -101,37 +100,37 @@ def split_rows(idx, y, seed, ratios=(0.70, 0.15, 0.15)):
 def parse_ratios(s):
     parts = [float(x) for x in str(s).replace(" ", "").split(",")]
     if len(parts) != 3 or abs(sum(parts) - 1.0) > 1e-6:
-        raise ValueError("--ratios 需要三个和为 1 的数，例如 0.6,0.2,0.2；实际 %r" % s)
+        raise ValueError('--ratios requires three numbers summing to 1, e.g. 0.6,0.2,0.2; actual %r' % s)
     return tuple(parts)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", required=True)
-    ap.add_argument("--dataset_name", default="small400", help="输出到 ./data/<dataset_name>/")
-    ap.add_argument("--out", default=None, help="显式输出目录，给定则覆盖 --dataset_name")
-    ap.add_argument("--paper_list", default=None, help="论文 id 清单（每行一个），给定则只保留这些论文的全部行")
+    ap.add_argument("--dataset_name", default="small400", help='Output to ./data/<dataset_name>/')
+    ap.add_argument("--out", default=None, help='Explicit output directory; if given, overrides --dataset_name')
+    ap.add_argument("--paper_list", default=None, help='Paper id list (one per line); if given, keep only all rows of these papers')
     ap.add_argument("--row_list", default=None,
-                    help="CSV 行号清单（每行一个，取自未过滤 CSV 的行序）。给定则只保留这些行——"
-                         "用于「在匹配子集上重训」这类按行切子集的场景。注意：给定时划分仍按"
-                         "未过滤 CSV 的全库论文清单算（与主图同一套划分），否则子集内重算会移位、失去可比性")
+                    help='CSV row number list (one per line, taken from the row order of the unfiltered CSV). If given, keep only these rows—'
+                         'for scenarios like "retrain on a matched subset" that split subsets by row. Note: when given, the split is still by'
+                         'Count using the full-corpus paper list from the unfiltered CSV (same split as the main graph); otherwise recomputing within the subset shifts and loses comparability')
     ap.add_argument("--split", choices=["paper", "row"], default="paper",
-                    help="paper=按论文分组划分（主口径）；row=行级划分（历史口径）")
+                    help='paper=split grouped by paper (main convention); row=row-level split (historical convention)')
     ap.add_argument("--ratios", default="0.70,0.15,0.15",
-                    help="训练/验证/测试比例（默认主口径 0.70,0.15,0.15）；改划分的块不能与主表并列比较")
+                    help='Train/validation/test ratio (default main protocol 0.70,0.15,0.15); blocks with changed splits cannot be compared side by side with the main table')
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--side_json", default=None,
-                    help="外部侧别指派：{paper_id: train|val|test} 的 JSON。给定则**覆盖** --split/--seed/--ratios，"
-                         "供 P6 的 5 折、来源分组划分、配对 OOF 用；必须覆盖全库论文，缺一个就报错（不静默丢论文）")
+                    help='External side assignment: JSON of {paper_id: train|val|test}. If given, **overrides** --split/--seed/--ratios,'
+                         "For P6's 5-fold, source-grouped split, paired OOF; must cover all papers in the corpus, error out if any is missing (do not silently drop papers)")
     ap.add_argument("--max_features", type=int, default=5000)
     ap.add_argument("--min_df", type=int, default=2)
     ap.add_argument("--tfidf_fit", choices=["train", "all", "all_unique"], default="train",
-                    help="train=只用训练行拟合（主口径）；all=全部行拟合（论文文本按行重复）；"
-                         "all_unique=与 build_dgl_for_mecch.py 逐项对齐的拟合语料（论文文本每篇一次、按首次出现顺序）")
+                    help='train=fit using only training rows (main protocol); all=fit using all rows (paper text repeated per row);'
+                         "all_unique = fitting corpus aligned item-by-item with build_dgl_for_mecch.py (each paper's text once, in order of first appearance)")
     ap.add_argument("--paper_text", choices=["abstract", "fulltext"], default="abstract",
-                    help="论文侧文本：abstract=title+abstract（默认，与既有图一致）；fulltext=再拼上正文章节（需 --sections）")
-    ap.add_argument("--sections", default=None, help="章节 JSONL，--paper_text fulltext 时必填")
-    ap.add_argument("--edge_weight_npz", default=None, help="含 row_id 与 w 两个数组的 npz；w 对齐到 CSV 行号")
+                    help='Paper-side text: abstract=title+abstract (default, consistent with existing figures); fulltext=also concatenate body sections (requires --sections)')
+    ap.add_argument("--sections", default=None, help='Section JSONL, required when --paper_text fulltext')
+    ap.add_argument("--edge_weight_npz", default=None, help='npz containing two arrays, row_id and w; w aligned to CSV row numbers')
     args = ap.parse_args()
 
     out_dir = args.out if args.out is not None else str(Path("data") / args.dataset_name)
@@ -143,7 +142,7 @@ def main():
     df["label"] = df["label"].astype(int)
     missing = [c for c in REQUIRED_COLS if c not in df.columns]
     if missing:
-        raise ValueError("CSV 缺少列: {}".format(missing))
+        raise ValueError('CSV missing column: {}'.format(missing))
     df["_row_id"] = np.arange(len(df))
 
     paper_list_sha = None
@@ -153,11 +152,11 @@ def main():
         paper_list_sha = sha256_file(args.paper_list)
         unknown = sorted(set(wanted) - set(df.Paper_id.unique()))
         if unknown:
-            raise ValueError("清单里有 {} 篇不在 CSV 中，例如 {}".format(len(unknown), unknown[:3]))
+            raise ValueError('{} papers in the list are not in the CSV, e.g. {}'.format(len(unknown), unknown[:3]))
         df = df[df.Paper_id.isin(wanted)].reset_index(drop=True)
 
-    # --row_list：按 CSV 行号切子集。**划分仍按未过滤 CSV 的全库论文清单算**，
-    # 这样切出来的子集与主图共用同一套 train/val/test，可比；否则在子集内重算划分会整体移位。
+    # --row_list: subset by CSV row number. Splits are still computed from the full unfiltered CSV paper list,
+    # The subset cut this way shares the same train/val/test as the main graph, so it is comparable; recomputing the split inside the subset would shift everything.
     split_universe = sorted(df.Paper_id.unique().tolist())
     n_rows_total = len(df)
     row_list_sha = None
@@ -167,10 +166,10 @@ def main():
         row_list_sha = sha256_file(args.row_list)
         unknown = [i for i in want_rows if i < 0 or i >= n_rows_total]
         if unknown:
-            raise ValueError("row_list 有 {} 个行号越界，例如 {}".format(len(unknown), unknown[:5]))
+            raise ValueError('row_list has {} out-of-range row numbers, e.g. {}'.format(len(unknown), unknown[:5]))
         df = df[df["_row_id"].isin(want_rows)].reset_index(drop=True)
 
-    # 节点：论文与评审各一套 id；评审 id 取子集内行序，同时保留原始 CSV 行号供核对
+    # Nodes: separate id sets for papers and reviews; review ids use row order within the subset, and the original CSV row number is kept for checking
     paper_ids = sorted(df.Paper_id.unique().tolist())
     paper2nid = {p: i for i, p in enumerate(paper_ids)}
     num_review = len(df)
@@ -186,37 +185,37 @@ def main():
     g = dgl.heterograph(data_dict, num_nodes_dict={"paper": len(paper_ids), "review": num_review},
                         idtype=th.int64)
 
-    # 特征：paper = title + abstract（默认）或再拼正文章节，review = review 正文；共用一个 5000 维 TF-IDF 空间
+    # Features: paper = title + abstract (default) or plus body sections; review = review body text; both share one 5000-dim TF-IDF space
     df["paper_text"] = df["title"].fillna("").astype(str) + " " + df["abstract"].fillna("").astype(str)
     df["review_text"] = df["review"].fillna("").astype(str)
 
     n_paper_with_body = None
     if args.paper_text == "fulltext":
         if not args.sections:
-            raise ValueError("--paper_text fulltext 需要 --sections 指定章节文件")
+            raise ValueError('--paper_text fulltext requires --sections to specify the section file')
         body = load_body_text(args.sections)
         base_by_paper = df.drop_duplicates("Paper_id").set_index("Paper_id")["paper_text"].to_dict()
         full_by_paper = {pid: (txt + " " + body[pid]).strip() if body.get(pid) else txt
                          for pid, txt in base_by_paper.items()}
         df["paper_text"] = df.Paper_id.map(full_by_paper)
         n_paper_with_body = int(sum(1 for pid in base_by_paper if body.get(pid)))
-        print("论文侧全文：{} 篇里有正文 {} 篇，其余退回 title+abstract".format(
+        print('Paper-side full text: {} papers have body text out of {} papers, the rest fall back to title+abstract'.format(
             len(base_by_paper), n_paper_with_body))
 
     y = df["label"].to_numpy().astype(np.int64)
     ratios = parse_ratios(args.ratios)
     side_json_info = None
     if args.side_json:
-        # 外部侧别指派（P6 的 5 折 / 来源分组 / 配对 OOF）：覆盖 --split/--seed/--ratios。
-        # 必须覆盖全库论文——缺一个就报错，避免静默把论文丢出划分、让"换一份划分"的对比失真。
+        # External side assignment (P6's 5-fold / source grouping / paired OOF): covers --split/--seed/--ratios.
+        # Must cover all papers in the corpus: error if any is missing, to avoid silently dropping papers from the split and distorting the "change the split" comparison.
         with open(args.side_json, encoding="utf-8") as fh:
             side_of = json.load(fh)
         missing = [p for p in split_universe if p not in side_of]
         if missing:
-            raise SystemExit("--side_json 未覆盖 %d 篇论文，例如 %s" % (len(missing), missing[:3]))
+            raise SystemExit('--side_json does not cover %d papers, e.g. %s' % (len(missing), missing[:3]))
         bad = sorted(set(side_of.values()) - {"train", "val", "test", "unused"})
         if bad:
-            raise SystemExit("--side_json 出现非法侧别 %s（只允许 train/val/test/unused）" % bad)
+            raise SystemExit('--side_json contains an invalid side %s (only train/val/test/unused allowed)' % bad)
         tr_set = {p for p in split_universe if side_of[p] == "train"}
         va_set = {p for p in split_universe if side_of[p] == "val"}
         te_set = {p for p in split_universe if side_of[p] == "test"}
@@ -234,9 +233,9 @@ def main():
                           "n_papers": len(side_of),
                           "n_papers_train": len(tr_p), "n_papers_val": len(va_p),
                           "n_papers_test": len(te_p), "n_papers_unused": len(uns_p)}
-        print("外部侧别指派：论文 %d/%d/%d（train/val/test）%s，来自 %s"
+        print('External side assignment: papers %d/%d/%d (train/val/test)%s, from %s'
               % (len(tr_p), len(va_p), len(te_p),
-                 ("，另有 unused %d 篇（不进任何一侧）" % len(uns_p)) if uns_p else "",
+                 ('; there are also unused %d papers (not included on either side)' % len(uns_p)) if uns_p else "",
                  os.path.basename(args.side_json)))
     elif args.split == "paper":
         tr_p, va_p, te_p = split_papers(split_universe, args.seed, ratios=ratios)
@@ -248,14 +247,14 @@ def main():
     else:
         train_idx, val_idx, test_idx = split_rows(np.arange(num_review), y, args.seed, ratios=ratios)
         split_manifest = {"train_papers": None, "val_papers": None, "test_papers": None,
-                          "note": "行级划分，论文可跨侧"}
+                          "note": 'row-level split, paper may cross sides'}
 
     if args.tfidf_fit == "train":
         fit_texts = df.loc[train_idx, "paper_text"].tolist() + df.loc[train_idx, "review_text"].tolist()
         fit_scope = "train_rows_only"
     elif args.tfidf_fit == "all_unique":
-        # 与 build_dgl_for_mecch.py 的拟合语料逐项对齐：论文文本按"首次出现顺序、每篇一次"，
-        # 再拼全部评审文本。用于"只去掉 reviewer 节点、其余完全复刻历史口径"的对照。
+        # Aligned item by item with the fitting corpus of build_dgl_for_mecch.py: paper text in "first-appearance order, once per paper",
+        # Then concatenate all review text. Used for the control that removes only reviewer nodes and otherwise replicates the historical setup exactly.
         first_seen = list(dict.fromkeys(df["Paper_id"].tolist()))
         paper_first = df.drop_duplicates("Paper_id").set_index("Paper_id").loc[first_seen, "paper_text"].tolist()
         fit_texts = paper_first + df["review_text"].tolist()
@@ -283,21 +282,21 @@ def main():
         mask[idx] = True
         g.nodes["review"].data["{}_mask".format(name)] = th.from_numpy(mask)
 
-    # 边权：review->paper 用 w(r->p)，paper->review 恒为 1
+    # Edge weights: review->paper uses w(r->p), paper->review is always 1
     weight_meta = {"source": "ones", "npz": None, "npz_sha256": None}
     w_rp = np.ones(num_review, dtype=np.float32)
     if args.edge_weight_npz:
         z = np.load(args.edge_weight_npz)
         if "row_id" not in z or "w" not in z:
-            raise ValueError("npz 必须含 row_id 与 w 两个数组，实际有 {}".format(list(z.keys())))
+            raise ValueError('npz must contain the two arrays row_id and w, actually has {}'.format(list(z.keys())))
         npz_row_id = z["row_id"].astype(np.int64)
         npz_w = z["w"].astype(np.float32)
         if npz_row_id.shape != npz_w.shape:
-            raise ValueError("npz 的 row_id 与 w 形状不一致")
+            raise ValueError('npz row_id and w shapes do not match')
         lookup = dict(zip(npz_row_id.tolist(), npz_w.tolist()))
         missing_rows = [int(x) for x in review_row_id if int(x) not in lookup]
         if missing_rows:
-            raise ValueError("npz 缺 {} 行的权重，例如 {}".format(len(missing_rows), missing_rows[:5]))
+            raise ValueError('npz is missing weights for {} rows, e.g. {}'.format(len(missing_rows), missing_rows[:5]))
         w_rp = np.array([lookup[int(x)] for x in review_row_id], dtype=np.float32)
         weight_meta = {"source": "npz", "npz": os.path.abspath(args.edge_weight_npz),
                        "npz_sha256": sha256_file(args.edge_weight_npz),
@@ -356,10 +355,10 @@ def main():
         json.dump(meta, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    print("写出: {}（{:.1f} MB）".format(graph_path, os.path.getsize(graph_path) / 1e6))
-    print("节点: paper={} review={}；边: {}".format(len(paper_ids), num_review, meta["num_edges"]))
-    print("划分: {}".format(meta["split_sizes"]))
-    print("特征: {} 维（fit={}）；边权: {}".format(feat_dim, fit_scope, weight_meta["source"]))
+    print('Write out: {} ({:.1f} MB)'.format(graph_path, os.path.getsize(graph_path) / 1e6))
+    print('nodes: paper={} review={}; edges: {}'.format(len(paper_ids), num_review, meta["num_edges"]))
+    print('Split: {}'.format(meta["split_sizes"]))
+    print('features: {} dims (fit={}); edge weights: {}'.format(feat_dim, fit_scope, weight_meta["source"]))
 
 
 if __name__ == "__main__":

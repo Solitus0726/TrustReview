@@ -1,5 +1,5 @@
 
-2026-12-16 08:55:15 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E3/code/score_cosine.py', '--split', 'validation', '--repeat-id', '2']
+2026-12-16 08:55:15 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/paper_revision/E3/code/score_cosine.py', '--split', 'validation', '--repeat-id', '2']
 cosine_single validation done n=2051 t=4.6s
 Token indices sequence length is longer than the specified maximum sequence length for this model (604 > 512). Running this sequence through the model will result in indexing errors
 COSINE_OK validation single 2051 full 2051 mean_windows 3.84 t 14.3

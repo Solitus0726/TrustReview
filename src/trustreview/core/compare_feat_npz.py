@@ -1,6 +1,6 @@
-# 两个特征 npz 的逐列对照（T1.2 的 IDF 拟合范围对照、以及任何两版特征文件的差异量化）。
-# 报：逐列 Pearson/Spearman、最大与平均绝对差、单列 AUC(真在前) 及其差值；可选把差异最大的列名列出来。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Column-by-column comparison of the two feature npz files (T1.2 IDF fit range comparison, and quantifying differences between any two feature file versions).
+# Report: per-column Pearson/Spearman, max and mean absolute difference, single-column AUC (true first) and its difference; optionally list the columns with the largest differences.
+# Usage (server, working dir ~/trustreview/proj):
 #   python compare_feat_npz.py --a data/arm_weights/feat_all.npz \
 #       --b data/arm_weights/feat_all_idftrain.npz --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --only ground,spec_idf,spec_rare,spec_ovp --out ../results/t12_idf_scope.json
@@ -32,8 +32,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--a", required=True)
     ap.add_argument("--b", required=True)
-    ap.add_argument("--csv", default="", help="给了就算单列 AUC（真在前）")
-    ap.add_argument("--only", default="", help="只比这些列（逗号分隔）；默认比两边共有的全部列")
+    ap.add_argument("--csv", default="", help='Given, count as single-column AUC (true first)')
+    ap.add_argument("--only", default="", help='Compare only these columns (comma-separated); by default compare all columns common to both sides')
     ap.add_argument("--out", default="")
     args = ap.parse_args()
 
@@ -53,10 +53,10 @@ def main():
     lab = None
     if args.csv:
         lab = pd.read_csv(args.csv)["label"].to_numpy().astype(int)
-        assert len(lab) == len(rid_a), "CSV 行数与 npz 不一致"
+        assert len(lab) == len(rid_a), 'CSV row count inconsistent with npz'
 
     out = {}
-    print("%-16s %9s %9s %11s %11s %11s %10s" % ("列", "Pearson", "Spearman", "max|Δ|", "mean|Δ|", "AUC(a)", "ΔAUC"))
+    print("%-16s %9s %9s %11s %11s %11s %10s" % ('column', "Pearson", "Spearman", "max|Δ|", "mean|Δ|", "AUC(a)", "ΔAUC"))
     for k in sorted(keys):
         a = A[k].astype(np.float64)
         b = B[k].astype(np.float64)[idx]
@@ -79,7 +79,7 @@ def main():
 
     if lab is not None:
         diffs = sorted(out.items(), key=lambda kv: -abs(kv[1]["auc_diff_b_minus_a"]))
-        print("AUC 差最大的三列：%s" % ", ".join("%s(%+.4f)" % (k, v["auc_diff_b_minus_a"]) for k, v in diffs[:3]))
+        print('The three columns with the largest AUC difference: %s' % ", ".join("%s(%+.4f)" % (k, v["auc_diff_b_minus_a"]) for k, v in diffs[:3]))
 
     payload = {"created_at": datetime.now().isoformat(timespec="seconds"),
                "a": os.path.abspath(args.a), "a_sha256": sha256_file(args.a),
@@ -89,7 +89,7 @@ def main():
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         json.dump(payload, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        print("写出 %s" % os.path.abspath(args.out))
+        print('Write out %s' % os.path.abspath(args.out))
 
 
 if __name__ == "__main__":

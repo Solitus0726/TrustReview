@@ -1,6 +1,6 @@
-# 统计一份图在给定跳数下的元路径模板数（按终点节点类型），用于核对"合并成两类节点后模板从 16 降到 1"这类结构性差异。
-# 只枚举元路径，不构造可达图，秒级返回。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Count the number of metapath templates for a graph at a given hop count (by endpoint node type), to check structural differences such as "templates drop from 16 to 1 after merging into two node types".
+# Enumerate only meta-paths without building the reachability graph; returns in seconds.
+# Usage (server, working dir ~/trustreview/proj):
 #   python metapath_stats.py --dataset small400 --max_mp_length 4
 
 import argparse

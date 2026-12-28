@@ -1721,7 +1721,7 @@ class Evaluator():
 
             #### Provide the data path where trec-covid has been downloaded and unzipped to the data loader
             # data folder would contain these files: 
-            # (1) trec-covid/corpus.jsonl  (format: jsonlines)
+            # (1) trec-covid/corpus.jsonl (format: jsonlines)
             # (2) trec-covid/queries.jsonl (format: jsonlines)
             # (3) trec-covid/qrels/test.tsv (format: tsv ("\t"))
 

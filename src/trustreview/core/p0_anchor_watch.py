@@ -1,9 +1,9 @@
-# T0.3 专用看门狗：等 5 个历史锚点复现 run 全部结束后，自动算验收指标。
-# 判据（照 实验方案.md §7.1 P0 与 实验计划.md T0.3）：
-#   1) 塌缩三条同时成立才算塌缩：验证集 acc == 多数类基线；测试 prob 的跨节点标准差 < 1e-2；训练集 acc == 多数类基线
-#   2) 塌缩种子单列，不混进均值；未塌缩种子报中位数与四分位距
-#   3) 均值判定用方案原话"均值落在 0.7948 ± 0.008"（Acc 口径；历史 7 次重复 Acc 均值 0.7948、样本标准差 0.0067）
-# 用法：python p0_anchor_watch.py --dirs logs/p0/anchor_dirs.tsv --out results/p0-anchor.json
+# T0.3 dedicated watchdog: after all 5 historical anchor reproduction runs finish, automatically compute acceptance metrics.
+# Criterion (per experiment_plan.md §7.1 P0 and experiment_plan.md T0.3):
+# 1) Collapse requires all three conditions at once: validation acc == majority-class baseline; cross-node std of test prob < 1e-2; training acc == majority-class baseline
+# 2) Collapsed seeds are listed separately and not mixed into the mean; non-collapsed seeds report median and interquartile range
+# 3) The mean criterion uses the plan's wording "mean falls within 0.7948 ± 0.008" (Acc basis; historical 7 repeats: Acc mean 0.7948, sample std 0.0067)
+# Usage: python p0_anchor_watch.py --dirs logs/p0/anchor_dirs.tsv --out results/p0-anchor.json
 
 import argparse
 import json
@@ -39,7 +39,7 @@ def finished(log_path):
 
 
 def read_epochs(log_path):
-    # 日志里每个 epoch 打两行 "Epoch NNNNN | ..."，取最后一条即真实跑了多少轮
+    # Each epoch logs two lines "Epoch NNNNN | ..."; take the last one to get the actual number of epochs run.
     if not os.path.isfile(log_path):
         return None
     last = None
@@ -55,7 +55,7 @@ def read_epochs(log_path):
 
 
 def load_masks_file(path):
-    # eval_run_masks.py 会把 JSON 追加到 --out 文件；它的 stdout 里混有 utils 的打印，不能直接 json.loads
+    # eval_run_masks.py appends JSON to the --out file; its stdout is mixed with utils prints, so it cannot be passed directly to json.loads
     out = {}
     if not os.path.isfile(path):
         return out
@@ -89,21 +89,21 @@ def main():
         if line:
             tag, seed, gpu, run_dir = line.split("\t")
             rows.append({"tag": tag, "seed": int(seed), "gpu": gpu, "run_dir": run_dir})
-    print("[watchdog] 目标 %d 个 run，开始等待" % len(rows), flush=True)
+    print('[watchdog] target %d runs, starting to wait' % len(rows), flush=True)
 
     t0 = time.time()
     while True:
         done = [r for r in rows if finished(os.path.join(args.logs_dir, "%s.log" % r["tag"]))]
-        print("[watchdog] %s 完成 %d/%d" % (datetime.now().strftime("%H:%M:%S"), len(done), len(rows)), flush=True)
+        print('[watchdog] %s completed %d/%d' % (datetime.now().strftime("%H:%M:%S"), len(done), len(rows)), flush=True)
         if len(done) == len(rows):
             break
         if time.time() - t0 > args.timeout_hours * 3600:
-            print("[watchdog] 超时，按当前进度收尾", flush=True)
+            print('[watchdog] timed out, wrapping up with current progress', flush=True)
             break
         time.sleep(args.poll_sec)
 
-    # 逐个跑掩码评估（CPU 即可，避免占卡），并把 result.txt 读出来。
-    # 注意 eval_run_masks.py 的 stdout 里混有 utils 的打印，JSON 只从 --out 文件里读。
+    # Run mask evaluation one by one (CPU is enough, to avoid occupying a GPU) and read result.txt.
+    # Note that eval_run_masks.py stdout is mixed with utils prints; read the JSON only from the --out file.
     records = []
     for r in rows:
         log_path = os.path.join(args.logs_dir, "%s.log" % r["tag"])
@@ -121,7 +121,7 @@ def main():
                 rec["masks_error"] = "%s: %s" % (type(e).__name__, e)
         records.append(rec)
 
-    # 掩码结果统一从文件读（按 run_dir 末段匹配），避免重复追加导致的歧义
+    # Read mask results uniformly from files (matched by the last segment of run_dir) to avoid ambiguity from repeated appends
     masks_by_dir = load_masks_file(args.mask_out)
     for rec in records:
         key = rec["run_dir"].rstrip("/").split("/")[-1]
@@ -129,9 +129,9 @@ def main():
             rec["masks"] = masks_by_dir[key]
 
     def collapse_flag(rec):
-        # 塌缩判定按"模型是否已退化"来定，不要求逐位等于多数类基线：
-        #   1) 测试概率的跨节点标准差 < 1e-2（对所有节点给出几乎同一个概率）
-        #   2) 训练集没有拟合（训练 acc 距多数类基线不到 0.05，健康 run 在 0.95 以上）
+        # Define collapse by "whether the model has degenerated", not by requiring bitwise equality with the majority-class baseline:
+        # 1) Cross-node std of test probabilities < 1e-2 (all nodes give almost the same probability)
+        # 2) No fit on the training set (training acc is within 0.05 of the majority-class baseline; healthy runs are above 0.95)
         m = rec.get("masks", {}).get("splits", {})
         if not m:
             return None
@@ -139,7 +139,7 @@ def main():
         c1 = te.get("prob_std", 1.0) < 1e-2
         c2 = (tr.get("acc", 1.0) - tr.get("majority_baseline", 0.0)) < 0.05
         c3 = (va.get("acc", 1.0) - va.get("majority_baseline", 0.0)) < 0.05
-        # 附加标记：没塌缩但训练集拟合不足（例如 acc 明显低于 0.9），单独报出来
+        # Extra flag: not collapsed but underfit on the training set (e.g. acc clearly below 0.9), reported separately
         weak = (not (c1 and c2)) and tr.get("acc", 1.0) < 0.90
         return bool(c1 and c2), {"test_prob_std_lt_1e-2": c1, "train_not_fitted": c2, "val_not_fitted": c3,
                                  "weak_fit": bool(weak), "train_acc": tr.get("acc")}
@@ -173,11 +173,11 @@ def main():
         json.dump(summary, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    md = ["# P0/T0.3 历史锚点复现（自动汇总）", "",
-          "生成时间 {}；目标 {} 个 run，完成 {} 个，可用（未塌缩）{} 个，塌缩 {} 个。".format(
+    md = ['# P0/T0.3 historical anchor reproduction (auto-summary)', "",
+          'generation time {}; target {} runs, completed {} runs, usable (non-collapsed) {} runs, collapsed {} runs.'.format(
               summary["created_at"], summary["n_target"], summary["n_finished"], summary["n_usable"],
               summary["n_collapsed"]), "",
-          "| tag | seed | GPU | 存档 | Acc | AUROC | Macro-F1 | 塌缩 | 验证 acc=多数类 | 测试 prob std<1e-2 | 训练 acc=多数类 |",
+          '| tag | seed | GPU | archive | Acc | AUROC | Macro-F1 | collapse | validation acc=majority class | test prob std<1e-2 | training acc=majority class |',
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in records:
         d = r.get("collapse_detail") or {}
@@ -186,14 +186,14 @@ def main():
             r["result"].get("acc", "-"), r["result"].get("auroc", "-"), r["result"].get("macro_f1", "-"),
             r["collapsed"], d.get("val_acc_eq_majority", "-"), d.get("test_prob_std_lt_1e-2", "-"),
             d.get("train_acc_eq_majority", "-")))
-    md += ["", "未塌缩种子的 Acc：均值 {}（区间判定 {}-{}：{}）、样本标准差 {}、中位数 {}、四分位距 {}".format(
+    md += ["", 'Acc of non-collapsed seeds: mean {} (interval decision {}-{}: {}), sample std {} , median {}, interquartile range {}'.format(
         summary["acc_mean"], summary["acceptance_band"][0], summary["acceptance_band"][1],
         summary["acc_mean_in_band"], summary["acc_std_ddof1"], summary["acc_median"], summary["acc_iqr"]),
-        "AUROC：均值 {}、最高 {}（历史 7 次重复：均值 0.8721、最高 0.8783）".format(
+        'AUROC: mean {}, max {} (historical 7 repeats: mean 0.8721, max 0.8783)'.format(
             summary["auroc_mean"], summary["auroc_max"])]
     with open(args.out.replace(".json", ".md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(md) + "\n")
-    print("[watchdog] 完成，汇总写到 {}".format(args.out), flush=True)
+    print('[watchdog] completed, summary written to {}'.format(args.out), flush=True)
     print("\n".join(md), flush=True)
 
 

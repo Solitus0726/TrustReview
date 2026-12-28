@@ -1,6 +1,6 @@
 # Internal label migration map
 
-This file is for maintainers cross-referencing archived development logs. The paper-facing entry points and result names do not use these internal experiment numbers.
+This table lets maintainers find material mentioned in older development logs. The paper-facing entry points and result names do not use the internal numbers below.
 
 | Former working directory | Current path |
 |---|---|

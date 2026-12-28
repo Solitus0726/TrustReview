@@ -218,8 +218,8 @@ def target_only_analysis(root, runs_root, manifest, out_dir, fixed_df):
 
 
 def zero_shot_analysis(root, manifest, out_dir):
-    e7 = np.load(root / "论文返修" / "第一阶段" / "E7" / "results" / "E7_external_m4_predictions.npz", allow_pickle=True)
-    e7man = pd.read_csv(root / "论文返修" / "第一阶段" / "E7" / "results" / "E7_external_manifest.csv")
+    e7 = np.load(root / 'Paper revision' / 'Stage 1' / "E7" / "results" / "E7_external_m4_predictions.npz", allow_pickle=True)
+    e7man = pd.read_csv(root / 'Paper revision' / 'Stage 1' / "E7" / "results" / "E7_external_manifest.csv")
     # node_id in the E7 prediction file indexes the E7 manifest row order.
     order = e7["node_id"].astype(np.int64)
     assert np.array_equal(order, np.arange(380))
@@ -292,8 +292,8 @@ def write_long_predictions(root, runs_root, manifest, out_dir):
                              "label": int(p["label"][i]), "logit0": float(p["logits"][i, 0]),
                              "logit1": float(p["logits"][i, 1]), "prob1": float(p["prob"][i, 1]),
                              "pred": int(np.argmax(p["logits"][i]))})
-    e7 = np.load(root / "论文返修" / "第一阶段" / "E7" / "results" / "E7_external_m4_predictions.npz", allow_pickle=True)
-    e7man = pd.read_csv(root / "论文返修" / "第一阶段" / "E7" / "results" / "E7_external_manifest.csv")
+    e7 = np.load(root / 'Paper revision' / 'Stage 1' / "E7" / "results" / "E7_external_m4_predictions.npz", allow_pickle=True)
+    e7man = pd.read_csv(root / 'Paper revision' / 'Stage 1' / "E7" / "results" / "E7_external_manifest.csv")
     uid_all = e7man["review_uid"].astype(str).to_numpy()
     fixed = manifest[(manifest["task"] == "fixed") & manifest["included"] & manifest.use_for_test]
     for proto in ("A", "B"):
@@ -316,7 +316,7 @@ def main():
     ap.add_argument("--repo-root", default="/workspace/trustreview")
     args = ap.parse_args()
     repo = Path(args.repo_root)
-    root = repo / "论文返修" / "第二阶段" / "E8"
+    root = repo / 'Paper revision' / 'Stage 2' / "E8"
     out_dir = root / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = pd.read_csv(root / "data" / "E8_assignment_manifest.csv")

@@ -1,16 +1,16 @@
-# T4.2 长度匹配：**全量冻结协议**（方案 §2.4）。
-#   按词数 10 分位分层（在"原始真 vs 拼接假"这一对上分层）、层内 1:1 最近邻匹配（不放回，
-#   按 log 词数距离）、**PAIR 行同留同删**（匹配对要么都留要么都丢，绝不留下落单的行）、
-#   固定随机种子、每层最小 20 行；**train/val/test 三侧各自独立匹配，不跨划分借用样本**。
-# "PAIR" 的含义以小样本阶段已执行的实现为准（length_matched_eval.py 的 pair_mask/matched_indices：
-#   每条拼接假配一条未用过的真评审）——即"匹配对"，在 1:1 匹配下同留同删是自动成立的。
+# T4.2 length matching: full frozen protocol (plan §2.4).
+# Stratify by word-count decile (on the "original real vs concatenated fake" pair), then 1:1 nearest-neighbor matching within strata (without replacement,
+# By log word-count distance), PAIR rows are kept or dropped together (a matched pair is either fully kept or fully dropped, never leaving an unmatched row),
+# Fixed random seed, at least 20 rows per layer; train/val/test are matched independently, with no samples borrowed across splits.
+# The meaning of "PAIR" follows the implementation already run in the small-sample stage (pair_mask/matched_indices in length_matched_eval.py):
+# Each spliced fake is paired with an unused real review, forming a "matched pair"; under 1:1 matching, keeping or dropping both together holds automatically.
 #
-# 产出（T4.2 的四项交付物）：
-#   ① 匹配行的 row_id 清单（给 build_merged_graph.py --row_list 用，供"匹配子集上重训"）
-#   ② SMD 表：匹配前后 ORIG 与 CONCAT 的词数标准化均值差（目标 < 0.1）
-#   ③ 丢弃行比例、丢弃前后假率变化与来源构成
-#   ④ "仅长度"单特征的 AUC（写明正类方向）
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Outputs (the four deliverables of T4.2):
+# 1 List of row_ids for matched rows (for build_merged_graph.py --row_list, used for "retraining on the matched subset")
+# 2 SMD table: standardized mean difference in word count between ORIG and CONCAT before and after matching (target < 0.1)
+# 3 Dropped-row proportion, change in fake rate before and after dropping, and source composition
+# 4 AUC of the "length only" single feature (state the positive-class direction)
+# Usage (server, working dir ~/trustreview/proj):
 #   python length_match_full.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --dataset all_2type_paper --out ~/trustreview/results/t42_length_match.json
 
@@ -30,7 +30,7 @@ PAIR_SOURCES = (("original_review", 0), ("concatenate", 1))
 
 
 def load_split(dataset):
-    # 从图里取每个评审节点的 row_id 与该节点属于哪一侧（掩码）
+    # From the graph, get each review node's row_id and which side the node belongs to (mask)
     glist, _ = dgl.load_graphs("data/%s/graph.bin" % dataset)
     g = glist[0]
     row_id = g.nodes["review"].data["row_id"].numpy().astype(np.int64)
@@ -42,7 +42,7 @@ def load_split(dataset):
 
 
 def smd(a, b):
-    # 标准化均值差（合并标准差），a/b 为词数数组
+    # Standardized mean difference (pooled std), a/b are word-count arrays.
     a, b = np.asarray(a, float), np.asarray(b, float)
     if len(a) < 2 or len(b) < 2:
         return None
@@ -55,7 +55,7 @@ def main():
     ap.add_argument("--csv", required=True)
     ap.add_argument("--dataset", default="all_2type_paper")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--row_list_out", default=None, help="匹配行的清单（每行一个 CSV 行号）")
+    ap.add_argument("--row_list_out", default=None, help='List of matched rows (one CSV row number per line)')
     ap.add_argument("--n_bins", type=int, default=N_BINS)
     ap.add_argument("--min_per_bin", type=int, default=MIN_PER_BIN)
     ap.add_argument("--seed", type=int, default=0)
@@ -70,12 +70,12 @@ def main():
     pid = df["Paper_id"].to_numpy()
 
     row_id, side = load_split(args.dataset)
-    assert np.array_equal(row_id, df["_row_id"].to_numpy()), "图里的 row_id 与 CSV 行号对不上"
+    assert np.array_equal(row_id, df["_row_id"].to_numpy()), 'The row_id in the graph does not match the CSV row numbers'
 
     rng = np.random.RandomState(args.seed)
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "dataset": args.dataset,
            "protocol": {"n_bins": args.n_bins, "min_per_bin": args.min_per_bin, "seed": args.seed,
-                        "note": "方案 §2.4 全量冻结协议；三侧各自独立匹配；PAIR 同留同删＝匹配对同留同删"},
+                        "note": 'Plan §2.4 full freeze protocol; the three sides match independently; PAIR keep-both/delete-both = matched pairs kept and deleted together'},
            "splits": {}, "matched_rows": {}}
 
     all_matched = []
@@ -86,7 +86,7 @@ def main():
         pair_idx = idx[is_orig | is_conc]
         n_orig, n_conc = int(is_orig.sum()), int(is_conc.sum())
 
-        # 分层：在"这一对"的行上按词数取分位（层边界用这一对的行算）
+        # Stratify: on the rows of "this pair", take quantiles by word count (bin boundaries computed from the rows of this pair)
         w = np.log(np.maximum(words[pair_idx], 1.0))
         edges = np.unique(np.quantile(w, np.linspace(0, 1, args.n_bins + 1)))
         bin_of = np.digitize(w, edges[1:-1], right=False)
@@ -99,7 +99,7 @@ def main():
             if len(o) + len(c) < args.min_per_bin or not o or not c:
                 dropped_bins.append({"bin": int(b), "n_rows": int(len(members))})
                 continue
-            # 贪心最近邻：按 log 词数升序遍历拼接假，各配一条未用过的真评审（不放回）
+            # Greedy nearest neighbor: iterate concatenated fakes in ascending log word count, each paired with an unused real review (without replacement)
             wo = {i: np.log(max(words[i], 1.0)) for i in o}
             wc = {i: np.log(max(words[i], 1.0)) for i in c}
             used = set()
@@ -109,7 +109,7 @@ def main():
                     break
                 best = min(cand, key=lambda r: abs(wo[r] - wc[f]))
                 used.add(best)
-                matched.append((best, f))       # PAIR：同留同删
+                matched.append((best, f))       # PAIR: keep together, drop together
         kept = sorted([i for pr in matched for i in pr])
         all_matched += kept
 
@@ -131,7 +131,7 @@ def main():
                                   "concat": float(np.median([words[i] for i in kept_c])) if kept_c else None},
             "dropped_bins": dropped_bins,
         }
-        # 仅长度单特征：匹配**前**（方案 §4.2 要的"仅长度能到多少"）与匹配后各报一次
+        # Length-only feature: report once before matching (the "how far can length alone get" figure requested in plan §4.2) and once after matching
         pre_o = [i for i in pair_idx if src[i] == "original_review"]
         pre_c = [i for i in pair_idx if src[i] == "concatenate"]
         if pre_o and pre_c:
@@ -144,10 +144,10 @@ def main():
             x_wc = np.r_[[words[i] for i in kept_o], [words[i] for i in kept_c]]
             rec["length_only_auc_words"] = round(float(roc_auc_score(y, x_wc)), 6)
             rec["length_only_auc_neg_words"] = round(float(roc_auc_score(y, -x_wc)), 6)
-            rec["length_only_positive_class"] = "1=concatenate（假）；-词数 方向的 AUC 更大即'越短的越可疑'"
+            rec["length_only_positive_class"] = "1=concatenate (false); larger AUC in the -word-count direction means 'shorter is more suspicious'"
         out["splits"][sp] = rec
         out["matched_rows"][sp] = [int(i) for i in kept]
-        print("[%s] 行 %d（真 %d / 拼 %d）→ 配对 %d 对、保留 %d 行；丢弃 %.1f%%；SMD %.4f → %.4f；仅长度 AUC %.4f(字数)/%.4f(负字数)"
+        print('[%s] rows %d (real %d / spliced %d) → paired %d pairs, kept %d rows; dropped %.1f%%; SMD %.4f → %.4f; length-only AUC %.4f(word count)/%.4f(negative word count)'
               % (sp, len(idx), n_orig, n_conc, len(matched), len(kept),
                  100 * rec["dropped_fraction"], rec["smd_before"] or -1, rec["smd_after"] or -1,
                  rec.get("length_only_auc_words", -1), rec.get("length_only_auc_neg_words", -1)))
@@ -160,8 +160,8 @@ def main():
         with open(args.row_list_out, "w", encoding="utf-8", newline="\n") as fh:
             for i in sorted(all_matched):
                 fh.write("%d\n" % i)
-        print("匹配行清单 -> %s（%d 行）" % (args.row_list_out, len(all_matched)))
-    print("写出 %s" % args.out)
+        print('Matched row list -> %s (%d rows)' % (args.row_list_out, len(all_matched)))
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

@@ -1,15 +1,14 @@
-"""内容摘要：跨机器比对图与分数缓存时，不能用文件哈希。
+"""Content digest: when comparing graphs and score caches across machines, file hashes cannot be used.
 
-原因：dgl.save_graphs 与 np.savez_compressed 的字节流取决于序列化实现与 zlib 版本，
-同一份数值在两台机器上会写出不同的字节。这里改成对"内容"取摘要：
-  - 图：节点类型/边类型清单、每类边两端的 id 序列、每个 ndata/edata 张量的 dtype+形状+原始字节
-  - 分数 npz：每个数组的 dtype+形状+原始字节；meta 只取非易变字段（排除 created_at/git_commit）
-输出的十六进制摘要一致，就说明两台机器上的产物内容相同。
+Reason: the byte streams of dgl.save_graphs and np.savez_compressed depend on the serialization implementation and zlib version;
+the same numeric values will be written as different bytes on two machines. Here it is changed to digest the "content":
+  - Graph: node type/edge type lists, id sequences at both ends of each edge type, dtype+shape+raw bytes of each ndata/edata tensor
+  - Score npz: dtype+shape+raw bytes of each array; meta takes only non-volatile fields (excluding created_at/git_commit)
+If the output hex digests match, the artifacts on the two machines have identical content.
 
-用法：
+Usage:
   python content_digest.py graph --path data/small400/graph.bin
-  python content_digest.py npz --path data/small400/scores_A_tau1.npz
-"""
+  python content_digest.py npz --path data/small400/scores_A_tau1.npz"""
 
 import argparse
 import hashlib

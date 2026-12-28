@@ -1,5 +1,5 @@
-# 把"内部一致性"这两个量落到具体评审上：给出 raw 值、两个半段的文本，便于解释机制。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Ground the two "internal consistency" quantities in specific reviews: give the raw value and the text of both halves, to make the mechanism explainable.
+# Usage (server, working dir ~/trustreview/proj):
 #   python show_internal_examples.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --paper_list /workspace/trustreview/results/small400-sample.txt --n 4
 
@@ -75,27 +75,27 @@ def main():
                      "first": " ".join(claim_text[j] for j in cidx[:cut]),
                      "second": " ".join(claim_text[j] for j in cidx[cut:])})
     R = pd.DataFrame(rows)
-    print("== 各来源的原始值分布（中位数）==")
+    print('== Distribution of raw values by source (median) ==')
     print(R.groupby(["src", "label"])[["words", "s", "p10", "gap", "halfsim"]].median().to_string())
     print()
-    print("== 拼接假里 halfsim 最低的 %d 条 ==" % args.n)
+    print('== Bottom %d spliced fakes by halfsim ==' % args.n)
     for _, r in R[R.src == "concatenate"].nsmallest(args.n, "halfsim").iterrows():
-        print("  row %-5d 词数 %-4d s %.3f gap %+.3f halfsim %.3f" % (r.row, r.words, r.s, r.gap, r.halfsim))
-        print("     前半：%s" % r["first"][:150].replace("\n", " "))
-        print("     后半：%s" % r["second"][:150].replace("\n", " "))
+        print('  row %-5d word count %-4d s %.3f gap %+.3f halfsim %.3f' % (r.row, r.words, r.s, r.gap, r.halfsim))
+        print('     first half: %s' % r["first"][:150].replace("\n", " "))
+        print('     second half: %s' % r["second"][:150].replace("\n", " "))
     print()
-    print("== 原始真评审里 halfsim 最高的 %d 条 ==" % args.n)
+    print('== Top %d raw real reviews by halfsim ==' % args.n)
     for _, r in R[(R.src == "original_review") & (R.label == 0)].nlargest(args.n, "halfsim").iterrows():
-        print("  row %-5d 词数 %-4d s %.3f gap %+.3f halfsim %.3f" % (r.row, r.words, r.s, r.gap, r.halfsim))
-        print("     前半：%s" % r["first"][:150].replace("\n", " "))
-        print("     后半：%s" % r["second"][:150].replace("\n", " "))
+        print('  row %-5d word count %-4d s %.3f gap %+.3f halfsim %.3f' % (r.row, r.words, r.s, r.gap, r.halfsim))
+        print('     first half: %s' % r["first"][:150].replace("\n", " "))
+        print('     second half: %s' % r["second"][:150].replace("\n", " "))
     print()
-    print("== 对比：拼接假与原始真的 halfsim 分位 ==")
-    for name, sub in (("拼接假", R[R.src == "concatenate"]), ("原始真", R[(R.src == "original_review") & (R.label == 0)]),
-                      ("LLM 假", R[(R.src == "LLM") & (R.label == 1)]), ("LLM 真", R[(R.src == "LLM") & (R.label == 0)])):
+    print('== Comparison: halfsim quantiles of spliced fakes vs raw reals ==')
+    for name, sub in (('Spliced fake', R[R.src == "concatenate"]), ('Raw real', R[(R.src == "original_review") & (R.label == 0)]),
+                      ('LLM fake', R[(R.src == "LLM") & (R.label == 1)]), ('LLM real', R[(R.src == "LLM") & (R.label == 0)])):
         q = sub["halfsim"].quantile([0.1, 0.5, 0.9]).tolist()
         g = sub["gap"].abs().median()
-        print("  %-6s n=%-5d halfsim 10%%/50%%/90%% = %.3f / %.3f / %.3f | |gap| 中位 %.3f"
+        print('  %-6s n=%-5d halfsim 10%%/50%%/90%% = %.3f / %.3f / %.3f | |gap| median %.3f'
               % (name, len(sub), q[0], q[1], q[2], g))
 
 

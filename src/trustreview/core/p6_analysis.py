@@ -1,10 +1,10 @@
-# P6 汇总：读 `saves/MECCH/p6_*` 的 run 与 test_predictions.npz，产出 T6.1/T6.2/T6.4/T6.5 四张表。
-# 口径：
-#   * AUROC 一律用**测试侧逐节点概率**；跨 seed 给均值 ± 标准差；
-#   * 与主口径的对比按"每臂逐 seed 配对"再做区间（T6.1/T6.2/T6.4）；
-#   * T6.5 是 OOF：把 5 折的折外预测拼起来，得到全部 796 篇配对论文的 LLM 行预测，再做论文内配对分析；
-#   * 判读沿用三值口径（优越/等价/不确定），等效界 ±0.01。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# P6 summary: read the runs under `saves/MECCH/p6_*` and test_predictions.npz, produce the four tables T6.1/T6.2/T6.4/T6.5.
+# Protocol:
+# * AUROC always uses per-node probabilities on the test side; across seeds report mean ± std;
+# * Comparisons with the main definition use "per-arm, per-seed pairing" and then intervals (T6.1/T6.2/T6.4);
+# * T6.5 is OOF: concatenate the out-of-fold predictions of the 5 folds to get LLM row predictions for all 796 paired papers, then run the within-paper paired analysis;
+# * Verdicts use the three-way scheme (superior/equivalent/inconclusive) with an equivalence bound of ±0.01.
+# Usage (server, working dir ~/trustreview/proj):
 #   python p6_analysis.py --out ~/trustreview/results/p6_analysis.json
 
 import argparse
@@ -33,7 +33,7 @@ def arm_of(a):
 
 
 def collect(prefix):
-    # 扫描 saves/MECCH/<prefix>* 下所有完成的 run：(dataset, arm, seed) -> (dir, auroc, pred)
+    # Scan all completed runs under saves/MECCH/<prefix>*: (dataset, arm, seed) -> (dir, auroc, pred)
     out = defaultdict(dict)
     for d in sorted(glob.glob("saves/MECCH/%s*/[0-9]*" % prefix)):
         ds = os.path.basename(os.path.dirname(d))
@@ -68,14 +68,14 @@ def ms(vals):
 
 
 def pair_delta(ds, A, B, pap_test, n_boot=1000):
-    # 同一数据集里两臂的逐 seed 配对差；区间按**论文** cluster bootstrap（replicate 内逐 seed 重算再平均）
+    # Per-seed paired difference between the two arms within the same dataset; intervals use paper cluster bootstrap (recompute per seed within each replicate, then average)
     seeds = sorted(set(s for (a, s) in ds if a == A) & set(s for (a, s) in ds if a == B))
     if not seeds:
         return None
     y = ds[(A, seeds[0])]["label"]
     nid = ds[(A, seeds[0])]["node_id"]
     for s in seeds:
-        assert np.array_equal(ds[(A, s)]["node_id"], nid), "各 seed 测试节点不一致"
+        assert np.array_equal(ds[(A, s)]["node_id"], nid), 'Test nodes differ across seeds'
     pa = [ds[(A, s)]["prob"] for s in seeds]
     pb = [ds[(B, s)]["prob"] for s in seeds]
     d = [float(roc_auc_score(y, pb[i]) - roc_auc_score(y, pa[i])) for i in range(len(seeds))]
@@ -93,7 +93,7 @@ def pair_delta(ds, A, B, pap_test, n_boot=1000):
         try:
             reps.append(float(np.mean([roc_auc_score(yy, pb[i][idx]) - roc_auc_score(yy, pa[i][idx])
                                        for i in range(len(seeds))])))
-        except Exception as exc:      # 不让 bootstrap 静默变空
+        except Exception as exc:      # Do not let bootstrap silently become empty
             err = "%s: %s" % (type(exc).__name__, exc)
             break
     reps = np.array(reps)
@@ -101,17 +101,17 @@ def pair_delta(ds, A, B, pap_test, n_boot=1000):
     need = {10: 8, 5: 4, 3: 2}.get(len(seeds), max(2, int(np.ceil(0.8 * len(seeds)))))
     lo, hi = (float(np.percentile(reps, 2.5)), float(np.percentile(reps, 97.5))) if reps.size else (None, None)
     if lo is None:
-        verdict = "样本不足"
+        verdict = 'Insufficient samples'
     elif lo > EQUIV:
-        verdict = "优越"
+        verdict = 'Superior'
     elif lo >= -EQUIV and hi <= EQUIV:
-        verdict = "等价"
+        verdict = 'equivalent'
     elif hi < -EQUIV:
-        verdict = "更差"
+        verdict = 'Worse'
     else:
-        verdict = "不确定"
-    if verdict in ("优越", "更差") and max(n_pos, len(seeds) - n_pos) < need:
-        verdict = "不确定（seed 方向数不足）"
+        verdict = 'Uncertain'
+    if verdict in ('Superior', 'Worse') and max(n_pos, len(seeds) - n_pos) < need:
+        verdict = 'Uncertain (insufficient number of seed directions)'
     return {"n_seed": len(seeds), "delta_mean": round(float(np.mean(d)), 6),
             "delta_per_seed": [round(x, 6) for x in d], "n_seed_positive": n_pos,
             "seed_rule_required": need, "ci95_by_paper": [round(lo, 6) if lo is not None else None,
@@ -138,15 +138,15 @@ def main():
 
     R = {"created_at": datetime.now().isoformat(timespec="seconds"),
          "equivalence_bound": EQUIV,
-         "note": "零重训之外的部分（T6.1/T6.2/T6.4/T6.5）都由本脚本从 run 的 test_predictions.npz 汇总"}
+         "note": "Everything other than zero-retraining (T6.1/T6.2/T6.4/T6.5) is aggregated by this script from the run's test_predictions.npz"}
 
-    # ---------- T6.1 / T6.2 / T6.4 ----------
-    for key, prefix, title in (("T6_1_kfold", "p6_t61_fold", "分组 5 折"),
-                               ("T6_2_source", "p6_t62_source", "来源分组划分"),
-                               ("T6_4_row", "p6_t64_row", "行级划分")):
+    # --- T6.1 / T6.2 / T6.4 ---
+    for key, prefix, title in (("T6_1_kfold", "p6_t61_fold", 'Grouped 5-fold'),
+                               ("T6_2_source", "p6_t62_source", 'Source group split'),
+                               ("T6_4_row", "p6_t64_row", 'row-level split')):
         data = collect(prefix)
         if not data:
-            R[key] = {"status": "尚无 run（跑批未完）"}
+            R[key] = {"status": 'no run yet (batch not finished)'}
             continue
         rec = {"title": title, "datasets": {}}
         for ds in sorted(data):
@@ -154,16 +154,16 @@ def main():
             for (arm, seed), v in data[ds].items():
                 arms[arm].append(v["auroc"])
             rec["datasets"][ds] = {a: ms(v) for a, v in sorted(arms.items())}
-            # 测试侧论文数组：node_id 即评审节点下标，而**节点下标 == CSV 行号**
-            # （build_merged_graph 按 CSV 行序加评审节点；已在 fold 图与主图上逐一验过 row_id == arange）。
-            # 这里**故意不读图**——驱动跑完一个配置就把那张图删掉，读图会让汇总在跑批中途失败。
+            # Test-side paper array: node_id is the review node index, and node index == CSV row number
+            # (build_merged_graph adds review nodes in CSV row order; row_id == arange has been verified one by one on the fold graphs and the main graph).
+            # This deliberately does not read the graph: the driver deletes the graph after finishing a config, and reading it would make the summary fail mid-batch.
             anyv = next(iter(data[ds].values()))
             pap_test = pap[anyv["node_id"]]
             if "M0" in arms and "M4" in arms:
                 rec["datasets"][ds]["delta_M4_minus_M0"] = pair_delta(data[ds], "M0", "M4", pap_test)
             if "M0" in arms and "M1" in arms:
                 rec["datasets"][ds]["delta_M1_minus_M0"] = pair_delta(data[ds], "M0", "M1", pap_test)
-        # 五折的折间区间
+        # The fold interval for the 50% split
         if key == "T6_1_kfold" and len(rec["datasets"]) > 1:
             for arm in ("M0", "M4", "M1"):
                 per = [rec["datasets"][d][arm]["mean"] for d in sorted(rec["datasets"]) if arm in rec["datasets"][d]]
@@ -171,8 +171,8 @@ def main():
                     rec.setdefault("across_folds", {})[arm] = ms(per)
         R[key] = rec
 
-    # ---------- T6.5：配对 OOF ----------
-    t65 = {"title": "配对 OOF（796 篇配对论文）", "versions": {}}
+    # --- T6.5: paired OOF ---
+    t65 = {"title": 'Paired OOF (796 paired papers)', "versions": {}}
     paired = defaultdict(lambda: {"r": 0, "f": 0})
     for i in range(len(df)):
         if src[i] == "LLM":
@@ -181,7 +181,7 @@ def main():
     for ver in (1, 2):
         data = collect("p6_t65_v%d_fold" % ver)
         if not data:
-            t65["versions"]["v%d" % ver] = {"status": "尚无 run"}
+            t65["versions"]["v%d" % ver] = {"status": 'no run yet'}
             continue
         acc = {}
         for ds in sorted(data):
@@ -189,7 +189,7 @@ def main():
                 acc.setdefault(arm, []).append((ds, v))
         vrec = {"n_folds": len(data), "folds": sorted(data)}
         for arm, lst in sorted(acc.items()):
-            # 折外预测拼接：node_id 即评审节点下标，而节点下标 == CSV 行号（同上的不变量，不读图）
+            # Out-of-fold prediction concatenation: node_id is the review node index, and the node index == CSV row number (same invariant as above, no figure read)
             rows, probs, labs = [], [], []
             for ds, v in lst:
                 rows.append(v["node_id"])
@@ -198,17 +198,17 @@ def main():
             row = np.concatenate(rows)
             pr = np.concatenate(probs)
             lb = np.concatenate(labs)
-            assert len(np.unique(row)) == len(row), "折外预测有重复行，OOF 拼装出错"
-            m = is_paired[row]                      # 配对论文的**全部行**（含真评审/拼接假/LLM）
-            is_llm_row = src[row] == "LLM"          # 真正的 LLM 行——方案 §5.7 的配对设计针对的是这一批
+            assert len(np.unique(row)) == len(row), 'Out-of-fold predictions have duplicate rows; OOF assembly failed'
+            m = is_paired[row]                      # All rows of the paired papers (including real reviews / concatenated fakes / LLM)
+            is_llm_row = src[row] == "LLM"          # True LLM rows: the paired design in plan §5.7 targets this batch
             mm = m & is_llm_row
             rec = {"n_paired_paper_rows": int(m.sum()), "n_papers": int(len(np.unique(pap[row][m]))),
-                   # 口径更正：早先把这一项误命名为 auroc_llm_rows，它其实是"配对论文全部行"的 AUC
+                   # Protocol correction: this item was earlier misnamed auroc_llm_rows; it is actually the AUC over "all rows of paired papers"
                    "auroc_paired_paper_all_rows": round(float(roc_auc_score(lb[m], pr[m])), 6),
                    "n_llm_rows": int(mm.sum()),
                    "auroc_llm_rows_only": round(float(roc_auc_score(lb[mm], pr[mm])), 6) if mm.sum() > 1 else None,
                    "n_llm_r": int((lb[mm] == 0).sum()), "n_llm_f": int((lb[mm] == 1).sum())}
-            # 论文内配对：同篇内 **LLM-R vs LLM-F** 的 AUC（只用 LLM 行），再跨论文平均
+            # Within-paper pairing: AUC of LLM-R vs LLM-F within the same paper (LLM rows only), then averaged across papers
             within = []
             for p in np.unique(pap[row][mm]):
                 mmm = mm & (pap[row] == p)
@@ -219,21 +219,21 @@ def main():
             rec["n_within_paper_obs"] = len(within)
             vrec[arm] = rec
         t65["versions"]["v%d" % ver] = vrec
-    # 两版差额 = 信息损失
+    # Difference between the two versions = information loss
     if all("M4" in t65["versions"].get("v%d" % v, {}) for v in (1, 2)):
         a = t65["versions"]["v1"]["M4"]["auroc_paired_paper_all_rows"]
         b = t65["versions"]["v2"]["M4"]["auroc_paired_paper_all_rows"]
         t65["information_loss_v1_minus_v2_M4"] = round(a - b, 6)
-        t65["note"] = ("v1 = 主口径训练集 + 其余配对论文；v2 = 只在配对论文上训练。"
-                       "v1 − v2 的差额就是'把主口径训练集也算进去'带来的信息增益，反过来看就是"
-                       "只在配对论文上训练的信息损失。两版的 test/val 完全相同。")
+        t65["note"] = ('v1 = main-protocol training set + remaining paired papers; v2 = trained only on paired papers.'
+                       "The v1 − v2 difference is the information gain from 'also counting the main-protocol training set', and viewed the other way it is"
+                       'Information loss from training only on paired papers. The test/val of both versions are exactly the same.')
     R["T6_5_paired_oof"] = t65
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(R, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("=== 汇总 ===")
+    print('=== Summary ===')
     for key in ("T6_1_kfold", "T6_2_source", "T6_4_row"):
         v = R.get(key, {})
         if "datasets" not in v:
@@ -245,18 +245,18 @@ def main():
             print("   %-24s %s" % (ds, s))
         if "across_folds" in v:
             for a, m in v["across_folds"].items():
-                print("   折间 %s：均值 %.4f 极差 %.4f [%.4f, %.4f]"
+                print('   across folds %s: mean %.4f range %.4f [%.4f, %.4f]'
                       % (a, m["mean"], m["range"], m["min"], m["max"]))
     v = R.get("T6_5_paired_oof", {})
     for ver, d in (v.get("versions") or {}).items():
         if "M4" in d:
-            print("[T6.5 %s] 折外 %d 行 / %d 篇 / 其中 LLM 行 %d | M4 全部行 AUC %.4f | LLM 行 AUC %s | 论文内 LLM 配对 AUC %s"
+            print('[T6.5 %s] out-of-fold %d rows / %d papers / of which LLM rows %d | M4 all-rows AUC %.4f | LLM-rows AUC %s | within-paper LLM-pair AUC %s'
                   % (ver, d["M4"]["n_paired_paper_rows"], d["M4"]["n_papers"], d["M4"]["n_llm_rows"],
                      d["M4"]["auroc_paired_paper_all_rows"], d["M4"]["auroc_llm_rows_only"],
                      d["M4"]["within_paper_llm_auroc_mean"]))
     if "information_loss_v1_minus_v2_M4" in v:
-        print("   v1 − v2（M4）= %+.4f（信息损失）" % v["information_loss_v1_minus_v2_M4"])
-    print("写出 %s" % args.out)
+        print('   v1 − v2 (M4) = %+.4f (information loss)' % v["information_loss_v1_minus_v2_M4"])
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

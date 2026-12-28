@@ -1,6 +1,6 @@
-# 控制变量探针的汇总脚本：把一个 run 的关键证据压成一行 JSON，供探针报告直接引用。
-# 关注三件事：验证集轨迹（有没有在学）、测试输出的离散度（是不是常数预测器）、以及这次跑的是哪份图/哪套参数。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Summary script for the control-variable probe: condenses the key evidence of a run into one line of JSON for direct citation in the probe report.
+# Watch three things: the validation trajectory (is it learning), the dispersion of test outputs (is it a constant predictor), and which graph / parameter set this run used.
+# Usage (server, working dir ~/trustreview/proj):
 #   python probe_summary.py --tag A --log logs/probe1/A.log --run_dir saves/MECCH/probeA_full_row_all/1
 
 import argparse
@@ -29,7 +29,7 @@ def parse_epochs(log_path):
 
 
 def parse_final_report(text):
-    # 训练结尾打印的测试集指标（用的是按验证集选出的最优 checkpoint）
+    # Test-set metrics printed at the end of training (using the best checkpoint selected on validation)
     out = {}
     for line in text.replace("\r", "\n").splitlines():
         m = re.match(r"^(Acc|AUROC|Macro-F1|Micro-F1|BinAcc|BinF1|BinAUC): ([\d.]+)\s*$", line.strip())
@@ -43,7 +43,7 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--log", required=True)
     ap.add_argument("--run_dir", required=True)
-    ap.add_argument("--out", default=None, help="额外把这一行写入该 jsonl 文件")
+    ap.add_argument("--out", default=None, help='Additionally write this row to that jsonl file')
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)

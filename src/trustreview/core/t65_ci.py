@@ -1,9 +1,9 @@
-# T6.5 的区间补充（验收条款要求"样本量与区间齐备"）。
-# p6_analysis.py 给了 T6.5 的点估计（OOF 折外预测拼接后算 AUC），但没给区间；
-# 本脚本按**论文** cluster bootstrap 补上三组关键对比的 95% 区间：
-#   ① v1 内 M4 − M0（论文内配对与 LLM 行两个口径）
-#   ② v1 − v2（同一臂，信息损失；两版测试行完全相同可配对），M4 与 M0 各一次
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Interval supplement for T6.5 (the acceptance clause requires "sample sizes and intervals both present").
+# p6_analysis.py gives the T6.5 point estimate (AUC computed after concatenating OOF predictions), but no interval;
+# This script adds 95% intervals for three key comparisons via paper-level cluster bootstrap:
+# 1 v1 internal M4 − M0 (two definitions: within-paper pairing and LLM rows)
+# 2 v1 − v2 (same arm, information loss; the test rows of both versions are identical and can be paired), once for M4 and once for M0
+# Usage (server, working dir ~/trustreview/proj):
 #   python t65_ci.py --out ~/trustreview/results/t65_ci.json
 
 import argparse
@@ -33,7 +33,7 @@ def arm_of(a):
 
 
 def oof(prefix):
-    # 把该版本 5 折的折外预测拼起来：node_id 即评审节点下标 == CSV 行号，不必读图（图已被驱动删掉）
+    # Concatenate the out-of-fold predictions of the 5 folds for that version: node_id is the review node index == CSV row number, so the figure need not be read (the figure has been deleted by the driver)
     rows, probs, labs = defaultdict(list), defaultdict(list), defaultdict(list)
     for d in sorted(glob.glob("saves/MECCH/%s*/[0-9]*" % prefix)):
         rp, ra, tp = (os.path.join(d, x) for x in ("result.txt", "run_args.json", "test_predictions.npz"))
@@ -53,7 +53,7 @@ def oof(prefix):
     out = {}
     for arm in rows:
         r = np.concatenate(rows[arm])
-        assert len(np.unique(r)) == len(r), "%s/%s 折外预测有重复行" % (prefix, arm)
+        assert len(np.unique(r)) == len(r), '%s/%s out-of-fold predictions have duplicate rows' % (prefix, arm)
         out[arm] = {"row": r, "prob": np.concatenate(probs[arm]), "label": np.concatenate(labs[arm])}
     return out
 
@@ -73,8 +73,8 @@ def boot(y, pa, pb, papers, n_boot=1000, seed=0):
         reps.append(float(roc_auc_score(yy, pb[idx]) - roc_auc_score(yy, pa[idx])))
     reps = np.array(reps)
     lo, hi = float(np.percentile(reps, 2.5)), float(np.percentile(reps, 97.5))
-    verdict = ("优越" if lo > EQUIV else ("等价" if (lo >= -EQUIV and hi <= EQUIV) else
-                                         ("更差" if hi < -EQUIV else "不确定")))
+    verdict = ('Superior' if lo > EQUIV else ('equivalent' if (lo >= -EQUIV and hi <= EQUIV) else
+                                         ('Worse' if hi < -EQUIV else 'Uncertain')))
     return {"delta": round(base, 6), "ci95_by_paper": [round(lo, 6), round(hi, 6)],
             "n_boot_used": int(reps.size), "verdict": verdict,
             "n_rows": int(len(y)), "n_papers": int(len(uniq))}
@@ -94,18 +94,18 @@ def main():
     lab = df["label"].astype(int).to_numpy()
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"),
-           "note": "T6.5 的区间补充：按论文 cluster bootstrap 1000 次；node_id == CSV 行号（不读图）",
+           "note": 'T6.5 interval supplement: cluster bootstrap by paper 1000 times; node_id == CSV row number (do not read graph)',
            "comparisons": {}}
 
     for prefix, ver in (("p6_t65_v1_fold", "v1"), ("p6_t65_v2_fold", "v2")):
         d = oof(prefix)
         if not d:
-            out["comparisons"][ver] = {"status": "无 run"}
+            out["comparisons"][ver] = {"status": 'No run'}
             continue
         ref = d["M4"]["row"]
         for arm in d:
-            assert np.array_equal(d[arm]["row"], ref), "%s 各臂测试行不一致" % ver
-        # 只取配对论文的 LLM 行
+            assert np.array_equal(d[arm]["row"], ref), '%s test rows inconsistent across arms' % ver
+        # Take only the LLM rows of paired papers
         is_llm = (src[ref] == "LLM") & np.isin(pap[ref], np.unique(pap[ref]))
         y = d["M4"]["label"]
         papers = pap[ref]
@@ -117,18 +117,18 @@ def main():
                "m4_auc_llm": round(float(roc_auc_score(y[is_llm], d["M4"]["prob"][is_llm])), 6),
                "m0_auc_llm": round(float(roc_auc_score(y[is_llm], d["M0"]["prob"][is_llm])), 6)}
         out["comparisons"][ver] = rec
-        print("[%s] 折外 %d 行 / %d 篇 / LLM 行 %d" % (ver, rec["n_oof_rows"], rec["n_papers"], rec["n_llm_rows"]))
+        print('[%s] out-of-fold %d rows / %d papers / LLM rows %d' % (ver, rec["n_oof_rows"], rec["n_papers"], rec["n_llm_rows"]))
         for k in ("m4_vs_m0_llm", "m4_vs_m0_all_rows"):
             r = rec[k]
-            print("   %-16s M4−M0 = %+.4f [%+.4f, %+.4f] 判读 %s" %
+            print('   %-16s M4−M0 = %+.4f [%+.4f, %+.4f] interpretation %s' %
                   (k, r["delta"], r["ci95_by_paper"][0], r["ci95_by_paper"][1], r["verdict"]))
 
-    # v1 − v2（同臂、同测试行，可配对）
+    # v1 − v2 (same arm, same test rows, pairable)
     v1, v2 = out["comparisons"].get("v1"), out["comparisons"].get("v2")
     if v1 and v2 and "status" not in v1 and "status" not in v2:
         d1, d2 = oof("p6_t65_v1_fold"), oof("p6_t65_v2_fold")
         for arm in ("M0", "M4"):
-            assert np.array_equal(d1[arm]["row"], d2[arm]["row"]), "两版 %s 的测试行不一致" % arm
+            assert np.array_equal(d1[arm]["row"], d2[arm]["row"]), 'The test rows of the two versions of %s are inconsistent' % arm
             r = d1[arm]["row"]
             is_llm = src[r] == "LLM"
             y = d1[arm]["label"]
@@ -136,14 +136,14 @@ def main():
             out["comparisons"][key] = boot(y[is_llm], d2[arm]["prob"][is_llm], d1[arm]["prob"][is_llm],
                                            pap[r][is_llm], args.n_boot)
             q = out["comparisons"][key]
-            print("[%s] v1−v2 = %+.4f [%+.4f, %+.4f] 判读 %s（信息损失）"
+            print('[%s] v1−v2 = %+.4f [%+.4f, %+.4f] interpretation %s (information loss)'
                   % (arm, q["delta"], q["ci95_by_paper"][0], q["ci95_by_paper"][1], q["verdict"]))
         out["versions_same_test_rows"] = True
 
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

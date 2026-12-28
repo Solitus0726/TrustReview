@@ -1,10 +1,10 @@
-# C 组的无图臂（T0 / T1-raw / T1-z）：同一套 MLP 实现，输入 = 评审自身的文本特征张量（与图臂同一份）
-# 拼接相应的一致性列（T1-raw 用未标准化原始量、T1-z 用论文内 z、T0 不拼）。
-# 预算与图臂一致：Adam(lr 0.005, wd 0.001)、batch 128、最多 500 轮、patience 50、
-# 早停准则 (val_macro_f1 + val_micro_f1)/2、dropout 0.5、同一批 seed，训练/验证/测试掩码直接用图里的。
-# 存档沿用同一目录约定（saves/MECCH/<dataset>/<n>/），run_args.json 里带 model=MLP 与 arm_hint，
-# 便于 index_runs.py 区分（不会与图臂的 M0/M1 混）。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Group C graph-free arms (T0 / T1-raw / T1-z): same MLP implementation, input = the review's own text feature tensor (the same one used by the graph arms)
+# Concatenate the corresponding consistency columns (T1-raw uses unstandardized raw quantities, T1-z uses within-paper z, T0 does not concatenate).
+# Budget matches the graph arms: Adam(lr 0.005, wd 0.001), batch 128, at most 500 epochs, patience 50,
+# Early stopping criterion (val_macro_f1 + val_micro_f1)/2, dropout 0.5, same set of seeds, and train/val/test masks taken directly from the graph.
+# Archives follow the same directory convention (saves/MECCH/<dataset>/<n>/), with model=MLP and arm_hint in run_args.json,
+# Makes it easy for index_runs.py to distinguish (will not be confused with the graph arms M0/M1).
+# Usage (server, working dir ~/trustreview/proj):
 #   python mlp_arm.py --dataset all_2type_paper --gpu 1 --seed 0 --arm T1-z \
 #       --feat data/arm_weights/feat_all.npz --cols z
 
@@ -75,17 +75,17 @@ def main():
     te = test_nid["review"].long()
     x, y = x.to(device), y.to(device)
     tr, va, te = tr.to(device), va.to(device), te.to(device)
-    print("MLP 臂 %s | 输入维度 %d | 训练 %d / 验证 %d / 测试 %d | device %s"
+    print('MLP arm %s | input dim %d | train %d / val %d / test %d | device %s'
           % (args.arm, x.shape[1], len(tr), len(va), len(te), device), flush=True)
 
-    # 存档目录（与图臂同约定）
+    # Archive directory (same convention as the graph arm)
     run_args = {"model": "MLP", "arm_hint": args.arm, "dataset": args.dataset, "seed": args.seed,
                 "edge_feature": feat_arg, "edge_feature_cols": (cols if feat_arg != "none" else None),
                 "edge_weight": "ones", "residual": "n/a(nograph)", "split_by_paper": True,
                 "n_epochs": args.n_epochs, "patience": args.patience, "batch_size": args.batch_size,
                 "lr": args.lr, "weight_decay": args.weight_decay, "dropout": args.dropout,
                 "hidden_dim": args.hidden_dim, "context_encoder": "mean", "n_layers": 2}
-    # 存档目录（与图臂同约定：saves/MECCH/<dataset>/<n>/，手写而不是走 get_save_path 的配置文件逻辑）
+    # Archive directory (same convention as the graph arm: saves/MECCH/<dataset>/<n>/, written by hand rather than through get_save_path's config-file logic)
     base = Path("./saves/MECCH") / args.dataset
     base.mkdir(parents=True, exist_ok=True)
     nums = [int(p.name) for p in base.iterdir() if p.is_dir() and p.name.isdigit()]
@@ -140,7 +140,7 @@ def main():
     with dir_path.joinpath("test_predictions.npz").open("wb") as f:
         np.savez(f, node_id=te.cpu().numpy().astype(np.int64), logits=tl.cpu().numpy(), prob=prob,
                  label=y[te].cpu().numpy().astype(np.int64))
-    print("完成 %s | Acc %.4f | AUROC %.4f | Macro-F1 %.4f | %d 轮 | %.0f 秒"
+    print('Done %s | Acc %.4f | AUROC %.4f | Macro-F1 %.4f | %d epochs | %.0f seconds'
           % (dir_path, test_acc, test_auroc, test_macro_f1, epochs_ran, time.time() - t0), flush=True)
 
 

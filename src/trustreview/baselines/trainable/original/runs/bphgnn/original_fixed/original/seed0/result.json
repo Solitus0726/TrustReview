@@ -1,6 +1,6 @@
 {
   "method": "bphgnn",
-  "method_label": "BPHGNN（task-adapted，单一论文与评审关联）",
+  "method_label": "BPHGNN (task-adapted, single paper-review association)",
   "implementation_type": "official BPHGNN model layers and objective with E10 single-relation adapter",
   "context": "original_fixed",
   "protocol": "original",
@@ -50,7 +50,7 @@
   "graph_meta_sha256": "aa317c013f40cebdbb6f2562b4e07be4c1602717abe74681ffe6b8f12cf0f589",
   "config": {
     "method": "bphgnn",
-    "method_label": "BPHGNN（task-adapted，单一论文与评审关联）",
+    "method_label": "BPHGNN (task-adapted, single paper-review association)",
     "context": "original_fixed",
     "protocol": "original",
     "seed": 0,

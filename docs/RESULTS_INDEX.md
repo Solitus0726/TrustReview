@@ -1,6 +1,6 @@
 # Results index
 
-This index maps the reported results to their canonical files. The archived tables and predictions are the reference for the manuscript numbers. Script paths are relative to the repository root.
+The tables below point from each reported result to its files. Archived tables and predictions define the manuscript numbers. All paths are relative to the repository root.
 
 ## Main comparison (Table 1)
 
@@ -31,6 +31,6 @@ The three-axis hyperparameter results for the constructed dataset are in `src/tr
 
 ## Audit and provenance
 
-Each experiment directory includes its own summary JSON, audit files, run configurations, and lightweight per-seed artifacts. `src/trustreview/evaluation/registry/results/E5_evaluation_register.csv` is the cross-experiment evaluation register. The highest-level provenance files are `src/trustreview/training/main_reference/results/E4_provenance.json`, `src/trustreview/training/reviewcritique/results/E8_summary_fixed.csv`, `src/trustreview/baselines/trainable/results/E10_frozen_provenance.json`, and `src/trustreview/analysis/component_ablation/results/E13_source_manifest.json`.
+Each experiment directory contains its own summary JSON, audit files, run configurations and per-seed artifacts. `src/trustreview/evaluation/registry/results/E5_evaluation_register.csv` is the cross-experiment evaluation register. Start with the main provenance files: `src/trustreview/training/main_reference/results/E4_provenance.json`, `src/trustreview/training/reviewcritique/results/E8_summary_fixed.csv`, `src/trustreview/baselines/trainable/results/E10_frozen_provenance.json` and `src/trustreview/analysis/component_ablation/results/E13_source_manifest.json`.
 
 For exact file-level checksums and the final feature snapshot, see `DATA_CARD.md`. For model revisions and checksums, see `MODEL_CARDS.md`.

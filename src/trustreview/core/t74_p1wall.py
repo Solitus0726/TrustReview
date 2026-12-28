@@ -1,4 +1,4 @@
-# T7.4：为 P1 期 6 个 run 重建墙钟 = 日志 mtime − provenance.created_at（两者同机同钟）
+# T7.4: reconstruct wall clock for the 6 P1 runs as log mtime − provenance.created_at (same machine, same clock)
 import datetime
 import json
 import os

@@ -16,7 +16,7 @@ from e7_features import FeatureSpace, text_fields
 
 TZ = timezone(timedelta(hours=8))
 EXPECTED = {
-    "csv_sha256": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+    "csv_sha256": "aaab888ce805da3aa0f590dc46c6579fbc9727c4d89871bedc17eb7cb971f46f",
     "feat_all_sha256": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a",
     "graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
 }

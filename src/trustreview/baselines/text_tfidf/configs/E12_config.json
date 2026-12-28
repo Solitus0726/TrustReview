@@ -1,10 +1,10 @@
 {
   "experiment": "E12",
-  "plan": "论文返修/第二阶段/实验方案/E12实验方案.md",
+  "plan": "paper_revision/stage_2/experiment_plan/E12experiment_plan.md",
   "version": "1.0",
   "tasks": {
     "original": {
-      "display": "自建假评审数据集",
+      "display": "self-built fake review dataset",
       "context": "original"
     },
     "reviewcritique_e8b": {
@@ -12,12 +12,27 @@
       "context": "reviewcritique_e8b"
     }
   },
-  "seeds": [0, 1, 2, 3, 4],
-  "C_grid": [0.01, 0.1, 1.0, 10.0, 100.0],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
   "tfidf": {
     "lowercase": true,
     "analyzer": "word",
-    "ngram_range": [1, 2],
+    "ngram_range": [
+      1,
+      2
+    ],
     "min_df": 2,
     "max_df": 0.95,
     "sublinear_tf": true,

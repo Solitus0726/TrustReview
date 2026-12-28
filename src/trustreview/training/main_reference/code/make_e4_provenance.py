@@ -53,7 +53,7 @@ def main():
                 "model/MECCH.py", "model/modules.py", "model/utils.py"):
         source_files[rel] = sha(legacy / rel)
     input_hashes = {
-        "csv": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+        "csv": "aaab888ce805da3aa0f590dc46c6579fbc9727c4d89871bedc17eb7cb971f46f",
         "e1_split": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
         "feat_all_npz": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a",
         "base_2t_graph": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
@@ -61,7 +61,7 @@ def main():
     prov = {
         "status": "complete",
         "created_at": datetime.now().isoformat(timespec="seconds"),
-        "plan": "../E4实验方案.md",
+        "plan": '../E4experiment_plan.md',
         "protocol": "predeclared 4 contrasts x 3 metrics = 12 tests, Holm m=12, alpha=.05, equivalence +/-.01, 1000 paper-cluster bootstrap draws",
         "fixed_input_sha256": input_hashes,
         "new_graph_sha256": {

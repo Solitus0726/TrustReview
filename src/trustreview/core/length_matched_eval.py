@@ -1,7 +1,7 @@
-# 长度匹配的分型评估：在"原始真 vs 拼接假"这一对里，把每条假评审配一条词数最接近的真评审（不放回），
-# 在匹配后的子集上重算 AUC，用来回答"内部一致性的增益是不是长度换个说法"。
-# 同时报未匹配（全部该对行）的 AUC 作参照，并按论文分组对"新臂 对 W1f"做重采样区间。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Length-matched subtype evaluation: in the "original real vs. concatenated fake" pair, match each fake review with the real review closest in word count (without replacement),
+# Recompute AUC on the matched subset to answer whether "the gain from internal consistency is just length reworded".
+# Also report the AUC of unmatched rows (all rows of that pair) as a reference, and compute a resampling interval for "new arm vs W1f" grouped by paper.
+# Usage (server, working dir ~/trustreview/proj):
 #   python length_matched_eval.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --paper_list /workspace/trustreview/results/small400-sample.txt \
 #       --arms "W1f=40,45,52" "C2=118,128,138" "ROB=151,152,153" --n_boot 2000
@@ -61,7 +61,7 @@ def main():
                          or ((lab[int(r)] == 0) and src[int(r)] == "original_review") for r in rows])
 
     def matched_indices(rows, papers):
-        # 贪心最近邻匹配：每条拼接假配一条未用过的真评审，按 log 词数距离
+        # Greedy nearest-neighbor matching: pair each concatenated fake with an unused real review by log word-count distance
         fake = np.where(np.array([lab[int(r)] == 1 and src[int(r)] == "concatenate" for r in rows]))[0]
         real = np.where(np.array([lab[int(r)] == 0 and src[int(r)] == "original_review" for r in rows]))[0]
         used, keep = set(), []
@@ -79,7 +79,7 @@ def main():
                 keep += [f, best]
         return np.array(sorted(set(keep)), dtype=np.int64)
 
-    print("=== 各臂在拼接假 vs 原始真这一对上的 AUC（全部该对行 / 长度匹配后）===")
+    print('=== AUC of each arm on the spliced-fake vs raw-real pair (all rows of that pair / after length matching) ===')
     out = {"arms": {}, "compare": {}}
     for name, runs in arms.items():
         line = "  %-6s" % name
@@ -92,26 +92,26 @@ def main():
             match_n = len(y2)
             per_seed_all.append(float(roc_auc_score(y, p)))
             per_seed_match.append(float(roc_auc_score(y2, p2)))
-            line += " | seed%s 全部 %.4f 匹配 %.4f" % (r["dir"].split("/")[-1], per_seed_all[-1], per_seed_match[-1])
+            line += ' | seed%s all %.4f matched %.4f' % (r["dir"].split("/")[-1], per_seed_all[-1], per_seed_match[-1])
         print(line)
         out["arms"][name] = {"auc_all": per_seed_all, "auc_matched": per_seed_match,
                              "matched_rows": match_n,
                              "mean_all": float(np.mean(per_seed_all)),
                              "mean_matched": float(np.mean(per_seed_match))}
     print()
-    print("  均值：")
+    print('  Mean:')
     for name, v in out["arms"].items():
-        print("    %-6s 全部 %.4f | 长度匹配后 %.4f（匹配 %d 行）" % (
+        print('    %-6s all %.4f | after length matching %.4f (matched %d rows)' % (
             name, v["mean_all"], v["mean_matched"], v["matched_rows"]))
 
-    # 与 W1f 的配对差（长度匹配后），按论文分组重采样
+    # Paired difference vs W1f (after length matching), resampled by paper group
     base = "W1f"
     for name, runs in arms.items():
         if name == base:
             continue
         d = [x - y for x, y in zip(out["arms"][name]["auc_matched"], out["arms"][base]["auc_matched"])]
         print()
-        print("=== %s 对 %s（长度匹配后，逐 seed %s，均值 %+.4f）===" % (
+        print('=== %s vs %s (after length matching, per seed %s, mean %+.4f) ===' % (
             name, base, " ".join("%+.4f" % x for x in d), float(np.mean(d))))
         r0, b0 = runs[0], arms[base][0]
         mask = pair_mask(r0["rows"])
@@ -135,7 +135,7 @@ def main():
             diffs.append(roc_auc_score(y[idx], p_new[idx]) - roc_auc_score(y[idx], p_base[idx]))
         diffs = np.array(diffs)
         lo, hi = np.percentile(diffs, [2.5, 97.5])
-        print("   重采样区间 [%+.4f, %+.4f] | 为正 %.3f | 有效 %d 次" % (lo, hi, (diffs > 0).mean(), len(diffs)))
+        print('   resampling interval [%+.4f, %+.4f] | positive %.3f | valid %d times' % (lo, hi, (diffs > 0).mean(), len(diffs)))
         out["compare"]["%s|%s" % (name, base)] = {
             "per_seed": d, "mean": float(np.mean(d)),
             "ci95": [float(lo), float(hi)], "share_positive": float((diffs > 0).mean()),
@@ -146,7 +146,8 @@ def main():
         with open(args.out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
             f.write("\n")
-        print("\n写出 %s" % os.path.abspath(args.out))
+        print("""
+Wrote %s""" % os.path.abspath(args.out))
 
 
 if __name__ == "__main__":

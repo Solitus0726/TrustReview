@@ -1,9 +1,9 @@
-# T2.2 的两项补算（都不占 GPU）：
-# ① 796 条 LLM 仿真真评审（LLM-R）单独一行：全库 796 条的判定情况与误伤率，
-#    用来回答"模型是不是靠风格捷径把 LLM 写的判成假"（方案 §5.5）。用 dump_run_probs 的全节点概率。
-# ② 早期回复材料里"真实意见 AUC 与假意见 AUC 都写成 85.28"那张表的重算：
-#    给出四种标注口径下的 AUC（正类=假 / 正类=真）与 one-vs-rest，并说明 85.28 无法从我们的 run 复现。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# T2.2's two supplementary computations (neither uses GPU):
+# 1 796 LLM-simulated real reviews (LLM-R) on a separate row: detection status and false-positive rate for all 796 in the library,
+# Used to answer "does the model rely on a style shortcut to classify LLM-written reviews as fake" (plan §5.5). Uses all-node probabilities from dump_run_probs.
+# 2 Recompute the table from the early reply materials where "real-opinion AUC and fake-opinion AUC were both written as 85.28":
+# Report AUC under four labeling conventions (positive=fake / positive=true) and one-vs-rest, and note that 85.28 cannot be reproduced from our runs.
+# Usage (server, working dir ~/trustreview/proj):
 #   python t22_extras.py --index ~/trustreview/results/p2_run_index.tsv --dataset all_2type_paper \
 #       --probs_dir ~/trustreview/results/p2_probs --out ~/trustreview/results/t22_extras.json
 
@@ -19,16 +19,16 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 ARMS = ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7"]
-PAIRS = [("ORIG", "CONCAT"), ("ORIG", "LLM假"), ("LLM真", "LLM假"), ("CONCAT", "LLM假")]
-POSITIVE = {("ORIG", "CONCAT"): "CONCAT", ("ORIG", "LLM假"): "LLM假",
-            ("LLM真", "LLM假"): "LLM假", ("CONCAT", "LLM假"): "LLM假"}
+PAIRS = [("ORIG", "CONCAT"), ("ORIG", 'LLM fake'), ('LLM real', 'LLM fake'), ("CONCAT", 'LLM fake')]
+POSITIVE = {("ORIG", "CONCAT"): "CONCAT", ("ORIG", 'LLM fake'): 'LLM fake',
+            ('LLM real', 'LLM fake'): 'LLM fake', ("CONCAT", 'LLM fake'): 'LLM fake'}
 
 
 def kinds_of(df):
     lab = df["label"].to_numpy().astype(int)
     src = df["source"].astype(str).to_numpy()
-    return np.where(lab == 0, np.where(src == "LLM", "LLM真", "ORIG"),
-                    np.where(src == "LLM", "LLM假", "CONCAT"))
+    return np.where(lab == 0, np.where(src == "LLM", 'LLM real', "ORIG"),
+                    np.where(src == "LLM", 'LLM fake', "CONCAT"))
 
 
 def main():
@@ -54,16 +54,16 @@ def main():
                 runs[r["arm"]][int(r["seed"])] = r["dir"]
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "dataset": args.dataset,
-           "scope_note": "全部指标只用测试侧掩码（训练/验证行不参与，避免训练集虚高）；"
-                         "LLM-R 全库 796 条、测试侧落在其中一部分，两个数都给出"}
+           "scope_note": 'All metrics use only the test-side mask (train/validation rows do not participate, avoiding inflated training-set numbers);'
+                         'LLM-R: 796 entries in the full database, with the test side falling within a subset of them; give both numbers'}
 
     def test_mask(seed_probs):
         return seed_probs["mask_test"].astype(bool)
 
-    # ---------- ① 796 条 LLM-R 单独一行（测试侧） ----------
-    llm_r = np.where(kind == "LLM真")[0]
+    # --- 1 796 LLM-R rows on their own line (test side) ---
+    llm_r = np.where(kind == 'LLM real')[0]
     orig = np.where(kind == "ORIG")[0]
-    llm_f = np.where(kind == "LLM假")[0]
+    llm_f = np.where(kind == 'LLM fake')[0]
     concat = np.where(kind == "CONCAT")[0]
     rows = {}
     for arm in ARMS:
@@ -97,13 +97,13 @@ def main():
                 [x["llm_r_false_positive_rate"] for x in per_seed], ddof=1)) if len(per_seed) > 1 else 0.0
             rows[arm] = {"n_seeds": len(per_seed), **agg, "per_seed": per_seed}
     out["llm_r_796"] = {
-        "definition": "label=0 且 source=LLM 的仿真真评审；判假率 = 被误伤的比例（测试侧）",
+        "definition": 'label=0 and source=LLM simulated true reviews; false-positive rate = proportion wrongly flagged (test side)',
         "n_llm_r_all": int(len(llm_r)), "n_orig_all": int(len(orig)),
         "n_llm_f_all": int(len(llm_f)), "n_concat_all": int(len(concat)),
         "by_arm": rows,
     }
-    print("== ① LLM-R 单独一行（测试侧，argmax 口径）==")
-    print("%-4s %6s %12s %12s %13s %13s" % ("臂", "n_LLM-R", "LLM-R 判假率", "ORIG 判假率", "LLM假 检出率", "CONCAT 检出率"))
+    print('== 1 LLM-R on its own row (test side, argmax criterion) ==')
+    print("%-4s %6s %12s %12s %13s %13s" % ('Arm', "n_LLM-R", 'LLM-R fake judgment rate', 'ORIG false rate', 'LLM fake detection rate', 'CONCAT detection rate'))
     for arm in ARMS:
         if arm in rows:
             r = rows[arm]
@@ -111,9 +111,9 @@ def main():
                   r["llm_r_false_positive_rate"], r["orig_false_positive_rate"],
                   r["llm_f_detection_rate"], r["concat_detection_rate"]))
 
-    # ---------- ② 早期回复材料 85.28 那张表的重算 ----------
-    # 早期回复材料把"真实意见 AUC"与"假意见 AUC"都写成 85.28（同一数字，疑为参数写反/复制粘贴）。
-    # 这里给出可复算的口径：四对子集的 AUC（正类=假 与 正类=真 都给）+ 两类 one-vs-rest。
+    # --- 2 Recalculation of the 85.28 table from the early reply material ---
+    # Earlier reply material wrote both "real opinion AUC" and "fake opinion AUC" as 85.28 (same number, likely swapped parameters or copy-paste).
+    # This gives a recomputable basis: AUC for the four subset pairs (both positive=fake and positive=real) plus one-vs-rest for the two classes.
     tbl = {}
     for arm in ARMS:
         seeds = sorted(runs.get(arm, {}))
@@ -135,8 +135,8 @@ def main():
                 pair_auc_pos_fake.setdefault(k, []).append(float(roc_auc_score(y, P[m])))
                 pair_auc_pos_real.setdefault(k, []).append(float(1.0 - roc_auc_score(y, P[m])))
                 per_pair_n[k] = int(m.sum())
-            # one-vs-rest（测试侧）：真（ORIG）对全部假；拼接假对真
-            m_r = np.isin(kind, ("ORIG", "CONCAT", "LLM假")) & te
+            # one-vs-rest (test side): true (ORIG) against all fakes; concatenated fakes against true
+            m_r = np.isin(kind, ("ORIG", "CONCAT", 'LLM fake')) & te
             y_r = (kind[m_r] == "ORIG").astype(int)
             ovr_real.append(float(roc_auc_score(y_r, P[m_r])))
             m_f = np.isin(kind, ("ORIG", "CONCAT")) & te
@@ -153,27 +153,27 @@ def main():
             "one_vs_rest_auroc_concat_fake": float(np.mean(ovr_fake)),
         }
     out["reply_table_85_28_recomputed"] = {
-        "note": ("早期回复材料把\"真实意见 AUC\"与\"假意见 AUC\"写成同一个 85.28；我们按可复算口径重算："
-                 "四对子集 AUC（正类=假）与两类 one-vs-rest。85.28 这一数字对应的口径在材料里无法复原，"
-                 "报告里只报我们的口径并注明差异。"),
+        "note": ('Early reply materials wrote "real opinion AUC" and "fake opinion AUC" as the same 85.28; we recompute by a reproducible convention:'
+                 'Four-pair subset AUC (positive class = fake) and two-class one-vs-rest. The definition corresponding to the number 85.28 cannot be reconstructed from the materials,'
+                 'In the report, only report our scope and note the differences.'),
         "by_arm": tbl,
     }
     print()
-    print("== ② 早期回复材料 85.28 那张表的重算（正类=假；one-vs-rest）==")
+    print('== 2 Recalculation of the 85.28 table from the early reply materials (positive class = fake; one-vs-rest) ==')
     for arm in ARMS:
         if arm in tbl:
             t = tbl[arm]
-            print("  %-4s ORIG vs CONCAT %.4f | ORIG vs LLM假 %.4f | LLM真 vs LLM假 %.4f | CONCAT vs LLM假 %.4f "
-                  "| 真 one-vs-rest %.4f | 拼接假 one-vs-rest %.4f"
+            print('  %-4s ORIG vs CONCAT %.4f | ORIG vs LLM fake %.4f | LLM real vs LLM fake %.4f | CONCAT vs LLM fake %.4f '
+                  '| True one-vs-rest %.4f | Concatenated fake one-vs-rest %.4f'
                   % (arm, t["pair_auc_pos_fake"]["ORIG_vs_CONCAT"]["mean"],
-                     t["pair_auc_pos_fake"]["ORIG_vs_LLM假"]["mean"],
-                     t["pair_auc_pos_fake"]["LLM真_vs_LLM假"]["mean"],
-                     t["pair_auc_pos_fake"]["CONCAT_vs_LLM假"]["mean"],
+                     t["pair_auc_pos_fake"]['ORIG_vs_LLM false']["mean"],
+                     t["pair_auc_pos_fake"]['LLM real_vs_LLM fake']["mean"],
+                     t["pair_auc_pos_fake"]['CONCAT_vs_LLM false']["mean"],
                      t["one_vs_rest_auroc_real"], t["one_vs_rest_auroc_concat_fake"]))
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     json.dump(out, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("写出 %s" % os.path.abspath(args.out))
+    print('Write out %s' % os.path.abspath(args.out))
 
 
 if __name__ == "__main__":

@@ -1460,7 +1460,7 @@ This pull request has been automatically generated to add {self.__class__.__name
                     module = module_class.load(local_path)
 
             else:
-                # Only pass a non-empty init_defaults: third-party load() overrides without **kwargs would fail
+                # Only pass a non-empty init_defaults: third-party load() overrides without kwargs would fail
                 extra_load_kwargs: dict[str, Any] = {}
                 if init_defaults := self._get_module_init_defaults(class_ref):
                     extra_load_kwargs["init_defaults"] = init_defaults

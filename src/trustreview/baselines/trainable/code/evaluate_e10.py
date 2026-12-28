@@ -13,8 +13,8 @@ from sklearn.metrics import roc_auc_score
 TRAINABLE = ["fame", "dmgi", "gcn", "gat", "bphgnn", "mecch", "dcmgnn", "sbert"]
 DISPLAY = {
     "fame": "FAME", "dmgi": "DMGI", "gcn": "GCN", "gat": "GAT",
-    "bphgnn": "BPHGNN", "mecch": "MECCH", "dcmgnn": "DCMGNN（task-adapted）",
-    "sbert": "SBERT（frozen MiniLM + task head）",
+    "bphgnn": "BPHGNN", "mecch": "MECCH", "dcmgnn": 'DCMGNN(task-adapted)',
+    "sbert": 'SBERT(frozen MiniLM + task head)',
     "alignscore_large": "AlignScore-large", "dovescore": "DoveScore",
     "cosine": "Cosine-full", "nli": "NLI-sentence-mean",
 }

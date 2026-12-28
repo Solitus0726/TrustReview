@@ -1,11 +1,11 @@
-# T7.5 去模板词重写：把 LLM 假评审里的"语料指纹词"替换成中性说法，产出一份
-# 除该替换外与原 CSV 逐行一致的语料，用于检验检测器是否在抄模板近路。
+# T7.5 template-word removal rewrite: replace the "corpus fingerprint words" in LLM fake reviews with neutral wording and produce a
+# A corpus identical line by line to the original CSV except for this replacement, used to test whether the detector is taking a template shortcut.
 #
-# 指纹词的定义与 t72_shortcut_audit.py 一致（可复现）：在 LLM 假行里 df>=MIN_DF、
-# 而在**其他所有行里 df==0** 的 CamelCase/全大写词。
-# 替换后**必须复扫一遍**：若仍有指纹词残留，脚本报错退出（不静默通过）。
+# Fingerprint word definition matches t72_shortcut_audit.py (reproducible): in LLM fake rows, df>=MIN_DF,
+# and CamelCase/all-caps words with df==0 in all other rows.
+# After replacement, rescan is mandatory: if any fingerprint word remains, the script errors out (no silent pass).
 #
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Usage (server, working dir ~/trustreview/proj):
 #   python t75_neutralize.py --csv data/rebu_reviews/dataset0416_rebuttal.csv \
 #       --out data/rebu_reviews/dataset0416_rebuttal_neut.csv --out_json ~/trustreview/out/t75_neut.json
 
@@ -19,7 +19,7 @@ import pandas as pd
 
 TOK = re.compile(r"\b[A-Z][A-Za-z]*[A-Z][A-Za-z]*\b")
 
-# 长短语先替换，再替换缩写；替换词都是中性、非语料独有的说法
+# Replace long phrases first, then abbreviations; all replacement terms are neutral and not corpus-specific
 PHRASES = [
     ("Hierarchical Contrastive Alignment Module", "hierarchical alignment module"),
     ("Adaptive Cross-Task Reasoning Network", "adaptive reasoning network"),
@@ -63,10 +63,10 @@ def main():
     texts = df["review"].fillna("").astype(str).tolist()
 
     fps, df_fake = scan(texts, is_fake_llm, a.min_df)
-    print("替换前指纹词 %d 个：%s" % (len(fps), [(t, df_fake[t]) for t in fps]))
+    print('Fingerprint words before replacement: %d: %s' % (len(fps), [(t, df_fake[t]) for t in fps]))
     unknown = [t for t in fps if t not in SUBS]
     if unknown:
-        print("!! 指纹词里有未准备替换词的：%s —— 停止，先补映射" % unknown)
+        print('!! Fingerprint words with no prepared replacement: %s — stop, fill in the mapping first' % unknown)
         raise SystemExit(2)
 
     new_texts, n_repl, n_rows = [], collections.Counter(), 0
@@ -85,16 +85,16 @@ def main():
             n_rows += 1
         new_texts.append(t)
 
-    # 复扫：指纹必须清零
+    # Rescan: the fingerprint must be cleared.
     fps2, df_fake2 = scan(new_texts, is_fake_llm, a.min_df)
-    print("替换后指纹词 %d 个：%s" % (len(fps2), [(t, df_fake2[t]) for t in fps2]))
+    print('Fingerprint words after replacement: %d: %s' % (len(fps2), [(t, df_fake2[t]) for t in fps2]))
 
     out = df.copy()
     out["review"] = new_texts
-    # 逐行核验：除 review 列外必须与原表逐位一致
+    # Row-by-row check: every column except review must match the original table bit for bit
     diff_cols = [c for c in df.columns if c != "review" and not df[c].equals(out[c])]
-    assert not diff_cols, "除 review 外有列被改动：%s" % diff_cols
-    assert len(out) == len(df), "行数变了"
+    assert not diff_cols, 'Columns other than review were modified: %s' % diff_cols
+    assert len(out) == len(df), 'row count changed'
     same_rows = int((df["review"].fillna("").astype(str) == out["review"]).sum())
 
     out.to_csv(a.out, index=False)
@@ -106,17 +106,17 @@ def main():
         "n_rows_unchanged": same_rows,
         "replacements": {k: int(v) for k, v in n_repl.items()},
         "n_replacements_total": int(sum(n_repl.values())),
-        "note": "除 review 列外逐列逐行与原表一致；替换只针对指纹词，不改标签与来源",
+        "note": 'Column by column and row by row identical to the original table except the review column; replacement targets only fingerprint words, without changing labels or sources',
     }
     os.makedirs(os.path.dirname(a.out_json), exist_ok=True)
     with open(a.out_json, "w", encoding="utf-8") as fh:
         json.dump(res, fh, ensure_ascii=False, indent=1)
-    print("改了 %d 行 / 共 %d 行，替换 %d 处；写出 %s"
+    print('Changed %d rows / %d rows total, replaced %d places; wrote %s'
           % (n_rows, len(df), sum(n_repl.values()), a.out))
     if fps2:
-        print("!! 替换后仍有指纹残留，请检查映射")
+        print('!! Fingerprint residue remains after replacement, please check the mapping')
         raise SystemExit(3)
-    print("复扫通过：指纹词清零")
+    print('Rescan passed: fingerprint words zeroed')
 
 
 if __name__ == "__main__":

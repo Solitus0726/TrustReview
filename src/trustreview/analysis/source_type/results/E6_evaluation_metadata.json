@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-16T21:16:34+08:00",
-  "weights_file": "论文返修/E2/results/bootstrap_test_weights.npz",
+  "weights_file": "paper_revision/E2/results/bootstrap_test_weights.npz",
   "weights_sha256": "cf06edbb74a5c05743894d47a5a06d628b86b59592d2a1ca666d173f9dd8a493",
   "bootstrap_reps": 1000,
   "bootstrap_seed": 20261216,

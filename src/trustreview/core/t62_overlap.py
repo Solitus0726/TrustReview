@@ -1,9 +1,9 @@
-# T6.2 的第二个数：训练/测试侧的**来源文本重叠率**（用户 2026-09-23 定：结构性泄漏面与实测文本重叠两个都报）。
-# 动机：来源配对跨侧是**结构性**泄漏面（拼假的来源论文落在训练侧）；但它到底会不会变成**文本**泄漏，
-# 要实测——T5.4 已经发现语料里的跨论文拼接并非逐字搬运，这里把同一件事放到"跨侧配对"这个具体集合上量一遍。
-# 口径：对每个跨侧来源配对 (训练侧论文 X, 测试侧论文 Y)，算 X 与 Y 的评审文本之间的最大 n-gram 重叠；
-#       基线是随机抽同样多的"跨侧但非来源配对"的论文对。两者一起报，重叠率才有意义。
-# 用法（服务器，工作目录 ~/trustreview/proj）：
+# Second number for T6.2: source text overlap rate on the train/test side (user decision 2026-09-23: report both the structural leakage surface and the measured text overlap).
+# Motivation: cross-side source pairing is a structural leakage surface (the source paper of a fake concatenation falls on the training side); but whether it becomes textual leakage,
+# Needs measurement: T5.4 already found that cross-paper concatenation in the corpus is not verbatim copying; this measures the same thing on the specific "cross-side pairing" set.
+# Protocol: for each cross-side source pair (training-side paper X, test-side paper Y), compute the maximum n-gram overlap between the review texts of X and Y;
+# The baseline randomly samples the same number of "cross-side but non-source-paired" paper pairs. Report both together so the overlap rate is meaningful.
+# Usage (server, working dir ~/trustreview/proj):
 #   python t62_overlap.py --out ~/trustreview/results/t62_overlap.json
 
 import argparse
@@ -30,7 +30,7 @@ def main():
     ap.add_argument("--csv", default="data/rebu_reviews/dataset0416_rebuttal.csv")
     ap.add_argument("--dataset", default="all_2type_paper")
     ap.add_argument("--sides", default=os.path.expanduser("~/trustreview/results/p6_sides"))
-    ap.add_argument("--n", type=int, default=20, help="n-gram 长度（与 T5.4 的 20-gram 口径对齐）")
+    ap.add_argument("--n", type=int, default=20, help='n-gram length (aligned with the 20-gram convention of T5.4)')
     ap.add_argument("--n_random", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
@@ -62,7 +62,7 @@ def main():
             for b in res:
                 if a != b:
                     pairs.add(tuple(sorted((a, b))))
-    print("来源配对 %d 个" % len(pairs))
+    print('Source pairs: %d' % len(pairs))
 
     rows_of = defaultdict(list)
     for i, p in enumerate(pap):
@@ -90,8 +90,8 @@ def main():
 
     out = {"created_at": datetime.now().isoformat(timespec="seconds"), "n_gram": args.n,
            "n_source_pairs": len(pairs),
-           "note": "结构性泄漏面 = 来源配对跨 train/test 的个数；文本重叠 = 该配对两侧评审文本的 "
-                   "%d-gram 交集占较小一侧的比例。两者一起才有意义。" % args.n}
+           "note": 'structural leakage surface = number of source pairs crossing train/test; text overlap = the review text on both sides of that pair '
+                   'Proportion of the %d-gram intersection relative to the smaller side. Both are meaningful only together.' % args.n}
 
     for name, sd in (("main", side), ("source_group", side_sg)):
         cross = [(a, b) for (a, b) in pairs if sd[a] != sd[b]]
@@ -109,12 +109,12 @@ def main():
                      "overlap_median": round(float(np.median(ov)), 6) if ov else None,
                      "overlap_p90": round(float(np.percentile(ov, 90)), 6) if ov else None,
                      "overlap_max": round(float(np.max(ov)), 6) if ov else None}
-        print("[%s] 跨侧配对 %d（占 %.1f%%）| 有任何 %d-gram 重叠的 %d 个（%.1f%%）| 重叠率 中位 %.4f 均值 %.4f 最大 %.4f"
+        print('[%s] cross-side pairs %d (%.1f%%) | %d with any %d-gram overlap (%.1f%%) | overlap rate median %.4f mean %.4f max %.4f'
               % (name, len(cross), 100.0 * len(cross) / max(1, len(pairs)), args.n, any_ov,
                  100.0 * any_ov / max(1, len(cross)), np.median(ov) if ov else -1,
                  np.mean(ov) if ov else -1, np.max(ov) if ov else -1))
 
-    # 随机基线：同样数量的"跨侧但非来源配对"
+    # Random baseline: the same number of "cross-side but non-source pairs"
     rng = np.random.RandomState(args.seed)
     tr = [p for p in papers if side[p] == "train"]
     te = [p for p in papers if side[p] == "test"]
@@ -133,15 +133,15 @@ def main():
                               "overlap_mean": round(float(np.mean(ov)), 6),
                               "overlap_median": round(float(np.median(ov)), 6),
                               "overlap_p90": round(float(np.percentile(ov, 90)), 6)}
-    print("[随机基线] n=%d | 有任何重叠的 %.1f%% | 重叠率 中位 %.4f 均值 %.4f"
+    print('[random baseline] n=%d | %.1f%% with any overlap | overlap rate median %.4f mean %.4f'
           % (len(ov), 100.0 * any_ov / max(1, len(ov)), np.median(ov), np.mean(ov)))
     print()
-    print("读法：若来源配对的文本重叠率与随机基线**同量级**，说明结构性泄漏面没有变成逐字文本泄漏——"
-          "这与 T5.4 的发现（拼接不是逐字搬运）一致。")
+    print('Reading: if the text overlap rate of source pairs is **of the same order of magnitude** as the random baseline, it shows that the structural leakage surface has not turned into verbatim text leakage—'
+          'This is consistent with the finding of T5.4 (concatenation is not verbatim copying).')
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("写出 %s" % args.out)
+    print('Write out %s' % args.out)
 
 
 if __name__ == "__main__":

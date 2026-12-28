@@ -88,7 +88,7 @@ def main():
     root = Path(args.root)
     full = root / "Full Experiments"
     archive = full / "server_archive/trustreview/proj/saves/MECCH"
-    split_path = root / "论文返修/第一阶段/E1/data/e1_split.csv"
+    split_path = root / 'paper_revision/stage_1/E1/data/e1_split.csv'
 
     report = {"created_at": datetime.now().isoformat(timespec="seconds"), "checks": [],
               "assets": {}, "metrics": {}}

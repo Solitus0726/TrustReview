@@ -383,7 +383,7 @@ class InputFormatter:
                 has_pairs = True
                 continue
 
-            modality = infer_modality(item, supported_modalities=self.supported_modalities)  # type: ignore[arg-type]  # non-text pairs filtered above
+            modality = infer_modality(item, supported_modalities=self.supported_modalities)  # type: ignore[arg-type] # non-text pairs filtered above
 
             # Unwrap single-key multimodal dict: {"image": pil} -> use pil as the value
             if isinstance(item, dict) and modality in MULTIMODAL_DICT_KEYS and item.keys() == {modality}:
