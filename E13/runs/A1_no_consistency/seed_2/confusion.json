@@ -1,0 +1,8 @@
+{
+  "variant": "A1_no_consistency",
+  "seed": 2,
+  "tn": 929,
+  "fp": 146,
+  "fn": 372,
+  "tp": 620
+}

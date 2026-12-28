@@ -1,0 +1,117 @@
+{
+  "argv": [
+    "main.py",
+    "-m",
+    "MECCH",
+    "-t",
+    "node_classification",
+    "-d",
+    "all_2type_paper",
+    "-g",
+    "2",
+    "--seed",
+    "0",
+    "--n_epochs",
+    "500",
+    "--patience",
+    "50",
+    "--context_encoder",
+    "mean",
+    "--residual",
+    "true",
+    "--split_by_paper",
+    "--edge_weight",
+    "ones",
+    "--edge_feature",
+    "data/arm_weights/feat_all.npz",
+    "--edge_feature_cols",
+    "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+  ],
+  "created_at": "2026-09-20T23:25:55",
+  "cwd": "/home/user/trustreview/proj",
+  "dgl": "0.7.2",
+  "edge_feature_cols": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3",
+  "edge_feature_file": "/home/user/trustreview/proj/data/arm_weights/feat_all.npz",
+  "edge_feature_sha256": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a",
+  "git_commit": null,
+  "git_error": "Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.",
+  "graph_meta_path": "data/all_2type_paper/meta.json",
+  "graph_meta_sha256": "02194c77c4f043106f527abef377068e525e72024ea1b38f2c3aa1627eae9d5b",
+  "graph_meta_summary": {
+    "created_at": "2026-09-20T21:23:36",
+    "csv": "/home/user/trustreview/proj/data/rebu_reviews/dataset0416_rebuttal.csv",
+    "csv_sha256": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+    "edge_weight": {
+      "npz": null,
+      "npz_sha256": null,
+      "source": "ones"
+    },
+    "etypes": [
+      "('paper', 'has', 'review')",
+      "('review', 'about', 'paper')"
+    ],
+    "feature": {
+      "dim": 5000,
+      "fit_scope": "train_rows_only",
+      "max_features": 5000,
+      "min_df": 2,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "paper_text": "abstract",
+      "papers_with_body": null,
+      "sections": null,
+      "stop_words": "english",
+      "type": "tfidf",
+      "vocab_size": 5000
+    },
+    "git_commit": null,
+    "graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
+    "label_counts": {
+      "test": {
+        "0": 1075,
+        "1": 992
+      },
+      "train": {
+        "0": 5006,
+        "1": 4623
+      },
+      "val": {
+        "0": 1074,
+        "1": 977
+      }
+    },
+    "ntypes": [
+      "paper",
+      "review"
+    ],
+    "num_edges": {
+      "('paper', 'has', 'review')": 13747,
+      "('review', 'about', 'paper')": 13747
+    },
+    "num_papers": 2896,
+    "num_reviews": 13747,
+    "paper_list": null,
+    "paper_list_sha256": null,
+    "script": "build_merged_graph.py",
+    "seed": 0,
+    "split": "paper",
+    "split_sizes": {
+      "test_papers": 435,
+      "test_rows": 2067,
+      "train_papers": 2027,
+      "train_rows": 9629,
+      "val_papers": 434,
+      "val_rows": 2051
+    },
+    "versions": {
+      "dgl": "0.7.2",
+      "python": "3.8.20",
+      "torch": "1.10.2+cu113"
+    }
+  },
+  "platform": "Linux-6.8.0-47-generic-x86_64-with-glibc2.17",
+  "python": "3.8.20",
+  "torch": "1.10.2+cu113"
+}

@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/workspace/trustreview/论文返修/E3/code/run_e3_pipeline.py", line 69, in <module>
+    main()
+  File "/workspace/trustreview/论文返修/E3/code/run_e3_pipeline.py", line 45, in main
+    raise RuntimeError("E2 pipeline did not finish successfully")
+RuntimeError: E2 pipeline did not finish successfully
+Traceback (most recent call last):
+  File "/workspace/trustreview/论文返修/E3/code/run_e3_pipeline.py", line 69, in <module>
+    main()
+  File "/workspace/trustreview/论文返修/E3/code/run_e3_pipeline.py", line 45, in main
+    raise RuntimeError("E2 pipeline did not finish successfully")
+RuntimeError: E2 pipeline did not finish successfully
+2026-12-16 08:48:06 STEP_OK cosine_validation
+2026-12-16 08:51:26 STEP_OK nli_validation
+2026-12-16 08:51:37 STEP_OK select_thresholds
+2026-12-16 08:51:56 STEP_OK cosine_test
+2026-12-16 08:55:15 STEP_OK nli_test
+2026-12-16 08:55:34 STEP_OK cosine_validation_repeat2
+2026-12-16 08:55:54 STEP_OK cosine_test_repeat2
+2026-12-16 08:59:11 STEP_OK nli_validation_repeat2
+2026-12-16 09:02:30 STEP_OK nli_test_repeat2
+2026-12-16 09:02:39 STEP_OK evaluate
+2026-12-16 09:02:45 STEP_OK check_reproducibility
+2026-12-16 09:02:45 STEP_OK build_coverage_audit
+2026-12-16 09:03:25 STEP_OK compare_m4_e3
+Traceback (most recent call last):
+  File "/workspace/trustreview/论文返修/E3/code/run_e3_pipeline.py", line 69, in <module>
+    main()
+  File "/workspace/trustreview/论文返修/E3/code/run_e3_pipeline.py", line 61, in main
+    run_step("write_provenance", "write_provenance.py")
+  File "/workspace/trustreview/论文返修/E3/code/run_e3_pipeline.py", line 30, in run_step
+    raise RuntimeError(f"E3 step failed rc={rc}: {name}")
+RuntimeError: E3 step failed rc=1: write_provenance

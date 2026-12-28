@@ -1,0 +1,30 @@
+{
+  "best_epoch": 5,
+  "best_val_score": 0.8572,
+  "epochs_completed": 56,
+  "result_txt": {
+    "AUROC": "0.9232",
+    "Acc": "0.8457",
+    "BinAUC": "0.9232",
+    "BinAcc": "0.8457",
+    "BinF1": "0.8320",
+    "Epochs": "56",
+    "Macro-F1": "0.8446",
+    "Micro-F1": "0.8457",
+    "WallSeconds": "93.7"
+  },
+  "seed": 3,
+  "test": {
+    "accuracy": 0.845670053217223,
+    "auroc": 0.9231957989497374,
+    "macro_f1": 0.8446437722432506,
+    "micro_f1": 0.845670053217223,
+    "n": 2067,
+    "n_pos": 992
+  },
+  "total_command_seconds": 100.671,
+  "variant_change": "replace metapath context by each node's own previous representation",
+  "variant_id": "A2_no_cross_review",
+  "variant_label": "w/o cross-review context",
+  "wall_seconds": 93.7
+}

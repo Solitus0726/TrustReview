@@ -1,0 +1,16 @@
+{
+  "method": "cosine",
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "license": "apache-2.0",
+  "model_dir_relpath": "weights/all-MiniLM-L6-v2",
+  "weight_file": "model.safetensors",
+  "weight_bytes": 90868376,
+  "weight_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "single_max_length": 256,
+  "full_content_capacity": 254,
+  "full_step": 127,
+  "pooling": "official SentenceTransformer mean pooling over attention-masked tokens and L2 normalization",
+  "full_aggregation": "unit-normalized window embeddings equal-weight mean, then L2 normalization",
+  "batch_size": 64
+}

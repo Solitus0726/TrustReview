@@ -1,0 +1,141 @@
+{
+  "primary_test_metrics": {
+    "macro_f1": 0.6018545740635477,
+    "accuracy": 0.6047411707789067,
+    "auroc": 0.6380729557389347,
+    "tp": 713,
+    "fn": 279,
+    "fp": 538,
+    "tn": 537,
+    "pred_fake_rate": 0.6052249637155298,
+    "threshold": 0.6432676518883416
+  },
+  "primary_test_ci95": {
+    "macro_f1": [
+      0.5811196643494742,
+      0.6202816709682201
+    ],
+    "accuracy": [
+      0.5848049837486458,
+      0.6229463310074141
+    ],
+    "auroc": [
+      0.6161059930307579,
+      0.6609221719335275
+    ]
+  },
+  "repeat2_test_metrics_at_primary_locked_threshold": {
+    "macro_f1": 0.5964210712704736,
+    "accuracy": 0.5999032414126754,
+    "auroc": 0.6268501500375094,
+    "tp": 716,
+    "fn": 276,
+    "fp": 551,
+    "tn": 524,
+    "pred_fake_rate": 0.6129656507014998,
+    "threshold": 0.6432676518883416
+  },
+  "repeat2_test_ci95": {
+    "macro_f1": [
+      0.5759060800208121,
+      0.616264389329133
+    ],
+    "accuracy": [
+      0.5794721411691611,
+      0.6190766976090516
+    ],
+    "auroc": [
+      0.6048665316366983,
+      0.6497195641316162
+    ]
+  },
+  "repeat2_vs_M4_sensitivity_family_m3": [
+    {
+      "metric": "macro_f1",
+      "m4_ten_seed_mean": 0.8614141508112615,
+      "dovescore_repeat2": 0.5964210712704736,
+      "delta_m4_minus_dovescore_repeat2": 0.2649930795407879,
+      "ci_low": 0.241054271678693,
+      "ci_high": 0.28891476811873607,
+      "p_raw_two_sided": 0.0,
+      "n_boot_valid": 1000,
+      "n_positive": 1000,
+      "k_m4_higher_seeds": 10,
+      "p_holm_m3": 0.0,
+      "verdict": "M4 优越"
+    },
+    {
+      "metric": "accuracy",
+      "m4_ten_seed_mean": 0.8618771165940977,
+      "dovescore_repeat2": 0.5999032414126754,
+      "delta_m4_minus_dovescore_repeat2": 0.26197387518142234,
+      "ci_low": 0.23845717708414071,
+      "ci_high": 0.2858239089975762,
+      "p_raw_two_sided": 0.0,
+      "n_boot_valid": 1000,
+      "n_positive": 1000,
+      "k_m4_higher_seeds": 10,
+      "p_holm_m3": 0.0,
+      "verdict": "M4 优越"
+    },
+    {
+      "metric": "auroc",
+      "m4_ten_seed_mean": 0.9345524193548387,
+      "dovescore_repeat2": 0.6268501500375094,
+      "delta_m4_minus_dovescore_repeat2": 0.30770226931732925,
+      "ci_low": 0.28308538211778705,
+      "ci_high": 0.33034101638216823,
+      "p_raw_two_sided": 0.0,
+      "n_boot_valid": 1000,
+      "n_positive": 1000,
+      "k_m4_higher_seeds": 10,
+      "p_holm_m3": 0.0,
+      "verdict": "M4 优越"
+    }
+  ],
+  "official_sorter_fallback_exclusion_sensitivity_test": {
+    "n_primary": 2067,
+    "n_excluding_fallback": 2065,
+    "excluded_row_ids": [
+      4413,
+      5321
+    ],
+    "metrics_at_locked_threshold_excluding_fallback": {
+      "macro_f1": 0.6013966551062353,
+      "accuracy": 0.6043583535108958,
+      "auroc": 0.6374274719658479,
+      "tp": 713,
+      "fn": 279,
+      "fp": 538,
+      "tn": 535,
+      "pred_fake_rate": 0.6058111380145278,
+      "threshold": 0.6432676518883416
+    }
+  },
+  "validation_primary_vs_repeat2": {
+    "primary": {
+      "macro_f1": 0.6096962498106594,
+      "accuracy": 0.6128717698683569,
+      "auroc": 0.6356702290483732,
+      "tp": 721,
+      "fn": 256,
+      "fp": 538,
+      "tn": 536,
+      "pred_fake_rate": 0.613846903949293,
+      "threshold": 0.6432676518883416
+    },
+    "repeat2": {
+      "macro_f1": 0.6004073680481756,
+      "accuracy": 0.6031204290589957,
+      "auroc": 0.6311891378807546,
+      "tp": 703,
+      "fn": 274,
+      "fp": 540,
+      "tn": 534,
+      "pred_fake_rate": 0.606045831301804,
+      "threshold": 0.6432676518883416
+    },
+    "prediction_flips": 240
+  },
+  "interpretation_guard": "repeat2 is a second API implementation run, not an independent training seed. DeepSeek API output varied at temperature 0. Primary remains the predeclared main result. Repeat2 and fallback exclusions are sensitivity checks, not replacements."
+}

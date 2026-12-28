@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "12 unique contrast-metric rows, one Holm m=12 family",
+    "all 12 bootstrap vectors reproduce CI, raw p and verdict",
+    "five seeds only for each new arm and complete downloaded artifacts",
+    "frozen reuse audit passed 713 checks",
+    "all new test predictions finite with 2067 rows"
+  ],
+  "errors": []
+}

@@ -1,0 +1,30 @@
+{
+  "best_epoch": 2,
+  "best_val_score": 0.7397,
+  "epochs_completed": 53,
+  "result_txt": {
+    "AUROC": "0.7999",
+    "Acc": "0.7349",
+    "BinAUC": "0.7999",
+    "BinAcc": "0.7349",
+    "BinF1": "0.6562",
+    "Epochs": "53",
+    "Macro-F1": "0.7202",
+    "Micro-F1": "0.7349",
+    "WallSeconds": "195.7"
+  },
+  "seed": 1,
+  "test": {
+    "accuracy": 0.7348814707305273,
+    "auroc": 0.7999446736684173,
+    "macro_f1": 0.7202313794840889,
+    "micro_f1": 0.7348814707305273,
+    "n": 2067,
+    "n_pos": 992
+  },
+  "total_command_seconds": 204.087,
+  "variant_change": "remove last five consistency columns from review input",
+  "variant_id": "A1_no_consistency",
+  "variant_label": "w/o consistency cues",
+  "wall_seconds": 195.7
+}

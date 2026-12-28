@@ -1,0 +1,12 @@
+{
+  "split": "test",
+  "pass_name": "repeat2",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "thinking": "disabled via extra_body",
+  "temperature": 0,
+  "input_sha256": "4c2731747ce7dd09b478219f3d9d3f6567533eb0b1f50fa720880c7e680d6a23",
+  "requested_row_count": 2067,
+  "n_expected": 2067,
+  "created_at_utc": "2026-12-16T11:16:43.415124+00:00"
+}

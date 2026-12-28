@@ -1,0 +1,20 @@
+{
+  "split": "test",
+  "repeat_id": 2,
+  "n": 2067,
+  "n_unique_papers": 435,
+  "n_unique_paper_texts": 799,
+  "mean_review_windows": 3.7227866473149493,
+  "max_review_windows": 17,
+  "mean_paper_windows": 1.2828535669586985,
+  "max_paper_windows": 6,
+  "single_truncated_review_over_256": 1664,
+  "single_truncated_paper_over_256": 528,
+  "single_any_side_truncated_rows": 1770,
+  "full_review_token_coverage_min": 1.0,
+  "full_paper_token_coverage_min": 1.0,
+  "full_coverage": 1.0,
+  "seconds": 14.1,
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+}

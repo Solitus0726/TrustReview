@@ -1,0 +1,24 @@
+{
+  "state": "complete",
+  "new_runs": 85,
+  "reference_runs": 5,
+  "axes": {
+    "hidden_dimension": 30,
+    "learning_rate": 45,
+    "training_set_ratio": 10
+  },
+  "per_seed_rows": 90,
+  "summary_points": 18,
+  "all_early_stop": true,
+  "all_finite": true,
+  "ratio_test_n": {
+    "60_20_20": 2759,
+    "70_15_15": 2067,
+    "80_10_10": 1380
+  },
+  "files_sha256": {
+    "E11_original_per_seed.csv": "bc7a9343b074e1591ce1422027cb1856f0a79ae8f1da57abb2c5d6464f516a3c",
+    "E11_original_sensitivity_summary.csv": "f589b130f7f07775b1dae45299c7a20e59a170550c7d5bbd3b4f27ac32d83bdc"
+  },
+  "schema": "original-data E11, hidden64/lr0.005/ratio70 reference, seeds0-4"
+}

@@ -1,0 +1,3 @@
+label,n,word_count_mean,word_count_median,word_count_q1,word_count_q3,char_count_mean,char_count_median,n_segments_mean,n_segments_median,accepted,rejected
+not_flagged,108,495.1296296296296,415.0,321.75,625.5,3173.7314814814813,2657.0,30.63888888888889,27.0,63,45
+expert_deficient,272,496.3345588235294,427.5,315.75,620.0,3182.345588235294,2770.5,29.658088235294116,27.0,132,140

@@ -1,0 +1,232 @@
+{
+  "schema": "trustreview-baseline-sources-public-v1",
+  "date": "2026-12-28",
+  "note": "Public repository includes only the upstream files needed by the included adapted runners. The upstream commits are the pinned revisions used in the thesis experiments. Full upstream snapshots were used only for provenance checking and are not all redistributed.",
+  "source_provenance_register": "baseline_sources/README.md",
+  "repositories": [
+    {
+      "name": "BPHGNN",
+      "url": "https://github.com/FuChF/BPHGNN.git",
+      "commit": "98e2b4afc35a78aefda16ae898d588477bea8edb",
+      "tree_sha1": "d50fdbcc0da02e537b0dd7e2831757c56b9c9bf1",
+      "archive_zip_sha256": "885bd9ded6f3ff317f0d14fe22f524e463f311cbd8bbe447010fb1500a233fdf",
+      "license_status": "no_license_file_found",
+      "license_files": [
+        "notice.txt (empty)"
+      ],
+      "commit_date": "2025-05-24T10:25:23+08:00",
+      "adapter_code": "run_bphgnn.py",
+      "ref": "main",
+      "included_file_count": 10,
+      "included_bytes": 41710,
+      "included_files_sha256": "3154730cc519efb840f694cad9b10d5666b1302ac199c9b94c32b1387ec08cbd"
+    },
+    {
+      "name": "MECCH",
+      "url": "https://github.com/cynricfu/MECCH.git",
+      "commit": "1b817462ec49615178eacaa90d7ee3bea9014bfd",
+      "tree_sha1": "7a44f955b614aa4c3b8d1d4e4e1a20c0524de0df",
+      "archive_zip_sha256": "d99d1d26e924fcedfce01406c899a621a51ded0cb92da5372f05981e94514225",
+      "license_status": "no_license_file_found",
+      "license_files": [],
+      "commit_date": "2024-01-30T01:37:27+08:00",
+      "adapter_code": "run_mecch.py",
+      "ref": "master",
+      "included_file_count": 24,
+      "included_bytes": 143443,
+      "included_files_sha256": "cf9347512e4307b52103091068e551736252b3bb2d7fb9960a93a18db122c5a1"
+    },
+    {
+      "name": "DCMGNN",
+      "url": "https://github.com/lx970414/TKDE-DCMGNN.git",
+      "commit": "98882ebe7a06e46c7e3d1c3e961044cd66b586c8",
+      "tree_sha1": "7f4f63b8b1606696464d7878173a182a41f80fc5",
+      "archive_zip_sha256": "829b2994d2bf0142ab65a772a86d3c3ad6ccbe558a74d107a56e498758188c82",
+      "license_status": "no_license_file_found",
+      "license_files": [],
+      "commit_date": "2026-06-25T15:42:58+08:00",
+      "adapter_code": "run_dcmgnn.py",
+      "ref": "main",
+      "included_file_count": 20,
+      "included_bytes": 127035,
+      "included_files_sha256": "8541dec3c6b1c2fea099fe9ad83e79a83a8095324cd732b492d5284fd734aa33"
+    },
+    {
+      "name": "sentence-transformers",
+      "url": "https://github.com/huggingface/sentence-transformers.git",
+      "commit": "cddcaee3405a5efde83c1d98f89c6ebd6733dab6",
+      "tree_sha1": "8cfe28458c11e560dbb7ac5e42a392659ec610ba",
+      "archive_zip_sha256": "9f430ee9fe327cc97ae22ba9105ba8a146ad2a3d0baad3a9c2a067fdae4a465f",
+      "license_status": "Apache-2.0",
+      "license_files": [
+        "LICENSE",
+        "NOTICE.txt"
+      ],
+      "commit_date": "2026-11-11T10:44:30+01:00",
+      "adapter_code": "run_sbert.py",
+      "ref": "v6.3.0",
+      "included_file_count": 226,
+      "included_bytes": 2713629,
+      "included_files_sha256": "f1cb4790d593a7b8c5596704d1ba763d508bfcf2cc37bf05ae78964874072f49"
+    }
+  ],
+  "sbert_model": {
+    "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "license": "apache-2.0",
+    "file_count": 30,
+    "bytes": 976948716,
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 1229,
+        "sha256": "98ccb431c012ebfe976280fbd45aea4cec7409935868ccecf3954370f96732a1"
+      },
+      {
+        "path": "1_Pooling/config.json",
+        "bytes": 190,
+        "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+      },
+      {
+        "path": "README.md",
+        "bytes": 10502,
+        "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+      },
+      {
+        "path": "config.json",
+        "bytes": 612,
+        "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+      },
+      {
+        "path": "config_sentence_transformers.json",
+        "bytes": 116,
+        "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+      },
+      {
+        "path": "data_config.json",
+        "bytes": 39265,
+        "sha256": "32edcb108fc2516b920734a862ae0692bcae1c5d45d5f8d972cb0d53434a4c54"
+      },
+      {
+        "path": "model.safetensors",
+        "bytes": 90868376,
+        "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      },
+      {
+        "path": "modules.json",
+        "bytes": 349,
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+      },
+      {
+        "path": "onnx/model.onnx",
+        "bytes": 90405214,
+        "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452"
+      },
+      {
+        "path": "onnx/model_O1.onnx",
+        "bytes": 90360328,
+        "sha256": "1391c6fc20b5530250bc15cbe1f47578ffeca55ab0551d335cc668b6299a88ec"
+      },
+      {
+        "path": "onnx/model_O2.onnx",
+        "bytes": 90326566,
+        "sha256": "1de3905029190b398c7d300b530e320cf4b5e7d3dfb9af1429ebd73fd9a16faf"
+      },
+      {
+        "path": "onnx/model_O3.onnx",
+        "bytes": 90326497,
+        "sha256": "a44f671e364dddbac31f203f07b91be6b0a35e51936e5ebfab65b6d9538b83ff"
+      },
+      {
+        "path": "onnx/model_O4.onnx",
+        "bytes": 45212349,
+        "sha256": "1667d7f3ba669048b13a96ee3a44456d5e42c8f44588ae8b603430e16160c485"
+      },
+      {
+        "path": "onnx/model_qint8_arm64.onnx",
+        "bytes": 23026053,
+        "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+      },
+      {
+        "path": "onnx/model_qint8_avx512.onnx",
+        "bytes": 23026053,
+        "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+      },
+      {
+        "path": "onnx/model_qint8_avx512_vnni.onnx",
+        "bytes": 23026053,
+        "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+      },
+      {
+        "path": "onnx/model_quint8_avx2.onnx",
+        "bytes": 23046789,
+        "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+      },
+      {
+        "path": "openvino/openvino_model.bin",
+        "bytes": 90265744,
+        "sha256": "8b86cab4722e2aefab310cf96d4d5a9eb3b187f7d9670a082afc55c7fa0d392a"
+      },
+      {
+        "path": "openvino/openvino_model.xml",
+        "bytes": 211315,
+        "sha256": "f87dd1482b2a745f8c699b81ddd9cbcad666a193be4693abcea44b7ac8c67c1e"
+      },
+      {
+        "path": "openvino/openvino_model_qint8_quantized.bin",
+        "bytes": 22933664,
+        "sha256": "c92ea4af3c6bc7b4a0f3b3d61b147c850f4dbdd7c9e7beee0c0c70dc12da289b"
+      },
+      {
+        "path": "openvino/openvino_model_qint8_quantized.xml",
+        "bytes": 368006,
+        "sha256": "a19425e3f56f7736f752923f0a0b5a8d61c7878017f02e1fc9086615391105dd"
+      },
+      {
+        "path": "pytorch_model.bin",
+        "bytes": 90888945,
+        "sha256": "c3a85f238711653950f6a79ece63eb0ea93d76f6a6284be04019c53733baf256"
+      },
+      {
+        "path": "rust_model.ot",
+        "bytes": 90887379,
+        "sha256": "2d98d96d278348988f2744e6445b8bc16d921c3f6e17c667362f3cb353007aea"
+      },
+      {
+        "path": "sentence_bert_config.json",
+        "bytes": 53,
+        "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+      },
+      {
+        "path": "special_tokens_map.json",
+        "bytes": 112,
+        "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+      },
+      {
+        "path": "tf_model.h5",
+        "bytes": 91005696,
+        "sha256": "24c06a7429b843d46e40c6b167122053921bf94dce2e5550ea5c07fabc597646"
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 350,
+        "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+      },
+      {
+        "path": "train_script.py",
+        "bytes": 13156,
+        "sha256": "f9b98b9d203d728cbf93ccdbae84131ab926541b56196f11d1385fed0b4d1a07"
+      },
+      {
+        "path": "vocab.txt",
+        "bytes": 231508,
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    ]
+  }
+}

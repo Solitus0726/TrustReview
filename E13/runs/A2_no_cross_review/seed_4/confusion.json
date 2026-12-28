@@ -1,0 +1,8 @@
+{
+  "variant": "A2_no_cross_review",
+  "seed": 4,
+  "tn": 898,
+  "fp": 177,
+  "fn": 168,
+  "tp": 824
+}

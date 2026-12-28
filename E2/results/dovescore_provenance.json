@@ -1,0 +1,187 @@
+{
+  "status": "dovescore_complete",
+  "created_at": "2026-12-16T20:09:42",
+  "method": "DoveScore (DeepSeek-V4.1-Flash-1214 API backend)",
+  "upstream": {
+    "repo": "https://github.com/dannalily/DoveScore",
+    "commit": "9ccdc7510fd1e57e12a88d2cec58fd6f47bbdae2",
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "vendored_at": "论文返修/E2/third_party/DoveScore"
+  },
+  "api": {
+    "provider": "DeepSeek official API",
+    "base_url": "https://api.deepseek.com",
+    "requested_model": "deepseek-flash",
+    "documented_serving_version_as_of_2026_12_16": "DeepSeek-V4.1-Flash-1214",
+    "thinking": "disabled per parse call via extra_body",
+    "temperature": 0
+  },
+  "inputs": {
+    "validation_sha256": "afce09ce85eb988d8808b1457e6c89c1aa6270069533d771276f12fb73a46117",
+    "test_sha256": "4c2731747ce7dd09b478219f3d9d3f6567533eb0b1f50fa720880c7e680d6a23"
+  },
+  "passes": {
+    "validation_primary": {
+      "path": "scores/dovescore/validation_primary.jsonl",
+      "sha256": "f6be24f053ce1efd9c4755890f5d890ec01c1e042656b67df78575180fbcb1ef",
+      "bytes": 50717742,
+      "n": 2051,
+      "n_valid": 2051,
+      "n_sorter_fallback": 2,
+      "sorter_fallback_rows": [
+        5032,
+        2165
+      ],
+      "requests": 65931,
+      "requests_failed_attempts_in_accepted_rows": 9,
+      "prompt_tokens": 23173770,
+      "completion_tokens": 2145794,
+      "prompt_cache_hit_tokens": 6657702,
+      "prompt_cache_miss_tokens": 16516068,
+      "first_generated_at": "2026-12-16T18:39:49+08:00",
+      "last_generated_at": "2026-12-16T19:15:36+08:00",
+      "returned_models": [
+        "deepseek-flash"
+      ],
+      "reasoning_content_any": false
+    },
+    "validation_repeat2": {
+      "path": "scores/dovescore/validation_repeat2.jsonl",
+      "sha256": "c5063f8c44965c27d0b3b67f4c716117e89e122d70e73912662ecdea098d867e",
+      "bytes": 53884008,
+      "n": 2051,
+      "n_valid": 2051,
+      "n_sorter_fallback": 3,
+      "sorter_fallback_rows": [
+        2165,
+        5032,
+        6677
+      ],
+      "requests": 66134,
+      "requests_failed_attempts_in_accepted_rows": 11,
+      "prompt_tokens": 23260734,
+      "completion_tokens": 2165383,
+      "prompt_cache_hit_tokens": 10035267,
+      "prompt_cache_miss_tokens": 13225467,
+      "first_generated_at": "2026-12-16T19:17:14+08:00",
+      "last_generated_at": "2026-12-16T20:02:16+08:00",
+      "returned_models": [
+        "deepseek-flash"
+      ],
+      "reasoning_content_any": false
+    },
+    "test_primary": {
+      "path": "scores/dovescore/test_primary.jsonl",
+      "sha256": "dbf361305869c7fd37e38311fb4c68a048552b155566dfd5c1e3c91519646beb",
+      "bytes": 52245295,
+      "n": 2067,
+      "n_valid": 2067,
+      "n_sorter_fallback": 2,
+      "sorter_fallback_rows": [
+        4413,
+        5321
+      ],
+      "requests": 64171,
+      "requests_failed_attempts_in_accepted_rows": 25,
+      "prompt_tokens": 22859578,
+      "completion_tokens": 2082546,
+      "prompt_cache_hit_tokens": 9238551,
+      "prompt_cache_miss_tokens": 13621027,
+      "first_generated_at": "2026-12-16T19:17:12+08:00",
+      "last_generated_at": "2026-12-16T20:00:38+08:00",
+      "returned_models": [
+        "deepseek-flash"
+      ],
+      "reasoning_content_any": false
+    },
+    "test_repeat2": {
+      "path": "scores/dovescore/test_repeat2.jsonl",
+      "sha256": "2e6c28a0eea80e71346657760904e23bc771e29e1862d8dbb78b1b942525c690",
+      "bytes": 52030303,
+      "n": 2067,
+      "n_valid": 2067,
+      "n_sorter_fallback": 5,
+      "sorter_fallback_rows": [
+        773,
+        3087,
+        4413,
+        7239,
+        12120
+      ],
+      "requests": 63842,
+      "requests_failed_attempts_in_accepted_rows": 32,
+      "prompt_tokens": 22806973,
+      "completion_tokens": 2082437,
+      "prompt_cache_hit_tokens": 7703025,
+      "prompt_cache_miss_tokens": 15103948,
+      "first_generated_at": "2026-12-16T19:17:11+08:00",
+      "last_generated_at": "2026-12-16T20:04:21+08:00",
+      "returned_models": [
+        "deepseek-flash"
+      ],
+      "reasoning_content_any": false
+    }
+  },
+  "threshold_lock_sha256": "d082f2a54054df5511f71bfcf588f63d649708b94c92d56c351b3926e6e898bd",
+  "result_files": {
+    "dovescore_bootstrap_values.npz": {
+      "sha256": "c59c9d07e2aa419296f1c70cefc8e709e1a044119cb2de7b9ec46c00fa87691f",
+      "bytes": 65754
+    },
+    "dovescore_evaluation_summary.json": {
+      "sha256": "3057d070be037b476412bf7fc116d9a905cc59cd9de5d03b9fa624b84bb24ccd",
+      "bytes": 5495
+    },
+    "dovescore_final_audit.json": {
+      "sha256": "37dd7b2fec1c31bddc5ae5a3ae4c5f96eb1eea276764d46088692c8b7fd36385",
+      "bytes": 1782
+    },
+    "dovescore_reproducibility.json": {
+      "sha256": "df6fa197b36dc6ebfb3e6269ac50fd8e321c4ee3f5931942c2416ec208d7148b",
+      "bytes": 2906
+    },
+    "dovescore_sensitivity_summary.json": {
+      "sha256": "9429f2fe512635cf2bb64f8bebd302158952dadbca0876670325e63f56505db5",
+      "bytes": 4000
+    },
+    "dovescore_test_predictions.csv": {
+      "sha256": "26f871f882db5585a09d69bd46514e3c0a4a8e8ba95a502cae6af66df1c028d5",
+      "bytes": 129613
+    },
+    "dovescore_thresholds_lock.json": {
+      "sha256": "d082f2a54054df5511f71bfcf588f63d649708b94c92d56c351b3926e6e898bd",
+      "bytes": 2638
+    },
+    "dovescore_validation_threshold_curve.csv": {
+      "sha256": "adc88ccea1eeb644638941f68c7a0f190d72420584e1a7e0da1fb6ac51ce881e",
+      "bytes": 90349
+    },
+    "dovescore_vs_M4.csv": {
+      "sha256": "159c601afbe164a8f6c96b37a262c8daec05eeeb7169d00255ab4083bbe9c80b",
+      "bytes": 565
+    },
+    "dovescore_vs_M4_repeat2_sensitivity.csv": {
+      "sha256": "37b8848133e5afb72fab36a3250307cb7a58969b9c31a5330e0a2725df9abefb",
+      "bytes": 577
+    }
+  },
+  "code_files": {
+    "dovescore_deepseek_adapter.py": "bb9684deba767d194d53af77d4c5dfce5a1ad4fe28d36e13545ed0ead84a0a5a",
+    "score_dovescore.py": "a60f3f4b334d408e39feaa41487584f2905fc1aec12f5cce71cc2af282b0820a",
+    "evaluate_dovescore.py": "5797f22ec2fdfc951c6613ca233e514115f9971f86f90e70de335de78dcd266f",
+    "analyze_dovescore_sensitivity.py": "21f44ea83f01e476d8eec5b3de4817698103525038479c42b55055dbcf7334ae",
+    "check_dovescore_reproducibility.py": "d0ade2c1ba425c445cbd4c9ce50784f6c3a3645cef86a923135762abd7970585",
+    "verify_dovescore.py": "36c95180d44b66d3683c0dffb22c307e8637a2d92909549ed529c07abc410587",
+    "make_dovescore_provenance.py": "beac09a597aff3fded50029f840de9fb51b89e94b9578b519d5cef0360615b74"
+  },
+  "raw_jsonl_git_policy": "论文返修/E2/scores/dovescore/*.jsonl is ignored by .gitignore and kept in the local archive; hashes are recorded above.",
+  "final_audit_passed": true,
+  "training_seed_variance_applicable": false,
+  "operational_repeat": {
+    "n_eval_repeats": 2,
+    "stability_check": "differences_observed_report_and_investigate",
+    "note": "Two calls at temperature 0 differed. Primary remains the main result; repeat2 is sensitivity, not training seed variance."
+  },
+  "approval": "项目组 approved domestic API for DoveScore. API key stored only in ignored the DEEPSEEK_API_KEY environment variable and never committed."
+}

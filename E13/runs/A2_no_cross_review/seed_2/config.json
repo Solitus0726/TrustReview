@@ -1,0 +1,59 @@
+{
+  "ablation": false,
+  "batch_size": 128,
+  "context_encoder": "mean",
+  "context_encoder_effective": "self",
+  "data_root": "/workspace/trustreview/E13/data",
+  "dataset": "all_2type_paper",
+  "dropout": 0.5,
+  "early_stopping_mode": "score",
+  "edge_feature": "/workspace/trustreview/E13/data/arm_weights/feat_all.npz",
+  "edge_feature_cols": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3",
+  "edge_weight": "ones",
+  "gpu": 0,
+  "hidden_dim": 64,
+  "input_audit": {
+    "paper": {
+      "first5000_abs_sum": 19985.48046875,
+      "first5000_all_zero": false,
+      "shape": [
+        2896,
+        5000
+      ]
+    },
+    "review": {
+      "first5000_abs_sum": 143147.765625,
+      "first5000_all_zero": false,
+      "last5_abs_sum": 58627.83984375,
+      "shape": [
+        13747,
+        5005
+      ]
+    }
+  },
+  "layer_norm": true,
+  "learnable_ref": false,
+  "learnable_ref_dim": 0,
+  "lr": 0.005,
+  "max_mp_length": 4,
+  "metapath_fusion": "conv",
+  "model": "MECCH",
+  "n_epochs": 500,
+  "n_heads": 8,
+  "n_layers": 2,
+  "n_neighbor_samples": 0,
+  "no_eabout": false,
+  "no_ereview": false,
+  "no_ewrite": false,
+  "no_text": false,
+  "patience": 50,
+  "repeat": 1,
+  "residual": true,
+  "seed": 2,
+  "task": "node_classification",
+  "use_v": false,
+  "variant_change": "replace metapath context by each node's own previous representation",
+  "variant_id": "A2_no_cross_review",
+  "variant_label": "w/o cross-review context",
+  "weight_decay": 0.001
+}

@@ -1,0 +1,11 @@
+method,split,n,input_unit,exceeds_limit_count,exceeds_limit_total,exceeds_fraction,mean_windows,max_windows,min_token_coverage,fallback_sentences,fallback_pairs,coverage_status
+Cosine-single-window,validation,2051,review or paper tokens >256; official single window,1748,2051,0.8522671867381765,1.0,1,,0,0,official_single_window_truncates_by_design
+Cosine-full,validation,2051,content tokens covered by overlapping windows,0,2051,0.0,3.8366650414431986,18,1.0,0,0,measured_token_window_union_coverage
+NLI-single-window,validation,2051,whole-pair tokens >512; official longest_first,1441,2051,0.7025841053144808,1.0,1,,0,0,official_single_window_truncates_by_design
+NLI-sentence-mean,validation,2051,review sentences and token-window fallback,0,44114,0.0,21.510482691370065,89,1.0,264,1024,measured_full_token_coverage_with_prespecified_fallback
+AlignScore-large,validation,2051,nli_sp sentence-pair tokens >512; official truncation,28,44558,0.0006283944521746936,21.725012189176013,156,,0,0,official_nli_sp_with_rare_truncated_pairs
+Cosine-single-window,test,2067,review or paper tokens >256; official single window,1770,2067,0.8563134978229318,1.0,1,,0,0,official_single_window_truncates_by_design
+Cosine-full,test,2067,content tokens covered by overlapping windows,0,2067,0.0,3.7227866473149493,17,1.0,0,0,measured_token_window_union_coverage
+NLI-single-window,test,2067,whole-pair tokens >512; official longest_first,1431,2067,0.6923076923076923,1.0,1,,0,0,official_single_window_truncates_by_design
+NLI-sentence-mean,test,2067,review sentences and token-window fallback,0,43456,0.0,21.025641025641026,93,1.0,153,712,measured_full_token_coverage_with_prespecified_fallback
+AlignScore-large,test,2067,nli_sp sentence-pair tokens >512; official truncation,22,43684,0.0005036168849006502,21.134010643444604,93,,0,0,official_nli_sp_with_rare_truncated_pairs

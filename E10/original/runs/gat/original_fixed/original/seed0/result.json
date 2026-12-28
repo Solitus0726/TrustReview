@@ -1,0 +1,80 @@
+{
+  "method": "gat",
+  "context": "original_fixed",
+  "protocol": "original",
+  "seed": 0,
+  "implementation": "faithful PyTorch reimplementation of the official architecture; see config for adaptations",
+  "source": {
+    "repository": "PetarV-/GAT",
+    "commit": "5af87e7fce2b90ae1cbd621cd58059036a3c7436",
+    "entry": "execute_cora.py -> models/gat.py::GAT -> utils/layers.py::attn_head"
+  },
+  "config": {
+    "hidden_units_per_head": [
+      8
+    ],
+    "num_heads": [
+      8,
+      1
+    ],
+    "num_epochs": 100000,
+    "learning_rate": 0.005,
+    "l2_coef": 0.0005,
+    "patience": 100,
+    "residual": false,
+    "activation": "elu",
+    "negative_slope": 0.2,
+    "feature_dropout": 0.6,
+    "attention_dropout": 0.6,
+    "feature_preprocessing": "official row-L1 normalization of the shared 5000 columns",
+    "adjacency": "undirected paper-review union + I; masked attention uses only these edges",
+    "weight_decay_scope": "all trainable variables (effective official BaseGAttN.training rule)",
+    "selection": "best target-validation (Macro-F1+Accuracy)/2, patience counter, checkpoint restored",
+    "device": "cuda:0",
+    "seed": 0,
+    "loss": "two-class cross entropy on review train_mask only",
+    "implementation": "faithful PyTorch reimplementation of the official TensorFlow architecture"
+  },
+  "epochs_completed": 283,
+  "early_stop": true,
+  "best_epoch": 182,
+  "best_score": 0.69586152695637,
+  "best_val": {
+    "accuracy": 0.7094100438810337,
+    "macro_f1": 0.6823130100317064,
+    "micro_f1": 0.7094100438810337,
+    "auroc": 0.705110464329485,
+    "precision": 0.9010526315789473,
+    "recall": 0.43807574206755373,
+    "fpr": 0.043761638733705775,
+    "n": 2051,
+    "n_pos": 977,
+    "n_neg": 1074,
+    "tn": 1027,
+    "fp": 47,
+    "fn": 549,
+    "tp": 428
+  },
+  "best_val_loss": 0.680885910987854,
+  "test": {
+    "accuracy": 0.7053701015965167,
+    "macro_f1": 0.6747726992638998,
+    "micro_f1": 0.7053701015965167,
+    "auroc": 0.711669167291823,
+    "precision": 0.9342403628117913,
+    "recall": 0.4153225806451613,
+    "fpr": 0.026976744186046512,
+    "n": 2067,
+    "n_pos": 992,
+    "n_neg": 1075,
+    "tn": 1046,
+    "fp": 29,
+    "fn": 580,
+    "tp": 412
+  },
+  "test_n": 2067,
+  "test_pos": 992,
+  "graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
+  "graph_meta_sha256": "aa317c013f40cebdbb6f2562b4e07be4c1602717abe74681ffe6b8f12cf0f589",
+  "elapsed_seconds": 25.278
+}

@@ -1,0 +1,5694 @@
+{
+  "created_at": "2026-12-16T11:17:35",
+  "checks": [
+    {
+      "name": "base_graph_sha256",
+      "passed": true,
+      "detail": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc"
+    },
+    {
+      "name": "feature_npz_sha256",
+      "passed": true,
+      "detail": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a"
+    },
+    {
+      "name": "test_rows",
+      "passed": true,
+      "detail": {
+        "n": 2067,
+        "first": [
+          13,
+          14,
+          15,
+          16,
+          28
+        ]
+      }
+    },
+    {
+      "name": "M4_2t_0_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_0_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_0_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_0_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_0_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_0_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_0_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_0_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_0_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_0_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_0_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_0_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_0_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_0_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_0_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_0_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_0_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_0_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_0_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_0_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_0_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_0_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_0_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_0_seed",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "M4_2t_0_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_0_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_0_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_0_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_0_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_1_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_1_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_1_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_1_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_1_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_1_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_1_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_1_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_1_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_1_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_1_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_1_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_1_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_1_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_1_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_1_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_1_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_1_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_1_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_1_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_1_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_1_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_1_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_1_seed",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "M4_2t_1_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_1_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_1_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_1_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_1_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_2_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_2_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_2_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_2_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_2_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_2_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_2_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_2_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_2_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_2_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_2_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_2_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_2_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_2_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_2_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_2_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_2_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_2_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_2_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_2_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_2_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_2_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_2_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_2_seed",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "M4_2t_2_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_2_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_2_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_2_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_2_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_3_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_3_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_3_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_3_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_3_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_3_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_3_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_3_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_3_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_3_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_3_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_3_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_3_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_3_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_3_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_3_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_3_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_3_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_3_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_3_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_3_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_3_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_3_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_3_seed",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "M4_2t_3_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_3_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_3_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_3_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_3_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_4_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_4_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_4_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_4_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_4_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_4_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_4_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_4_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_4_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_4_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_4_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_4_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_4_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_4_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_4_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_4_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_4_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_4_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_4_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_4_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_4_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_4_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_4_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_4_seed",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "M4_2t_4_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_4_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_4_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_4_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_4_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_5_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_5_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_5_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_5_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_5_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_5_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_5_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_5_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_5_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_5_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_5_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_5_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_5_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_5_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_5_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_5_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_5_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_5_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_5_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_5_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_5_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_5_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_5_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_5_seed",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "M4_2t_5_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_5_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_5_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_5_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_5_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_6_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_6_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_6_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_6_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_6_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_6_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_6_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_6_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_6_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_6_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_6_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_6_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_6_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_6_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_6_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_6_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_6_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_6_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_6_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_6_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_6_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_6_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_6_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_6_seed",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "M4_2t_6_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_6_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_6_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_6_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_6_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_7_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_7_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_7_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_7_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_7_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_7_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_7_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_7_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_7_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_7_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_7_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_7_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_7_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_7_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_7_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_7_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_7_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_7_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_7_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_7_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_7_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_7_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_7_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_7_seed",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "M4_2t_7_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_7_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_7_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_7_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_7_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_8_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_8_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_8_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_8_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_8_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_8_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_8_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_8_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_8_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_8_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_8_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_8_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_8_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_8_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_8_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_8_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_8_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_8_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_8_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_8_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_8_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_8_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_8_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_8_seed",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "M4_2t_8_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_8_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_8_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_8_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_8_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_9_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M4_2t_9_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M4_2t_9_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M4_2t_9_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_9_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_9_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M4_2t_9_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M4_2t_9_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M4_2t_9_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M4_2t_9_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M4_2t_9_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M4_2t_9_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M4_2t_9_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M4_2t_9_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M4_2t_9_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M4_2t_9_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_9_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M4_2t_9_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M4_2t_9_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M4_2t_9_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_9_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_9_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_9_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M4_2t_9_seed",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "M4_2t_9_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M4_2t_9_feature_cols",
+      "passed": true,
+      "detail": "z,gap_q1,halfsim_q1,gap_q3,halfsim_q3"
+    },
+    {
+      "name": "M4_2t_9_feature_path",
+      "passed": true,
+      "detail": "data/arm_weights/feat_all.npz"
+    },
+    {
+      "name": "M4_2t_9_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M4_2t_9_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_0_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_0_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_0_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_0_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_0_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_0_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_0_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_0_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_0_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_0_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_0_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_0_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_0_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_0_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_0_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_0_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_0_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_0_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_0_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_0_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_0_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_0_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_0_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_0_seed",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "M0_2t_0_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_0_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_0_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_0_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_1_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_1_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_1_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_1_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_1_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_1_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_1_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_1_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_1_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_1_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_1_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_1_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_1_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_1_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_1_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_1_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_1_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_1_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_1_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_1_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_1_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_1_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_1_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_1_seed",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "M0_2t_1_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_1_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_1_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_1_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_2_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_2_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_2_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_2_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_2_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_2_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_2_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_2_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_2_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_2_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_2_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_2_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_2_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_2_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_2_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_2_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_2_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_2_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_2_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_2_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_2_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_2_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_2_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_2_seed",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "M0_2t_2_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_2_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_2_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_2_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_3_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_3_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_3_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_3_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_3_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_3_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_3_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_3_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_3_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_3_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_3_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_3_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_3_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_3_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_3_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_3_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_3_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_3_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_3_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_3_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_3_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_3_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_3_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_3_seed",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "M0_2t_3_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_3_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_3_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_3_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_4_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_4_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_4_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_4_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_4_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_4_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_4_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_4_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_4_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_4_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_4_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_4_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_4_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_4_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_4_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_4_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_4_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_4_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_4_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_4_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_4_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_4_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_4_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_4_seed",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "M0_2t_4_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_4_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_4_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_4_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_5_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_5_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_5_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_5_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_5_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_5_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_5_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_5_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_5_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_5_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_5_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_5_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_5_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_5_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_5_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_5_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_5_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_5_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_5_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_5_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_5_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_5_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_5_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_5_seed",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "M0_2t_5_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_5_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_5_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_5_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_6_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_6_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_6_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_6_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_6_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_6_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_6_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_6_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_6_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_6_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_6_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_6_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_6_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_6_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_6_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_6_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_6_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_6_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_6_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_6_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_6_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_6_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_6_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_6_seed",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "M0_2t_6_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_6_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_6_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_6_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_7_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_7_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_7_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_7_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_7_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_7_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_7_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_7_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_7_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_7_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_7_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_7_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_7_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_7_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_7_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_7_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_7_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_7_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_7_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_7_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_7_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_7_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_7_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_7_seed",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "name": "M0_2t_7_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_7_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_7_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_7_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_8_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_8_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_8_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_8_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_8_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_8_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_8_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_8_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_8_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_8_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_8_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_8_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_8_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_8_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_8_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_8_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_8_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_8_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_8_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_8_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_8_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_8_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_8_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_8_seed",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "M0_2t_8_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_8_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_8_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_8_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_9_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_2t_9_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_2t_9_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_2t_9_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_9_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_9_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_2t_9_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_2t_9_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_2t_9_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_2t_9_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_2t_9_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_2t_9_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_2t_9_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_2t_9_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_2t_9_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_2t_9_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_9_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_2t_9_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_2t_9_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_2t_9_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_9_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_9_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_9_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_2t_9_seed",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "M0_2t_9_dataset",
+      "passed": true,
+      "detail": "all_2type_paper"
+    },
+    {
+      "name": "M0_2t_9_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_2t_9_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_2t_9_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_0_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_3t_0_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_3t_0_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_3t_0_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_0_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_0_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_3t_0_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_3t_0_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_3t_0_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_3t_0_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_3t_0_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_3t_0_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_3t_0_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_3t_0_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_3t_0_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_3t_0_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_0_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_0_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_3t_0_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_3t_0_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_0_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_0_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_0_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_0_seed",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "M0_3t_0_dataset",
+      "passed": true,
+      "detail": "all_3type_paper"
+    },
+    {
+      "name": "M0_3t_0_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_3t_0_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_0_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_1_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_3t_1_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_3t_1_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_3t_1_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_1_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_1_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_3t_1_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_3t_1_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_3t_1_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_3t_1_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_3t_1_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_3t_1_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_3t_1_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_3t_1_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_3t_1_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_3t_1_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_1_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_1_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_3t_1_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_3t_1_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_1_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_1_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_1_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_1_seed",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "M0_3t_1_dataset",
+      "passed": true,
+      "detail": "all_3type_paper"
+    },
+    {
+      "name": "M0_3t_1_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_3t_1_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_1_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_2_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_3t_2_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_3t_2_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_3t_2_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_2_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_2_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_3t_2_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_3t_2_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_3t_2_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_3t_2_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_3t_2_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_3t_2_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_3t_2_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_3t_2_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_3t_2_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_3t_2_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_2_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_2_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_3t_2_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_3t_2_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_2_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_2_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_2_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_2_seed",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "M0_3t_2_dataset",
+      "passed": true,
+      "detail": "all_3type_paper"
+    },
+    {
+      "name": "M0_3t_2_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_3t_2_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_2_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_3_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_3t_3_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_3t_3_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_3t_3_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_3_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_3_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_3t_3_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_3t_3_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_3t_3_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_3t_3_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_3t_3_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_3t_3_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_3t_3_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_3t_3_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_3t_3_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_3t_3_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_3_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_3_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_3t_3_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_3t_3_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_3_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_3_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_3_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_3_seed",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "M0_3t_3_dataset",
+      "passed": true,
+      "detail": "all_3type_paper"
+    },
+    {
+      "name": "M0_3t_3_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_3t_3_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_3_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_4_run_model",
+      "passed": true,
+      "detail": {
+        "got": "MECCH",
+        "want": "MECCH"
+      }
+    },
+    {
+      "name": "M0_3t_4_run_task",
+      "passed": true,
+      "detail": {
+        "got": "node_classification",
+        "want": "node_classification"
+      }
+    },
+    {
+      "name": "M0_3t_4_run_edge_weight",
+      "passed": true,
+      "detail": {
+        "got": "ones",
+        "want": "ones"
+      }
+    },
+    {
+      "name": "M0_3t_4_run_residual",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_4_run_split_by_paper",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_4_run_max_mp_length",
+      "passed": true,
+      "detail": {
+        "got": 4,
+        "want": 4
+      }
+    },
+    {
+      "name": "M0_3t_4_run_hidden_dim",
+      "passed": true,
+      "detail": {
+        "got": 64,
+        "want": 64
+      }
+    },
+    {
+      "name": "M0_3t_4_run_lr",
+      "passed": true,
+      "detail": {
+        "got": 0.005,
+        "want": 0.005
+      }
+    },
+    {
+      "name": "M0_3t_4_run_dropout",
+      "passed": true,
+      "detail": {
+        "got": 0.5,
+        "want": 0.5
+      }
+    },
+    {
+      "name": "M0_3t_4_run_weight_decay",
+      "passed": true,
+      "detail": {
+        "got": 0.001,
+        "want": 0.001
+      }
+    },
+    {
+      "name": "M0_3t_4_run_batch_size",
+      "passed": true,
+      "detail": {
+        "got": 128,
+        "want": 128
+      }
+    },
+    {
+      "name": "M0_3t_4_run_n_layers",
+      "passed": true,
+      "detail": {
+        "got": 2,
+        "want": 2
+      }
+    },
+    {
+      "name": "M0_3t_4_run_n_heads",
+      "passed": true,
+      "detail": {
+        "got": 8,
+        "want": 8
+      }
+    },
+    {
+      "name": "M0_3t_4_run_context_encoder",
+      "passed": true,
+      "detail": {
+        "got": "mean",
+        "want": "mean"
+      }
+    },
+    {
+      "name": "M0_3t_4_run_metapath_fusion",
+      "passed": true,
+      "detail": {
+        "got": "conv",
+        "want": "conv"
+      }
+    },
+    {
+      "name": "M0_3t_4_run_layer_norm",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_4_run_use_self_loop",
+      "passed": true,
+      "detail": {
+        "got": true,
+        "want": true
+      }
+    },
+    {
+      "name": "M0_3t_4_run_n_epochs",
+      "passed": true,
+      "detail": {
+        "got": 500,
+        "want": 500
+      }
+    },
+    {
+      "name": "M0_3t_4_run_patience",
+      "passed": true,
+      "detail": {
+        "got": 50,
+        "want": 50
+      }
+    },
+    {
+      "name": "M0_3t_4_run_no_text",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_4_run_no_eabout",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_4_run_no_ewrite",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_4_run_no_ereview",
+      "passed": true,
+      "detail": {
+        "got": false,
+        "want": false
+      }
+    },
+    {
+      "name": "M0_3t_4_seed",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "M0_3t_4_dataset",
+      "passed": true,
+      "detail": "all_3type_paper"
+    },
+    {
+      "name": "M0_3t_4_no_feature",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "M0_3t_4_node_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "M0_3t_4_labels",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "assets": {
+    "base_graph": "D:\\TrustReview\\Full Experiments\\code\\data\\all_2type_paper\\graph.bin",
+    "base_graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
+    "feature_npz": "D:\\TrustReview\\Full Experiments\\code\\data\\arm_weights\\feat_all.npz",
+    "feature_npz_sha256": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a",
+    "csv": "D:\\TrustReview\\Full Experiments\\code\\data\\rebu_reviews\\dataset0416_rebuttal.csv",
+    "csv_sha256": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+    "e1_split": "D:\\TrustReview\\论文返修\\E1\\data\\e1_split.csv",
+    "e1_split_sha256": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
+    "M4_2t": {
+      "0": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\15",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\15\\test_predictions.npz",
+        "test_predictions_sha256": "8d691cdd5d0da6e1335d84b1d64d0752eec2d60f0f0fdce7b9eac515aa38c4a6",
+        "run_args_sha256": "dc4d494def6948fbad64c7797cb5db584b0c51c0100055f658ecf231d2b0eb70",
+        "epochs": 84,
+        "wall_seconds": 242.0
+      },
+      "1": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\16",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\16\\test_predictions.npz",
+        "test_predictions_sha256": "f38a22536253c5e19b697870c6c6e859e4369108dabcc08397e430b2261a27ab",
+        "run_args_sha256": "1d1fa29dcf94b10938bfbf7a33942244753f7637e48af05c8d0d9f8aaeada960",
+        "epochs": 56,
+        "wall_seconds": 141.2
+      },
+      "2": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\17",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\17\\test_predictions.npz",
+        "test_predictions_sha256": "d9fde450450d735527c7d63a33147d281625248a3e71186bfa248d63cce07555",
+        "run_args_sha256": "5e02c4cdc71479ac0d2d915e91fdc4b5cc7ef5c821211f5a12ddadbec95a06d8",
+        "epochs": 64,
+        "wall_seconds": 162.8
+      },
+      "3": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\18",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\18\\test_predictions.npz",
+        "test_predictions_sha256": "e805c95edb0cbfb9f546c62df9bc17dc431d31b49ee5069f0e1ba7db786ac461",
+        "run_args_sha256": "8da954193dfbcf4150247590cdbb732e23aac14bd88a5a510309bbb5fcfeb5e4",
+        "epochs": 82,
+        "wall_seconds": 217.7
+      },
+      "4": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\19",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\19\\test_predictions.npz",
+        "test_predictions_sha256": "9bf2dbfb472965a48611dbbc4c072874becdad08e9a1297eaa9914f8e6ae5156",
+        "run_args_sha256": "064bd6b7cbe6ee94bdf9a6f8bd8a41cad31bdc9590f8ce3e7b35e9794a2670df",
+        "epochs": 60,
+        "wall_seconds": 159.0
+      },
+      "5": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\21",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\21\\test_predictions.npz",
+        "test_predictions_sha256": "fbd4a2fa3d163493c66a617ff4e664391975bde1f174c3fc6d11c5a54885a145",
+        "run_args_sha256": "68f64c147c5f7c279429b4c5bcc9feff8ba07dc4e85cb9a5cdcc725a9bd56ce4",
+        "epochs": 169,
+        "wall_seconds": 428.2
+      },
+      "6": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\20",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\20\\test_predictions.npz",
+        "test_predictions_sha256": "02155c272c4692643c7c71efe1d289ede67ba46756218a740634c7ebd5a55838",
+        "run_args_sha256": "fe38e2f796cebdee07e24411e02dc20b5244a6c9d2cb2cbb7b0cd252338c9cc0",
+        "epochs": 72,
+        "wall_seconds": 181.5
+      },
+      "7": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\24",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\24\\test_predictions.npz",
+        "test_predictions_sha256": "11686910974a08ceea25c245367bf68b4abd82408d3dfd4482d792e0d503ec9a",
+        "run_args_sha256": "cd1238bf09e4e8668875dcf6c6ea8583f1ad3cfbd2f0f8e157e399f9a9770e89",
+        "epochs": 193,
+        "wall_seconds": 520.2
+      },
+      "8": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\22",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\22\\test_predictions.npz",
+        "test_predictions_sha256": "bac260bf457a6cc9ee2d34ae971ddce6b5b4e8419774d86850880b6f1a25fa5e",
+        "run_args_sha256": "74a7adfc39f649550df2adee25910b690fdc91042ef5587b136eb6a467e9953b",
+        "epochs": 89,
+        "wall_seconds": 220.0
+      },
+      "9": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\27",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\27\\test_predictions.npz",
+        "test_predictions_sha256": "0ca0e7ad3a5d1a877887829af1172feb04f907764b7a27333011850abea9a65c",
+        "run_args_sha256": "3eccfd1724a04580491f23ea175f639595cd49b49c15284d834a97d8623cb490",
+        "epochs": 103,
+        "wall_seconds": 515.8
+      }
+    },
+    "M0_2t": {
+      "0": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\2",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\2\\test_predictions.npz",
+        "test_predictions_sha256": "d95a7d35d9ead7b80e8e88cbebc91ae8cd013e9b582463b99ef779415cfcbb79",
+        "run_args_sha256": "aac45546c5fba28750936106f53de8f77ee11a07f20e4fed4b5d299a418fffce",
+        "epochs": null,
+        "wall_seconds": null
+      },
+      "1": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\4",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\4\\test_predictions.npz",
+        "test_predictions_sha256": "42c278286a283d7b6be2684028113368f7beea5901ba844a19befab6fb3276c0",
+        "run_args_sha256": "1bad31631dc979e765b1c12462f1e64726286ad4e6ce03bcf553c7141d2b0080",
+        "epochs": null,
+        "wall_seconds": null
+      },
+      "2": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\6",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\6\\test_predictions.npz",
+        "test_predictions_sha256": "2cc81ee2865dc94d1fc8ceef8b12c415c6b7d588d63bd76010fd096b64c78eb9",
+        "run_args_sha256": "d5984a7cc07d4270c61feca8c357325ee39ac1351b5ba22c1c4bce2523801493",
+        "epochs": null,
+        "wall_seconds": null
+      },
+      "3": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\9",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\9\\test_predictions.npz",
+        "test_predictions_sha256": "7dcd0e64a3ae20824f924ffbfab3f170288d19e9522b54356bc53307236bbc09",
+        "run_args_sha256": "b28ca176f89a734e54f739e51a42d81a0772fdfd650411fb3713c34c53b37e5d",
+        "epochs": 87,
+        "wall_seconds": 223.9
+      },
+      "4": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\8",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\8\\test_predictions.npz",
+        "test_predictions_sha256": "d6753268e521b1e57863eb2e985143fed3a9f750622018ca3acdee4aacbd35a7",
+        "run_args_sha256": "5352c524a4291d3312814e79407a22936e77699aca8e5ceab1e05b638143821e",
+        "epochs": 125,
+        "wall_seconds": 310.1
+      },
+      "5": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\10",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\10\\test_predictions.npz",
+        "test_predictions_sha256": "c8fff8670c963e3b2cd16a8f6d49effeb3901ff61d966a2a4c45e0360de21b65",
+        "run_args_sha256": "9f4f6b1e6ff2b8dc98a5e576643af5c004636ee88a7e3f4827419b38dbe9b3c5",
+        "epochs": 89,
+        "wall_seconds": 222.7
+      },
+      "6": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\11",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\11\\test_predictions.npz",
+        "test_predictions_sha256": "ffbb7072263abaec98694ff8ce0000d898b3abb10e6561fca23e15917fa6d2d1",
+        "run_args_sha256": "940c6179459649158be45c88f65cdf8fc0e6466b90acba7faf023c7de65b6ecc",
+        "epochs": 99,
+        "wall_seconds": 249.0
+      },
+      "7": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\12",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\12\\test_predictions.npz",
+        "test_predictions_sha256": "6d92a3456b2541f9831480a9a767b0dd971404fba8641c36a5b805c2661b0356",
+        "run_args_sha256": "290ef479c571c870886e6351b98e064b86b0f1e36b5d2e6ec63d0efc7cc89137",
+        "epochs": 52,
+        "wall_seconds": 129.7
+      },
+      "8": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\13",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\13\\test_predictions.npz",
+        "test_predictions_sha256": "56fc6722fbeffcbe571c1f8656827543d806f90bb59b8747270be935580b3ea2",
+        "run_args_sha256": "ab906b4969aac3261abfa690a041c63f7214151067deefac27f80c9d48e2efbd",
+        "epochs": 52,
+        "wall_seconds": 130.3
+      },
+      "9": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\14",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_2type_paper\\14\\test_predictions.npz",
+        "test_predictions_sha256": "5bc5339215bf38947a3c1681f413fe102c4a91366d208542afb3266930b5ca3e",
+        "run_args_sha256": "42c5a37f99fe7ed81c3c26e09c2c971cf7118f732eb2b54e7d1e40eed48dad84",
+        "epochs": 90,
+        "wall_seconds": 259.7
+      }
+    },
+    "M0_3t": {
+      "0": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\2",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\2\\test_predictions.npz",
+        "test_predictions_sha256": "133ae64e9f863f0e5e82f5d6d090fa0d76a3ec32cef39e0ed2a48c2d764c69f4",
+        "run_args_sha256": "14e2fb884614d800bb7813ca738b7ea071160c1ebc4683ec8860197c8ac17b52",
+        "epochs": 51,
+        "wall_seconds": 1443.5
+      },
+      "1": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\5",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\5\\test_predictions.npz",
+        "test_predictions_sha256": "7d8735fc6e5ed6b77968f8dc933b29e91de908720088e077ea5ca5a1e8c0e1f6",
+        "run_args_sha256": "111a37ef065791a99e6a784d09114b470ab9af81b9bce59d319741ebc55b4fd2",
+        "epochs": 52,
+        "wall_seconds": 1502.3
+      },
+      "2": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\6",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\6\\test_predictions.npz",
+        "test_predictions_sha256": "93f6da96183f55938320cb0c6fe242261cb5f3b0e5c768ec5a639891f50c5ee2",
+        "run_args_sha256": "6c455b5b454bc1dca9421d184c008fd1c78b26479fdf627214db50217fbbf4ca",
+        "epochs": 53,
+        "wall_seconds": 1522.2
+      },
+      "3": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\8",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\8\\test_predictions.npz",
+        "test_predictions_sha256": "1efbd18774836aa2b60decea650658f6e2127fbc02ffca5989710dbf6a60fc69",
+        "run_args_sha256": "7152eb452a113f68cd8386ed1dc6c2f146cec50ae90c3599de4cbc9c67357ba4",
+        "epochs": 54,
+        "wall_seconds": 2104.5
+      },
+      "4": {
+        "run_dir": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\11",
+        "test_predictions": "D:\\TrustReview\\Full Experiments\\server_archive\\trustreview\\proj\\saves\\MECCH\\all_3type_paper\\11\\test_predictions.npz",
+        "test_predictions_sha256": "d88f5449a89598f387e9396dbee0386664e5f135b5ac6940da6c6fb50038eacf",
+        "run_args_sha256": "3dc4cd9809acfae9bd3482b841c38f3459ccf69b813839d0a4441e466c137b63",
+        "epochs": 52,
+        "wall_seconds": 1453.7
+      }
+    }
+  },
+  "metrics": {
+    "M4_2t": {
+      "0": {
+        "macro_f1": 0.8580141805064104,
+        "accuracy": 0.8582486695694242,
+        "auroc": 0.9303075768942236
+      },
+      "1": {
+        "macro_f1": 0.8566043282204441,
+        "accuracy": 0.8572810836961781,
+        "auroc": 0.9354857464366091
+      },
+      "2": {
+        "macro_f1": 0.8573682441567025,
+        "accuracy": 0.8577648766328012,
+        "auroc": 0.9341672918229559
+      },
+      "3": {
+        "macro_f1": 0.8625920899915036,
+        "accuracy": 0.8630865989356555,
+        "auroc": 0.938702175543886
+      },
+      "4": {
+        "macro_f1": 0.8582783882783882,
+        "accuracy": 0.8587324625060474,
+        "auroc": 0.9322505626406601
+      },
+      "5": {
+        "macro_f1": 0.8694626332288844,
+        "accuracy": 0.8698597000483793,
+        "auroc": 0.9334274193548387
+      },
+      "6": {
+        "macro_f1": 0.8632567056279981,
+        "accuracy": 0.8635703918722787,
+        "auroc": 0.934787134283571
+      },
+      "7": {
+        "macro_f1": 0.8668385542259323,
+        "accuracy": 0.8674407353652637,
+        "auroc": 0.9344392348087023
+      },
+      "8": {
+        "macro_f1": 0.861143525565139,
+        "accuracy": 0.8616352201257862,
+        "auroc": 0.9375365716429108
+      },
+      "9": {
+        "macro_f1": 0.8605828583112126,
+        "accuracy": 0.861151427189163,
+        "auroc": 0.9344204801200301
+      }
+    },
+    "M0_2t": {
+      "0": {
+        "macro_f1": 0.7361560730533476,
+        "accuracy": 0.7402031930333817,
+        "auroc": 0.8210783945986497
+      },
+      "1": {
+        "macro_f1": 0.738471318509248,
+        "accuracy": 0.741170778906628,
+        "auroc": 0.8291363465866466
+      },
+      "2": {
+        "macro_f1": 0.7289011641265222,
+        "accuracy": 0.7348814707305273,
+        "auroc": 0.818179857464366
+      },
+      "3": {
+        "macro_f1": 0.7294092139767261,
+        "accuracy": 0.7382680212868892,
+        "auroc": 0.8108120780195048
+      },
+      "4": {
+        "macro_f1": 0.7317106697498521,
+        "accuracy": 0.7377842283502661,
+        "auroc": 0.8139816204051014
+      },
+      "5": {
+        "macro_f1": 0.7313321241651194,
+        "accuracy": 0.7363328495403967,
+        "auroc": 0.8172252438109527
+      },
+      "6": {
+        "macro_f1": 0.7399217216929947,
+        "accuracy": 0.745041122399613,
+        "auroc": 0.8252063015753939
+      },
+      "7": {
+        "macro_f1": 0.7179364358022362,
+        "accuracy": 0.7392356071601355,
+        "auroc": 0.8021099024756189
+      },
+      "8": {
+        "macro_f1": 0.7121579463053092,
+        "accuracy": 0.7310111272375424,
+        "auroc": 0.8051228432108027
+      },
+      "9": {
+        "macro_f1": 0.7386406524500403,
+        "accuracy": 0.7445573294629898,
+        "auroc": 0.8263587771942985
+      }
+    },
+    "M0_3t": {
+      "0": {
+        "macro_f1": 0.7054457633368749,
+        "accuracy": 0.7324625060474117,
+        "auroc": 0.7934658664666167
+      },
+      "1": {
+        "macro_f1": 0.7193412017040237,
+        "accuracy": 0.733913884857281,
+        "auroc": 0.8056095273818455
+      },
+      "2": {
+        "macro_f1": 0.7217264944239448,
+        "accuracy": 0.7324625060474117,
+        "auroc": 0.8004566766691673
+      },
+      "3": {
+        "macro_f1": 0.7254240758321562,
+        "accuracy": 0.7363328495403967,
+        "auroc": 0.8112621905476369
+      },
+      "4": {
+        "macro_f1": 0.7208255230521632,
+        "accuracy": 0.741170778906628,
+        "auroc": 0.8054182295573893
+      }
+    },
+    "M4_2t_summary": {
+      "n": 10,
+      "mean": {
+        "macro_f1": 0.8614141508112615,
+        "accuracy": 0.8618771165940979,
+        "auroc": 0.9345524193548389
+      },
+      "sample_std": {
+        "macro_f1": 0.0042248683686314705,
+        "accuracy": 0.004225309629599712,
+        "auroc": 0.002399380258254396
+      }
+    },
+    "M0_2t_summary": {
+      "n": 10,
+      "mean": {
+        "macro_f1": 0.7304637319831395,
+        "accuracy": 0.738848572810837,
+        "auroc": 0.8169211365341335
+      },
+      "sample_std": {
+        "macro_f1": 0.009133195319524971,
+        "accuracy": 0.004259332112683535,
+        "auroc": 0.009008747369682159
+      }
+    },
+    "M0_3t_summary": {
+      "n": 5,
+      "mean": {
+        "macro_f1": 0.7185526116698325,
+        "accuracy": 0.7352685050798258,
+        "auroc": 0.8032424981245312
+      },
+      "sample_std": {
+        "macro_f1": 0.007662702282616377,
+        "accuracy": 0.003658958955237364,
+        "auroc": 0.006670746380462815
+      }
+    }
+  },
+  "n_checks": 713,
+  "all_passed": true
+}

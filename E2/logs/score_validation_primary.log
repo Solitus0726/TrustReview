@@ -1,0 +1,93 @@
+
+2026-12-16 07:46:36 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E2/code/score_alignscore.py', '--split', 'validation']
+input validation n=2051 existing=0 missing=2051
+Lightning automatically upgraded your loaded checkpoint from v1.8.0.post1 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../weights/AlignScore-large.ckpt`
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/opt/conda/envs/e2/lib/python3.12/site-packages/pytorch_lightning/core/saving.py:216: Found keys that are not in the model state dict but in the checkpoint: ['base_model.embeddings.position_ids']
+loaded_alignscore seconds=12.9
+alignscore validation rows=25/2051 elapsed=29.0s
+alignscore validation rows=50/2051 elapsed=42.6s
+alignscore validation rows=75/2051 elapsed=58.8s
+alignscore validation rows=100/2051 elapsed=69.6s
+alignscore validation rows=125/2051 elapsed=78.0s
+alignscore validation rows=150/2051 elapsed=86.1s
+alignscore validation rows=175/2051 elapsed=95.7s
+alignscore validation rows=200/2051 elapsed=107.7s
+alignscore validation rows=225/2051 elapsed=117.4s
+alignscore validation rows=250/2051 elapsed=126.7s
+alignscore validation rows=275/2051 elapsed=137.6s
+alignscore validation rows=300/2051 elapsed=148.6s
+alignscore validation rows=325/2051 elapsed=159.5s
+alignscore validation rows=350/2051 elapsed=169.2s
+alignscore validation rows=375/2051 elapsed=179.4s
+WARNING:root:text_b too long...
+alignscore validation rows=400/2051 elapsed=188.8s
+alignscore validation rows=425/2051 elapsed=200.4s
+alignscore validation rows=450/2051 elapsed=214.7s
+alignscore validation rows=475/2051 elapsed=231.6s
+alignscore validation rows=500/2051 elapsed=246.2s
+alignscore validation rows=525/2051 elapsed=258.9s
+alignscore validation rows=550/2051 elapsed=271.3s
+alignscore validation rows=575/2051 elapsed=284.6s
+alignscore validation rows=600/2051 elapsed=298.6s
+alignscore validation rows=625/2051 elapsed=315.3s
+alignscore validation rows=650/2051 elapsed=330.4s
+alignscore validation rows=675/2051 elapsed=345.8s
+alignscore validation rows=700/2051 elapsed=358.5s
+alignscore validation rows=725/2051 elapsed=369.3s
+alignscore validation rows=750/2051 elapsed=380.2s
+alignscore validation rows=775/2051 elapsed=389.0s
+alignscore validation rows=800/2051 elapsed=399.9s
+alignscore validation rows=825/2051 elapsed=412.1s
+alignscore validation rows=850/2051 elapsed=423.8s
+alignscore validation rows=875/2051 elapsed=433.5s
+alignscore validation rows=900/2051 elapsed=442.7s
+alignscore validation rows=925/2051 elapsed=452.7s
+alignscore validation rows=950/2051 elapsed=462.5s
+alignscore validation rows=975/2051 elapsed=472.6s
+alignscore validation rows=1000/2051 elapsed=483.0s
+alignscore validation rows=1025/2051 elapsed=493.8s
+alignscore validation rows=1050/2051 elapsed=502.5s
+alignscore validation rows=1075/2051 elapsed=512.4s
+alignscore validation rows=1100/2051 elapsed=523.2s
+alignscore validation rows=1125/2051 elapsed=531.6s
+alignscore validation rows=1150/2051 elapsed=539.9s
+alignscore validation rows=1175/2051 elapsed=549.3s
+alignscore validation rows=1200/2051 elapsed=558.6s
+alignscore validation rows=1225/2051 elapsed=567.8s
+alignscore validation rows=1250/2051 elapsed=577.3s
+alignscore validation rows=1275/2051 elapsed=585.5s
+alignscore validation rows=1300/2051 elapsed=595.9s
+alignscore validation rows=1325/2051 elapsed=606.3s
+alignscore validation rows=1350/2051 elapsed=616.1s
+alignscore validation rows=1375/2051 elapsed=626.1s
+alignscore validation rows=1400/2051 elapsed=635.2s
+alignscore validation rows=1425/2051 elapsed=645.6s
+alignscore validation rows=1450/2051 elapsed=657.2s
+alignscore validation rows=1475/2051 elapsed=666.1s
+alignscore validation rows=1500/2051 elapsed=674.3s
+alignscore validation rows=1525/2051 elapsed=683.9s
+alignscore validation rows=1550/2051 elapsed=694.3s
+alignscore validation rows=1575/2051 elapsed=705.2s
+alignscore validation rows=1600/2051 elapsed=714.5s
+alignscore validation rows=1625/2051 elapsed=724.0s
+alignscore validation rows=1650/2051 elapsed=734.8s
+alignscore validation rows=1675/2051 elapsed=744.7s
+alignscore validation rows=1700/2051 elapsed=754.5s
+alignscore validation rows=1725/2051 elapsed=763.2s
+alignscore validation rows=1750/2051 elapsed=772.6s
+alignscore validation rows=1775/2051 elapsed=780.7s
+alignscore validation rows=1800/2051 elapsed=790.1s
+alignscore validation rows=1825/2051 elapsed=801.4s
+alignscore validation rows=1850/2051 elapsed=813.6s
+alignscore validation rows=1875/2051 elapsed=821.5s
+alignscore validation rows=1900/2051 elapsed=833.0s
+alignscore validation rows=1925/2051 elapsed=843.8s
+alignscore validation rows=1950/2051 elapsed=856.0s
+alignscore validation rows=1975/2051 elapsed=866.5s
+alignscore validation rows=2000/2051 elapsed=875.5s
+alignscore validation rows=2025/2051 elapsed=884.8s
+alignscore validation rows=2050/2051 elapsed=895.6s
+alignscore validation rows=2051/2051 elapsed=896.3s
+ALIGNSCORE_SCORE_OK validation 2051 raw_range 0.002304002409800887 0.709514856338501

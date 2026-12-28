@@ -1,0 +1,3 @@
+GCN_EPOCH 0 train_loss 0.693142 val_loss 0.692862 val_macro 0.3459 val_acc 0.5246 score 0.4353 best True best_epoch 0 counter 0 elapsed 6.6
+RESULT gcn {'seed': 0, 'epochs_completed': 1, 'early_stop': False, 'best_epoch': 0, 'test': {'accuracy': 0.5205611998064829, 'macro_f1': 0.34325474116331034, 'micro_f1': 0.5205611998064829, 'auroc': 0.6570189422355588, 'precision': 1.0, 'recall': 0.0010080645161290322, 'fpr': 0.0, 'n': 2067, 'n_pos': 992, 'n_neg': 1075, 'tn': 1075, 'fp': 0, 'fn': 991, 'tp': 1}, 'elapsed_seconds': 6.59}
+Using backend: pytorch

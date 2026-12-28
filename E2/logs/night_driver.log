@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/trustreview/论文返修/E2/code/run_e2_pipeline.py", line 62, in <module>
+    main()
+  File "/workspace/trustreview/论文返修/E2/code/run_e2_pipeline.py", line 46, in main
+    raise RuntimeError("E1 postvalidation did not finish successfully")
+RuntimeError: E1 postvalidation did not finish successfully
+2026-12-16 08:01:57 STEP_OK score_validation_primary
+2026-12-16 08:02:02 STEP_OK select_thresholds
+2026-12-16 08:16:44 STEP_OK score_test_primary
+2026-12-16 08:31:42 STEP_OK score_validation_repeat2
+2026-12-16 08:46:22 STEP_OK score_test_repeat2
+Traceback (most recent call last):
+  File "/workspace/trustreview/论文返修/E2/code/run_e2_pipeline.py", line 62, in <module>
+    main()
+  File "/workspace/trustreview/论文返修/E2/code/run_e2_pipeline.py", line 53, in main
+    run_step("evaluate", "evaluate_e2.py")
+  File "/workspace/trustreview/论文返修/E2/code/run_e2_pipeline.py", line 31, in run_step
+    raise RuntimeError(f"E2 step failed rc={rc}: {name}")
+RuntimeError: E2 step failed rc=1: evaluate

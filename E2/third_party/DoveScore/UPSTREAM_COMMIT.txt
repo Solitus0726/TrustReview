@@ -1,0 +1,9 @@
+Repository: https://github.com/dannalily/DoveScore
+Commit: 9ccdc7510fd1e57e12a88d2cec58fd6f47bbdae2
+Package: DoveScore 0.1.0
+License: Apache-2.0
+Collected: 2026-12-16
+
+The upstream-working-tree files are copied without modification. Python
+bytecode caches were omitted. The DeepSeek transport adapter and pilot live
+under 论文返修/E2/code and are not patched copies of the upstream modules.

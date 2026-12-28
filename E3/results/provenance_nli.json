@@ -1,0 +1,264 @@
+{
+  "method": "nli",
+  "model_id": "cross-encoder/nli-deberta-v3-base",
+  "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+  "license": "apache-2.0",
+  "model_dir_relpath": "weights/nli-deberta-v3-base",
+  "weight_sha256": "d8148c6d49e0a7925134294c56326c71fe0ab1dc390e37355e00c7efbb488afa",
+  "model_files": {
+    "files": {
+      "added_tokens.json": {
+        "bytes": 26,
+        "sha256": "a4b6bfe668f2b3cf6f0cd535e98a0663d2d0d4a4a15f13075ad3597d33985a23"
+      },
+      "config.json": {
+        "bytes": 1052,
+        "sha256": "897e756eb59d3183adb505952e7910e7cbc7750a43f3b3747a96b688d2b02a47"
+      },
+      "model.safetensors": {
+        "bytes": 737726552,
+        "sha256": "d8148c6d49e0a7925134294c56326c71fe0ab1dc390e37355e00c7efbb488afa"
+      },
+      "special_tokens_map.json": {
+        "bytes": 301,
+        "sha256": "ed7c099c988dbb414b18a6980d20cb57b91b7cd119f6f6941eb364b0e892e712"
+      },
+      "spm.model": {
+        "bytes": 2464616,
+        "sha256": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+      },
+      "tokenizer.json": {
+        "bytes": 8656624,
+        "sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1346,
+        "sha256": "f3eecd07c370ef0bf7dd3780d3cd68cf9c8b00c267e21a208ddcd8f82bfec1a6"
+      }
+    }
+  },
+  "config": {
+    "method": "nli",
+    "model_id": "cross-encoder/nli-deberta-v3-base",
+    "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "license": "apache-2.0",
+    "model_dir_relpath": "weights/nli-deberta-v3-base",
+    "weight_file": "model.safetensors",
+    "weight_bytes": 737726552,
+    "weight_sha256": "d8148c6d49e0a7925134294c56326c71fe0ab1dc390e37355e00c7efbb488afa",
+    "max_length": 512,
+    "id2label": {
+      "0": "contradiction",
+      "1": "entailment",
+      "2": "neutral"
+    },
+    "fake_score": "softmax(logits)[0] = p(contradiction)",
+    "single_truncation": "longest_first",
+    "sentence_split": "nltk.sent_tokenize",
+    "full_fallback": {
+      "sentence_capacity": 253,
+      "sentence_step": 126,
+      "paper_capacity": 256,
+      "paper_step": 128
+    },
+    "batch_size": 32
+  },
+  "common_environment": {
+    "code_commit": "f37e74a2bbbb780b28656229311412e2c0f6e218",
+    "git_head_at_record": "",
+    "python": "3.12.7",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.51.3",
+    "numpy": "2.2.4",
+    "scikit_learn": "1.6.1",
+    "cuda_device": "NVIDIA GeForce RTX 5090",
+    "device": "cuda",
+    "input_manifest_sha256": "bbcc20e7ebe29ec77d3c6e0e82de98da4cdd47ab8a02536a80a6812e4ade3e3c",
+    "dataset_sha256": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+    "split_sha256": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9"
+  },
+  "commands": [
+    "/opt/conda/envs/e2/bin/python E3/code/score_nli.py --split validation",
+    "/opt/conda/envs/e2/bin/python E3/code/score_nli.py --split test",
+    "/opt/conda/envs/e2/bin/python E3/code/score_nli.py --split validation --repeat-id 2",
+    "/opt/conda/envs/e2/bin/python E3/code/score_nli.py --split test --repeat-id 2"
+  ],
+  "scoring_artifacts": {
+    "nli_audit_test.json": {
+      "sha256": "ceffb99523ed568742d0f05835d96fc3de3b300917410e443682d5277ce0af3b",
+      "content": {
+        "split": "test",
+        "repeat_id": 1,
+        "n": 2067,
+        "n_sentences": 43456,
+        "n_fallback_sentences": 153,
+        "n_fallback_pairs": 712,
+        "n_single_truncated_rows": 1431,
+        "n_single_truncated_paper_side": 299,
+        "n_single_truncated_review_side": 1413,
+        "n_single_truncated_both_sides": 281,
+        "mean_single_paper_retained_fraction": 0.9786646888889996,
+        "mean_single_review_retained_fraction": 0.6957808023841795,
+        "mean_single_content_retained_fraction": 0.7598044503448705,
+        "min_sentence_token_coverage": 1.0,
+        "min_paper_token_coverage": 1.0,
+        "seconds": 192.5,
+        "model_id": "cross-encoder/nli-deberta-v3-base",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+        "id2label": {
+          "0": "contradiction",
+          "1": "entailment",
+          "2": "neutral"
+        }
+      }
+    },
+    "nli_audit_test_repeat2.json": {
+      "sha256": "26d447ebb39f2f56d0de4e9cf3dc0164955f076e6959ce4d00b8c0d7c8ed5c9f",
+      "content": {
+        "split": "test",
+        "repeat_id": 2,
+        "n": 2067,
+        "n_sentences": 43456,
+        "n_fallback_sentences": 153,
+        "n_fallback_pairs": 712,
+        "n_single_truncated_rows": 1431,
+        "n_single_truncated_paper_side": 299,
+        "n_single_truncated_review_side": 1413,
+        "n_single_truncated_both_sides": 281,
+        "mean_single_paper_retained_fraction": 0.9786646888889996,
+        "mean_single_review_retained_fraction": 0.6957808023841795,
+        "mean_single_content_retained_fraction": 0.7598044503448705,
+        "min_sentence_token_coverage": 1.0,
+        "min_paper_token_coverage": 1.0,
+        "seconds": 192.3,
+        "model_id": "cross-encoder/nli-deberta-v3-base",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+        "id2label": {
+          "0": "contradiction",
+          "1": "entailment",
+          "2": "neutral"
+        }
+      }
+    },
+    "nli_audit_validation.json": {
+      "sha256": "c3c424f7b533e25b28685336c26db007a19bdee85eebf1563085e34df4b4796e",
+      "content": {
+        "split": "validation",
+        "repeat_id": 1,
+        "n": 2051,
+        "n_sentences": 44114,
+        "n_fallback_sentences": 264,
+        "n_fallback_pairs": 1024,
+        "n_single_truncated_rows": 1441,
+        "n_single_truncated_paper_side": 272,
+        "n_single_truncated_review_side": 1419,
+        "n_single_truncated_both_sides": 250,
+        "mean_single_paper_retained_fraction": 0.9779578756339075,
+        "mean_single_review_retained_fraction": 0.6920268186415807,
+        "mean_single_content_retained_fraction": 0.7539620499653101,
+        "min_sentence_token_coverage": 1.0,
+        "min_paper_token_coverage": 1.0,
+        "seconds": 191.7,
+        "model_id": "cross-encoder/nli-deberta-v3-base",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+        "id2label": {
+          "0": "contradiction",
+          "1": "entailment",
+          "2": "neutral"
+        }
+      }
+    },
+    "nli_audit_validation_repeat2.json": {
+      "sha256": "80b1954b816ac7db6f8ddcbd168fac09d7ac09c33d4e8db0ca2c7d611851e920",
+      "content": {
+        "split": "validation",
+        "repeat_id": 2,
+        "n": 2051,
+        "n_sentences": 44114,
+        "n_fallback_sentences": 264,
+        "n_fallback_pairs": 1024,
+        "n_single_truncated_rows": 1441,
+        "n_single_truncated_paper_side": 272,
+        "n_single_truncated_review_side": 1419,
+        "n_single_truncated_both_sides": 250,
+        "mean_single_paper_retained_fraction": 0.9779578756339075,
+        "mean_single_review_retained_fraction": 0.6920268186415807,
+        "mean_single_content_retained_fraction": 0.7539620499653101,
+        "min_sentence_token_coverage": 1.0,
+        "min_paper_token_coverage": 1.0,
+        "seconds": 191.3,
+        "model_id": "cross-encoder/nli-deberta-v3-base",
+        "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+        "id2label": {
+          "0": "contradiction",
+          "1": "entailment",
+          "2": "neutral"
+        }
+      }
+    },
+    "nli_sentence_test.csv": {
+      "sha256": "93871ccb45a0c9b2c3049b618acb9457eeab3ee1bda22c828e93e30fa0b0228f",
+      "bytes": 436845
+    },
+    "nli_sentence_test_repeat2.csv": {
+      "sha256": "93871ccb45a0c9b2c3049b618acb9457eeab3ee1bda22c828e93e30fa0b0228f",
+      "bytes": 436845
+    },
+    "nli_sentence_validation.csv": {
+      "sha256": "9f762d5e20c85f1ecc3e115ee22e7872dd978e5940c0b454e70e404287d9dc71",
+      "bytes": 444250
+    },
+    "nli_sentence_validation_repeat2.csv": {
+      "sha256": "9f762d5e20c85f1ecc3e115ee22e7872dd978e5940c0b454e70e404287d9dc71",
+      "bytes": 444250
+    },
+    "nli_single_test.csv": {
+      "sha256": "b6b42182a1bb4506890582205e3ce0eb74480b1352350be751fe15bdff6111a1",
+      "bytes": 431841
+    },
+    "nli_single_test_repeat2.csv": {
+      "sha256": "b6b42182a1bb4506890582205e3ce0eb74480b1352350be751fe15bdff6111a1",
+      "bytes": 431841
+    },
+    "nli_single_validation.csv": {
+      "sha256": "52ae1ac5d464a25948e8a3ab2782ea41b20d1d9c7ac3c590d845d94a168c55c1",
+      "bytes": 439277
+    },
+    "nli_single_validation_repeat2.csv": {
+      "sha256": "52ae1ac5d464a25948e8a3ab2782ea41b20d1d9c7ac3c590d845d94a168c55c1",
+      "bytes": 439277
+    },
+    "nli_sentence_details_test.csv": {
+      "sha256": "bf438a081fb9891bbdcd447f14264d5710c54a4002c29311a2f8ab79b5aaa105",
+      "bytes": 5774297
+    },
+    "nli_sentence_details_test_repeat2.csv": {
+      "sha256": "bf438a081fb9891bbdcd447f14264d5710c54a4002c29311a2f8ab79b5aaa105",
+      "bytes": 5774297
+    },
+    "nli_sentence_details_validation.csv": {
+      "sha256": "b6802be8ec121c65541437d691e6f20923bbbe534f9e91b1d45b1a2c6b4f3d06",
+      "bytes": 5861003
+    },
+    "nli_sentence_details_validation_repeat2.csv": {
+      "sha256": "b6802be8ec121c65541437d691e6f20923bbbe534f9e91b1d45b1a2c6b4f3d06",
+      "bytes": 5861003
+    },
+    "nli_input_audit_validation.csv": {
+      "sha256": "7ded44ebe6ff8143faa922ace815f169cf9b8af518b95a0c35047f7ba56e71dd",
+      "bytes": 147093
+    },
+    "nli_input_audit_validation_repeat2.csv": {
+      "sha256": "7ded44ebe6ff8143faa922ace815f169cf9b8af518b95a0c35047f7ba56e71dd",
+      "bytes": 147093
+    },
+    "nli_input_audit_test.csv": {
+      "sha256": "4c1ec4bc2dea7e8b1f4f8152c93d74931b29938e1d0196e367c7bf96f904e6ea",
+      "bytes": 147957
+    },
+    "nli_input_audit_test_repeat2.csv": {
+      "sha256": "4c1ec4bc2dea7e8b1f4f8152c93d74931b29938e1d0196e367c7bf96f904e6ea",
+      "bytes": 147957
+    }
+  }
+}

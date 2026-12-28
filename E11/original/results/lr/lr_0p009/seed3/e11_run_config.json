@@ -1,0 +1,11 @@
+{
+  "axis": "learning_rate",
+  "value": "0.009",
+  "seed": 3,
+  "hidden_dim": 64,
+  "lr": 0.009,
+  "context_dir": "/workspace/trustreview/E11/original/data/graphs/ratio_70_15_15",
+  "dataset": "original",
+  "design": "E11 single-axis sensitivity override on the frozen main M4 recipe",
+  "mean_encoder_width_compat": true
+}

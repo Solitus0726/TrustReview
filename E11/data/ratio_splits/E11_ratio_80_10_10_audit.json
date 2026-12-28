@@ -1,0 +1,33 @@
+{
+  "ratio": "80_10_10",
+  "task": "ratio_80_10_10",
+  "split_seed": 1088,
+  "sampling_seeds": {
+    "train": 4012082545,
+    "val": 3747261877,
+    "test": 3830028606
+  },
+  "target_ratio_only": true,
+  "protocol": "B",
+  "counts": {
+    "train": {
+      "papers": 80,
+      "reviews": 215,
+      "positive": 129,
+      "negative": 86
+    },
+    "val": {
+      "papers": 10,
+      "reviews": 37,
+      "positive": 26,
+      "negative": 11
+    },
+    "test": {
+      "papers": 10,
+      "reviews": 39,
+      "positive": 28,
+      "negative": 11
+    }
+  },
+  "source_sha256": "7c7f28596780831871d18ea5926e09f2d869f879286bf362e635dfbe2c673c10"
+}

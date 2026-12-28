@@ -1,0 +1,407 @@
+{
+  "source_manifest": "D:\\TrustReview\\论文返修\\第一阶段\\E7\\results\\E7_external_manifest.csv",
+  "source_manifest_sha256": "7c7f28596780831871d18ea5926e09f2d869f879286bf362e635dfbe2c673c10",
+  "rules": {
+    "fixed_seed": 1088,
+    "cv_seed": 20261216,
+    "fixed_procedure": "paper positive-rate stratum <=0.25, <=0.75, >0.75; train_test_split 0.30 then validation/test 0.5",
+    "cv_procedure": "StratifiedKFold(5, shuffle) on stratum; within remaining 80, train_test_split 20 percent validation",
+    "sampling": "keep all negatives; sample min(all positives, floor(1.5 * negatives)) positives without replacement",
+    "sampling_seeds": "first four bytes of sha256('TrustReview-E8-sampling-v1|task|fold|split'), big endian"
+  },
+  "fixed": {
+    "natural": {
+      "train": {
+        "papers": 70,
+        "reviews": 266,
+        "positive": 192,
+        "negative": 74
+      },
+      "val": {
+        "papers": 15,
+        "reviews": 56,
+        "positive": 39,
+        "negative": 17
+      },
+      "test": {
+        "papers": 15,
+        "reviews": 58,
+        "positive": 41,
+        "negative": 17
+      }
+    },
+    "protocols": {
+      "A": {
+        "train": {
+          "papers": 70,
+          "reviews": 185,
+          "positive": 111,
+          "negative": 74
+        },
+        "val": {
+          "papers": 15,
+          "reviews": 42,
+          "positive": 25,
+          "negative": 17
+        },
+        "test": {
+          "papers": 15,
+          "reviews": 42,
+          "positive": 25,
+          "negative": 17
+        }
+      },
+      "B": {
+        "train": {
+          "papers": 70,
+          "reviews": 185,
+          "positive": 111,
+          "negative": 74
+        },
+        "val": {
+          "papers": 15,
+          "reviews": 56,
+          "positive": 39,
+          "negative": 17
+        },
+        "test": {
+          "papers": 15,
+          "reviews": 58,
+          "positive": 41,
+          "negative": 17
+        }
+      }
+    },
+    "seed": 1088
+  },
+  "cv": {
+    "folds": [
+      {
+        "fold": 0,
+        "natural": {
+          "train": {
+            "papers": 64,
+            "reviews": 244,
+            "positive": 172,
+            "negative": 72
+          },
+          "val": {
+            "papers": 16,
+            "reviews": 59,
+            "positive": 42,
+            "negative": 17
+          },
+          "test": {
+            "papers": 20,
+            "reviews": 77,
+            "positive": 58,
+            "negative": 19
+          }
+        },
+        "protocols": {
+          "A": {
+            "train": {
+              "papers": 64,
+              "reviews": 180,
+              "positive": 108,
+              "negative": 72
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 42,
+              "positive": 25,
+              "negative": 17
+            },
+            "test": {
+              "papers": 17,
+              "reviews": 47,
+              "positive": 28,
+              "negative": 19
+            }
+          },
+          "B": {
+            "train": {
+              "papers": 64,
+              "reviews": 180,
+              "positive": 108,
+              "negative": 72
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 59,
+              "positive": 42,
+              "negative": 17
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 77,
+              "positive": 58,
+              "negative": 19
+            }
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "natural": {
+          "train": {
+            "papers": 64,
+            "reviews": 247,
+            "positive": 178,
+            "negative": 69
+          },
+          "val": {
+            "papers": 16,
+            "reviews": 59,
+            "positive": 40,
+            "negative": 19
+          },
+          "test": {
+            "papers": 20,
+            "reviews": 74,
+            "positive": 54,
+            "negative": 20
+          }
+        },
+        "protocols": {
+          "A": {
+            "train": {
+              "papers": 63,
+              "reviews": 172,
+              "positive": 103,
+              "negative": 69
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 47,
+              "positive": 28,
+              "negative": 19
+            },
+            "test": {
+              "papers": 19,
+              "reviews": 50,
+              "positive": 30,
+              "negative": 20
+            }
+          },
+          "B": {
+            "train": {
+              "papers": 63,
+              "reviews": 172,
+              "positive": 103,
+              "negative": 69
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 59,
+              "positive": 40,
+              "negative": 19
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 74,
+              "positive": 54,
+              "negative": 20
+            }
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "natural": {
+          "train": {
+            "papers": 64,
+            "reviews": 244,
+            "positive": 173,
+            "negative": 71
+          },
+          "val": {
+            "papers": 16,
+            "reviews": 62,
+            "positive": 44,
+            "negative": 18
+          },
+          "test": {
+            "papers": 20,
+            "reviews": 74,
+            "positive": 55,
+            "negative": 19
+          }
+        },
+        "protocols": {
+          "A": {
+            "train": {
+              "papers": 63,
+              "reviews": 177,
+              "positive": 106,
+              "negative": 71
+            },
+            "val": {
+              "papers": 15,
+              "reviews": 45,
+              "positive": 27,
+              "negative": 18
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 47,
+              "positive": 28,
+              "negative": 19
+            }
+          },
+          "B": {
+            "train": {
+              "papers": 63,
+              "reviews": 177,
+              "positive": 106,
+              "negative": 71
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 62,
+              "positive": 44,
+              "negative": 18
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 74,
+              "positive": 55,
+              "negative": 19
+            }
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "natural": {
+          "train": {
+            "papers": 64,
+            "reviews": 243,
+            "positive": 179,
+            "negative": 64
+          },
+          "val": {
+            "papers": 16,
+            "reviews": 61,
+            "positive": 43,
+            "negative": 18
+          },
+          "test": {
+            "papers": 20,
+            "reviews": 76,
+            "positive": 50,
+            "negative": 26
+          }
+        },
+        "protocols": {
+          "A": {
+            "train": {
+              "papers": 63,
+              "reviews": 160,
+              "positive": 96,
+              "negative": 64
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 45,
+              "positive": 27,
+              "negative": 18
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 65,
+              "positive": 39,
+              "negative": 26
+            }
+          },
+          "B": {
+            "train": {
+              "papers": 63,
+              "reviews": 160,
+              "positive": 96,
+              "negative": 64
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 61,
+              "positive": 43,
+              "negative": 18
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 76,
+              "positive": 50,
+              "negative": 26
+            }
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "natural": {
+          "train": {
+            "papers": 64,
+            "reviews": 239,
+            "positive": 170,
+            "negative": 69
+          },
+          "val": {
+            "papers": 16,
+            "reviews": 62,
+            "positive": 47,
+            "negative": 15
+          },
+          "test": {
+            "papers": 20,
+            "reviews": 79,
+            "positive": 55,
+            "negative": 24
+          }
+        },
+        "protocols": {
+          "A": {
+            "train": {
+              "papers": 63,
+              "reviews": 172,
+              "positive": 103,
+              "negative": 69
+            },
+            "val": {
+              "papers": 14,
+              "reviews": 37,
+              "positive": 22,
+              "negative": 15
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 60,
+              "positive": 36,
+              "negative": 24
+            }
+          },
+          "B": {
+            "train": {
+              "papers": 63,
+              "reviews": 172,
+              "positive": 103,
+              "negative": 69
+            },
+            "val": {
+              "papers": 16,
+              "reviews": 62,
+              "positive": 47,
+              "negative": 15
+            },
+            "test": {
+              "papers": 20,
+              "reviews": 79,
+              "positive": 55,
+              "negative": 24
+            }
+          }
+        }
+      }
+    ],
+    "seed": 20261216
+  }
+}

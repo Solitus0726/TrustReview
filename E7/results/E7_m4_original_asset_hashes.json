@@ -1,0 +1,265 @@
+{
+  "source": "local Full Experiments/server_archive original M4 seed mapping via E4_reuse_audit",
+  "seeds": {
+    "0": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "4a029ab419ff8d3cb785ef218b1d126341a7105e58ec28775728aee910178429"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "dc4d494def6948fbad64c7797cb5db584b0c51c0100055f658ecf231d2b0eb70"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "8d691cdd5d0da6e1335d84b1d64d0752eec2d60f0f0fdce7b9eac515aa38c4a6"
+      },
+      "result.txt": {
+        "bytes": 134,
+        "sha256": "1527293b66da6cabe20a704d75be9286aec9b21d9ba32d80379a66f47bab5ba6"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "1": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "1efbdc470ec1117bfd42549972278b784640dc0bd74083e43956a66b68205e6b"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "1d1fa29dcf94b10938bfbf7a33942244753f7637e48af05c8d0d9f8aaeada960"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "f38a22536253c5e19b697870c6c6e859e4369108dabcc08397e430b2261a27ab"
+      },
+      "result.txt": {
+        "bytes": 134,
+        "sha256": "2fd81d7478e7b0ab5498bb5121b83a30f9d964f94d999adb38196869fb185c98"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "2": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "7ff424806b09532bcaa5215ae0a42867c0873c6086fbd4b2db7f446c0f71f1b7"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "5e02c4cdc71479ac0d2d915e91fdc4b5cc7ef5c821211f5a12ddadbec95a06d8"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "d9fde450450d735527c7d63a33147d281625248a3e71186bfa248d63cce07555"
+      },
+      "result.txt": {
+        "bytes": 134,
+        "sha256": "9d9c6c4bb584555e86ee8371a841c69f62741b26251f4eb1065da186642d01a3"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "3": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "5d5fe4dde5a752f251f71594bdee3d4628289438eb10b5b8567000633e9142aa"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "8da954193dfbcf4150247590cdbb732e23aac14bd88a5a510309bbb5fcfeb5e4"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "e805c95edb0cbfb9f546c62df9bc17dc431d31b49ee5069f0e1ba7db786ac461"
+      },
+      "result.txt": {
+        "bytes": 134,
+        "sha256": "207ee5f1c5b407dc820ed51fa923c763d2a9fda868596bdcd0cceb575fb72945"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "4": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "1456ac7725b3841f527c9232eb2252e115daaf19c00cf4cea7152f8d09aef7f4"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "064bd6b7cbe6ee94bdf9a6f8bd8a41cad31bdc9590f8ce3e7b35e9794a2670df"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "9bf2dbfb472965a48611dbbc4c072874becdad08e9a1297eaa9914f8e6ae5156"
+      },
+      "result.txt": {
+        "bytes": 134,
+        "sha256": "7df6917620bfa8a5447a821096d72b40b9513076fa6644fcabc08307130ce4ed"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "5": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "e3528cc23fe7c6be7c44d447f9e61a2f70531a0fa373e5d2a213194fb1038272"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "68f64c147c5f7c279429b4c5bcc9feff8ba07dc4e85cb9a5cdcc725a9bd56ce4"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "fbd4a2fa3d163493c66a617ff4e664391975bde1f174c3fc6d11c5a54885a145"
+      },
+      "result.txt": {
+        "bytes": 135,
+        "sha256": "0d93ed9755b780f952cc16b9d24870e647065358f54963a9858725da5c65a3f0"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "6": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "eb1a24f855b4aecc4498b4e6010de1a61c37d5b66154c85afe0e03429e749290"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "fe38e2f796cebdee07e24411e02dc20b5244a6c9d2cb2cbb7b0cd252338c9cc0"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "02155c272c4692643c7c71efe1d289ede67ba46756218a740634c7ebd5a55838"
+      },
+      "result.txt": {
+        "bytes": 134,
+        "sha256": "56e5c68ad366154157becadf77dc9d81d2b7b6ff33196f3de05dc47261907024"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "7": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "427dd4d2104c5fa272ff1d0639fff309ca10b23b5038656563c0472172bf4457"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "cd1238bf09e4e8668875dcf6c6ea8583f1ad3cfbd2f0f8e157e399f9a9770e89"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "11686910974a08ceea25c245367bf68b4abd82408d3dfd4482d792e0d503ec9a"
+      },
+      "result.txt": {
+        "bytes": 135,
+        "sha256": "74e628d788dbdb1026aaf86c766bcf1021a11808331fadaebb080a83ebea8897"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "8": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "f268928c95156ef7f8ea1d632b367fea55635dca66879b05145568d03bbc1f53"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "74a7adfc39f649550df2adee25910b690fdc91042ef5587b136eb6a467e9953b"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "bac260bf457a6cc9ee2d34ae971ddce6b5b4e8419774d86850880b6f1a25fa5e"
+      },
+      "result.txt": {
+        "bytes": 134,
+        "sha256": "f904b36ffb4753cd5d529733c0de1afe1349340c82c6965ae811b64d50eef97d"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    },
+    "9": {
+      "checkpoint.pt": {
+        "bytes": 2609047,
+        "sha256": "f2f09d918f2f320631b093c516b783c9631e306e1dcfe9a46b474287094dd2e4"
+      },
+      "run_args.json": {
+        "bytes": 913,
+        "sha256": "3eccfd1724a04580491f23ea175f639595cd49b49c15284d834a97d8623cb490"
+      },
+      "test_predictions.npz": {
+        "bytes": 67418,
+        "sha256": "0ca0e7ad3a5d1a877887829af1172feb04f907764b7a27333011850abea9a65c"
+      },
+      "result.txt": {
+        "bytes": 135,
+        "sha256": "8f6d1f9a25135de0ad6839b6ad9820a23c32952777598d781796436bf0395187"
+      },
+      "MECCH.json": {
+        "bytes": 266,
+        "sha256": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b"
+      },
+      "base.json": {
+        "bytes": 286,
+        "sha256": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34"
+      }
+    }
+  }
+}

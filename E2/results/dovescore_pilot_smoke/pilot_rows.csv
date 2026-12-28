@@ -1,0 +1,2 @@
+row_id,Paper_id,label,ok,error,total_score,fake_score,event_score,order_score,descriptive_score,n_events,n_descriptives,n_true_events,n_true_descriptives,duration_seconds,requests,requests_failed,prompt_tokens,completion_tokens,reasoning_content_present
+0,ACL2017_104,0,True,,0.12903225806451613,0.8709677419354839,0.17647058823529413,0.0,0.2857142857142857,17,14,3,4,15.679,34,0,10866,818,False

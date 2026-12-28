@@ -1,0 +1,5 @@
+model_group,model_key,role,n_seeds,n_mixed_papers,mean_difference_over_seeds,sd_difference_over_seeds,positive_difference_papers_mean_over_seeds,positive_difference_papers_min,positive_difference_papers_max,mean_difference_seed_averaged_scores,positive_difference_papers_seed_averaged_scores,bootstrap_ci_low,bootstrap_ci_high,valid_bootstrap_replicates
+M4_10seed,M4,primary,10,60,-0.009329391550096863,0.01766586066971979,30.3,28,32,-0.009329391550096875,31,-0.13711944336945675,0.11068860234661143,1000
+M4_seed0_4,M4,secondary_descriptive,5,60,-0.0018861542974223547,0.01592182848038411,30.0,29,32,-0.0018861542974223627,30,-0.1285982970478298,0.11569432441057952,1000
+E1_DeBERTa_v3_large_5seed,E1_DeBERTa_v3_large,secondary_descriptive,5,60,-0.004234547396465334,0.004295954232452454,36.8,36,38,-0.0042345473964653345,36,-0.016844830125630927,0.010198220339625141,1000
+E1_RoBERTa_large_5seed,E1_RoBERTa_large,secondary_descriptive,5,60,0.006130291056225461,0.007751175883691062,37.0,35,38,0.006130291056225461,35,-0.003640618996222507,0.01737063958735431,1000

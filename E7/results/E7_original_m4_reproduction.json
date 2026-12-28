@@ -1,0 +1,138 @@
+{
+  "created_at": "2026-12-17T13:42:20+08:00",
+  "all_passed": true,
+  "device": "NVIDIA A100-SXM4-40GB",
+  "torch": "1.10.2+cu113",
+  "dgl": "0.7.2",
+  "in_dim_dict": {
+    "paper": 5000,
+    "review": 5005
+  },
+  "out_dim": 2,
+  "g_meta_nodes": 16643,
+  "g_meta_edges": 199474,
+  "n_metapaths": 2,
+  "seeds": [
+    {
+      "seed": 0,
+      "checkpoint_sha256": "4a029ab419ff8d3cb785ef218b1d126341a7105e58ec28775728aee910178429",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.54,
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "checkpoint_sha256": "1efbdc470ec1117bfd42549972278b784640dc0bd74083e43956a66b68205e6b",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.29,
+      "passed": true
+    },
+    {
+      "seed": 2,
+      "checkpoint_sha256": "7ff424806b09532bcaa5215ae0a42867c0873c6086fbd4b2db7f446c0f71f1b7",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.27,
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "checkpoint_sha256": "5d5fe4dde5a752f251f71594bdee3d4628289438eb10b5b8567000633e9142aa",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.26,
+      "passed": true
+    },
+    {
+      "seed": 4,
+      "checkpoint_sha256": "1456ac7725b3841f527c9232eb2252e115daaf19c00cf4cea7152f8d09aef7f4",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.26,
+      "passed": true
+    },
+    {
+      "seed": 5,
+      "checkpoint_sha256": "e3528cc23fe7c6be7c44d447f9e61a2f70531a0fa373e5d2a213194fb1038272",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.27,
+      "passed": true
+    },
+    {
+      "seed": 6,
+      "checkpoint_sha256": "eb1a24f855b4aecc4498b4e6010de1a61c37d5b66154c85afe0e03429e749290",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.26,
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "checkpoint_sha256": "427dd4d2104c5fa272ff1d0639fff309ca10b23b5038656563c0472172bf4457",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.27,
+      "passed": true
+    },
+    {
+      "seed": 8,
+      "checkpoint_sha256": "f268928c95156ef7f8ea1d632b367fea55635dca66879b05145568d03bbc1f53",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.25,
+      "passed": true
+    },
+    {
+      "seed": 9,
+      "checkpoint_sha256": "f2f09d918f2f320631b093c516b783c9631e306e1dcfe9a46b474287094dd2e4",
+      "n_test": 2067,
+      "node_id_order_equal": true,
+      "max_abs_logits": 0.0,
+      "max_abs_prob": 0.0,
+      "argmax_mismatch": 0,
+      "prediction_ulps": 0,
+      "seconds": 0.26,
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 10.01
+}

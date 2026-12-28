@@ -1,0 +1,38 @@
+{
+  "prevalence": 0.7157894736842105,
+  "all_positive": {
+    "n": 380,
+    "positives": 272,
+    "negatives": 108,
+    "predicted_positive": 380,
+    "tp": 272,
+    "fn": 0,
+    "fp": 108,
+    "tn": 0,
+    "auroc": 0.5,
+    "accuracy": 0.7157894736842105,
+    "macro_f1": 0.4171779141104294,
+    "precision": 0.7157894736842105,
+    "recall": 1.0,
+    "fpr": 1.0,
+    "balanced_accuracy": 0.5
+  },
+  "all_negative": {
+    "n": 380,
+    "positives": 272,
+    "negatives": 108,
+    "predicted_positive": 0,
+    "tp": 0,
+    "fn": 272,
+    "fp": 0,
+    "tn": 108,
+    "auroc": 0.5,
+    "accuracy": 0.28421052631578947,
+    "macro_f1": 0.22131147540983606,
+    "precision": 0.0,
+    "recall": 0.0,
+    "fpr": 0.0,
+    "balanced_accuracy": 0.5
+  },
+  "note": "majority is all-positive at prevalence 272/380. AUROC is not a meaningful ranking metric for constant predictions."
+}

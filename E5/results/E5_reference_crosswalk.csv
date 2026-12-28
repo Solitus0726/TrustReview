@@ -1,0 +1,5 @@
+crosswalk_id,e5_method_id,e4_reference_label,source_group,relationship,n_runs_compared,max_abs_metric_difference,note
+full_ref_full_m4__M4|2t,ref_full_m4,M4|2t,M4,identical underlying runs,10,1.1102230246251565e-16,"E4 reuses the original M4/M0 runs; register once, no duplicate method rows"
+full_ref_full_m0__M0|2t,ref_full_m0,M0|2t,M0,identical underlying runs,10,0.0,"E4 reuses the original M4/M0 runs; register once, no duplicate method rows"
+ref_m0_3t,ref_m0_3t,M0|3t,M0|3t,E4-reused three-type baseline,5,0.0,"Separate five-seed all_3type_paper baseline, not one of t21 M0-M7 all_2type_paper groups"
+ref_full_m4__paired_seed0_4,ref_full_m4,M4|2t seed 0-4,M4,paired subset view of ref_full_m4,5,8.977193988179977e-17,Derived summary view only; no duplicate per-seed rows and not a new method

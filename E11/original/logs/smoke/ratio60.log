@@ -1,0 +1,5 @@
+edge weight: ones | mean 1.000000 std 0.000000 min 1.000000 max 1.000000
+EPOCH 0 train_loss 0.383995 val_acc 0.8524 val_auroc 0.9411 val_macro 0.8524 val_micro 0.8524 best True best_epoch 0 counter 0 elapsed 8.9
+EPOCH 1 train_loss 0.271620 val_acc 0.8663 val_auroc 0.9428 val_macro 0.8661 val_micro 0.8663 best True best_epoch 1 counter 0 elapsed 11.9
+RESULT {"seed": 0, "epochs_completed": 2, "early_stop": false, "best_epoch": 1, "best_score": 0.8661981692201244, "test": {"accuracy": 0.8542950344327654, "auroc": 0.9323107886937675, "macro_f1": 0.8542038457696008, "micro_f1": 0.8542950344327654, "n": 2759}, "elapsed_seconds": 6.305978059768677}
+Using backend: pytorch

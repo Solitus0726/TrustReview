@@ -1,0 +1,8 @@
+{
+  "variant": "A4_no_gated_residual",
+  "seed": 1,
+  "tn": 536,
+  "fp": 539,
+  "fn": 462,
+  "tp": 530
+}

@@ -1,0 +1,206 @@
+{
+  "method": "DoveScore (DeepSeek-V4.1-Flash-1214 API backend)",
+  "threshold": 0.6432676518883416,
+  "n_test": 2067,
+  "test_metrics": {
+    "macro_f1": 0.6018545740635477,
+    "accuracy": 0.6047411707789067,
+    "auroc": 0.6380729557389347,
+    "tp": 713,
+    "fn": 279,
+    "fp": 538,
+    "tn": 537,
+    "pred_fake_rate": 0.6052249637155298,
+    "threshold": 0.6432676518883416
+  },
+  "official_sorter_fallback_rows_test": [
+    4413,
+    5321
+  ],
+  "test_ci_95": {
+    "macro_f1": [
+      0.5811196643494742,
+      0.6202816709682201
+    ],
+    "accuracy": [
+      0.5848049837486458,
+      0.6229463310074141
+    ],
+    "auroc": [
+      0.6161059930307579,
+      0.6609221719335275
+    ]
+  },
+  "n_bootstrap_valid": 1000,
+  "m4_ten_seed_mean": {
+    "macro_f1": 0.8614141508112615,
+    "accuracy": 0.8618771165940977,
+    "auroc": 0.9345524193548387
+  },
+  "m4_seed_metrics": [
+    {
+      "macro_f1": 0.8580141805064105,
+      "accuracy": 0.8582486695694242,
+      "auroc": 0.9303075768942236,
+      "tp": 845,
+      "fn": 147,
+      "fp": 146,
+      "tn": 929,
+      "pred_fake_rate": 0.4794388001935172,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8566043282204441,
+      "accuracy": 0.8572810836961781,
+      "auroc": 0.9354857464366091,
+      "tp": 815,
+      "fn": 177,
+      "fp": 118,
+      "tn": 957,
+      "pred_fake_rate": 0.4513788098693759,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8573682441567025,
+      "accuracy": 0.8577648766328012,
+      "auroc": 0.9341672918229559,
+      "tp": 832,
+      "fn": 160,
+      "fp": 134,
+      "tn": 941,
+      "pred_fake_rate": 0.46734397677793904,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8625920899915036,
+      "accuracy": 0.8630865989356555,
+      "auroc": 0.938702175543886,
+      "tp": 830,
+      "fn": 162,
+      "fp": 121,
+      "tn": 954,
+      "pred_fake_rate": 0.46008708272859217,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8582783882783883,
+      "accuracy": 0.8587324625060474,
+      "auroc": 0.9322505626406601,
+      "tp": 829,
+      "fn": 163,
+      "fp": 129,
+      "tn": 946,
+      "pred_fake_rate": 0.46347363328495406,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8694626332288843,
+      "accuracy": 0.8698597000483793,
+      "auroc": 0.9334274193548387,
+      "tp": 842,
+      "fn": 150,
+      "fp": 119,
+      "tn": 956,
+      "pred_fake_rate": 0.4649250120948234,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8632567056279981,
+      "accuracy": 0.8635703918722787,
+      "auroc": 0.934787134283571,
+      "tp": 843,
+      "fn": 149,
+      "fp": 133,
+      "tn": 942,
+      "pred_fake_rate": 0.47218190614417027,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8668385542259323,
+      "accuracy": 0.8674407353652637,
+      "auroc": 0.9344392348087023,
+      "tp": 827,
+      "fn": 165,
+      "fp": 109,
+      "tn": 966,
+      "pred_fake_rate": 0.4528301886792453,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.861143525565139,
+      "accuracy": 0.8616352201257862,
+      "auroc": 0.9375365716429108,
+      "tp": 829,
+      "fn": 163,
+      "fp": 123,
+      "tn": 952,
+      "pred_fake_rate": 0.46057087566521526,
+      "threshold": 0.5
+    },
+    {
+      "macro_f1": 0.8605828583112126,
+      "accuracy": 0.861151427189163,
+      "auroc": 0.9344204801200301,
+      "tp": 824,
+      "fn": 168,
+      "fp": 119,
+      "tn": 956,
+      "pred_fake_rate": 0.4562167392356072,
+      "threshold": 0.5
+    }
+  ],
+  "contrasts_m4_minus_dovescore": [
+    {
+      "metric": "macro_f1",
+      "m4_ten_seed_mean": 0.8614141508112615,
+      "dovescore_point": 0.6018545740635477,
+      "delta_m4_minus_dovescore": 0.2595595767477138,
+      "ci_low": 0.2375830847598727,
+      "ci_high": 0.28245361359999105,
+      "p_raw_two_sided": 0.0,
+      "n_boot_valid": 1000,
+      "n_positive": 1000,
+      "k_m4_higher_seeds": 10,
+      "p_holm_m3": 0.0,
+      "verdict": "M4 优越"
+    },
+    {
+      "metric": "accuracy",
+      "m4_ten_seed_mean": 0.8618771165940977,
+      "dovescore_point": 0.6047411707789067,
+      "delta_m4_minus_dovescore": 0.25713594581519106,
+      "ci_low": 0.23534184464377564,
+      "ci_high": 0.2790148871398872,
+      "p_raw_two_sided": 0.0,
+      "n_boot_valid": 1000,
+      "n_positive": 1000,
+      "k_m4_higher_seeds": 10,
+      "p_holm_m3": 0.0,
+      "verdict": "M4 优越"
+    },
+    {
+      "metric": "auroc",
+      "m4_ten_seed_mean": 0.9345524193548387,
+      "dovescore_point": 0.6380729557389347,
+      "delta_m4_minus_dovescore": 0.29647946361590394,
+      "ci_low": 0.2733142560662846,
+      "ci_high": 0.318203982597399,
+      "p_raw_two_sided": 0.0,
+      "n_boot_valid": 1000,
+      "n_positive": 1000,
+      "k_m4_higher_seeds": 10,
+      "p_holm_m3": 0.0,
+      "verdict": "M4 优越"
+    }
+  ],
+  "family": {
+    "size": 3,
+    "holm_m": 3,
+    "alpha": 0.05,
+    "equivalence_margin": 0.01,
+    "note": "New independent E2 confirmatory family after E3 m=15 was locked. E3 m=15 is unchanged."
+  },
+  "scores_file_sha256": "c7a75c23053fb2cf5323155d1b42e6b4b1a7f55f85260921d8ce3b40cef75ce6",
+  "predictions_file_sha256": "26f871f882db5585a09d69bd46514e3c0a4a8e8ba95a502cae6af66df1c028d5",
+  "threshold_lock_sha256": "d082f2a54054df5511f71bfcf588f63d649708b94c92d56c351b3926e6e898bd"
+}

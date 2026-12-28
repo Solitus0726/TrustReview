@@ -1,0 +1,93 @@
+{
+  "method": "DoveScore (DeepSeek-V4.1-Flash-1214 API backend)",
+  "threshold_lock": "results/dovescore_thresholds_lock.json",
+  "threshold": 0.6432676518883416,
+  "primary_pass": "primary used for threshold selection and primary reported metrics",
+  "repeat2_usage": "reproducibility check only, never threshold selection or replacement of primary result",
+  "n_training_seeds": 0,
+  "n_eval_repeats": 2,
+  "training_seed_variance_applicable": false,
+  "stability_check": "differences_observed_report_and_investigate",
+  "splits": {
+    "validation": {
+      "n": 2051,
+      "max_abs_diff": {
+        "total_score": 0.3888888888888889,
+        "event_score": 0.5,
+        "order_score": 1.0,
+        "descriptive_score": 1.0
+      },
+      "n_diff_gt_1e-6_by_field": {
+        "total_score": 1738,
+        "event_score": 1342,
+        "order_score": 826,
+        "descriptive_score": 1591
+      },
+      "prediction_flips_at_locked_threshold": 240,
+      "primary_metrics": {
+        "macro_f1": 0.6096962498106594,
+        "accuracy": 0.6128717698683569,
+        "auroc": 0.6356702290483732,
+        "tp": 721,
+        "fn": 256,
+        "fp": 538,
+        "tn": 536,
+        "pred_fake_rate": 0.613846903949293,
+        "threshold": 0.6432676518883416
+      },
+      "repeat2_metrics": {
+        "macro_f1": 0.6004073680481756,
+        "accuracy": 0.6031204290589957,
+        "auroc": 0.6311891378807546,
+        "tp": 703,
+        "fn": 274,
+        "fp": 540,
+        "tn": 534,
+        "pred_fake_rate": 0.606045831301804,
+        "threshold": 0.6432676518883416
+      },
+      "metrics_equal_exact": false,
+      "max_abs_metric_diff": 0.009751340809361242
+    },
+    "test": {
+      "n": 2067,
+      "max_abs_diff": {
+        "total_score": 0.34265734265734266,
+        "event_score": 0.8,
+        "order_score": 1.0,
+        "descriptive_score": 1.0
+      },
+      "n_diff_gt_1e-6_by_field": {
+        "total_score": 1713,
+        "event_score": 1327,
+        "order_score": 804,
+        "descriptive_score": 1552
+      },
+      "prediction_flips_at_locked_threshold": 264,
+      "primary_metrics": {
+        "macro_f1": 0.6018545740635477,
+        "accuracy": 0.6047411707789067,
+        "auroc": 0.6380729557389347,
+        "tp": 713,
+        "fn": 279,
+        "fp": 538,
+        "tn": 537,
+        "pred_fake_rate": 0.6052249637155298,
+        "threshold": 0.6432676518883416
+      },
+      "repeat2_metrics": {
+        "macro_f1": 0.5964210712704736,
+        "accuracy": 0.5999032414126754,
+        "auroc": 0.6268501500375094,
+        "tp": 716,
+        "fn": 276,
+        "fp": 551,
+        "tn": 524,
+        "pred_fake_rate": 0.6129656507014998,
+        "threshold": 0.6432676518883416
+      },
+      "metrics_equal_exact": false,
+      "max_abs_metric_diff": 0.011222805701425309
+    }
+  }
+}

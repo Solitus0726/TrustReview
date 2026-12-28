@@ -1,0 +1,82 @@
+{
+  "note": "second independent process; identical input order and fixed thresholds; second pass never replaces primary result",
+  "variants": {
+    "Cosine-single-window": {
+      "validation": {
+        "n": 2051,
+        "max_abs_fake_score_diff": 0.0,
+        "n_fake_score_diff_gt_1e-6": 0,
+        "prediction_flips_at_locked_threshold": 0,
+        "metrics_first": {
+          "macro_f1": 0.5011804976229574,
+          "accuracy": 0.5012189176011702,
+          "auroc": 0.5034327712432503
+        },
+        "metrics_repeat2": {
+          "macro_f1": 0.5011804976229574,
+          "accuracy": 0.5012189176011702,
+          "auroc": 0.5034327712432503
+        },
+        "metrics_equal_exact": true,
+        "max_abs_metric_diff": 0.0
+      },
+      "test": {
+        "n": 2067,
+        "max_abs_fake_score_diff": 0.0,
+        "n_fake_score_diff_gt_1e-6": 0,
+        "prediction_flips_at_locked_threshold": 0,
+        "metrics_first": {
+          "macro_f1": 0.4971112640447267,
+          "accuracy": 0.49733913884857284,
+          "auroc": 0.5059977494373593
+        },
+        "metrics_repeat2": {
+          "macro_f1": 0.4971112640447267,
+          "accuracy": 0.49733913884857284,
+          "auroc": 0.5059977494373593
+        },
+        "metrics_equal_exact": true,
+        "max_abs_metric_diff": 0.0
+      }
+    },
+    "Cosine-full": {
+      "validation": {
+        "n": 2051,
+        "max_abs_fake_score_diff": 0.0,
+        "n_fake_score_diff_gt_1e-6": 0,
+        "prediction_flips_at_locked_threshold": 0,
+        "metrics_first": {
+          "macro_f1": 0.536586074646243,
+          "accuracy": 0.5450999512432959,
+          "auroc": 0.5567226850713525
+        },
+        "metrics_repeat2": {
+          "macro_f1": 0.536586074646243,
+          "accuracy": 0.5450999512432959,
+          "auroc": 0.5567226850713525
+        },
+        "metrics_equal_exact": true,
+        "max_abs_metric_diff": 0.0
+      },
+      "test": {
+        "n": 2067,
+        "max_abs_fake_score_diff": 0.0,
+        "n_fake_score_diff_gt_1e-6": 0,
+        "prediction_flips_at_locked_threshold": 0,
+        "metrics_first": {
+          "macro_f1": 0.5205432228554171,
+          "accuracy": 0.5273343009192066,
+          "auroc": 0.5543229557389346
+        },
+        "metrics_repeat2": {
+          "macro_f1": 0.5205432228554171,
+          "accuracy": 0.5273343009192066,
+          "auroc": 0.5543229557389346
+        },
+        "metrics_equal_exact": true,
+        "max_abs_metric_diff": 0.0
+      }
+    }
+  },
+  "input_manifest_sha256": "bbcc20e7ebe29ec77d3c6e0e82de98da4cdd47ab8a02536a80a6812e4ade3e3c"
+}

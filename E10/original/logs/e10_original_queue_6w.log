@@ -1,0 +1,81 @@
+E10_ORIGINAL_START dmgi_seed0 gpu 0
+E10_ORIGINAL_START dmgi_seed1 gpu 1E10_ORIGINAL_START dmgi_seed2 gpu 0
+
+E10_ORIGINAL_START dmgi_seed3 gpu 1
+E10_ORIGINAL_START dmgi_seed4 gpu 0E10_ORIGINAL_START mecch_seed0 gpu 1
+
+E10_ORIGINAL_DONE mecch_seed0 gpu 1 elapsed 90.2 job_seconds 90.2
+E10_ORIGINAL_START mecch_seed1 gpu 1
+E10_ORIGINAL_DONE mecch_seed1 gpu 1 elapsed 175.9 job_seconds 85.6
+E10_ORIGINAL_START mecch_seed2 gpu 1
+E10_ORIGINAL_DONE mecch_seed2 gpu 1 elapsed 251.8 job_seconds 76.0
+E10_ORIGINAL_START mecch_seed3 gpu 1
+E10_ORIGINAL_DONE mecch_seed3 gpu 1 elapsed 335.3 job_seconds 83.4
+E10_ORIGINAL_START mecch_seed4 gpu 1
+E10_ORIGINAL_DONE mecch_seed4 gpu 1 elapsed 404.6 job_seconds 69.3
+E10_ORIGINAL_START gat_seed0 gpu 1
+E10_ORIGINAL_DONE gat_seed0 gpu 1 elapsed 433.4 job_seconds 28.8
+E10_ORIGINAL_START gat_seed1 gpu 1
+E10_ORIGINAL_DONE gat_seed1 gpu 1 elapsed 473.3 job_seconds 39.9
+E10_ORIGINAL_START gat_seed2 gpu 1
+E10_ORIGINAL_DONE gat_seed2 gpu 1 elapsed 514.2 job_seconds 40.9
+E10_ORIGINAL_START gat_seed3 gpu 1
+E10_ORIGINAL_DONE gat_seed3 gpu 1 elapsed 558.2 job_seconds 44.0
+E10_ORIGINAL_START gat_seed4 gpu 1
+E10_ORIGINAL_DONE gat_seed4 gpu 1 elapsed 582.7 job_seconds 24.5
+E10_ORIGINAL_START dcmgnn_seed0 gpu 1
+E10_ORIGINAL_DONE dcmgnn_seed0 gpu 1 elapsed 687.5 job_seconds 104.8
+E10_ORIGINAL_START dcmgnn_seed1 gpu 1
+E10_ORIGINAL_DONE dcmgnn_seed1 gpu 1 elapsed 788.4 job_seconds 100.9
+E10_ORIGINAL_START dcmgnn_seed2 gpu 1
+E10_ORIGINAL_DONE dmgi_seed1 gpu 1 elapsed 847.8 job_seconds 847.8
+E10_ORIGINAL_START dcmgnn_seed3 gpu 1
+E10_ORIGINAL_DONE dmgi_seed0 gpu 0 elapsed 860.2 job_seconds 860.2
+E10_ORIGINAL_START dcmgnn_seed4 gpu 0
+E10_ORIGINAL_DONE dcmgnn_seed2 gpu 1 elapsed 886.3 job_seconds 97.9
+E10_ORIGINAL_START bphgnn_seed0 gpu 1
+E10_ORIGINAL_DONE dmgi_seed3 gpu 1 elapsed 917.1 job_seconds 917.1
+E10_ORIGINAL_START bphgnn_seed1 gpu 1
+E10_ORIGINAL_DONE dmgi_seed2 gpu 0 elapsed 919.3 job_seconds 919.3
+E10_ORIGINAL_START bphgnn_seed2 gpu 0
+E10_ORIGINAL_DONE dmgi_seed4 gpu 0 elapsed 930.0 job_seconds 930.0
+E10_ORIGINAL_START bphgnn_seed3 gpu 0
+E10_ORIGINAL_DONE bphgnn_seed0 gpu 1 elapsed 931.0 job_seconds 44.8
+E10_ORIGINAL_START bphgnn_seed4 gpu 1
+E10_ORIGINAL_DONE dcmgnn_seed3 gpu 1 elapsed 956.1 job_seconds 108.2
+E10_ORIGINAL_START sbert_seed0 gpu 1
+E10_ORIGINAL_DONE bphgnn_seed2 gpu 0 elapsed 967.5 job_seconds 48.2
+E10_ORIGINAL_START sbert_seed1 gpu 0
+E10_ORIGINAL_DONE dcmgnn_seed4 gpu 0 elapsed 969.2 job_seconds 109.0
+E10_ORIGINAL_START sbert_seed2 gpu 0
+E10_ORIGINAL_DONE bphgnn_seed1 gpu 1 elapsed 971.7 job_seconds 54.5
+E10_ORIGINAL_START sbert_seed3 gpu 1
+E10_ORIGINAL_DONE sbert_seed0 gpu 1 elapsed 973.5 job_seconds 17.4
+E10_ORIGINAL_START sbert_seed4 gpu 1
+E10_ORIGINAL_DONE bphgnn_seed3 gpu 0 elapsed 981.9 job_seconds 51.9
+E10_ORIGINAL_START gcn_seed0 gpu 0
+E10_ORIGINAL_DONE sbert_seed1 gpu 0 elapsed 982.4 job_seconds 14.9
+E10_ORIGINAL_START gcn_seed1 gpu 0
+E10_ORIGINAL_DONE sbert_seed2 gpu 0 elapsed 984.0 job_seconds 14.8
+E10_ORIGINAL_START gcn_seed2 gpu 0
+E10_ORIGINAL_DONE bphgnn_seed4 gpu 1 elapsed 985.0 job_seconds 54.0
+E10_ORIGINAL_START gcn_seed3 gpu 1
+E10_ORIGINAL_DONE sbert_seed3 gpu 1 elapsed 985.2 job_seconds 13.5
+E10_ORIGINAL_START gcn_seed4 gpu 1
+E10_ORIGINAL_DONE sbert_seed4 gpu 1 elapsed 987.7 job_seconds 14.2
+E10_ORIGINAL_START fame_seed0 gpu 1
+E10_ORIGINAL_DONE fame_seed0 gpu 1 elapsed 991.5 job_seconds 3.8
+E10_ORIGINAL_START fame_seed1 gpu 1
+E10_ORIGINAL_DONE fame_seed1 gpu 1 elapsed 995.2 job_seconds 3.7
+E10_ORIGINAL_START fame_seed2 gpu 1
+E10_ORIGINAL_DONE gcn_seed2 gpu 0 elapsed 995.4 job_seconds 11.4
+E10_ORIGINAL_START fame_seed3 gpu 0
+E10_ORIGINAL_DONE gcn_seed1 gpu 0 elapsed 995.5 job_seconds 13.1
+E10_ORIGINAL_START fame_seed4 gpu 0
+E10_ORIGINAL_DONE gcn_seed0 gpu 0 elapsed 995.7 job_seconds 13.8
+E10_ORIGINAL_DONE gcn_seed4 gpu 1 elapsed 997.2 job_seconds 12.1
+E10_ORIGINAL_DONE gcn_seed3 gpu 1 elapsed 997.4 job_seconds 12.4
+E10_ORIGINAL_DONE fame_seed2 gpu 1 elapsed 998.6 job_seconds 3.5
+E10_ORIGINAL_DONE fame_seed4 gpu 0 elapsed 998.8 job_seconds 3.3
+E10_ORIGINAL_DONE fame_seed3 gpu 0 elapsed 998.9 job_seconds 3.5
+E10_ORIGINAL_QUEUE_FINISHED

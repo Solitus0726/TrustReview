@@ -1,0 +1,6 @@
+FIT_START fold1 n_fit 9801 source 9629 target 172
+FIT_DONE fold1 {'fit_scope': 'E8 fold1 merged training rows only', 'n_train_rows': 9801, 'n_train_papers': 2090, 'n_fit_paper_segments': 13583, 'n_fit_claims': 192528, 'vocab_size': 24250, 'vectorizer': "TfidfVectorizer(stop_words='english', sublinear_tf=True, min_df=2)", 'claim_min_words': 5, 'paper_segment_min_words': 3, 'segmenter': 'v1', 'z_eps': 1e-06, 'source_train_rows': 9629, 'target_train_rows': 172, 'target_train_papers': 63} vocab 5000 elapsed 10.1
+GRAPH_SAVED fold1 A 269 train 9801 val 47 test 50 time 41.5
+GRAPH_SAVED fold1 B 305 train 9801 val 59 test 74 time 43.2
+CONTEXT_DONE fold1 elapsed 43.2
+Using backend: pytorch

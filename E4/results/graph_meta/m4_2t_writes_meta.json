@@ -1,0 +1,85 @@
+{
+  "script": "build_e4_graph.py",
+  "created_at": "2026-12-16T12:05:37",
+  "dataset_name": "e4_m4_2t_writes",
+  "variant": "nested",
+  "csv": "/workspace/trustreview/E4/inputs/dataset0416_rebuttal.csv",
+  "csv_sha256": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+  "base_graph": "/workspace/trustreview/E4/inputs/all_2type_paper_graph.bin",
+  "base_graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
+  "feat_npz": "/workspace/trustreview/E4/inputs/feat_all.npz",
+  "feat_npz_sha256": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a",
+  "split": "paper",
+  "seed": 0,
+  "num_papers": 2896,
+  "num_reviews": 13747,
+  "num_reviewers": 13747,
+  "num_nodes": {
+    "paper": 2896,
+    "review": 13747,
+    "reviewer": 13747
+  },
+  "num_edges": {
+    "('paper', 'has', 'review')": 13747,
+    "('review', 'about', 'paper')": 13747,
+    "('review', 'written_by', 'reviewer')": 13747,
+    "('reviewer', 'writes', 'review')": 13747
+  },
+  "ntypes": [
+    "paper",
+    "review",
+    "reviewer"
+  ],
+  "etypes": [
+    "('paper', 'has', 'review')",
+    "('review', 'about', 'paper')",
+    "('review', 'written_by', 'reviewer')",
+    "('reviewer', 'writes', 'review')"
+  ],
+  "feature": {
+    "type": "frozen_M4_TFIDF_plus_consistency",
+    "dim": 5005,
+    "base_dim": 5000,
+    "appended_cols": [
+      "z",
+      "gap_q1",
+      "halfsim_q1",
+      "gap_q3",
+      "halfsim_q3"
+    ],
+    "base_graph_inherited": true,
+    "review_feature_equals_base_plus_extra": true,
+    "reviewer_rule": "mean of authored M4 review input vectors",
+    "reviewer_equals_review_feature": true
+  },
+  "edge_weight": {
+    "source": "ones",
+    "npz": null,
+    "npz_sha256": null
+  },
+  "split_sizes": {
+    "train_rows": 9629,
+    "val_rows": 2051,
+    "test_rows": 2067
+  },
+  "label_counts": {
+    "train": {
+      "0": 5006,
+      "1": 4623
+    },
+    "val": {
+      "0": 1074,
+      "1": 977
+    },
+    "test": {
+      "0": 1075,
+      "1": 992
+    }
+  },
+  "graph_sha256": "dc4e7d1d31282811f87b1e0830bd8ba9a3f567765bbfb47b9c70aa8286a46621",
+  "versions": {
+    "python": "3.8.20",
+    "torch": "1.10.2+cu113",
+    "dgl": "0.7.2"
+  }
+}

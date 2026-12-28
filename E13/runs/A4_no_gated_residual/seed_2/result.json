@@ -1,0 +1,30 @@
+{
+  "best_epoch": 2,
+  "best_val_score": 0.43679999999999997,
+  "epochs_completed": 53,
+  "result_txt": {
+    "AUROC": "0.5246",
+    "Acc": "0.5201",
+    "BinAUC": "0.5246",
+    "BinAcc": "0.5201",
+    "BinF1": "0.0020",
+    "Epochs": "53",
+    "Macro-F1": "0.3430",
+    "Micro-F1": "0.5201",
+    "WallSeconds": "190.8"
+  },
+  "seed": 2,
+  "test": {
+    "accuracy": 0.5200774068698597,
+    "auroc": 0.5246347524381095,
+    "macro_f1": 0.3430442527778134,
+    "micro_f1": 0.5200774068698597,
+    "n": 2067,
+    "n_pos": 992
+  },
+  "total_command_seconds": 198.745,
+  "variant_change": "set residual=False so h=u at both layers",
+  "variant_id": "A4_no_gated_residual",
+  "variant_label": "w/o gated residual",
+  "wall_seconds": 190.8
+}

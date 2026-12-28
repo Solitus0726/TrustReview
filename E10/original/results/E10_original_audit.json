@@ -1,0 +1,227 @@
+{
+  "runs": 40,
+  "expected_context": "original_fixed",
+  "expected_protocol": "original",
+  "expected_test_n": 2067,
+  "expected_test_pos": 992,
+  "max_abs_delta_to_result": {
+    "accuracy": 0.0,
+    "macro_f1": 1.1102230246251565e-16,
+    "micro_f1": 1.1102230246251565e-16,
+    "auroc": 2.220446049250313e-16,
+    "precision": 0.0,
+    "recall": 0.0,
+    "fpr": 0.0
+  },
+  "auroc_delta_runs": [],
+  "tests": [
+    {
+      "method_key": "fame",
+      "seed": 0,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "fame",
+      "seed": 1,
+      "max_abs_metric_delta": 5.551115123125783e-17
+    },
+    {
+      "method_key": "fame",
+      "seed": 2,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "fame",
+      "seed": 3,
+      "max_abs_metric_delta": 1.1102230246251565e-16
+    },
+    {
+      "method_key": "fame",
+      "seed": 4,
+      "max_abs_metric_delta": 1.1102230246251565e-16
+    },
+    {
+      "method_key": "dmgi",
+      "seed": 0,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dmgi",
+      "seed": 1,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dmgi",
+      "seed": 2,
+      "max_abs_metric_delta": 2.220446049250313e-16
+    },
+    {
+      "method_key": "dmgi",
+      "seed": 3,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dmgi",
+      "seed": 4,
+      "max_abs_metric_delta": 1.1102230246251565e-16
+    },
+    {
+      "method_key": "gcn",
+      "seed": 0,
+      "max_abs_metric_delta": 1.1102230246251565e-16
+    },
+    {
+      "method_key": "gcn",
+      "seed": 1,
+      "max_abs_metric_delta": 1.1102230246251565e-16
+    },
+    {
+      "method_key": "gcn",
+      "seed": 2,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "gcn",
+      "seed": 3,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "gcn",
+      "seed": 4,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "gat",
+      "seed": 0,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "gat",
+      "seed": 1,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "gat",
+      "seed": 2,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "gat",
+      "seed": 3,
+      "max_abs_metric_delta": 1.1102230246251565e-16
+    },
+    {
+      "method_key": "gat",
+      "seed": 4,
+      "max_abs_metric_delta": 1.1102230246251565e-16
+    },
+    {
+      "method_key": "bphgnn",
+      "seed": 0,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "bphgnn",
+      "seed": 1,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "bphgnn",
+      "seed": 2,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "bphgnn",
+      "seed": 3,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "bphgnn",
+      "seed": 4,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "mecch",
+      "seed": 0,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "mecch",
+      "seed": 1,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "mecch",
+      "seed": 2,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "mecch",
+      "seed": 3,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "mecch",
+      "seed": 4,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dcmgnn",
+      "seed": 0,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dcmgnn",
+      "seed": 1,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dcmgnn",
+      "seed": 2,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dcmgnn",
+      "seed": 3,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "dcmgnn",
+      "seed": 4,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "sbert",
+      "seed": 0,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "sbert",
+      "seed": 1,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "sbert",
+      "seed": 2,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "sbert",
+      "seed": 3,
+      "max_abs_metric_delta": 0.0
+    },
+    {
+      "method_key": "sbert",
+      "seed": 4,
+      "max_abs_metric_delta": 0.0
+    }
+  ],
+  "all_40_runs_complete": true,
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 20261216,
+    "cluster": "paper_uid"
+  },
+  "summary_csv_sha256": "883e088f76b5853c796a2dd6aa94b4d266da160ee018c1017acceef6b9d7349a",
+  "per_seed_csv_sha256": "9e69a0fb2f22ab1bfff8c3f92aad24cebd1a9fc5235d7644688cfe540bff4261"
+}

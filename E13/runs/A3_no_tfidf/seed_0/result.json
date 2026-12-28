@@ -1,0 +1,30 @@
+{
+  "best_epoch": 53,
+  "best_val_score": 0.67875,
+  "epochs_completed": 104,
+  "result_txt": {
+    "AUROC": "0.7093",
+    "Acc": "0.6473",
+    "BinAUC": "0.7093",
+    "BinAcc": "0.6473",
+    "BinF1": "0.6129",
+    "Epochs": "104",
+    "Macro-F1": "0.6445",
+    "Micro-F1": "0.6473",
+    "WallSeconds": "417.8"
+  },
+  "seed": 0,
+  "test": {
+    "accuracy": 0.6473149492017417,
+    "auroc": 0.7093304576144036,
+    "macro_f1": 0.6444978841055595,
+    "micro_f1": 0.6473149492017417,
+    "n": 2067,
+    "n_pos": 992
+  },
+  "total_command_seconds": 424.741,
+  "variant_change": "zero first 5,000 TF-IDF dimensions for paper and review",
+  "variant_id": "A3_no_tfidf",
+  "variant_label": "w/o TF-IDF text features",
+  "wall_seconds": 417.8
+}

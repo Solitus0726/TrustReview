@@ -1,0 +1,32 @@
+
+COMMAND /workspace/trustreview/E9/venv/bin/python /workspace/trustreview/E10/code/run_sbert.py --run-dir /workspace/trustreview/E10/original/runs/sbert/original_fixed/original/seed2 --seed 2 --device cuda:0 --meta /workspace/trustreview/E10/original/data/graphs/original_fixed/meta.json --model /workspace/trustreview/E10/model_snapshots/all-MiniLM-L6-v2 --local-files-only --embedding-cache /workspace/trustreview/E10/original/cache/sbert_original_fixed_all-MiniLM-L6-v2_1110a243.npz --dataset original --epochs 50 --patience 8 --threads 4
+EPOCH 1 train_loss 0.616889 val_auroc 0.7491 val_macro 0.7014 val_micro 0.7123 best True best_epoch 1 counter 0 elapsed 5.0
+EPOCH 2 train_loss 0.536067 val_auroc 0.7734 val_macro 0.7166 val_micro 0.7240 best True best_epoch 2 counter 0 elapsed 5.3
+EPOCH 3 train_loss 0.507023 val_auroc 0.7887 val_macro 0.7246 val_micro 0.7294 best True best_epoch 3 counter 0 elapsed 5.7
+EPOCH 4 train_loss 0.488277 val_auroc 0.7923 val_macro 0.7229 val_micro 0.7382 best True best_epoch 4 counter 0 elapsed 6.1
+EPOCH 5 train_loss 0.473607 val_auroc 0.8000 val_macro 0.7251 val_micro 0.7367 best True best_epoch 5 counter 0 elapsed 6.5
+EPOCH 6 train_loss 0.464502 val_auroc 0.8013 val_macro 0.7337 val_micro 0.7372 best True best_epoch 6 counter 0 elapsed 6.8
+EPOCH 7 train_loss 0.452542 val_auroc 0.8026 val_macro 0.7303 val_micro 0.7318 best False best_epoch 6 counter 1 elapsed 7.1
+EPOCH 8 train_loss 0.443092 val_auroc 0.8040 val_macro 0.7277 val_micro 0.7416 best False best_epoch 6 counter 2 elapsed 7.5
+EPOCH 9 train_loss 0.432838 val_auroc 0.8038 val_macro 0.7253 val_micro 0.7260 best False best_epoch 6 counter 3 elapsed 7.9
+EPOCH 10 train_loss 0.424000 val_auroc 0.8034 val_macro 0.7253 val_micro 0.7270 best False best_epoch 6 counter 4 elapsed 8.3
+EPOCH 11 train_loss 0.416029 val_auroc 0.8074 val_macro 0.7388 val_micro 0.7421 best True best_epoch 11 counter 0 elapsed 8.7
+EPOCH 12 train_loss 0.404398 val_auroc 0.8048 val_macro 0.7380 val_micro 0.7426 best False best_epoch 11 counter 1 elapsed 9.0
+EPOCH 13 train_loss 0.395117 val_auroc 0.8057 val_macro 0.7367 val_micro 0.7435 best False best_epoch 11 counter 2 elapsed 9.4
+EPOCH 14 train_loss 0.384373 val_auroc 0.8037 val_macro 0.7393 val_micro 0.7426 best True best_epoch 14 counter 0 elapsed 9.7
+EPOCH 15 train_loss 0.373062 val_auroc 0.8037 val_macro 0.7374 val_micro 0.7450 best True best_epoch 15 counter 0 elapsed 10.1
+EPOCH 16 train_loss 0.357438 val_auroc 0.8069 val_macro 0.7309 val_micro 0.7348 best False best_epoch 15 counter 1 elapsed 10.4
+EPOCH 17 train_loss 0.346369 val_auroc 0.8036 val_macro 0.7181 val_micro 0.7187 best False best_epoch 15 counter 2 elapsed 10.7
+EPOCH 18 train_loss 0.338349 val_auroc 0.8022 val_macro 0.7187 val_micro 0.7192 best False best_epoch 15 counter 3 elapsed 10.9
+EPOCH 19 train_loss 0.320782 val_auroc 0.8061 val_macro 0.7309 val_micro 0.7348 best False best_epoch 15 counter 4 elapsed 11.2
+EPOCH 20 train_loss 0.306311 val_auroc 0.8049 val_macro 0.7399 val_micro 0.7465 best True best_epoch 20 counter 0 elapsed 11.4
+EPOCH 21 train_loss 0.290570 val_auroc 0.8020 val_macro 0.7266 val_micro 0.7289 best False best_epoch 20 counter 1 elapsed 11.6
+EPOCH 22 train_loss 0.274134 val_auroc 0.8041 val_macro 0.7236 val_micro 0.7255 best False best_epoch 20 counter 2 elapsed 11.8
+EPOCH 23 train_loss 0.259224 val_auroc 0.8033 val_macro 0.7367 val_micro 0.7411 best False best_epoch 20 counter 3 elapsed 11.9
+EPOCH 24 train_loss 0.244275 val_auroc 0.8023 val_macro 0.7328 val_micro 0.7382 best False best_epoch 20 counter 4 elapsed 12.1
+EPOCH 25 train_loss 0.232023 val_auroc 0.8034 val_macro 0.7254 val_micro 0.7265 best False best_epoch 20 counter 5 elapsed 12.3
+EPOCH 26 train_loss 0.220979 val_auroc 0.8038 val_macro 0.7186 val_micro 0.7192 best False best_epoch 20 counter 6 elapsed 12.5
+EPOCH 27 train_loss 0.204636 val_auroc 0.8034 val_macro 0.7229 val_micro 0.7255 best False best_epoch 20 counter 7 elapsed 12.7
+EPOCH 28 train_loss 0.186414 val_auroc 0.8021 val_macro 0.7157 val_micro 0.7162 best False best_epoch 20 counter 8 elapsed 12.9
+EARLY_STOP 28
+RESULT seed 2 best_epoch 20 test_auroc 0.8062 test_macro 0.7288

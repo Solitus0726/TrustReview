@@ -1,0 +1,25 @@
+{
+  "split": "validation",
+  "repeat_id": 1,
+  "n": 2051,
+  "n_sentences": 44114,
+  "n_fallback_sentences": 264,
+  "n_fallback_pairs": 1024,
+  "n_single_truncated_rows": 1441,
+  "n_single_truncated_paper_side": 272,
+  "n_single_truncated_review_side": 1419,
+  "n_single_truncated_both_sides": 250,
+  "mean_single_paper_retained_fraction": 0.9779578756339075,
+  "mean_single_review_retained_fraction": 0.6920268186415807,
+  "mean_single_content_retained_fraction": 0.7539620499653101,
+  "min_sentence_token_coverage": 1.0,
+  "min_paper_token_coverage": 1.0,
+  "seconds": 191.7,
+  "model_id": "cross-encoder/nli-deberta-v3-base",
+  "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+  "id2label": {
+    "0": "contradiction",
+    "1": "entailment",
+    "2": "neutral"
+  }
+}

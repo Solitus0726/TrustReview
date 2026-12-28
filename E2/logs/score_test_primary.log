@@ -1,0 +1,92 @@
+
+2026-12-16 08:02:02 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E2/code/score_alignscore.py', '--split', 'test']
+input test n=2067 existing=0 missing=2067
+Lightning automatically upgraded your loaded checkpoint from v1.8.0.post1 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../weights/AlignScore-large.ckpt`
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/opt/conda/envs/e2/lib/python3.12/site-packages/pytorch_lightning/core/saving.py:216: Found keys that are not in the model state dict but in the checkpoint: ['base_model.embeddings.position_ids']
+loaded_alignscore seconds=4.9
+alignscore test rows=25/2067 elapsed=21.7s
+alignscore test rows=50/2067 elapsed=35.7s
+alignscore test rows=75/2067 elapsed=44.3s
+alignscore test rows=100/2067 elapsed=55.5s
+alignscore test rows=125/2067 elapsed=65.0s
+alignscore test rows=150/2067 elapsed=75.6s
+alignscore test rows=175/2067 elapsed=86.7s
+alignscore test rows=200/2067 elapsed=96.1s
+alignscore test rows=225/2067 elapsed=105.8s
+alignscore test rows=250/2067 elapsed=116.3s
+alignscore test rows=275/2067 elapsed=126.5s
+alignscore test rows=300/2067 elapsed=135.9s
+alignscore test rows=325/2067 elapsed=146.2s
+alignscore test rows=350/2067 elapsed=158.6s
+alignscore test rows=375/2067 elapsed=171.1s
+alignscore test rows=400/2067 elapsed=183.8s
+alignscore test rows=425/2067 elapsed=196.2s
+alignscore test rows=450/2067 elapsed=211.3s
+alignscore test rows=475/2067 elapsed=225.0s
+alignscore test rows=500/2067 elapsed=238.8s
+alignscore test rows=525/2067 elapsed=252.9s
+alignscore test rows=550/2067 elapsed=266.6s
+alignscore test rows=575/2067 elapsed=279.5s
+alignscore test rows=600/2067 elapsed=292.9s
+alignscore test rows=625/2067 elapsed=303.6s
+alignscore test rows=650/2067 elapsed=313.8s
+alignscore test rows=675/2067 elapsed=324.5s
+alignscore test rows=700/2067 elapsed=335.6s
+alignscore test rows=725/2067 elapsed=347.3s
+alignscore test rows=750/2067 elapsed=357.7s
+alignscore test rows=775/2067 elapsed=365.3s
+alignscore test rows=800/2067 elapsed=376.4s
+alignscore test rows=825/2067 elapsed=388.0s
+alignscore test rows=850/2067 elapsed=399.0s
+alignscore test rows=875/2067 elapsed=409.5s
+alignscore test rows=900/2067 elapsed=419.8s
+alignscore test rows=925/2067 elapsed=428.3s
+alignscore test rows=950/2067 elapsed=437.8s
+alignscore test rows=975/2067 elapsed=448.4s
+alignscore test rows=1000/2067 elapsed=457.6s
+alignscore test rows=1025/2067 elapsed=466.4s
+alignscore test rows=1050/2067 elapsed=475.2s
+alignscore test rows=1075/2067 elapsed=484.2s
+alignscore test rows=1100/2067 elapsed=493.0s
+alignscore test rows=1125/2067 elapsed=500.9s
+alignscore test rows=1150/2067 elapsed=510.5s
+alignscore test rows=1175/2067 elapsed=521.3s
+alignscore test rows=1200/2067 elapsed=529.7s
+alignscore test rows=1225/2067 elapsed=539.5s
+alignscore test rows=1250/2067 elapsed=548.4s
+alignscore test rows=1275/2067 elapsed=557.3s
+alignscore test rows=1300/2067 elapsed=564.9s
+alignscore test rows=1325/2067 elapsed=576.4s
+alignscore test rows=1350/2067 elapsed=587.2s
+alignscore test rows=1375/2067 elapsed=597.3s
+alignscore test rows=1400/2067 elapsed=609.5s
+alignscore test rows=1425/2067 elapsed=619.2s
+alignscore test rows=1450/2067 elapsed=627.4s
+alignscore test rows=1475/2067 elapsed=637.7s
+alignscore test rows=1500/2067 elapsed=646.8s
+alignscore test rows=1525/2067 elapsed=655.8s
+alignscore test rows=1550/2067 elapsed=665.7s
+alignscore test rows=1575/2067 elapsed=678.0s
+alignscore test rows=1600/2067 elapsed=689.2s
+alignscore test rows=1625/2067 elapsed=697.4s
+alignscore test rows=1650/2067 elapsed=706.5s
+alignscore test rows=1675/2067 elapsed=715.1s
+alignscore test rows=1700/2067 elapsed=725.2s
+alignscore test rows=1725/2067 elapsed=736.6s
+alignscore test rows=1750/2067 elapsed=745.7s
+alignscore test rows=1775/2067 elapsed=754.0s
+alignscore test rows=1800/2067 elapsed=761.9s
+alignscore test rows=1825/2067 elapsed=772.1s
+alignscore test rows=1850/2067 elapsed=782.3s
+alignscore test rows=1875/2067 elapsed=790.5s
+alignscore test rows=1900/2067 elapsed=801.2s
+alignscore test rows=1925/2067 elapsed=812.9s
+alignscore test rows=1950/2067 elapsed=823.2s
+alignscore test rows=1975/2067 elapsed=833.5s
+alignscore test rows=2000/2067 elapsed=843.8s
+alignscore test rows=2025/2067 elapsed=851.7s
+alignscore test rows=2050/2067 elapsed=860.6s
+alignscore test rows=2067/2067 elapsed=867.6s
+ALIGNSCORE_SCORE_OK test 2067 raw_range 0.0009980958420783281 0.5883104801177979

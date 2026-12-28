@@ -1,0 +1,9 @@
+{
+  "seed": 20261216,
+  "reps": 1000,
+  "n_test_reviews": 2067,
+  "n_test_papers": 435,
+  "paper_ids_sha256": "e18383c43f98ef2768eef2912b824b99729f0050e2ea1b1925e330b430fe73cc",
+  "method": "resample 435 test papers with replacement; all reviews of a sampled paper enter its cluster; weight = occurrence count",
+  "weights_sha256": "cf06edbb74a5c05743894d47a5a06d628b86b59592d2a1ca666d173f9dd8a493"
+}

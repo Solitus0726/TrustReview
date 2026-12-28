@@ -1,0 +1,5 @@
+decision,label,n,share_within_decision
+accepted,not_flagged,63,0.3230769230769231
+accepted,expert_deficient,132,0.676923076923077
+rejected,not_flagged,45,0.24324324324324326
+rejected,expert_deficient,140,0.7567567567567568

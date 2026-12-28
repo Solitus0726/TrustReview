@@ -1,0 +1,9 @@
+{
+  "worker_index": 1,
+  "gpu": 1,
+  "state": "idle",
+  "completed": 7,
+  "current": null,
+  "elapsed_seconds": 998.6,
+  "last_job_seconds": 3.5
+}

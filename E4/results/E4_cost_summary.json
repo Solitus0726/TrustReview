@@ -1,0 +1,20 @@
+{
+  "M4|3t": {
+    "n_params": 980620.0,
+    "checkpoint_bytes": 3949680.0,
+    "epochs_ran": 54.2,
+    "wall_seconds": 1694.2,
+    "avg_wall_seconds_per_epoch": 31.25685309973046,
+    "test_forward_seconds_from_tqdm": 4.8,
+    "wall_seconds_total": 8471.0
+  },
+  "M4|2t+writes": {
+    "n_params": 976012.0,
+    "checkpoint_bytes": 3921456.0,
+    "epochs_ran": 57.8,
+    "wall_seconds": 488.55999999999995,
+    "avg_wall_seconds_per_epoch": 8.437334549405952,
+    "test_forward_seconds_from_tqdm": 1.0,
+    "wall_seconds_total": 2442.7999999999997
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-16T21:16:34+08:00",
+  "weights_file": "论文返修/E2/results/bootstrap_test_weights.npz",
+  "weights_sha256": "cf06edbb74a5c05743894d47a5a06d628b86b59592d2a1ca666d173f9dd8a493",
+  "bootstrap_reps": 1000,
+  "bootstrap_seed": 20261216,
+  "scopes": [
+    {
+      "scope_id": "primary_m4_10seed",
+      "scope_role": "primary_main",
+      "model_id": "m4_2t",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_seeds": 10
+    },
+    {
+      "scope_id": "secondary_m4_seed0_4",
+      "scope_role": "secondary_descriptive",
+      "model_id": "m4_2t",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_seeds": 5
+    },
+    {
+      "scope_id": "secondary_deberta_v3_large_seed0_4",
+      "scope_role": "secondary_descriptive",
+      "model_id": "deberta_v3_large",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_seeds": 5
+    },
+    {
+      "scope_id": "secondary_roberta_large_seed0_4",
+      "scope_role": "secondary_descriptive",
+      "model_id": "roberta_large",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_seeds": 5
+    }
+  ],
+  "rows": {
+    "type_breakdown_per_seed": 80,
+    "type_breakdown_summary": 16,
+    "subtype_vs_real_per_seed": 80,
+    "subtype_vs_real_summary": 16
+  },
+  "note": "Bootstrap percentile intervals average per-seed weighted metrics within each scope per replicate. No model superiority tests were performed."
+}

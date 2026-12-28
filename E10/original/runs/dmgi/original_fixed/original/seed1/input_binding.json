@@ -1,0 +1,8 @@
+{
+  "method": "dmgi",
+  "seed": 1,
+  "graph_dir": "/workspace/trustreview/E10/original/data/graphs/original_fixed",
+  "graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
+  "graph_meta_sha256": "aa317c013f40cebdbb6f2562b4e07be4c1602717abe74681ffe6b8f12cf0f589",
+  "source_commit": "06e17067dd919aa87ad5813e8090312a53223a89"
+}

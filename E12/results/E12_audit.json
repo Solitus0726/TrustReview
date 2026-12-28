@@ -1,0 +1,233 @@
+{
+  "status": "passed",
+  "checks": {
+    "contexts_match_plan": true,
+    "fixed_tfidf_count": 2,
+    "validation_runs": 100,
+    "test_seed_rows": 20,
+    "prediction_rows": 21250,
+    "validation_metric_roundoff_max_abs_error": 0.0,
+    "test_metric_roundoff_max_abs_error": 0.0,
+    "selection_uses_validation_only": true,
+    "selected_C_matches_rule": true,
+    "d4_branch_matches_recomputation": true,
+    "bootstrap_replicates": 1000
+  },
+  "selected_config": {
+    "original": {
+      "linear_svm": {
+        "selected_C": 1.0,
+        "mean_selection_score": 0.7258928681822245,
+        "all_C": [
+          {
+            "C": 1.0,
+            "mean_selection_score": 0.7258928681822245,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.1,
+            "mean_selection_score": 0.7254728222292987,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.01,
+            "mean_selection_score": 0.7226598516903129,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 10.0,
+            "mean_selection_score": 0.7126150405757087,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 100.0,
+            "mean_selection_score": 0.7078137815741466,
+            "sd_selection_score": 0.0
+          }
+        ]
+      },
+      "logistic_regression": {
+        "selected_C": 1.0,
+        "mean_selection_score": 0.7310349047298004,
+        "all_C": [
+          {
+            "C": 1.0,
+            "mean_selection_score": 0.7310349047298004,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 10.0,
+            "mean_selection_score": 0.7272912058723029,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.01,
+            "mean_selection_score": 0.7226598516903129,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.1,
+            "mean_selection_score": 0.7226598516903129,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 100.0,
+            "mean_selection_score": 0.7118330920062812,
+            "sd_selection_score": 0.0
+          }
+        ]
+      }
+    },
+    "reviewcritique_e8b": {
+      "linear_svm": {
+        "selected_C": 1.0,
+        "mean_selection_score": 0.471194879089616,
+        "all_C": [
+          {
+            "C": 1.0,
+            "mean_selection_score": 0.471194879089616,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 100.0,
+            "mean_selection_score": 0.4404761904761905,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 10.0,
+            "mean_selection_score": 0.4250349658929185,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.1,
+            "mean_selection_score": 0.3174884792626728,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.01,
+            "mean_selection_score": 0.26822407045009783,
+            "sd_selection_score": 0.0
+          }
+        ]
+      },
+      "logistic_regression": {
+        "selected_C": 10.0,
+        "mean_selection_score": 0.4334230847388742,
+        "all_C": [
+          {
+            "C": 10.0,
+            "mean_selection_score": 0.4334230847388742,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 100.0,
+            "mean_selection_score": 0.4334230847388742,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 1.0,
+            "mean_selection_score": 0.3504464285714286,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.01,
+            "mean_selection_score": 0.26822407045009783,
+            "sd_selection_score": 0.0
+          },
+          {
+            "C": 0.1,
+            "mean_selection_score": 0.26822407045009783,
+            "sd_selection_score": 0.0
+          }
+        ]
+      }
+    },
+    "_meta": {
+      "selection_score": "(macro_f1 + micro_f1) / 2",
+      "tie": "smaller_C",
+      "selection_sources": "validation only",
+      "grid_rows": 100
+    }
+  },
+  "seed_variance_decision": {
+    "rule": "E12-D4",
+    "criteria": "five-seed per-example predicted labels and Accuracy/Macro-F1/AUROC; continuous scores ignored when labels and metrics agree",
+    "tasks": {
+      "original": {
+        "linear_svm": {
+          "variance_detected": true,
+          "predicted_labels_identical": true,
+          "main_metrics_identical": {
+            "accuracy": true,
+            "macro_f1": true,
+            "auroc": false
+          },
+          "report_mode": "seed_variance",
+          "n_seeds": 5
+        },
+        "logistic_regression": {
+          "variance_detected": false,
+          "predicted_labels_identical": true,
+          "main_metrics_identical": {
+            "accuracy": true,
+            "macro_f1": true,
+            "auroc": true
+          },
+          "report_mode": "fixed_single",
+          "n_seeds": 5
+        }
+      },
+      "reviewcritique_e8b": {
+        "linear_svm": {
+          "variance_detected": false,
+          "predicted_labels_identical": true,
+          "main_metrics_identical": {
+            "accuracy": true,
+            "macro_f1": true,
+            "auroc": true
+          },
+          "report_mode": "fixed_single",
+          "n_seeds": 5
+        },
+        "logistic_regression": {
+          "variance_detected": false,
+          "predicted_labels_identical": true,
+          "main_metrics_identical": {
+            "accuracy": true,
+            "macro_f1": true,
+            "auroc": true
+          },
+          "report_mode": "fixed_single",
+          "n_seeds": 5
+        }
+      }
+    }
+  },
+  "outputs": [
+    {
+      "file": "results/E12_validation_grid.csv",
+      "bytes": 22548,
+      "sha256": "858c96fc78f0724670d7afaa06e3c98dab996dcdfda5cc1e2e8b9d418599e5b1"
+    },
+    {
+      "file": "results/E12_validation_summary.csv",
+      "bytes": 2926,
+      "sha256": "2e2b3b546821f208bfbb1c76e8dca5802840557a031186f65b5b11bbe1a4ce10"
+    },
+    {
+      "file": "results/E12_selected_configs.json",
+      "bytes": 3372,
+      "sha256": "029d0e7b3cc54ad524f52cb8b9d5b74a59ae9d796e26dbc67a7b00247d5d85c6"
+    },
+    {
+      "file": "results/E12_test_per_seed.csv",
+      "bytes": 5145,
+      "sha256": "b843d7beba5e7c1175139b510493a61b1d28dea59777a9e845e5cbdff159b8cc"
+    },
+    {
+      "file": "results/E12_test_predictions_long.csv",
+      "bytes": 2106914,
+      "sha256": "b2d1b6cb6c17e35fe1e15dd9a427dfadf35b305d02813825a1930cc92a1348a0"
+    }
+  ]
+}

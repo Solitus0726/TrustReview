@@ -1,0 +1,62 @@
+{
+  "experiment": "E12",
+  "plan": "论文返修/第二阶段/实验方案/E12实验方案.md",
+  "version": "1.0",
+  "tasks": {
+    "original": {
+      "display": "自建假评审数据集",
+      "context": "original"
+    },
+    "reviewcritique_e8b": {
+      "display": "ReviewCritique E8-B",
+      "context": "reviewcritique_e8b"
+    }
+  },
+  "seeds": [0, 1, 2, 3, 4],
+  "C_grid": [0.01, 0.1, 1.0, 10.0, 100.0],
+  "tfidf": {
+    "lowercase": true,
+    "analyzer": "word",
+    "ngram_range": [1, 2],
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "max_features": 50000,
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "stop_words": null
+  },
+  "classifiers": {
+    "linear_svm": {
+      "type": "LinearSVC",
+      "penalty": "l2",
+      "loss": "squared_hinge",
+      "dual": true,
+      "fit_intercept": true,
+      "max_iter": 5000,
+      "tol": 0.0001,
+      "class_weight": null
+    },
+    "logistic_regression": {
+      "type": "LogisticRegression",
+      "regularization_mapping_sklearn_1_10": "alpha = 1 / C from the shared C grid; l1_ratio=0.0 gives pure L2",
+      "solver": "lbfgs",
+      "l1_ratio": 0.0,
+      "fit_intercept": true,
+      "max_iter": 5000,
+      "tol": 1e-06,
+      "class_weight": null
+    }
+  },
+  "selection": {
+    "score": "(macro_f1 + micro_f1) / 2",
+    "maximize": true,
+    "tie": "smaller_C"
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 20261216,
+    "unit": "paper_uid"
+  }
+}

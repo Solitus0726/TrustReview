@@ -1,0 +1,203 @@
+{
+  "method": "cosine",
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "license": "apache-2.0",
+  "model_dir_relpath": "weights/all-MiniLM-L6-v2",
+  "weight_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "model_files": {
+    "files": {
+      "config.json": {
+        "bytes": 612,
+        "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+      },
+      "model.safetensors": {
+        "bytes": 90868376,
+        "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      },
+      "sentence_bert_config.json": {
+        "bytes": 53,
+        "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+      },
+      "special_tokens_map.json": {
+        "bytes": 112,
+        "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+      },
+      "tokenizer.json": {
+        "bytes": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "tokenizer_config.json": {
+        "bytes": 350,
+        "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+      },
+      "vocab.txt": {
+        "bytes": 231508,
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    }
+  },
+  "config": {
+    "method": "cosine",
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "license": "apache-2.0",
+    "model_dir_relpath": "weights/all-MiniLM-L6-v2",
+    "weight_file": "model.safetensors",
+    "weight_bytes": 90868376,
+    "weight_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "single_max_length": 256,
+    "full_content_capacity": 254,
+    "full_step": 127,
+    "pooling": "official SentenceTransformer mean pooling over attention-masked tokens and L2 normalization",
+    "full_aggregation": "unit-normalized window embeddings equal-weight mean, then L2 normalization",
+    "batch_size": 64
+  },
+  "common_environment": {
+    "code_commit": "f37e74a2bbbb780b28656229311412e2c0f6e218",
+    "git_head_at_record": "",
+    "python": "3.12.7",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.51.3",
+    "numpy": "2.2.4",
+    "scikit_learn": "1.6.1",
+    "cuda_device": "NVIDIA GeForce RTX 5090",
+    "device": "cuda",
+    "input_manifest_sha256": "bbcc20e7ebe29ec77d3c6e0e82de98da4cdd47ab8a02536a80a6812e4ade3e3c",
+    "dataset_sha256": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+    "split_sha256": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9"
+  },
+  "commands": [
+    "/opt/conda/envs/e2/bin/python E3/code/score_cosine.py --split validation",
+    "/opt/conda/envs/e2/bin/python E3/code/score_cosine.py --split test",
+    "/opt/conda/envs/e2/bin/python E3/code/score_cosine.py --split validation --repeat-id 2",
+    "/opt/conda/envs/e2/bin/python E3/code/score_cosine.py --split test --repeat-id 2"
+  ],
+  "scoring_artifacts": {
+    "cosine_audit_test.json": {
+      "sha256": "e12f334d8951cb21ec7cc99cde476b77f3e6d41d0f065dd0156ccbc25d45da74",
+      "content": {
+        "split": "test",
+        "repeat_id": 1,
+        "n": 2067,
+        "n_unique_papers": 435,
+        "n_unique_paper_texts": 799,
+        "mean_review_windows": 3.7227866473149493,
+        "max_review_windows": 17,
+        "mean_paper_windows": 1.2828535669586985,
+        "max_paper_windows": 6,
+        "single_truncated_review_over_256": 1664,
+        "single_truncated_paper_over_256": 528,
+        "single_any_side_truncated_rows": 1770,
+        "full_review_token_coverage_min": 1.0,
+        "full_paper_token_coverage_min": 1.0,
+        "full_coverage": 1.0,
+        "seconds": 14.0,
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    "cosine_audit_test_repeat2.json": {
+      "sha256": "e625da2590be8f4533dd2ff038f186582ea5dd5adc9357e70806f8a5944a024e",
+      "content": {
+        "split": "test",
+        "repeat_id": 2,
+        "n": 2067,
+        "n_unique_papers": 435,
+        "n_unique_paper_texts": 799,
+        "mean_review_windows": 3.7227866473149493,
+        "max_review_windows": 17,
+        "mean_paper_windows": 1.2828535669586985,
+        "max_paper_windows": 6,
+        "single_truncated_review_over_256": 1664,
+        "single_truncated_paper_over_256": 528,
+        "single_any_side_truncated_rows": 1770,
+        "full_review_token_coverage_min": 1.0,
+        "full_paper_token_coverage_min": 1.0,
+        "full_coverage": 1.0,
+        "seconds": 14.1,
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    "cosine_audit_validation.json": {
+      "sha256": "efb995a35634182601957318b43fa5d83a9d1f5b7e3be29e1647be6e5308724e",
+      "content": {
+        "split": "validation",
+        "repeat_id": 1,
+        "n": 2051,
+        "n_unique_papers": 434,
+        "n_unique_paper_texts": 799,
+        "mean_review_windows": 3.8366650414431986,
+        "max_review_windows": 18,
+        "mean_paper_windows": 1.2916145181476846,
+        "max_paper_windows": 5,
+        "single_truncated_review_over_256": 1661,
+        "single_truncated_paper_over_256": 446,
+        "single_any_side_truncated_rows": 1748,
+        "full_review_token_coverage_min": 1.0,
+        "full_paper_token_coverage_min": 1.0,
+        "full_coverage": 1.0,
+        "seconds": 14.2,
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    "cosine_audit_validation_repeat2.json": {
+      "sha256": "d2ac5bee2f9900b637734702883d640dada6fabd48647eff30d89d572a33f1a0",
+      "content": {
+        "split": "validation",
+        "repeat_id": 2,
+        "n": 2051,
+        "n_unique_papers": 434,
+        "n_unique_paper_texts": 799,
+        "mean_review_windows": 3.8366650414431986,
+        "max_review_windows": 18,
+        "mean_paper_windows": 1.2916145181476846,
+        "max_paper_windows": 5,
+        "single_truncated_review_over_256": 1661,
+        "single_truncated_paper_over_256": 446,
+        "single_any_side_truncated_rows": 1748,
+        "full_review_token_coverage_min": 1.0,
+        "full_paper_token_coverage_min": 1.0,
+        "full_coverage": 1.0,
+        "seconds": 14.3,
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      }
+    },
+    "cosine_full_test.csv": {
+      "sha256": "5a16893cb00dbefe41825cc41cbb1f9fdca16a699c288fe2b77ca5f1995d2049",
+      "bytes": 186821
+    },
+    "cosine_full_test_repeat2.csv": {
+      "sha256": "5a16893cb00dbefe41825cc41cbb1f9fdca16a699c288fe2b77ca5f1995d2049",
+      "bytes": 186821
+    },
+    "cosine_full_validation.csv": {
+      "sha256": "ca8ebd34f31fa292c0f6a0a976089f813eae6f6616732c6054545dad64dd4309",
+      "bytes": 196216
+    },
+    "cosine_full_validation_repeat2.csv": {
+      "sha256": "ca8ebd34f31fa292c0f6a0a976089f813eae6f6616732c6054545dad64dd4309",
+      "bytes": 196216
+    },
+    "cosine_single_test.csv": {
+      "sha256": "e43735b5024388c0a41812cd4c8f5d7c6d9d2ec5ed9b536fc68f0a96230decf1",
+      "bytes": 178551
+    },
+    "cosine_single_test_repeat2.csv": {
+      "sha256": "e43735b5024388c0a41812cd4c8f5d7c6d9d2ec5ed9b536fc68f0a96230decf1",
+      "bytes": 178551
+    },
+    "cosine_single_validation.csv": {
+      "sha256": "b2705250afe1be186dfff4a197423bf30d4ed7912f5d3abbf4d01ded7f8c9d41",
+      "bytes": 188017
+    },
+    "cosine_single_validation_repeat2.csv": {
+      "sha256": "b2705250afe1be186dfff4a197423bf30d4ed7912f5d3abbf4d01ded7f8c9d41",
+      "bytes": 188017
+    }
+  },
+  "input_length_audit_sha256": "0cbbffda6eebdee69e203443ba1c5b9cd6aadef17f289b723fa58ca8caf23f0a"
+}

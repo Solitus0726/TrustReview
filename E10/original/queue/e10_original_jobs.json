@@ -1,0 +1,202 @@
+[
+  {
+    "job_id": "dmgi_seed0",
+    "method": "dmgi",
+    "seed": 0
+  },
+  {
+    "job_id": "dmgi_seed1",
+    "method": "dmgi",
+    "seed": 1
+  },
+  {
+    "job_id": "dmgi_seed2",
+    "method": "dmgi",
+    "seed": 2
+  },
+  {
+    "job_id": "dmgi_seed3",
+    "method": "dmgi",
+    "seed": 3
+  },
+  {
+    "job_id": "dmgi_seed4",
+    "method": "dmgi",
+    "seed": 4
+  },
+  {
+    "job_id": "mecch_seed0",
+    "method": "mecch",
+    "seed": 0
+  },
+  {
+    "job_id": "mecch_seed1",
+    "method": "mecch",
+    "seed": 1
+  },
+  {
+    "job_id": "mecch_seed2",
+    "method": "mecch",
+    "seed": 2
+  },
+  {
+    "job_id": "mecch_seed3",
+    "method": "mecch",
+    "seed": 3
+  },
+  {
+    "job_id": "mecch_seed4",
+    "method": "mecch",
+    "seed": 4
+  },
+  {
+    "job_id": "gat_seed0",
+    "method": "gat",
+    "seed": 0
+  },
+  {
+    "job_id": "gat_seed1",
+    "method": "gat",
+    "seed": 1
+  },
+  {
+    "job_id": "gat_seed2",
+    "method": "gat",
+    "seed": 2
+  },
+  {
+    "job_id": "gat_seed3",
+    "method": "gat",
+    "seed": 3
+  },
+  {
+    "job_id": "gat_seed4",
+    "method": "gat",
+    "seed": 4
+  },
+  {
+    "job_id": "dcmgnn_seed0",
+    "method": "dcmgnn",
+    "seed": 0
+  },
+  {
+    "job_id": "dcmgnn_seed1",
+    "method": "dcmgnn",
+    "seed": 1
+  },
+  {
+    "job_id": "dcmgnn_seed2",
+    "method": "dcmgnn",
+    "seed": 2
+  },
+  {
+    "job_id": "dcmgnn_seed3",
+    "method": "dcmgnn",
+    "seed": 3
+  },
+  {
+    "job_id": "dcmgnn_seed4",
+    "method": "dcmgnn",
+    "seed": 4
+  },
+  {
+    "job_id": "bphgnn_seed0",
+    "method": "bphgnn",
+    "seed": 0
+  },
+  {
+    "job_id": "bphgnn_seed1",
+    "method": "bphgnn",
+    "seed": 1
+  },
+  {
+    "job_id": "bphgnn_seed2",
+    "method": "bphgnn",
+    "seed": 2
+  },
+  {
+    "job_id": "bphgnn_seed3",
+    "method": "bphgnn",
+    "seed": 3
+  },
+  {
+    "job_id": "bphgnn_seed4",
+    "method": "bphgnn",
+    "seed": 4
+  },
+  {
+    "job_id": "sbert_seed0",
+    "method": "sbert",
+    "seed": 0
+  },
+  {
+    "job_id": "sbert_seed1",
+    "method": "sbert",
+    "seed": 1
+  },
+  {
+    "job_id": "sbert_seed2",
+    "method": "sbert",
+    "seed": 2
+  },
+  {
+    "job_id": "sbert_seed3",
+    "method": "sbert",
+    "seed": 3
+  },
+  {
+    "job_id": "sbert_seed4",
+    "method": "sbert",
+    "seed": 4
+  },
+  {
+    "job_id": "gcn_seed0",
+    "method": "gcn",
+    "seed": 0
+  },
+  {
+    "job_id": "gcn_seed1",
+    "method": "gcn",
+    "seed": 1
+  },
+  {
+    "job_id": "gcn_seed2",
+    "method": "gcn",
+    "seed": 2
+  },
+  {
+    "job_id": "gcn_seed3",
+    "method": "gcn",
+    "seed": 3
+  },
+  {
+    "job_id": "gcn_seed4",
+    "method": "gcn",
+    "seed": 4
+  },
+  {
+    "job_id": "fame_seed0",
+    "method": "fame",
+    "seed": 0
+  },
+  {
+    "job_id": "fame_seed1",
+    "method": "fame",
+    "seed": 1
+  },
+  {
+    "job_id": "fame_seed2",
+    "method": "fame",
+    "seed": 2
+  },
+  {
+    "job_id": "fame_seed3",
+    "method": "fame",
+    "seed": 3
+  },
+  {
+    "job_id": "fame_seed4",
+    "method": "fame",
+    "seed": 4
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "dataset_sha256": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+  "split_sha256": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
+  "paper_text_recipe": "(title.strip() + '\\n\\n' + abstract.strip()).strip()",
+  "review_text_recipe": "normalize CRLF/CR to LF then strip",
+  "splits": {
+    "validation": {
+      "n": 2051,
+      "papers": 434,
+      "input_csv": "E2/inputs/e2_inputs_validation.csv",
+      "input_csv_sha256": "afce09ce85eb988d8808b1457e6c89c1aa6270069533d771276f12fb73a46117",
+      "canonical_content_sha256": "ea598d90c8e22ff954092410931b39a3575055117cfc4a906fc1c7f6e75bffd8",
+      "n_empty_abstract": 1
+    },
+    "test": {
+      "n": 2067,
+      "papers": 435,
+      "input_csv": "E2/inputs/e2_inputs_test.csv",
+      "input_csv_sha256": "4c2731747ce7dd09b478219f3d9d3f6567533eb0b1f50fa720880c7e680d6a23",
+      "canonical_content_sha256": "bd9c669e7e4d4ec150d4f3c3646baccf6219bace8163394c76d05978181d168b",
+      "n_empty_abstract": 0
+    }
+  }
+}

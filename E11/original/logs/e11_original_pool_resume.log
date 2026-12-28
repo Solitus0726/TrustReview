@@ -1,0 +1,27 @@
+E11_ORIGINAL_POOL total 85 already_done 60 pending 25 workers 1
+E11_ORIGINAL_DONE 61 / 85 orig_lr_0p007_seed4 elapsed 45.0
+E11_ORIGINAL_DONE 62 / 85 orig_lr_0p008_seed1 elapsed 301.5
+E11_ORIGINAL_DONE 63 / 85 orig_lr_0p008_seed2 elapsed 860.3
+E11_ORIGINAL_DONE 64 / 85 orig_lr_0p008_seed3 elapsed 1097.4
+E11_ORIGINAL_DONE 65 / 85 orig_lr_0p008_seed4 elapsed 1374.7
+E11_ORIGINAL_DONE 66 / 85 orig_lr_0p009_seed0 elapsed 1565.3
+E11_ORIGINAL_DONE 67 / 85 orig_lr_0p009_seed1 elapsed 1970.7
+E11_ORIGINAL_DONE 68 / 85 orig_lr_0p009_seed2 elapsed 2241.8
+E11_ORIGINAL_DONE 69 / 85 orig_lr_0p009_seed3 elapsed 2513.1
+E11_ORIGINAL_DONE 70 / 85 orig_lr_0p009_seed4 elapsed 2807.3
+E11_ORIGINAL_DONE 71 / 85 orig_lr_0p01_seed0 elapsed 3141.7
+E11_ORIGINAL_DONE 72 / 85 orig_lr_0p01_seed1 elapsed 3586.2
+E11_ORIGINAL_DONE 73 / 85 orig_lr_0p01_seed2 elapsed 3901.9
+E11_ORIGINAL_DONE 74 / 85 orig_lr_0p01_seed3 elapsed 4323.4
+E11_ORIGINAL_DONE 75 / 85 orig_lr_0p01_seed4 elapsed 4724.7
+E11_ORIGINAL_DONE 76 / 85 orig_ratio_60_20_20_seed0 elapsed 4967.7
+E11_ORIGINAL_DONE 77 / 85 orig_ratio_60_20_20_seed1 elapsed 5356.5
+E11_ORIGINAL_DONE 78 / 85 orig_ratio_60_20_20_seed2 elapsed 5655.2
+E11_ORIGINAL_DONE 79 / 85 orig_ratio_60_20_20_seed3 elapsed 5991.1
+E11_ORIGINAL_DONE 80 / 85 orig_ratio_60_20_20_seed4 elapsed 6353.8
+E11_ORIGINAL_DONE 81 / 85 orig_ratio_80_10_10_seed0 elapsed 6771.0
+E11_ORIGINAL_DONE 82 / 85 orig_ratio_80_10_10_seed1 elapsed 7076.3
+E11_ORIGINAL_DONE 83 / 85 orig_ratio_80_10_10_seed2 elapsed 7436.7
+E11_ORIGINAL_DONE 84 / 85 orig_ratio_80_10_10_seed3 elapsed 7873.5
+E11_ORIGINAL_DONE 85 / 85 orig_ratio_80_10_10_seed4 elapsed 8338.2
+E11_ORIGINAL_POOL_FINISHED {"state": "complete", "total": 85, "completed": 85, "failed": [], "elapsed_seconds": 8338.2}

@@ -1,0 +1,33 @@
+{
+  "source": "E2/results/E2_summary.json",
+  "e2_threshold_lock": "E2/results/thresholds_lock.json",
+  "threshold": 0.8177047222852707,
+  "e2_threshold_lock_sha256": "ff77a68cf40733f4c9f540fbea485b41411bb2eb2edd251074f25e08e94fa113",
+  "e2_validation_scores_sha256": "3e5adda04e8df14ae5df752e5d4ff5d86519ec4316ffa899b348c7885fff592a",
+  "e2_test_scores_sha256": "6801c8102875f9e74ac837d0d523ab94d3f694714a12886fa050379d7b0e64c4",
+  "e2_summary_sha256": "b3db0c3610c7d27e1d5459031443d8a4358537cdca18fc26d968efd8a6089728",
+  "e3_recomputed_test_metrics": {
+    "macro_f1": 0.5500724636324315,
+    "accuracy": 0.5500725689404935,
+    "auroc": 0.559367966991748,
+    "tp": 568,
+    "fn": 424,
+    "fp": 506,
+    "tn": 569,
+    "pred_fake_rate": 0.5195936139332366,
+    "threshold": 0.8177047222852707
+  },
+  "e2_stored_test_metrics": {
+    "macro_f1": 0.5500724636324315,
+    "accuracy": 0.5500725689404935,
+    "auroc": 0.559367966991748,
+    "tp": 568,
+    "fn": 424,
+    "fp": 506,
+    "tn": 569,
+    "pred_fake_rate": 0.5195936139332366,
+    "threshold": 0.8177047222852707
+  },
+  "identical_to_e2": true,
+  "not_reinferred": true
+}

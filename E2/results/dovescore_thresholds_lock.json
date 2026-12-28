@@ -1,0 +1,70 @@
+{
+  "method": "DoveScore (DeepSeek-V4.1-Flash-1214 API backend)",
+  "score_field": "fake_score",
+  "threshold": 0.6432676518883416,
+  "threshold_on_raw_consistency": 0.35673234811165844,
+  "rule": "maximize validation Macro-F1; tie: validation Accuracy; remaining tie: larger threshold",
+  "candidate_rule": "midpoints of adjacent distinct validation fake scores plus one threshold beyond each end; predict fake iff fake_score >= threshold",
+  "selected_validation_metrics": {
+    "macro_f1": 0.6096962498106594,
+    "accuracy": 0.6128717698683569,
+    "auroc": 0.6356702290483732,
+    "tp": 721,
+    "fn": 256,
+    "fp": 538,
+    "tn": 536,
+    "pred_fake_rate": 0.613846903949293,
+    "threshold": 0.6432676518883416
+  },
+  "n_validation": 2051,
+  "candidate_count": 931,
+  "official_sorter_fallback_rows": [
+    2165,
+    5032
+  ],
+  "official_sorter_fallback_count": 2,
+  "fallback_sensitivity": {
+    "n_excluding_fallback": 2049,
+    "metrics_at_primary_threshold_excluding_fallback": {
+      "macro_f1": 0.60930902056013,
+      "accuracy": 0.6124938994631528,
+      "auroc": 0.6354001153499458,
+      "tp": 720,
+      "fn": 256,
+      "fp": 538,
+      "tn": 535,
+      "pred_fake_rate": 0.6139580283064909,
+      "threshold": 0.6432676518883416
+    },
+    "reselected_threshold_excluding_fallback": 0.6432676518883416,
+    "metrics_at_reselected_threshold_excluding_fallback": {
+      "macro_f1": 0.60930902056013,
+      "accuracy": 0.6124938994631528,
+      "auroc": 0.6354001153499458,
+      "tp": 720,
+      "fn": 256,
+      "fp": 538,
+      "tn": 535,
+      "pred_fake_rate": 0.6139580283064909,
+      "threshold": 0.6432676518883416
+    },
+    "candidate_count_excluding_fallback": 930
+  },
+  "scores_file": "scores/dovescore/dovescore_validation_primary.csv",
+  "scores_sha256": "3b62c51c00c7a7ee03ebce5692be8382635f827f6f0655ca07077806f2e15219",
+  "raw_primary_jsonl_sha256": "f6be24f053ce1efd9c4755890f5d890ec01c1e042656b67df78575180fbcb1ef",
+  "threshold_curve_sha256": "adc88ccea1eeb644638941f68c7a0f190d72420584e1a7e0da1fb6ac51ce881e",
+  "input_sha256": "afce09ce85eb988d8808b1457e6c89c1aa6270069533d771276f12fb73a46117",
+  "validation_used_for_threshold": "primary pass only",
+  "model": {
+    "api_base_url": "https://api.deepseek.com",
+    "requested_model": "deepseek-flash",
+    "returned_models_seen": [
+      "deepseek-flash"
+    ],
+    "official_documented_serving_version_as_of_2026_12_16": "DeepSeek-V4.1-Flash-1214",
+    "thinking": "disabled",
+    "temperature": 0
+  },
+  "analysis_code_commit": "worktree_without_E2_commit_during_run"
+}

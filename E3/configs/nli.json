@@ -1,0 +1,17 @@
+{
+  "method": "nli",
+  "model_id": "cross-encoder/nli-deberta-v3-base",
+  "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+  "license": "apache-2.0",
+  "model_dir_relpath": "weights/nli-deberta-v3-base",
+  "weight_file": "model.safetensors",
+  "weight_bytes": 737726552,
+  "weight_sha256": "d8148c6d49e0a7925134294c56326c71fe0ab1dc390e37355e00c7efbb488afa",
+  "max_length": 512,
+  "id2label": {"0": "contradiction", "1": "entailment", "2": "neutral"},
+  "fake_score": "softmax(logits)[0] = p(contradiction)",
+  "single_truncation": "longest_first",
+  "sentence_split": "nltk.sent_tokenize",
+  "full_fallback": {"sentence_capacity": 253, "sentence_step": 126, "paper_capacity": 256, "paper_step": 128},
+  "batch_size": 32
+}

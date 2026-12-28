@@ -1,0 +1,36 @@
+group,seed,macro_f1,accuracy,auroc,epochs,wall_seconds,source
+M4|3t,0,0.8583676192149123,0.8592162554426706,0.9359743060765192,53,1634.1,论文返修\E4\runs\prod\e4_m4_3t\seed_0
+M4|3t,1,0.8585916489738146,0.8597000483792937,0.9380598274568642,56,1744.9,论文返修\E4\runs\prod\e4_m4_3t\seed_1
+M4|3t,2,0.8590894768714663,0.8592162554426706,0.9376247186796699,56,1763.2,论文返修\E4\runs\prod\e4_m4_3t\seed_2
+M4|3t,3,0.860953425659308,0.861151427189163,0.9359152288072018,53,1670.1,论文返修\E4\runs\prod\e4_m4_3t\seed_3
+M4|3t,4,0.8616210093554011,0.8621190130624092,0.9367235558889723,53,1658.7,论文返修\E4\runs\prod\e4_m4_3t\seed_4
+M4|2t+writes,0,0.8538523642665816,0.8543783260764393,0.9323190172543137,61,526.5,论文返修\E4\runs\prod\e4_m4_2t_writes\seed_0
+M4|2t+writes,1,0.8474920990530179,0.8485728108369618,0.9332267441860466,56,480.1,论文返修\E4\runs\prod\e4_m4_2t_writes\seed_1
+M4|2t+writes,2,0.8621458938813544,0.8626028059990324,0.9345742685671418,57,491.7,论文返修\E4\runs\prod\e4_m4_2t_writes\seed_2
+M4|2t+writes,3,0.8609697933227345,0.8616352201257862,0.9350768942235559,62,534.8,论文返修\E4\runs\prod\e4_m4_2t_writes\seed_3
+M4|2t+writes,4,0.8597721332082926,0.8601838413159167,0.9363822205551386,53,409.7,论文返修\E4\runs\prod\e4_m4_2t_writes\seed_4
+M4|2t,0,0.8580141805064104,0.8582486695694242,0.9303075768942236,84,242.0,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\15\test_predictions.npz
+M4|2t,1,0.8566043282204441,0.8572810836961781,0.9354857464366091,56,141.2,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\16\test_predictions.npz
+M4|2t,2,0.8573682441567025,0.8577648766328012,0.9341672918229559,64,162.8,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\17\test_predictions.npz
+M4|2t,3,0.8625920899915036,0.8630865989356555,0.938702175543886,82,217.7,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\18\test_predictions.npz
+M4|2t,4,0.8582783882783882,0.8587324625060474,0.9322505626406601,60,159.0,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\19\test_predictions.npz
+M4|2t,5,0.8694626332288844,0.8698597000483793,0.9334274193548387,169,428.2,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\21\test_predictions.npz
+M4|2t,6,0.8632567056279981,0.8635703918722787,0.934787134283571,72,181.5,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\20\test_predictions.npz
+M4|2t,7,0.8668385542259323,0.8674407353652637,0.9344392348087023,193,520.2,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\24\test_predictions.npz
+M4|2t,8,0.861143525565139,0.8616352201257862,0.9375365716429108,89,220.0,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\22\test_predictions.npz
+M4|2t,9,0.8605828583112126,0.861151427189163,0.9344204801200301,103,515.8,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\27\test_predictions.npz
+M0|2t,0,0.7361560730533476,0.7402031930333817,0.8210783945986497,,,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\2\test_predictions.npz
+M0|2t,1,0.738471318509248,0.741170778906628,0.8291363465866466,,,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\4\test_predictions.npz
+M0|2t,2,0.7289011641265222,0.7348814707305273,0.818179857464366,,,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\6\test_predictions.npz
+M0|2t,3,0.7294092139767261,0.7382680212868892,0.8108120780195048,87,223.9,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\9\test_predictions.npz
+M0|2t,4,0.7317106697498521,0.7377842283502661,0.8139816204051014,125,310.1,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\8\test_predictions.npz
+M0|2t,5,0.7313321241651194,0.7363328495403967,0.8172252438109527,89,222.7,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\10\test_predictions.npz
+M0|2t,6,0.7399217216929947,0.745041122399613,0.8252063015753939,99,249.0,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\11\test_predictions.npz
+M0|2t,7,0.7179364358022362,0.7392356071601355,0.8021099024756189,52,129.7,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\12\test_predictions.npz
+M0|2t,8,0.7121579463053092,0.7310111272375424,0.8051228432108027,52,130.3,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\13\test_predictions.npz
+M0|2t,9,0.7386406524500403,0.7445573294629898,0.8263587771942985,90,259.7,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_2type_paper\14\test_predictions.npz
+M0|3t,0,0.7054457633368749,0.7324625060474117,0.7934658664666167,51,1443.5,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_3type_paper\2\test_predictions.npz
+M0|3t,1,0.7193412017040237,0.733913884857281,0.8056095273818455,52,1502.3,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_3type_paper\5\test_predictions.npz
+M0|3t,2,0.7217264944239448,0.7324625060474117,0.8004566766691673,53,1522.2,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_3type_paper\6\test_predictions.npz
+M0|3t,3,0.7254240758321562,0.7363328495403967,0.8112621905476369,54,2104.5,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_3type_paper\8\test_predictions.npz
+M0|3t,4,0.7208255230521632,0.741170778906628,0.8054182295573893,52,1453.7,/workspace/trustreview\Full Experiments\server_archive\trustreview\proj\saves\MECCH\all_3type_paper\11\test_predictions.npz

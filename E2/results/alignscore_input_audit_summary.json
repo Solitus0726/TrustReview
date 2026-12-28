@@ -1,0 +1,26 @@
+{
+  "tokenizer_model_max_length": 512,
+  "rule": "official AlignScore nli_sp chunk/sentence construction, truncation='only_first' at tokenizer max length",
+  "splits": {
+    "validation": {
+      "n_rows": 2051,
+      "total_claim_sentences": 44114,
+      "total_context_chunks": 2064,
+      "total_pairs": 44558,
+      "n_pairs_over_max_length": 28,
+      "fraction_pairs_over_max_length": 0.0006283944521746936,
+      "rows_with_any_over_max_length": 11,
+      "max_pair_tokens": 694
+    },
+    "test": {
+      "n_rows": 2067,
+      "total_claim_sentences": 43456,
+      "total_context_chunks": 2076,
+      "total_pairs": 43684,
+      "n_pairs_over_max_length": 22,
+      "fraction_pairs_over_max_length": 0.0005036168849006502,
+      "rows_with_any_over_max_length": 6,
+      "max_pair_tokens": 730
+    }
+  }
+}

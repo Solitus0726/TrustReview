@@ -1,0 +1,13 @@
+{
+  "run_e13_sha256": "296684483c7534eb9a5ab2524767333dd1f54c05deedc13c5360f033d1eaa609",
+  "files": {
+    "legacy/experiment/node_classification.py": "700a2db461ec525874a6bbe4eedce0abfdffb96e950aae3540bee869dee163b7",
+    "legacy/experiment/utils.py": "7cde76b98674083162574165e9a2aaed95d519dc5cd9b386baab1bb783969889",
+    "legacy/model/MECCH.py": "1f5fc05238fde5b09a6ac5166ef77287832f8082eba8fa1d7300fa1d3f80fc79",
+    "legacy/model/modules.py": "558b7737cf5482af6843f71547b569a194455b742adbfdaa02224a4744f17bf1",
+    "legacy/model/utils.py": "1082fdf8e56ea43ff60e565775488a5c4e1bd814ea1df7ec2f49c04de44b5145",
+    "legacy/utils.py": "b40f72123a769280fbc879da6553d824154f12497f3119edc9bdfa98a1e77324",
+    "run_e13.py": "296684483c7534eb9a5ab2524767333dd1f54c05deedc13c5360f033d1eaa609"
+  },
+  "note": "All 25 run provenance files have the identical source manifest."
+}

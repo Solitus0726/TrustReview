@@ -1,0 +1,322 @@
+{
+  "experiment": "E7",
+  "status": "completed",
+  "created_at": "2026-12-17T14:04:13+08:00",
+  "report": "论文返修/E7/results/E7_report.md",
+  "plan": "论文返修/E7实验方案.md",
+  "base_git_commit": "e6942e029bdfead7a2eba53aeac324378cc45c5e",
+  "source": {
+    "name": "ReviewCritique human-written subset",
+    "repository": "https://github.com/jiangshdd/ReviewCritique",
+    "paper": "https://aclanthology.org/2024.emnlp-main.292/",
+    "commit": "629932bcfa31879b1df1e011e3cd7188aa3b9b46",
+    "file_sha256": "adc097aa8405738969b61749b55078f5574490e9e2efb9f50955ed78cfe33353",
+    "license": "custom Apache NON-AI License 2.0, research/evaluation only, no model training",
+    "raw_committed": false
+  },
+  "execution": {
+    "partition": {
+      "M4": "A100-SXM4-40GB, original E4 environment, ten original frozen checkpoints",
+      "E1": "RTX 5090 32,607 MiB GPU, original E1 checkpoints and tokenizer"
+    },
+    "a100_environment": {
+      "python": "3.8.20",
+      "torch": "1.10.2+cu113",
+      "dgl": "0.7.2",
+      "numpy": "1.21.6",
+      "scipy": "1.10.1",
+      "pandas": "1.5.3",
+      "scikit-learn": "1.3.2",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "driver": "550.127.05"
+    },
+    "5090_environment": {
+      "python": "3.12.7",
+      "torch": "2.7.1+cu128",
+      "transformers": "4.51.3",
+      "tokenizers": "0.21.1",
+      "safetensors": "0.5.3",
+      "numpy": "2.2.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "gpu": "NVIDIA GeForce RTX 5090 32607 MiB",
+      "driver": "595.71.05"
+    },
+    "training": false,
+    "fine_tuning": false,
+    "external_labels_used_for_fit": false,
+    "external_threshold_tuning": false,
+    "preprocessing": "M4 text and five-feature vectorizers reconstructed from original training rows only. E1 uses existing tokenizer and original 512-length, step-255, bf16 window inference."
+  },
+  "data": {
+    "n_papers": 100,
+    "n_reviews": 380,
+    "n_segments": 11376,
+    "n_no_segments": 712,
+    "expert_deficient": 272,
+    "not_flagged": 108,
+    "llm_generated_excluded": 60
+  },
+  "preflight": {
+    "feature_reconstruction_all_passed": true,
+    "original_m4_predictions_all_passed": true,
+    "original_m4_n_test": 2067,
+    "original_m4_n_seeds": 10,
+    "max_abs_logit_diff": 0.0,
+    "max_abs_prob_diff": 0.0
+  },
+  "bootstrap": {
+    "seed": 20261216,
+    "replicates": 1000,
+    "unit": "paper",
+    "valid_replicates": 1000
+  },
+  "verification": {
+    "file": "论文返修/E7/results/E7_final_audit.json",
+    "all_passed": true,
+    "n_checks": 41,
+    "n_passed": 41
+  },
+  "artifact_sha256": [
+    {
+      "path": "论文返修/E7/code/build_e7_external_graph.py",
+      "bytes": 7924,
+      "sha256": "6e7d8b4a12e02e3f33f71f3ff8b50c75fe0c008cbb1c33d0766ef5044a3e9933"
+    },
+    {
+      "path": "论文返修/E7/code/build_e7_external_manifest.py",
+      "bytes": 9136,
+      "sha256": "813a3d1b6ef88b728b9c74675f595f3619ca6025e3f2da470b95e312cc4577d4"
+    },
+    {
+      "path": "论文返修/E7/code/download_e7_reviewcritique.py",
+      "bytes": 1045,
+      "sha256": "6ac50e2be599011bf2b30649b311494eb432114fb78672a6db18416878b7e14e"
+    },
+    {
+      "path": "论文返修/E7/code/e7_claim_segmenter.py",
+      "bytes": 3830,
+      "sha256": "6611300598f5e739609a2e1f3829bdac3a85ca5430c5043f8ca250ae230853da"
+    },
+    {
+      "path": "论文返修/E7/code/e7_features.py",
+      "bytes": 5689,
+      "sha256": "3526a796be07ea1f1054e7be9341fa4da707116ce698462f2a3665c8a0192e46"
+    },
+    {
+      "path": "论文返修/E7/code/evaluate_e7_external.py",
+      "bytes": 21699,
+      "sha256": "9df6728b7a8f9c18805bce009629032eedceb1076db9924001731e250b5a5b34"
+    },
+    {
+      "path": "论文返修/E7/code/infer_e7_e1_external.py",
+      "bytes": 10115,
+      "sha256": "e65e98d5501e446e5786ab8de2898c743ed21e8c208c23f45c29582fbc01749f"
+    },
+    {
+      "path": "论文返修/E7/code/infer_e7_m4_external.py",
+      "bytes": 8601,
+      "sha256": "14990b29a44cc37041d8be710883e2a6cc82170456f2a9d3d88ce4909b642107"
+    },
+    {
+      "path": "论文返修/E7/code/preflight_e7_m4_reproduce.py",
+      "bytes": 7572,
+      "sha256": "a369af78929368a86911a12832b1339f8958e91610279c940757d04b2a00ca47"
+    },
+    {
+      "path": "论文返修/E7/code/preflight_e7_original.py",
+      "bytes": 7589,
+      "sha256": "e15ef8e4115ed821bcc91614130e02de5bc133e173c7ed254db85486f6a1226d"
+    },
+    {
+      "path": "论文返修/E7/code/verify_e7.py",
+      "bytes": 17253,
+      "sha256": "fe1ec9dabb7c63dc040767c205774e7f03fcc56783451356cb0253176e3a4724"
+    },
+    {
+      "path": "论文返修/E7/logs/build_external_graph.log",
+      "bytes": 2437,
+      "sha256": "948d542d4c91f05847c3d60d790f63f6d509c0605118cc89cfee6186d8a32950"
+    },
+    {
+      "path": "论文返修/E7/logs/evaluate_e7_external.log",
+      "bytes": 9248,
+      "sha256": "45868037764264a99f7c9ed31142b4434f0a80eb6513e150bad7a7b4d8b80df3"
+    },
+    {
+      "path": "论文返修/E7/logs/infer_e1_external.log",
+      "bytes": 7596,
+      "sha256": "7d0932ebc873526a616a8a19361faad0ca0bee1d0d801d648cf15077c7346437"
+    },
+    {
+      "path": "论文返修/E7/logs/infer_m4_external.log",
+      "bytes": 7600,
+      "sha256": "7ad65a52ad8163c493bc693131f79ead6ed99ad5c08e53559bc0c7556d0b9ead"
+    },
+    {
+      "path": "论文返修/E7/logs/preflight_m4_reproduce.log",
+      "bytes": 7499,
+      "sha256": "342e1c902934ad9240a74b74acb19eb853c061404ffed574081d28beb3f7d1a8"
+    },
+    {
+      "path": "论文返修/E7/logs/preflight_original.log",
+      "bytes": 2281,
+      "sha256": "9312fc59ca598c48bc623ffade34790fd6c927371b049ab350481d7ec19960f3"
+    },
+    {
+      "path": "论文返修/E7/README.md",
+      "bytes": 3726,
+      "sha256": "8ba68659236027e9f83bc5fea74350f897d3017077d3b9a7daf5380bd630a13b"
+    },
+    {
+      "path": "论文返修/E7/results/E7_analysis.json",
+      "bytes": 35893,
+      "sha256": "50d7e2dfb7f76d7e23baeb6a57cb82cb7dadd28d55f669d2f7fce0b3a2fb65dd"
+    },
+    {
+      "path": "论文返修/E7/results/E7_bootstrap_values.npz",
+      "bytes": 182895,
+      "sha256": "c1723820915011dc2b167125b1caccc580383f946159896a64ead5b8e620371e"
+    },
+    {
+      "path": "论文返修/E7/results/E7_bootstrap_weights.npz",
+      "bytes": 82738,
+      "sha256": "22d863a5151995d9b0bb54242423beabde9e483d140d36b73276a93b199b4ba2"
+    },
+    {
+      "path": "论文返修/E7/results/E7_decision_composition.csv",
+      "bytes": 223,
+      "sha256": "057c855a7b6fb3729762bebe86dfdbce996bf5d9fff8f3cefe9ebc4b298e9fa8"
+    },
+    {
+      "path": "论文返修/E7/results/E7_e1_external_inference_audit.json",
+      "bytes": 10353,
+      "sha256": "ddc03fae692658264eafe39a8ae1704c416359f8027ebb94ab5074e87403f13b"
+    },
+    {
+      "path": "论文返修/E7/results/E7_external_e1_predictions.npz",
+      "bytes": 26726,
+      "sha256": "1a59d7f139060d1562327306e54d5b7267ff9d5ba40971564a4fd6f6b56ad7a8"
+    },
+    {
+      "path": "论文返修/E7/results/E7_external_features.csv",
+      "bytes": 53450,
+      "sha256": "6df85d30732a2d26cf83fc63d22692b5735d990f5ba1ce867522c494fd1d661a"
+    },
+    {
+      "path": "论文返修/E7/results/E7_external_graph_audit.json",
+      "bytes": 2322,
+      "sha256": "3570581991fae0c1b14ff8c48423268ebad1485b0cdc0575c644998e6456bd16"
+    },
+    {
+      "path": "论文返修/E7/results/E7_external_m4_predictions.npz",
+      "bytes": 57726,
+      "sha256": "0fc66bee857b773d2656749bf46539ee19b0b591c1382a4c063255c804b4a6f2"
+    },
+    {
+      "path": "论文返修/E7/results/E7_external_manifest.csv",
+      "bytes": 76357,
+      "sha256": "7c7f28596780831871d18ea5926e09f2d869f879286bf362e635dfbe2c673c10"
+    },
+    {
+      "path": "论文返修/E7/results/E7_external_per_seed.csv",
+      "bytes": 4241,
+      "sha256": "fc9e08be72f62cfecc2810ece8e480de648d4125706166e9f65bffcd09f448fa"
+    },
+    {
+      "path": "论文返修/E7/results/E7_external_summary.csv",
+      "bytes": 1844,
+      "sha256": "3be67588f198ddfcf0f12afde8d92e8000d959a1959b583302c3cf0cbf582a36"
+    },
+    {
+      "path": "论文返修/E7/results/E7_final_audit.json",
+      "bytes": 3902,
+      "sha256": "3494597d40b3cfea0ed9a8879479e026128f79f0af6a05e0354215de901f1c12"
+    },
+    {
+      "path": "论文返修/E7/results/E7_m4_external_inference_audit.json",
+      "bytes": 3630,
+      "sha256": "18580caa3c085a8299a0cfd4bbb408544e457f8fd17833f0880c7634f326b7aa"
+    },
+    {
+      "path": "论文返修/E7/results/E7_m4_original_asset_hashes.json",
+      "bytes": 9042,
+      "sha256": "b4da57c790295d0cb673d06f64e50035a6040f5b1079925e4ee14580ab24085b"
+    },
+    {
+      "path": "论文返修/E7/results/E7_original_m4_reproduction.json",
+      "bytes": 3726,
+      "sha256": "1b5023e87442ebeaf4c99193fdc23170ed2f7f1c7de46b04cf9bf58ad5124ce9"
+    },
+    {
+      "path": "论文返修/E7/results/E7_preflight_original.json",
+      "bytes": 3293,
+      "sha256": "b7b79852b7bada491b3ecb5b94b41b7f4cafb2a4903869eb82646fb946960214"
+    },
+    {
+      "path": "论文返修/E7/results/E7_report.md",
+      "bytes": 17335,
+      "sha256": "daaa8d762192cb5cccbb76bcc11c39b83c56ab07a290db275144e11bc1b58760"
+    },
+    {
+      "path": "论文返修/E7/results/E7_robustness_burden_distribution.csv",
+      "bytes": 2618,
+      "sha256": "74f589ac0461783f691fcd1f65151f8d2f3676280534bbbad165f1bd0c620405"
+    },
+    {
+      "path": "论文返修/E7/results/E7_robustness_defect_burden_per_seed.csv",
+      "bytes": 1244,
+      "sha256": "62fecd21c99a74e6d4f2f3dc67d6876c8577be74ea0c3b1a2c6b804f4a70b38a"
+    },
+    {
+      "path": "论文返修/E7/results/E7_robustness_defect_burden_summary.csv",
+      "bytes": 1057,
+      "sha256": "5f0d0c5c52aa522bdd0ff94bd1eca7b8775d8f533277f1288a69f8c6d2786ffa"
+    },
+    {
+      "path": "论文返修/E7/results/E7_robustness_label_composition.csv",
+      "bytes": 379,
+      "sha256": "5bc4b56cfe3a3d702be302de564096a7ddd3ef4f7271ae088efcdd9e014e21d9"
+    },
+    {
+      "path": "论文返修/E7/results/E7_robustness_strata.csv",
+      "bytes": 4309,
+      "sha256": "9ded6e47488b8427587d791fa16b24b4d354aec9506442ccf90e0f40cf0bbe02"
+    },
+    {
+      "path": "论文返修/E7/results/E7_robustness_within_paper_per_seed.csv",
+      "bytes": 1457,
+      "sha256": "3ccded97f0fd2749e51b1fb049e534b22f769a4db448a6658bcb2c13eaad9a01"
+    },
+    {
+      "path": "论文返修/E7/results/E7_robustness_within_paper_summary.csv",
+      "bytes": 1063,
+      "sha256": "4bb9d484ec0e9800b07ee20d3312a654ac98f36531332bd92dbab4416bee8034"
+    },
+    {
+      "path": "论文返修/E7/results/E7_sensitivity_ge2_per_seed.csv",
+      "bytes": 4210,
+      "sha256": "289e22627d3690f4ea1d5f8112ef9213c11f466a56ae701df501426cfc7fdcb6"
+    },
+    {
+      "path": "论文返修/E7/results/E7_sensitivity_ge2_summary.csv",
+      "bytes": 1941,
+      "sha256": "79e385961a2b99b90185b309b0e9c5c6c444c6cd2a7529fa9e0d8c4fb89508a0"
+    },
+    {
+      "path": "论文返修/E7/results/E7_source_snapshot.json",
+      "bytes": 1842,
+      "sha256": "320409357cc221089ae08e47e7b9d2b52fc19dac1bf1a19dde6de0b9d1884833"
+    },
+    {
+      "path": "论文返修/E7/results/E7_trivial_baselines.json",
+      "bytes": 874,
+      "sha256": "c4bddc9147435715f1e65101bef5fecfb9225f7cefa8062b990b748fe2a63abb"
+    },
+    {
+      "path": "论文返修/E7/results/E7_within_paper_bootstrap.npz",
+      "bytes": 31997,
+      "sha256": "37cee02a16f94b00e22a89e5f8cdc60a4c8078fcec3d681805434395bd1638fc"
+    }
+  ]
+}

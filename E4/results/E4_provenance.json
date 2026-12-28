@@ -1,0 +1,211 @@
+{
+  "status": "complete",
+  "created_at": "2026-12-16T14:00:56",
+  "plan": "../E4实验方案.md",
+  "protocol": "predeclared 4 contrasts x 3 metrics = 12 tests, Holm m=12, alpha=.05, equivalence +/-.01, 1000 paper-cluster bootstrap draws",
+  "fixed_input_sha256": {
+    "csv": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+    "e1_split": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
+    "feat_all_npz": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a",
+    "base_2t_graph": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc"
+  },
+  "new_graph_sha256": {
+    "M4|3t": "a505eaf28b055f43f3e7ff243b649396fbd5ffd652524c39da333188e22b0a25",
+    "M4|2t+writes": "dc4e7d1d31282811f87b1e0830bd8ba9a3f567765bbfb47b9c70aa8286a46621"
+  },
+  "new_graph_meta": {
+    "M4|3t": "results/graph_meta/m4_3t_meta.json",
+    "M4|2t+writes": "results/graph_meta/m4_2t_writes_meta.json"
+  },
+  "environment": {
+    "python": "3.8.20",
+    "torch": "1.10.2+cu113",
+    "dgl": "0.7.2 (dgl-cuda11.3 conda)",
+    "numpy": "1.21.6",
+    "scipy": "1.10.1",
+    "pandas": "1.5.3",
+    "scikit_learn": "1.3.2",
+    "cudatoolkit": "11.3.1",
+    "gpu": "NVIDIA A100-SXM4-40GB 40960MiB",
+    "driver": "550.127.05",
+    "note": "DGL package's tensoradapter_pytorch_1.10.0.so symlinked to expected 1.10.2 filename; CUDA/LD_LIBRARY_PATH and actual package freeze in results/E4_environment.txt"
+  },
+  "new_run_files_sha256": {
+    "runs/prod/e4_m4_3t/seed_0": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "3f86e519df12912b426a6cf63e2f37b0bf5a95c0c6dcbdb37b37cdac523e36bc",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "a0308c1b522c2967c09fb79990a76b479006b7a2249227e222672535d9d8dc71",
+      "result.txt": "ca538a075695654d63c64c6ffb6d6ae6e0f2f5362cc879d25b686fcc05f01e88",
+      "run_args.json": "cbaba9fe9072f41fa3eda0bdf1f45e46729e5a42d361abdcf11709155b1ec429",
+      "test_predictions.npz": "8f7b449345d581740feac140a293a22d5c9ddc19061a8d66b07540e0b96d2a2d"
+    },
+    "runs/prod/e4_m4_3t/seed_1": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "0af337988a2690c8c07eb287b36f2fac668ff8a23e089643b11270eab9460817",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "2cb222cd2269cfee2f6f580ac991cdad153a9c21974529230d90d09030c13fac",
+      "result.txt": "67995183a03e6b8880db8f2757c197a4b7d34ff45fddec7bf944e97cd78f4e03",
+      "run_args.json": "2e45808e559cb120e214810d948666ba86bcbb703556222bf4922187d510aa25",
+      "test_predictions.npz": "c5a46f35b0336726ba9544c572fec18054a544cd4c330a52ab16c84035b75fc1"
+    },
+    "runs/prod/e4_m4_3t/seed_2": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "7e2c4e72653453f50195be01c0f13acadbba14f06a29f2736e8de488fd07295e",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "ac2788d4e4d3af858fa0b7c8d9fffb7a158f3bdc692f89d11133e800a0d1caa7",
+      "result.txt": "4ac97b6a6c3ee134eee058dbcff7fb3d0b6404dd82389d2727be2870a0d1681b",
+      "run_args.json": "549ea59785337a0abf0970cac0a864c45c39f141fa13832ca9b50c66d5536c94",
+      "test_predictions.npz": "6ecc46e94c483628264932fa98cd065c94cc614a91e0ae80d2e36d2c19ed93cf"
+    },
+    "runs/prod/e4_m4_3t/seed_3": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "51f6bf316b2dc4efefa6c12792c53094ee954448ca8cee91a7d6431495d9c965",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "b1c95787c7ec1aefd8413619a5a565cf568d348048c581fd216304187385e321",
+      "result.txt": "d7fb5531591fbabc9dcf900d0c86d5a8ffe7d67c411b304eb217942f3f60642e",
+      "run_args.json": "c982ece5de8df6b2f3632492cadb718a9723d99636d6bd9cb947e1aa64bd0643",
+      "test_predictions.npz": "20eb0a9a85a6756167c4719c81773b97d7464185a68393340f3a734d4af62c02"
+    },
+    "runs/prod/e4_m4_3t/seed_4": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "3e5082ed7a85c25cc9d22203d4ab570595de4ec5d968bd1e471a2ca68c867fd0",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "809aa08c35892b04e2ebce428576f6678417a77286472c3742fb8b33654f01b5",
+      "result.txt": "18ffda05664089db68a5ee514dc6e537d7f126cd605a52f3f0a36884658e8852",
+      "run_args.json": "ec52454cd5222b3c15a218c65584abec67d54bacb6c2c4fec2e2c779432936f5",
+      "test_predictions.npz": "380c739bf305409ad994e0b915333b6c67568a872f1c9725e40f40f1db720251"
+    },
+    "runs/prod/e4_m4_2t_writes/seed_0": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "0f85ab7dc2941e4bb82f2b13e77de7c162d374c20ec8796f7d3cea4222221143",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "cf9c6c6fdaa2bcd4f15179b5b809b4da07964e59794c77167a38d19101b444ff",
+      "result.txt": "3645267656ee7aaef180d3301f3ade1479e3d2db1bed43738e622f2ad0df663e",
+      "run_args.json": "cfa76b203d5c93651aae4e07a915f89dbc738e7fcc5d90419cc515ebc18cea6b",
+      "test_predictions.npz": "5959c9a2215f83050ba994b2e43eb3f27a1735f54d6a856ad8acfda1fb1f0ffc"
+    },
+    "runs/prod/e4_m4_2t_writes/seed_1": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "2fcbf5bd8cc99eef7f2bbd30d83396312d7ca870b4f3528a0dc06609ca3ce784",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "59547fc695d594451103d5471df1b9ed3ed305c75f522cbb65ba5a8a1c2a2dca",
+      "result.txt": "30789b03641eb59b37b1778627af6f9be61e75ca9cc787b95bd9919b796fbc3b",
+      "run_args.json": "d0a4c86e4f17297f2c9edd6968cf5fd85ac7e26eb67a76169a56e0a74342b3e0",
+      "test_predictions.npz": "83ea97419591a9c35b5e54e969e4590867a5b7e9d1884d87b860349ca3e9bd5a"
+    },
+    "runs/prod/e4_m4_2t_writes/seed_2": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "4259ec6f94e2fa5ed2e212aab908bd6d7f07e17a7fabbd864518d0fe5f605b3f",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "77f1999370f7300af6e871915b27bc96a1cb0d5aa6c1237a9bc9d8d7eb1b426c",
+      "result.txt": "acff7f901c0f2f20b2deea444a9899308095696b446469500feaf5e0ae4fa032",
+      "run_args.json": "13cd77722d755f38f8b05c0c7c11dbd449f8e9b6dfa0a0f781e173681750ae69",
+      "test_predictions.npz": "c55355e4d03f87012d9736afe9789cb44853936488df1543ae9d7b10603bac11"
+    },
+    "runs/prod/e4_m4_2t_writes/seed_3": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "361682f0d8d3b7ab60467e3e48793ebb7b0bf113f5fef2519b5647fb60c3ded4",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "cf3b67c2a9be57b089b761c364229d5620bc06652f1a2f03e9876ca5e2d2a822",
+      "result.txt": "e8bd0cd7df37b1da8b6a5206c915d5d0c374eb5415c93482150d15f120e03d58",
+      "run_args.json": "1168b8fcf16d859bd746b9d42c4ff91226f709d7219558eac84bd01e957ae1af",
+      "test_predictions.npz": "475a43c4086923d6ba96a05bd12414625f57783465ab5aca44b03742267aa2e1"
+    },
+    "runs/prod/e4_m4_2t_writes/seed_4": {
+      "base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+      "checkpoint.pt": "5f4dbeab6fd3a28037338c36dd2a758c915e5048c4819264f45fcd80bc3a3793",
+      "MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+      "provenance.json": "b6db363ff4177ef7e14ad03428c93420565e4438709012e035f87bf9225bcb37",
+      "result.txt": "5aaad33d8ee986c601bed0231d2b4e6f538040ecbd1b06c52b163e371a0450d1",
+      "run_args.json": "61123d9a61945eb49620c7dfec7472267c3537bd52b15a8914bf5643f7b9458d",
+      "test_predictions.npz": "bc9c6ad4b26d7f966079d48df92cd3808ce8d38f50fc3a21f649627843d9ae98"
+    }
+  },
+  "result_files_sha256": {
+    "E4_bootstrap_values.npz": "0365fda94a846ce945a03f1613d24d5d227c736b7c2d1d4493c4f229a36309e8",
+    "E4_checkpoint_stats.json": "67df901b75b6ebb17dcd28c383061ee61ee1e806c6cfb0ea43abba2650778187",
+    "E4_confirmatory_12.csv": "716ac1c409789a61b9c24e71083311896f478f444898a7b00ade3d726f7fb37c",
+    "E4_cost_report.csv": "6d616892455ee60f2eefc13c4a6fe21df28e0fbe486e5fc62880ca7e122ad149",
+    "E4_cost_summary.json": "43063c4e6cded675cd5f162925e4fc5dd5055d3bf571ff25ca31655822a83cf5",
+    "E4_environment.txt": "fcbf7b5e383804c8bff66aca789b3e40afa6dacf1e580b2c7755d0c96b7fbea4",
+    "E4_final_audit.json": "bb7ad23cb3290e7f0ed62547f8b66727c8712f01435a4a9436fa3f3c6a6d7e72",
+    "E4_main_table.csv": "9db8282332f1359b2850d858e0a335b3057c0bc647a3e249b649112571226e9e",
+    "E4_nested_decomposition.csv": "8ffaacdc73af1c289c517ddaef43cc32722271b0534eb40effaf6e0661825a21",
+    "E4_per_seed.csv": "15d1889c6ebb67b6621d3785ef9790a63de89034813dac03dea112c62495ad4e",
+    "E4_report.md": "915daf37a9e905d26ede5fbf6b9e3ebb7c77b605630b86bfb5a7d73750a34166",
+    "E4_reuse_audit.json": "92448d1509d6166363d95f4584cbd7a34fdb671f150e4a80f7f0872255a81bc7",
+    "E4_summary.json": "a49c1f74beaf159c5fd89adcc6c4386d20fc6b9deb7e04ca245f91dbe5b1c817",
+    "E4_vs_M0_3t.csv": "05e0c9256761a8aa1153699e9b17cc1456f3a8f5c2f3b99067fb59c17c2afee1",
+    "E4_vs_M4_2t.csv": "ea4877e9dcc36f27ef33c29472b283270ee53e15fce1021d7e8957a04511be3b",
+    "graph_audit_m4_2t_writes.json": "263f349f9bd03c8fbfeff2f82209256572894809ccc101c3b63cf980d2bdbf8d",
+    "graph_audit_m4_3t.json": "b80557d6aee22c2f4f372d7b822539a7b598c01f641d50590bc02b9fbd083ea4",
+    "remote_sha256.txt": "8f31c242c720cc8dd92b3de25ce1233ca6882efc1879861b4f7023eacf27f505"
+  },
+  "training_log_sha256": {
+    "m4_2t_writes_s0.log": "222af7ab7ebce89e4ebc2540538e0226b1880c7b6b627b5608830629c4ed1020",
+    "m4_2t_writes_s1.log": "dd2cc21c1b868fb35702d60ff7494f4c9e5eab3f6171263b98ad18f302f7f156",
+    "m4_2t_writes_s2.log": "2c95feaa4b841d52d8de385e8dfb40c35ebf1c43ed1c736e8d9fead3934754d7",
+    "m4_2t_writes_s3.log": "2091ed95f143a7e2048a0cbf49c9fa41ffa915fcfbd399ff5c1d1025c4d0318d",
+    "m4_2t_writes_s4.log": "1b8f8467f1cfe6940375dd1d1c64bffe334cf17d7eaeb2e8f9561cb830128527",
+    "m4_3t_s0.log": "072ccbb38a3dd16357ef5eef5ce54301d6373e80dfdaa669a507c0e1f9dfb11c",
+    "m4_3t_s1.log": "57ee2f64e5714f2aaae73bf7422531511023561d6e9ff8422ad2a34474bd8619",
+    "m4_3t_s2.log": "0cedbcca2f40f20a078197d30e09a1bf274cba16bd58f990d080af39bb0533f4",
+    "m4_3t_s3.log": "4f3cb601acbd548c46e6424c75a7f7eb533d15038fb49ce4c597073b738e6cee",
+    "m4_3t_s4.log": "b249ac76697ac9fee2ef970933dee9d530249e20baabdc0405a561dd56649885"
+  },
+  "training_logs_archive_sha256": "a9ff6343024f1badb7f4021bea06c3051945dc5e09e10c833c13e4ef4f7a9cbb",
+  "downloaded_graph_sha256": {
+    "data/e4_m4_3t/graph.bin": "a505eaf28b055f43f3e7ff243b649396fbd5ffd652524c39da333188e22b0a25",
+    "data/e4_m4_2t_writes/graph.bin": "dc4e7d1d31282811f87b1e0830bd8ba9a3f567765bbfb47b9c70aa8286a46621"
+  },
+  "e4_code_sha256": {
+    "code/audit_e4_graph.py": "c641074afae5d8b7cb9e72abdf35c8a1f6552259ce64f29dd71a8035296f5b4f",
+    "code/audit_reusable_m4.py": "bcba279a5f39fc96c9680884ca90a40e8eee46fce9c1bf0598a312012679e283",
+    "code/build_e4_graph.py": "01809ba093ffb0f47c2c342c56812933a23759999d6374b821ec80e6a82881b2",
+    "code/check_env.py": "e05c98fa3dda8e5eb6e202e1f336eb7fa74b9d33d6fa45d28d39e628b02fdaba",
+    "code/checkpoint_stats.py": "9d39735d786dcf43b581808776bebe505b8a60d77ac555aa102d845e26afe7c3",
+    "code/env.sh": "c4a6807efd76aaa4c663b6b0e66918adc68c5deaf0e1e363c78ae3f15940d202",
+    "code/evaluate_e4.py": "a5b82778785a6c92d80afbc83a92c1177c07a7a72026de8a4d462283bf33d9bd",
+    "code/make_e4_cost_report.py": "bf041225c0068b41e6910b50ea141fe0f1ca21493b1115a35856e3aa15693d11",
+    "code/make_e4_provenance.py": "ac317ce5320db8b1dc8d07242b270fd816873ade74649b2bb709dbd7a93146ea",
+    "code/run_e4_train.sh": "8a9a28be84cffd6f021305ddd893bf518920849e308a072e7ce5b8623683a0ec",
+    "code/setup_env.sh": "88fbad22931c93970e97d69f9194f65cd0a1d74e21b15e582f4c414dd30a0962",
+    "code/status_e4_logs.py": "3fd682ee55a3f6076a4c7a9aabee00472b2f8a0f43c43cb4dc5a5bc619537287",
+    "code/verify_e4.py": "e7d98629fdfd5ac7cfd9010e45828e895d86fb81f3e1a878d7c3921f76140c3e"
+  },
+  "effective_config_sha256": {
+    "m4_2t_writes.json": "cfa76b203d5c93651aae4e07a915f89dbc738e7fcc5d90419cc515ebc18cea6b",
+    "m4_3t.json": "cbaba9fe9072f41fa3eda0bdf1f45e46729e5a42d361abdcf11709155b1ec429"
+  },
+  "reused_source_sha256": {
+    "main.py": "da8a99b91539b85ca6c2f7e6fb9f9616f4904b1e19ec80f513ac267f4fecab28",
+    "utils.py": "b40f72123a769280fbc879da6553d824154f12497f3119edc9bdfa98a1e77324",
+    "configs/base.json": "fe39445d808fc2f99264db18f90705e31c95a1060572bd1029e9d088383b4c34",
+    "configs/MECCH.json": "4329e1e59482f7d6893295cb001848057fd8dfc50bf3104aa7d3d006f3c2bc3b",
+    "experiment/node_classification.py": "700a2db461ec525874a6bbe4eedce0abfdffb96e950aae3540bee869dee163b7",
+    "experiment/utils.py": "7cde76b98674083162574165e9a2aaed95d519dc5cd9b386baab1bb783969889",
+    "model/MECCH.py": "1f5fc05238fde5b09a6ac5166ef77287832f8082eba8fa1d7300fa1d3f80fc79",
+    "model/modules.py": "558b7737cf5482af6843f71547b569a194455b742adbfdaa02224a4744f17bf1",
+    "model/utils.py": "1082fdf8e56ea43ff60e565775488a5c4e1bd814ea1df7ec2f49c04de44b5145"
+  },
+  "audits": {
+    "final": "passed",
+    "graph_full_checks": 28,
+    "graph_nested_checks": 26,
+    "reuse_checks": 713
+  },
+  "formal_training_window_local": {
+    "start": "2026-12-16T12:07:23+08:00",
+    "end": "2026-12-16T13:43:45+08:00",
+    "wall_seconds": 5782,
+    "concurrency": "two jobs on one A100",
+    "sum_of_per_run_wall_seconds": 10913.8
+  },
+  "notes": [
+    "No relation-wise ablation or parameter-matched retraining was run because the predeclared total effect was equivalent, not superior.",
+    "WallSeconds covers epoch loop through final test and includes two-way contention; it is not a single-job speed benchmark.",
+    "No review-review similarity edges were constructed.",
+    "Reviewer initial features are the complete 5005-dim M4 review vector of their sole authored review, checked exactly equal."
+  ]
+}

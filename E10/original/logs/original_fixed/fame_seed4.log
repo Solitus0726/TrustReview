@@ -1,0 +1,4 @@
+
+COMMAND /opt/conda/envs/e4/bin/python /workspace/trustreview/E10/code/run_e10_baseline.py --method fame --seed 4 --graph-dir /workspace/trustreview/E10/original/data/graphs/original_fixed --runs-root /workspace/trustreview/E10/original/runs --device cuda:0 --context original_fixed --protocol original
+Using backend: pytorch
+RESULT fame {'seed': 4, 'test': {'accuracy': 0.5191098209966134, 'macro_f1': 0.4537479953547532, 'micro_f1': 0.5191098209966134, 'auroc': 0.5148870030007502, 'precision': 0.49722222222222223, 'recall': 0.18044354838709678, 'fpr': 0.16837209302325581, 'n': 2067, 'n_pos': 992, 'n_neg': 1075, 'tn': 894, 'fp': 181, 'fn': 813, 'tp': 179}, 'elapsed_seconds': 1.183}

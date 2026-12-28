@@ -1,0 +1,4 @@
+contrast,description,former,latter,metric,former_mean,latter_mean,delta_former_minus_latter,ci_low,ci_high,p_raw_two_sided,p_holm_m12,n_boot_valid,n_bootstrap_diffs_positive,k_former_gt_latter_seeds,n_seed_pairs,verdict
+feature,一致性特征增益,M4|3t,M0|3t,macro_f1,0.8597246360149805,0.7185526116698325,0.14117202434514797,0.1277022240845739,0.1545532281378945,0.0,0.0,1000,1000,5,5,前者优越
+feature,一致性特征增益,M4|3t,M0|3t,accuracy,0.8602805999032415,0.7352685050798258,0.1250120948234157,0.11143338218549692,0.13816924757865265,0.0,0.0,1000,1000,5,5,前者优越
+feature,一致性特征增益,M4|3t,M0|3t,auroc,0.9368595273818455,0.8032424981245312,0.13361702925731433,0.11902628861431191,0.1478944318385706,0.0,0.0,1000,1000,5,5,前者优越

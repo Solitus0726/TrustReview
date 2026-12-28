@@ -1,0 +1,6 @@
+FIT_START fixed n_fit 9814 source 9629 target 185
+FIT_DONE fixed {'fit_scope': 'E8 fixed merged training rows only', 'n_train_rows': 9814, 'n_train_papers': 2097, 'n_fit_paper_segments': 13610, 'n_fit_claims': 192949, 'vocab_size': 24273, 'vectorizer': "TfidfVectorizer(stop_words='english', sublinear_tf=True, min_df=2)", 'claim_min_words': 5, 'paper_segment_min_words': 3, 'segmenter': 'v1', 'z_eps': 1e-06, 'source_train_rows': 9629, 'target_train_rows': 185, 'target_train_papers': 70} vocab 5000 elapsed 10.0
+GRAPH_SAVED fixed A 269 train 9814 val 42 test 42 time 41.0
+GRAPH_SAVED fixed B 299 train 9814 val 56 test 58 time 42.7
+CONTEXT_DONE fixed elapsed 42.7
+Using backend: pytorch

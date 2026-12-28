@@ -1,0 +1,7 @@
+
+2026-12-16 08:51:26 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E3/code/select_thresholds.py']
+LOCK Cosine-single-window threshold 0.28491707468355865 {'macro_f1': 0.50118, 'accuracy': 0.501219, 'auroc': 0.503433}
+LOCK Cosine-full threshold 0.3924502861665476 {'macro_f1': 0.536586, 'accuracy': 0.5451, 'auroc': 0.556723}
+LOCK NLI-single-window threshold 0.00036652004928328097 {'macro_f1': 0.531895, 'accuracy': 0.531936, 'auroc': 0.543276}
+LOCK NLI-sentence-mean threshold 0.0020625303619529094 {'macro_f1': 0.579477, 'accuracy': 0.579717, 'auroc': 0.598219}
+E3_THRESHOLDS_LOCKED

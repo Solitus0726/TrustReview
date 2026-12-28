@@ -1,0 +1,233 @@
+{
+  "method": "fame",
+  "context": "original_fixed",
+  "protocol": "original",
+  "seed": 3,
+  "implementation": "E10 faithful reimplementation of FAME's training-free FastRP core with fixed equal weights; no official label-tuned Optuna",
+  "source": {
+    "repository": "FAME-code/FAME",
+    "commit": "9c7d1e6857bfc1c3f3571694db8b9d8a1500727e",
+    "entry": "main.py -> fastrp.py::fastrp_wrapper"
+  },
+  "config": {
+    "method_variant": "FAME official training-free FastRP core, fixed equal weights",
+    "dim": 200,
+    "q": 3,
+    "projection_method": "sparse",
+    "input_matrix": "trans",
+    "feature_similarity": false,
+    "adj_weight": [
+      1.0
+    ],
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "self_loop_weight": 0.0,
+    "feature_preprocessing": "raw shared TF-IDF, as official feature_similarity=False path",
+    "seed_usage": "SparseRandomProjection(random_state=seed); seed 0..4 fixes the upstream draw",
+    "official_fixed_random_state": 7,
+    "official_training": "none (training-free random projection), no learning rate",
+    "seed": 3,
+    "device": "not applicable (NumPy/SciPy)"
+  },
+  "probe": {
+    "selected_C": 0.1,
+    "candidates": [
+      {
+        "C": 0.001,
+        "val_score": 0.46101320366096865,
+        "val_log_loss": 0.691881168606079,
+        "n_iter": 9,
+        "val": {
+          "accuracy": 0.5207215992198927,
+          "macro_f1": 0.40130480810204466,
+          "micro_f1": 0.5207215992198927,
+          "auroc": 0.5112532378790391,
+          "precision": 0.4810126582278481,
+          "recall": 0.07778915046059365,
+          "fpr": 0.07635009310986965,
+          "n": 2051,
+          "n_pos": 977,
+          "n_neg": 1074,
+          "tn": 992,
+          "fp": 82,
+          "fn": 901,
+          "tp": 76
+        }
+      },
+      {
+        "C": 0.01,
+        "val_score": 0.4800371242700751,
+        "val_log_loss": 0.6920873613507639,
+        "n_iter": 11,
+        "val": {
+          "accuracy": 0.5202340321794247,
+          "macro_f1": 0.43984021636072557,
+          "micro_f1": 0.5202340321794247,
+          "auroc": 0.510072448436955,
+          "precision": 0.4882154882154882,
+          "recall": 0.14841351074718526,
+          "fpr": 0.14152700186219738,
+          "n": 2051,
+          "n_pos": 977,
+          "n_neg": 1074,
+          "tn": 922,
+          "fp": 152,
+          "fn": 832,
+          "tp": 145
+        }
+      },
+      {
+        "C": 0.1,
+        "val_score": 0.48414244070444057,
+        "val_log_loss": 0.6921374627600241,
+        "n_iter": 11,
+        "val": {
+          "accuracy": 0.5212091662603608,
+          "macro_f1": 0.4470757151485203,
+          "micro_f1": 0.5212091662603608,
+          "auroc": 0.5098913749954732,
+          "precision": 0.49226006191950467,
+          "recall": 0.16274309109518936,
+          "fpr": 0.1527001862197393,
+          "n": 2051,
+          "n_pos": 977,
+          "n_neg": 1074,
+          "tn": 910,
+          "fp": 164,
+          "fn": 818,
+          "tp": 159
+        }
+      },
+      {
+        "C": 1.0,
+        "val_score": 0.48414244070444057,
+        "val_log_loss": 0.6921431310931629,
+        "n_iter": 11,
+        "val": {
+          "accuracy": 0.5212091662603608,
+          "macro_f1": 0.4470757151485203,
+          "micro_f1": 0.5212091662603608,
+          "auroc": 0.5098789857600033,
+          "precision": 0.49226006191950467,
+          "recall": 0.16274309109518936,
+          "fpr": 0.1527001862197393,
+          "n": 2051,
+          "n_pos": 977,
+          "n_neg": 1074,
+          "tn": 910,
+          "fp": 164,
+          "fn": 818,
+          "tp": 159
+        }
+      },
+      {
+        "C": 10.0,
+        "val_score": 0.48414244070444057,
+        "val_log_loss": 0.6921437052286227,
+        "n_iter": 11,
+        "val": {
+          "accuracy": 0.5212091662603608,
+          "macro_f1": 0.4470757151485203,
+          "micro_f1": 0.5212091662603608,
+          "auroc": 0.5098827978324556,
+          "precision": 0.49226006191950467,
+          "recall": 0.16274309109518936,
+          "fpr": 0.1527001862197393,
+          "n": 2051,
+          "n_pos": 977,
+          "n_neg": 1074,
+          "tn": 910,
+          "fp": 164,
+          "fn": 818,
+          "tp": 159
+        }
+      },
+      {
+        "C": 100.0,
+        "val_score": 0.48414244070444057,
+        "val_log_loss": 0.6921437627159679,
+        "n_iter": 11,
+        "val": {
+          "accuracy": 0.5212091662603608,
+          "macro_f1": 0.4470757151485203,
+          "micro_f1": 0.5212091662603608,
+          "auroc": 0.5098780327418903,
+          "precision": 0.49226006191950467,
+          "recall": 0.16274309109518936,
+          "fpr": 0.1527001862197393,
+          "n": 2051,
+          "n_pos": 977,
+          "n_neg": 1074,
+          "tn": 910,
+          "fp": 164,
+          "fn": 818,
+          "tp": 159
+        }
+      },
+      {
+        "C": 1000.0,
+        "val_score": 0.48414244070444057,
+        "val_log_loss": 0.6921437684654412,
+        "n_iter": 11,
+        "val": {
+          "accuracy": 0.5212091662603608,
+          "macro_f1": 0.4470757151485203,
+          "micro_f1": 0.5212091662603608,
+          "auroc": 0.5098780327418903,
+          "precision": 0.49226006191950467,
+          "recall": 0.16274309109518936,
+          "fpr": 0.1527001862197393,
+          "n": 2051,
+          "n_pos": 977,
+          "n_neg": 1074,
+          "tn": 910,
+          "fp": 164,
+          "fn": 818,
+          "tp": 159
+        }
+      }
+    ],
+    "classification_rule": "max validation (Macro-F1+Accuracy)/2; tie lower log-loss then smaller C",
+    "feature_scaling": "training-review standardization, fitted before C selection"
+  },
+  "val": {
+    "accuracy": 0.5212091662603608,
+    "macro_f1": 0.4470757151485203,
+    "micro_f1": 0.5212091662603608,
+    "auroc": 0.5098913749954732,
+    "precision": 0.49226006191950467,
+    "recall": 0.16274309109518936,
+    "fpr": 0.1527001862197393,
+    "n": 2051,
+    "n_pos": 977,
+    "n_neg": 1074,
+    "tn": 910,
+    "fp": 164,
+    "fn": 818,
+    "tp": 159
+  },
+  "test": {
+    "accuracy": 0.5176584421867441,
+    "macro_f1": 0.45395599902810047,
+    "micro_f1": 0.5176584421867441,
+    "auroc": 0.5106812640660165,
+    "precision": 0.4932249322493225,
+    "recall": 0.18346774193548387,
+    "fpr": 0.173953488372093,
+    "n": 2067,
+    "n_pos": 992,
+    "n_neg": 1075,
+    "tn": 888,
+    "fp": 187,
+    "fn": 810,
+    "tp": 182
+  },
+  "test_n": 2067,
+  "test_pos": 992,
+  "graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
+  "graph_meta_sha256": "aa317c013f40cebdbb6f2562b4e07be4c1602717abe74681ffe6b8f12cf0f589",
+  "elapsed_seconds": 1.234
+}

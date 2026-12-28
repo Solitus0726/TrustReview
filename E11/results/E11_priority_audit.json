@@ -1,0 +1,26 @@
+{
+  "priority_new_runs": 55,
+  "reused_e8_reference_runs": 5,
+  "per_seed_rows": 60,
+  "summary_points": 12,
+  "axis_points": {
+    "reference": 1,
+    "hidden_dimension": 4,
+    "learning_rate": 5,
+    "training_set_ratio": 2
+  },
+  "reference_reused_matches_e8_report_four_decimals": true,
+  "mean_and_sample_sd_recomputed_from_seed_rows": true,
+  "all_seed_rows_have_same_test_n": true,
+  "test_n_by_priority_point": {
+    "hidden_dimension": 58,
+    "learning_rate": 58,
+    "reference": 58,
+    "training_set_ratio": {
+      "60_20_20": 76,
+      "80_10_10": 39
+    }
+  },
+  "deferred_not_in_priority": true,
+  "finite": true
+}

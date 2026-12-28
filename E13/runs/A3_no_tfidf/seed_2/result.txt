@@ -1,0 +1,9 @@
+Acc: 0.6439
+AUROC: 0.7111
+Macro-F1: 0.6427
+Micro-F1: 0.6439
+BinAcc: 0.6439
+BinF1: 0.6214
+BinAUC: 0.7111
+Epochs: 135
+WallSeconds: 549.8

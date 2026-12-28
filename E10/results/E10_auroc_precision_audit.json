@@ -1,0 +1,21 @@
+{
+  "checked_trainable_runs": 40,
+  "exact_auroc_recomputed_runs": 38,
+  "auroc_mismatch_runs": [
+    {
+      "method_key": "fame",
+      "seed": 2,
+      "result_json_auroc": 0.5961262553802009,
+      "auroc_from_saved_float32_predictions": 0.5946915351506457,
+      "abs_delta": 0.0014347202295552641
+    },
+    {
+      "method_key": "fame",
+      "seed": 3,
+      "result_json_auroc": 0.6434720229555237,
+      "auroc_from_saved_float32_predictions": 0.646341463414634,
+      "abs_delta": 0.002869440459110306
+    }
+  ],
+  "note": "Official per-seed values are result.json produced by the original run from its higher-precision logits. The saved float32 npz probabilities give tiny rank-order changes for a few near ties. All other metric values and confusion counts match on all 40 runs."
+}

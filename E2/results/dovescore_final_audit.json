@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "checks": [
+    "validation four-pass completeness",
+    "test four-pass completeness",
+    "validation threshold recomputed and lock hashes matched",
+    "test primary metrics and predictions recomputed",
+    "test bootstrap CI recomputed with shared E2 paper-cluster weights",
+    "M4-minus-DoveScore three-metric m=3 family recomputed",
+    "repeat2 test metrics and sensitivity summary matched",
+    "repeat2 recorded as two API evaluations, not training seeds"
+  ],
+  "errors": [],
+  "threshold": 0.6432676518883416,
+  "validation_metrics": {
+    "macro_f1": 0.6096962498106594,
+    "accuracy": 0.6128717698683569,
+    "auroc": 0.6356702290483732,
+    "tp": 721,
+    "fn": 256,
+    "fp": 538,
+    "tn": 536,
+    "pred_fake_rate": 0.613846903949293,
+    "threshold": 0.6432676518883416
+  },
+  "test_metrics": {
+    "macro_f1": 0.6018545740635477,
+    "accuracy": 0.6047411707789067,
+    "auroc": 0.6380729557389347,
+    "tp": 713,
+    "fn": 279,
+    "fp": 538,
+    "tn": 537,
+    "pred_fake_rate": 0.6052249637155298,
+    "threshold": 0.6432676518883416
+  },
+  "repeat2_test_metrics": {
+    "macro_f1": 0.5964210712704736,
+    "accuracy": 0.5999032414126754,
+    "auroc": 0.6268501500375094,
+    "tp": 716,
+    "fn": 276,
+    "fp": 551,
+    "tn": 524,
+    "pred_fake_rate": 0.6129656507014998,
+    "threshold": 0.6432676518883416
+  },
+  "official_sorter_fallback_counts": {
+    "validation_primary": 2,
+    "validation_repeat2": 3,
+    "test_primary": 2,
+    "test_repeat2": 5
+  },
+  "api_output_variation": {
+    "validation_max_abs_fake_diff": 0.3888888888888889,
+    "test_max_abs_fake_diff": 0.34265734265734266,
+    "validation_prediction_flips": 240,
+    "test_prediction_flips": 264
+  }
+}

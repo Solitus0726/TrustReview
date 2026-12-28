@@ -1,0 +1,66 @@
+{
+  "method": "AlignScore-large",
+  "repo_id": "yzha/AlignScore",
+  "revision": "8509e78d25bb914939fc585c626500c9b2944249",
+  "evaluation_mode": "nli_sp",
+  "threshold": 0.8177047222852707,
+  "validation_metrics": {
+    "macro_f1": 0.5371998627577186,
+    "accuracy": 0.5372988785958069,
+    "auroc": 0.5436082028175027,
+    "tp": 566,
+    "fn": 411,
+    "fp": 538,
+    "tn": 536,
+    "pred_fake_rate": 0.538274012676743,
+    "threshold": 0.8177047222852707
+  },
+  "test_metrics": {
+    "macro_f1": 0.5500724636324315,
+    "accuracy": 0.5500725689404935,
+    "auroc": 0.559367966991748,
+    "tp": 568,
+    "fn": 424,
+    "fp": 506,
+    "tn": 569,
+    "pred_fake_rate": 0.5195936139332366,
+    "threshold": 0.8177047222852707
+  },
+  "test_confidence_intervals": {
+    "macro_f1": {
+      "point": 0.5500724636324315,
+      "ci_low": 0.5320992172381218,
+      "ci_high": 0.5682274306408597,
+      "valid_replicates": 1000
+    },
+    "accuracy": {
+      "point": 0.5500725689404935,
+      "ci_low": 0.532353847184089,
+      "ci_high": 0.5683119341228731,
+      "valid_replicates": 1000
+    },
+    "auroc": {
+      "point": 0.559367966991748,
+      "ci_low": 0.5401087022990677,
+      "ci_high": 0.579431111339846,
+      "valid_replicates": 1000
+    }
+  },
+  "bootstrap": {
+    "seed": 20261216,
+    "reps": 1000,
+    "n_test_reviews": 2067,
+    "n_test_papers": 435,
+    "paper_ids_sha256": "e18383c43f98ef2768eef2912b824b99729f0050e2ea1b1925e330b430fe73cc",
+    "method": "resample 435 test papers with replacement; all reviews of a sampled paper enter its cluster; weight = occurrence count",
+    "weights_sha256": "cf06edbb74a5c05743894d47a5a06d628b86b59592d2a1ca666d173f9dd8a493"
+  },
+  "n_validation": 2051,
+  "n_test": 2067,
+  "n_validation_windows": null,
+  "score_range": [
+    0.0009980958420783281,
+    0.5883104801177979
+  ],
+  "threshold_lock_sha256": "ff77a68cf40733f4c9f540fbea485b41411bb2eb2edd251074f25e08e94fa113"
+}

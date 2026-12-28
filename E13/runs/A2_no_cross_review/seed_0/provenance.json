@@ -1,0 +1,31 @@
+{
+  "data": {
+    "feature_sha256": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a",
+    "graph_sha256": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc"
+  },
+  "seed": 0,
+  "source_sha256": {
+    "legacy/experiment/node_classification.py": "700a2db461ec525874a6bbe4eedce0abfdffb96e950aae3540bee869dee163b7",
+    "legacy/experiment/utils.py": "7cde76b98674083162574165e9a2aaed95d519dc5cd9b386baab1bb783969889",
+    "legacy/model/MECCH.py": "1f5fc05238fde5b09a6ac5166ef77287832f8082eba8fa1d7300fa1d3f80fc79",
+    "legacy/model/modules.py": "558b7737cf5482af6843f71547b569a194455b742adbfdaa02224a4744f17bf1",
+    "legacy/model/utils.py": "1082fdf8e56ea43ff60e565775488a5c4e1bd814ea1df7ec2f49c04de44b5145",
+    "legacy/utils.py": "b40f72123a769280fbc879da6553d824154f12497f3119edc9bdfa98a1e77324",
+    "run_e13.py": "296684483c7534eb9a5ab2524767333dd1f54c05deedc13c5360f033d1eaa609"
+  },
+  "system": {
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "device_capability": [
+      7,
+      0
+    ],
+    "device_name": "Tesla PG503-216",
+    "dgl": "0.7.2",
+    "python": "3.8.20",
+    "torch": "1.10.2+cu113",
+    "torch_cuda": "11.3"
+  },
+  "test_predictions_sha256": "44c6d4f0cccbc47df033bba09e0a9fb2605804955508380759c55c22140496dc",
+  "variant_id": "A2_no_cross_review"
+}

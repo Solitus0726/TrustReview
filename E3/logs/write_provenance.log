@@ -1,0 +1,12 @@
+
+2026-12-16 09:03:25 CMD ['/opt/conda/envs/e2/bin/python', '/workspace/trustreview/论文返修/E3/code/write_provenance.py']
+Traceback (most recent call last):
+  File "/workspace/trustreview/论文返修/E3/code/write_provenance.py", line 40, in <module>
+    main()
+  File "/workspace/trustreview/论文返修/E3/code/write_provenance.py", line 16, in main
+    files = bc.read_json(E3_ROOT / "results" / "model_files_manifest.json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/trustreview/论文返修/baseline_common.py", line 38, in read_json
+    with open(path, "r", encoding="utf-8-sig") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/trustreview/论文返修/E3/results/model_files_manifest.json'

@@ -1,0 +1,487 @@
+E13 variant A3_no_tfidf {'label': 'w/o TF-IDF text features', 'change': 'zero first 5,000 TF-IDF dimensions for paper and review'} seed 3
+EFFECTIVE_SUBSET
+edge weight: ones | mean 1.000000 std 0.000000 min 1.000000 max 1.000000
+edge feature: /workspace/trustreview/E13/data/arm_weights/feat_all.npz 的 z+gap_q1+halfsim_q1+gap_q3+halfsim_q3 列拼到评审特征，dim 5000 -> 5005
+    z            mean +0.0000 std 1.0000 min -2.1957 max +3.1391
+    gap_q1       mean +0.0000 std 1.0000 min -2.2657 max +3.2643
+    halfsim_q1   mean +0.0000 std 1.0000 min -2.1713 max +2.6050
+    gap_q3       mean -0.0000 std 1.0000 min -2.3578 max +3.3589
+    halfsim_q3   mean +0.0000 std 1.0000 min -2.2273 max +2.7269
+INPUT_AUDIT {"paper": {"first5000_abs_sum": 0.0, "first5000_all_zero": true, "shape": [2896, 5000]}, "review": {"first5000_abs_sum": 0.0, "first5000_all_zero": true, "last5_abs_sum": 58627.83984375, "shape": [13747, 5005]}}
+METAPATHS {"paper": ["mp:paper=>has=>review=>about=>paper=>has=>review=>about=>paper"], "review": ["mp:review=>about=>paper=>has=>review=>about=>paper=>has=>review"]}
+N_PARAMS 649800
+Epoch 00000 | Val_Acc 0.6207 | Val_AUROC 0.6878 | Macro-F1 0.6121 | Micro-F1 0.6207 | Val_Loss 0.6327
+Epoch 00000 | Val_BinAcc 0.6207 | Val_BinF1 0.5544 | Val_BinAUC 0.6878
+Validation score increased (-inf --> 0.616384).  Saving model ...
+Epoch 00001 | Val_Acc 0.6387 | Val_AUROC 0.7036 | Macro-F1 0.6377 | Micro-F1 0.6387 | Val_Loss 0.6222
+Epoch 00001 | Val_BinAcc 0.6387 | Val_BinF1 0.6186 | Val_BinAUC 0.7036
+Validation score increased (0.616384 --> 0.638211).  Saving model ...
+Epoch 00002 | Val_Acc 0.6402 | Val_AUROC 0.7088 | Macro-F1 0.6354 | Micro-F1 0.6402 | Val_Loss 0.6193
+Epoch 00002 | Val_BinAcc 0.6402 | Val_BinF1 0.5936 | Val_BinAUC 0.7088
+EarlyStopping counter: 1 out of 50
+Epoch 00003 | Val_Acc 0.6538 | Val_AUROC 0.7157 | Macro-F1 0.6483 | Micro-F1 0.6538 | Val_Loss 0.6177
+Epoch 00003 | Val_BinAcc 0.6538 | Val_BinF1 0.6042 | Val_BinAUC 0.7157
+Validation score increased (0.638211 --> 0.651066).  Saving model ...
+Epoch 00004 | Val_Acc 0.6475 | Val_AUROC 0.7129 | Macro-F1 0.6453 | Micro-F1 0.6475 | Val_Loss 0.6186
+Epoch 00004 | Val_BinAcc 0.6475 | Val_BinF1 0.6173 | Val_BinAUC 0.7129
+EarlyStopping counter: 1 out of 50
+Epoch 00005 | Val_Acc 0.6646 | Val_AUROC 0.7241 | Macro-F1 0.6638 | Micro-F1 0.6646 | Val_Loss 0.6202
+Epoch 00005 | Val_BinAcc 0.6646 | Val_BinF1 0.6483 | Val_BinAUC 0.7241
+Validation score increased (0.651066 --> 0.664193).  Saving model ...
+Epoch 00006 | Val_Acc 0.6587 | Val_AUROC 0.7200 | Macro-F1 0.6561 | Micro-F1 0.6587 | Val_Loss 0.6182
+Epoch 00006 | Val_BinAcc 0.6587 | Val_BinF1 0.6261 | Val_BinAUC 0.7200
+EarlyStopping counter: 1 out of 50
+Epoch 00007 | Val_Acc 0.6441 | Val_AUROC 0.7240 | Macro-F1 0.6299 | Micro-F1 0.6441 | Val_Loss 0.6185
+Epoch 00007 | Val_BinAcc 0.6441 | Val_BinF1 0.5576 | Val_BinAUC 0.7240
+EarlyStopping counter: 2 out of 50
+Epoch 00008 | Val_Acc 0.6446 | Val_AUROC 0.7192 | Macro-F1 0.6309 | Micro-F1 0.6446 | Val_Loss 0.6177
+Epoch 00008 | Val_BinAcc 0.6446 | Val_BinF1 0.5600 | Val_BinAUC 0.7192
+EarlyStopping counter: 3 out of 50
+Epoch 00009 | Val_Acc 0.6582 | Val_AUROC 0.7181 | Macro-F1 0.6573 | Micro-F1 0.6582 | Val_Loss 0.6139
+Epoch 00009 | Val_BinAcc 0.6582 | Val_BinF1 0.6400 | Val_BinAUC 0.7181
+EarlyStopping counter: 4 out of 50
+Epoch 00010 | Val_Acc 0.6660 | Val_AUROC 0.7255 | Macro-F1 0.6599 | Micro-F1 0.6660 | Val_Loss 0.6136
+Epoch 00010 | Val_BinAcc 0.6660 | Val_BinF1 0.6141 | Val_BinAUC 0.7255
+EarlyStopping counter: 5 out of 50
+Epoch 00011 | Val_Acc 0.6392 | Val_AUROC 0.7239 | Macro-F1 0.6262 | Micro-F1 0.6392 | Val_Loss 0.6129
+Epoch 00011 | Val_BinAcc 0.6392 | Val_BinF1 0.5564 | Val_BinAUC 0.7239
+EarlyStopping counter: 6 out of 50
+Epoch 00012 | Val_Acc 0.6543 | Val_AUROC 0.7281 | Macro-F1 0.6401 | Micro-F1 0.6543 | Val_Loss 0.6168
+Epoch 00012 | Val_BinAcc 0.6543 | Val_BinF1 0.5685 | Val_BinAUC 0.7281
+EarlyStopping counter: 7 out of 50
+Epoch 00013 | Val_Acc 0.6582 | Val_AUROC 0.7180 | Macro-F1 0.6557 | Micro-F1 0.6582 | Val_Loss 0.6161
+Epoch 00013 | Val_BinAcc 0.6582 | Val_BinF1 0.6261 | Val_BinAUC 0.7180
+EarlyStopping counter: 8 out of 50
+Epoch 00014 | Val_Acc 0.6641 | Val_AUROC 0.7269 | Macro-F1 0.6612 | Micro-F1 0.6641 | Val_Loss 0.6150
+Epoch 00014 | Val_BinAcc 0.6641 | Val_BinF1 0.6302 | Val_BinAUC 0.7269
+EarlyStopping counter: 9 out of 50
+Epoch 00015 | Val_Acc 0.6636 | Val_AUROC 0.7274 | Macro-F1 0.6570 | Micro-F1 0.6636 | Val_Loss 0.6125
+Epoch 00015 | Val_BinAcc 0.6636 | Val_BinF1 0.6093 | Val_BinAUC 0.7274
+EarlyStopping counter: 10 out of 50
+Epoch 00016 | Val_Acc 0.6607 | Val_AUROC 0.7237 | Macro-F1 0.6557 | Micro-F1 0.6607 | Val_Loss 0.6124
+Epoch 00016 | Val_BinAcc 0.6607 | Val_BinF1 0.6142 | Val_BinAUC 0.7237
+EarlyStopping counter: 11 out of 50
+Epoch 00017 | Val_Acc 0.6553 | Val_AUROC 0.7226 | Macro-F1 0.6507 | Micro-F1 0.6553 | Val_Loss 0.6145
+Epoch 00017 | Val_BinAcc 0.6553 | Val_BinF1 0.6109 | Val_BinAUC 0.7226
+EarlyStopping counter: 12 out of 50
+Epoch 00018 | Val_Acc 0.6524 | Val_AUROC 0.7277 | Macro-F1 0.6416 | Micro-F1 0.6524 | Val_Loss 0.6151
+Epoch 00018 | Val_BinAcc 0.6524 | Val_BinF1 0.5794 | Val_BinAUC 0.7277
+EarlyStopping counter: 13 out of 50
+Epoch 00019 | Val_Acc 0.6631 | Val_AUROC 0.7209 | Macro-F1 0.6613 | Micro-F1 0.6631 | Val_Loss 0.6116
+Epoch 00019 | Val_BinAcc 0.6631 | Val_BinF1 0.6365 | Val_BinAUC 0.7209
+EarlyStopping counter: 14 out of 50
+Epoch 00020 | Val_Acc 0.6577 | Val_AUROC 0.7214 | Macro-F1 0.6522 | Micro-F1 0.6577 | Val_Loss 0.6121
+Epoch 00020 | Val_BinAcc 0.6577 | Val_BinF1 0.6083 | Val_BinAUC 0.7214
+EarlyStopping counter: 15 out of 50
+Epoch 00021 | Val_Acc 0.6650 | Val_AUROC 0.7259 | Macro-F1 0.6637 | Micro-F1 0.6650 | Val_Loss 0.6126
+Epoch 00021 | Val_BinAcc 0.6650 | Val_BinF1 0.6424 | Val_BinAUC 0.7259
+Validation score increased (0.664193 --> 0.664366).  Saving model ...
+Epoch 00022 | Val_Acc 0.6631 | Val_AUROC 0.7246 | Macro-F1 0.6587 | Micro-F1 0.6631 | Val_Loss 0.6117
+Epoch 00022 | Val_BinAcc 0.6631 | Val_BinF1 0.6201 | Val_BinAUC 0.7246
+EarlyStopping counter: 1 out of 50
+Epoch 00023 | Val_Acc 0.6607 | Val_AUROC 0.7290 | Macro-F1 0.6503 | Micro-F1 0.6607 | Val_Loss 0.6129
+Epoch 00023 | Val_BinAcc 0.6607 | Val_BinF1 0.5901 | Val_BinAUC 0.7290
+EarlyStopping counter: 2 out of 50
+Epoch 00024 | Val_Acc 0.6694 | Val_AUROC 0.7253 | Macro-F1 0.6653 | Micro-F1 0.6694 | Val_Loss 0.6099
+Epoch 00024 | Val_BinAcc 0.6694 | Val_BinF1 0.6283 | Val_BinAUC 0.7253
+Validation score increased (0.664366 --> 0.667380).  Saving model ...
+Epoch 00025 | Val_Acc 0.6543 | Val_AUROC 0.7247 | Macro-F1 0.6482 | Micro-F1 0.6543 | Val_Loss 0.6097
+Epoch 00025 | Val_BinAcc 0.6543 | Val_BinF1 0.6019 | Val_BinAUC 0.7247
+EarlyStopping counter: 1 out of 50
+Epoch 00026 | Val_Acc 0.6621 | Val_AUROC 0.7255 | Macro-F1 0.6599 | Micro-F1 0.6621 | Val_Loss 0.6145
+Epoch 00026 | Val_BinAcc 0.6621 | Val_BinF1 0.6328 | Val_BinAUC 0.7255
+EarlyStopping counter: 2 out of 50
+Epoch 00027 | Val_Acc 0.6641 | Val_AUROC 0.7243 | Macro-F1 0.6624 | Micro-F1 0.6641 | Val_Loss 0.6115
+Epoch 00027 | Val_BinAcc 0.6641 | Val_BinF1 0.6383 | Val_BinAUC 0.7243
+EarlyStopping counter: 3 out of 50
+Epoch 00028 | Val_Acc 0.6631 | Val_AUROC 0.7274 | Macro-F1 0.6564 | Micro-F1 0.6631 | Val_Loss 0.6125
+Epoch 00028 | Val_BinAcc 0.6631 | Val_BinF1 0.6085 | Val_BinAUC 0.7274
+EarlyStopping counter: 4 out of 50
+Epoch 00029 | Val_Acc 0.6641 | Val_AUROC 0.7248 | Macro-F1 0.6615 | Micro-F1 0.6641 | Val_Loss 0.6112
+Epoch 00029 | Val_BinAcc 0.6641 | Val_BinF1 0.6317 | Val_BinAUC 0.7248
+EarlyStopping counter: 5 out of 50
+Epoch 00030 | Val_Acc 0.6607 | Val_AUROC 0.7238 | Macro-F1 0.6584 | Micro-F1 0.6607 | Val_Loss 0.6136
+Epoch 00030 | Val_BinAcc 0.6607 | Val_BinF1 0.6306 | Val_BinAUC 0.7238
+EarlyStopping counter: 6 out of 50
+Epoch 00031 | Val_Acc 0.6680 | Val_AUROC 0.7264 | Macro-F1 0.6653 | Micro-F1 0.6680 | Val_Loss 0.6130
+Epoch 00031 | Val_BinAcc 0.6680 | Val_BinF1 0.6356 | Val_BinAUC 0.7264
+EarlyStopping counter: 7 out of 50
+Epoch 00032 | Val_Acc 0.6592 | Val_AUROC 0.7240 | Macro-F1 0.6564 | Micro-F1 0.6592 | Val_Loss 0.6109
+Epoch 00032 | Val_BinAcc 0.6592 | Val_BinF1 0.6252 | Val_BinAUC 0.7240
+EarlyStopping counter: 8 out of 50
+Epoch 00033 | Val_Acc 0.6694 | Val_AUROC 0.7286 | Macro-F1 0.6626 | Micro-F1 0.6694 | Val_Loss 0.6082
+Epoch 00033 | Val_BinAcc 0.6694 | Val_BinF1 0.6148 | Val_BinAUC 0.7286
+EarlyStopping counter: 9 out of 50
+Epoch 00034 | Val_Acc 0.6626 | Val_AUROC 0.7276 | Macro-F1 0.6569 | Micro-F1 0.6626 | Val_Loss 0.6083
+Epoch 00034 | Val_BinAcc 0.6626 | Val_BinF1 0.6125 | Val_BinAUC 0.7276
+EarlyStopping counter: 10 out of 50
+Epoch 00035 | Val_Acc 0.6714 | Val_AUROC 0.7285 | Macro-F1 0.6666 | Micro-F1 0.6714 | Val_Loss 0.6132
+Epoch 00035 | Val_BinAcc 0.6714 | Val_BinF1 0.6268 | Val_BinAUC 0.7285
+Validation score increased (0.667380 --> 0.669001).  Saving model ...
+Epoch 00036 | Val_Acc 0.6524 | Val_AUROC 0.7308 | Macro-F1 0.6388 | Micro-F1 0.6524 | Val_Loss 0.6102
+Epoch 00036 | Val_BinAcc 0.6524 | Val_BinF1 0.5687 | Val_BinAUC 0.7308
+EarlyStopping counter: 1 out of 50
+Epoch 00037 | Val_Acc 0.6743 | Val_AUROC 0.7308 | Macro-F1 0.6698 | Micro-F1 0.6743 | Val_Loss 0.6084
+Epoch 00037 | Val_BinAcc 0.6743 | Val_BinF1 0.6313 | Val_BinAUC 0.7308
+Validation score increased (0.669001 --> 0.672063).  Saving model ...
+Epoch 00038 | Val_Acc 0.6665 | Val_AUROC 0.7278 | Macro-F1 0.6646 | Micro-F1 0.6665 | Val_Loss 0.6096
+Epoch 00038 | Val_BinAcc 0.6665 | Val_BinF1 0.6396 | Val_BinAUC 0.7278
+EarlyStopping counter: 1 out of 50
+Epoch 00039 | Val_Acc 0.6597 | Val_AUROC 0.7253 | Macro-F1 0.6561 | Micro-F1 0.6597 | Val_Loss 0.6086
+Epoch 00039 | Val_BinAcc 0.6597 | Val_BinF1 0.6211 | Val_BinAUC 0.7253
+EarlyStopping counter: 2 out of 50
+Epoch 00040 | Val_Acc 0.6607 | Val_AUROC 0.7274 | Macro-F1 0.6546 | Micro-F1 0.6607 | Val_Loss 0.6129
+Epoch 00040 | Val_BinAcc 0.6607 | Val_BinF1 0.6090 | Val_BinAUC 0.7274
+EarlyStopping counter: 3 out of 50
+Epoch 00041 | Val_Acc 0.6611 | Val_AUROC 0.7284 | Macro-F1 0.6583 | Micro-F1 0.6611 | Val_Loss 0.6080
+Epoch 00041 | Val_BinAcc 0.6611 | Val_BinF1 0.6269 | Val_BinAUC 0.7284
+EarlyStopping counter: 4 out of 50
+Epoch 00042 | Val_Acc 0.6548 | Val_AUROC 0.7256 | Macro-F1 0.6484 | Micro-F1 0.6548 | Val_Loss 0.6109
+Epoch 00042 | Val_BinAcc 0.6548 | Val_BinF1 0.6009 | Val_BinAUC 0.7256
+EarlyStopping counter: 5 out of 50
+Epoch 00043 | Val_Acc 0.6572 | Val_AUROC 0.7265 | Macro-F1 0.6498 | Micro-F1 0.6572 | Val_Loss 0.6098
+Epoch 00043 | Val_BinAcc 0.6572 | Val_BinF1 0.5990 | Val_BinAUC 0.7265
+EarlyStopping counter: 6 out of 50
+Epoch 00044 | Val_Acc 0.6572 | Val_AUROC 0.7221 | Macro-F1 0.6516 | Micro-F1 0.6572 | Val_Loss 0.6122
+Epoch 00044 | Val_BinAcc 0.6572 | Val_BinF1 0.6070 | Val_BinAUC 0.7221
+EarlyStopping counter: 7 out of 50
+Epoch 00045 | Val_Acc 0.6655 | Val_AUROC 0.7294 | Macro-F1 0.6617 | Micro-F1 0.6655 | Val_Loss 0.6122
+Epoch 00045 | Val_BinAcc 0.6655 | Val_BinF1 0.6255 | Val_BinAUC 0.7294
+EarlyStopping counter: 8 out of 50
+Epoch 00046 | Val_Acc 0.6626 | Val_AUROC 0.7307 | Macro-F1 0.6580 | Micro-F1 0.6626 | Val_Loss 0.6127
+Epoch 00046 | Val_BinAcc 0.6626 | Val_BinF1 0.6185 | Val_BinAUC 0.7307
+EarlyStopping counter: 9 out of 50
+Epoch 00047 | Val_Acc 0.6685 | Val_AUROC 0.7325 | Macro-F1 0.6682 | Micro-F1 0.6685 | Val_Loss 0.6138
+Epoch 00047 | Val_BinAcc 0.6685 | Val_BinF1 0.6586 | Val_BinAUC 0.7325
+EarlyStopping counter: 10 out of 50
+Epoch 00048 | Val_Acc 0.6582 | Val_AUROC 0.7293 | Macro-F1 0.6466 | Micro-F1 0.6582 | Val_Loss 0.6112
+Epoch 00048 | Val_BinAcc 0.6582 | Val_BinF1 0.5825 | Val_BinAUC 0.7293
+EarlyStopping counter: 11 out of 50
+Epoch 00049 | Val_Acc 0.6577 | Val_AUROC 0.7253 | Macro-F1 0.6550 | Micro-F1 0.6577 | Val_Loss 0.6138
+Epoch 00049 | Val_BinAcc 0.6577 | Val_BinF1 0.6246 | Val_BinAUC 0.7253
+EarlyStopping counter: 12 out of 50
+Epoch 00050 | Val_Acc 0.6592 | Val_AUROC 0.7250 | Macro-F1 0.6554 | Micro-F1 0.6592 | Val_Loss 0.6100
+Epoch 00050 | Val_BinAcc 0.6592 | Val_BinF1 0.6195 | Val_BinAUC 0.7250
+EarlyStopping counter: 13 out of 50
+Epoch 00051 | Val_Acc 0.6397 | Val_AUROC 0.7248 | Macro-F1 0.6247 | Micro-F1 0.6397 | Val_Loss 0.6110
+Epoch 00051 | Val_BinAcc 0.6397 | Val_BinF1 0.5497 | Val_BinAUC 0.7248
+EarlyStopping counter: 14 out of 50
+Epoch 00052 | Val_Acc 0.6646 | Val_AUROC 0.7304 | Macro-F1 0.6593 | Micro-F1 0.6646 | Val_Loss 0.6085
+Epoch 00052 | Val_BinAcc 0.6646 | Val_BinF1 0.6169 | Val_BinAUC 0.7304
+EarlyStopping counter: 15 out of 50
+Epoch 00053 | Val_Acc 0.6650 | Val_AUROC 0.7262 | Macro-F1 0.6591 | Micro-F1 0.6650 | Val_Loss 0.6109
+Epoch 00053 | Val_BinAcc 0.6650 | Val_BinF1 0.6143 | Val_BinAUC 0.7262
+EarlyStopping counter: 16 out of 50
+Epoch 00054 | Val_Acc 0.6733 | Val_AUROC 0.7362 | Macro-F1 0.6727 | Micro-F1 0.6733 | Val_Loss 0.6120
+Epoch 00054 | Val_BinAcc 0.6733 | Val_BinF1 0.6582 | Val_BinAUC 0.7362
+Validation score increased (0.672063 --> 0.673008).  Saving model ...
+Epoch 00055 | Val_Acc 0.6655 | Val_AUROC 0.7302 | Macro-F1 0.6631 | Micro-F1 0.6655 | Val_Loss 0.6093
+Epoch 00055 | Val_BinAcc 0.6655 | Val_BinF1 0.6343 | Val_BinAUC 0.7302
+EarlyStopping counter: 1 out of 50
+Epoch 00056 | Val_Acc 0.6699 | Val_AUROC 0.7343 | Macro-F1 0.6687 | Micro-F1 0.6699 | Val_Loss 0.6130
+Epoch 00056 | Val_BinAcc 0.6699 | Val_BinF1 0.6483 | Val_BinAUC 0.7343
+EarlyStopping counter: 2 out of 50
+Epoch 00057 | Val_Acc 0.6621 | Val_AUROC 0.7274 | Macro-F1 0.6569 | Micro-F1 0.6621 | Val_Loss 0.6107
+Epoch 00057 | Val_BinAcc 0.6621 | Val_BinF1 0.6144 | Val_BinAUC 0.7274
+EarlyStopping counter: 3 out of 50
+Epoch 00058 | Val_Acc 0.6636 | Val_AUROC 0.7309 | Macro-F1 0.6589 | Micro-F1 0.6636 | Val_Loss 0.6086
+Epoch 00058 | Val_BinAcc 0.6636 | Val_BinF1 0.6192 | Val_BinAUC 0.7309
+EarlyStopping counter: 4 out of 50
+Epoch 00059 | Val_Acc 0.6660 | Val_AUROC 0.7259 | Macro-F1 0.6596 | Micro-F1 0.6660 | Val_Loss 0.6105
+Epoch 00059 | Val_BinAcc 0.6660 | Val_BinF1 0.6128 | Val_BinAUC 0.7259
+EarlyStopping counter: 5 out of 50
+Epoch 00060 | Val_Acc 0.6646 | Val_AUROC 0.7291 | Macro-F1 0.6599 | Micro-F1 0.6646 | Val_Loss 0.6093
+Epoch 00060 | Val_BinAcc 0.6646 | Val_BinF1 0.6203 | Val_BinAUC 0.7291
+EarlyStopping counter: 6 out of 50
+Epoch 00061 | Val_Acc 0.6680 | Val_AUROC 0.7303 | Macro-F1 0.6671 | Micro-F1 0.6680 | Val_Loss 0.6108
+Epoch 00061 | Val_BinAcc 0.6680 | Val_BinF1 0.6499 | Val_BinAUC 0.7303
+EarlyStopping counter: 7 out of 50
+Epoch 00062 | Val_Acc 0.6621 | Val_AUROC 0.7295 | Macro-F1 0.6610 | Micro-F1 0.6621 | Val_Loss 0.6124
+Epoch 00062 | Val_BinAcc 0.6621 | Val_BinF1 0.6411 | Val_BinAUC 0.7295
+EarlyStopping counter: 8 out of 50
+Epoch 00063 | Val_Acc 0.6748 | Val_AUROC 0.7286 | Macro-F1 0.6727 | Micro-F1 0.6748 | Val_Loss 0.6110
+Epoch 00063 | Val_BinAcc 0.6748 | Val_BinF1 0.6465 | Val_BinAUC 0.7286
+Validation score increased (0.673008 --> 0.673746).  Saving model ...
+Epoch 00064 | Val_Acc 0.6650 | Val_AUROC 0.7295 | Macro-F1 0.6573 | Micro-F1 0.6650 | Val_Loss 0.6093
+Epoch 00064 | Val_BinAcc 0.6650 | Val_BinF1 0.6059 | Val_BinAUC 0.7295
+EarlyStopping counter: 1 out of 50
+Epoch 00065 | Val_Acc 0.6631 | Val_AUROC 0.7257 | Macro-F1 0.6619 | Micro-F1 0.6631 | Val_Loss 0.6080
+Epoch 00065 | Val_BinAcc 0.6631 | Val_BinF1 0.6414 | Val_BinAUC 0.7257
+EarlyStopping counter: 2 out of 50
+Epoch 00066 | Val_Acc 0.6363 | Val_AUROC 0.7261 | Macro-F1 0.6209 | Micro-F1 0.6363 | Val_Loss 0.6123
+Epoch 00066 | Val_BinAcc 0.6363 | Val_BinF1 0.5446 | Val_BinAUC 0.7261
+EarlyStopping counter: 3 out of 50
+Epoch 00067 | Val_Acc 0.6597 | Val_AUROC 0.7292 | Macro-F1 0.6500 | Micro-F1 0.6597 | Val_Loss 0.6087
+Epoch 00067 | Val_BinAcc 0.6597 | Val_BinF1 0.5918 | Val_BinAUC 0.7292
+EarlyStopping counter: 4 out of 50
+Epoch 00068 | Val_Acc 0.6636 | Val_AUROC 0.7287 | Macro-F1 0.6577 | Micro-F1 0.6636 | Val_Loss 0.6087
+Epoch 00068 | Val_BinAcc 0.6636 | Val_BinF1 0.6128 | Val_BinAUC 0.7287
+EarlyStopping counter: 5 out of 50
+Epoch 00069 | Val_Acc 0.6558 | Val_AUROC 0.7294 | Macro-F1 0.6445 | Micro-F1 0.6558 | Val_Loss 0.6091
+Epoch 00069 | Val_BinAcc 0.6558 | Val_BinF1 0.5813 | Val_BinAUC 0.7294
+EarlyStopping counter: 6 out of 50
+Epoch 00070 | Val_Acc 0.6650 | Val_AUROC 0.7299 | Macro-F1 0.6597 | Micro-F1 0.6650 | Val_Loss 0.6081
+Epoch 00070 | Val_BinAcc 0.6650 | Val_BinF1 0.6173 | Val_BinAUC 0.7299
+EarlyStopping counter: 7 out of 50
+Epoch 00071 | Val_Acc 0.6636 | Val_AUROC 0.7273 | Macro-F1 0.6627 | Micro-F1 0.6636 | Val_Loss 0.6096
+Epoch 00071 | Val_BinAcc 0.6636 | Val_BinF1 0.6451 | Val_BinAUC 0.7273
+EarlyStopping counter: 8 out of 50
+Epoch 00072 | Val_Acc 0.6724 | Val_AUROC 0.7309 | Macro-F1 0.6661 | Micro-F1 0.6724 | Val_Loss 0.6083
+Epoch 00072 | Val_BinAcc 0.6724 | Val_BinF1 0.6203 | Val_BinAUC 0.7309
+EarlyStopping counter: 9 out of 50
+Epoch 00073 | Val_Acc 0.6611 | Val_AUROC 0.7308 | Macro-F1 0.6609 | Micro-F1 0.6611 | Val_Loss 0.6157
+Epoch 00073 | Val_BinAcc 0.6611 | Val_BinF1 0.6527 | Val_BinAUC 0.7308
+EarlyStopping counter: 10 out of 50
+Epoch 00074 | Val_Acc 0.6646 | Val_AUROC 0.7255 | Macro-F1 0.6589 | Micro-F1 0.6646 | Val_Loss 0.6124
+Epoch 00074 | Val_BinAcc 0.6646 | Val_BinF1 0.6152 | Val_BinAUC 0.7255
+EarlyStopping counter: 11 out of 50
+Epoch 00075 | Val_Acc 0.6665 | Val_AUROC 0.7331 | Macro-F1 0.6600 | Micro-F1 0.6665 | Val_Loss 0.6136
+Epoch 00075 | Val_BinAcc 0.6665 | Val_BinF1 0.6131 | Val_BinAUC 0.7331
+EarlyStopping counter: 12 out of 50
+Epoch 00076 | Val_Acc 0.6641 | Val_AUROC 0.7300 | Macro-F1 0.6633 | Micro-F1 0.6641 | Val_Loss 0.6077
+Epoch 00076 | Val_BinAcc 0.6641 | Val_BinF1 0.6468 | Val_BinAUC 0.7300
+EarlyStopping counter: 13 out of 50
+Epoch 00077 | Val_Acc 0.6631 | Val_AUROC 0.7323 | Macro-F1 0.6603 | Micro-F1 0.6631 | Val_Loss 0.6118
+Epoch 00077 | Val_BinAcc 0.6631 | Val_BinF1 0.6295 | Val_BinAUC 0.7323
+EarlyStopping counter: 14 out of 50
+Epoch 00078 | Val_Acc 0.6777 | Val_AUROC 0.7343 | Macro-F1 0.6738 | Micro-F1 0.6777 | Val_Loss 0.6090
+Epoch 00078 | Val_BinAcc 0.6777 | Val_BinF1 0.6382 | Val_BinAUC 0.7343
+Validation score increased (0.673746 --> 0.675773).  Saving model ...
+Epoch 00079 | Val_Acc 0.6650 | Val_AUROC 0.7285 | Macro-F1 0.6647 | Micro-F1 0.6650 | Val_Loss 0.6088
+Epoch 00079 | Val_BinAcc 0.6650 | Val_BinF1 0.6532 | Val_BinAUC 0.7285
+EarlyStopping counter: 1 out of 50
+Epoch 00080 | Val_Acc 0.6631 | Val_AUROC 0.7279 | Macro-F1 0.6618 | Micro-F1 0.6631 | Val_Loss 0.6121
+Epoch 00080 | Val_BinAcc 0.6631 | Val_BinF1 0.6410 | Val_BinAUC 0.7279
+EarlyStopping counter: 2 out of 50
+Epoch 00081 | Val_Acc 0.6704 | Val_AUROC 0.7292 | Macro-F1 0.6656 | Micro-F1 0.6704 | Val_Loss 0.6105
+Epoch 00081 | Val_BinAcc 0.6704 | Val_BinF1 0.6257 | Val_BinAUC 0.7292
+EarlyStopping counter: 3 out of 50
+Epoch 00082 | Val_Acc 0.6621 | Val_AUROC 0.7259 | Macro-F1 0.6590 | Micro-F1 0.6621 | Val_Loss 0.6088
+Epoch 00082 | Val_BinAcc 0.6621 | Val_BinF1 0.6264 | Val_BinAUC 0.7259
+EarlyStopping counter: 4 out of 50
+Epoch 00083 | Val_Acc 0.6636 | Val_AUROC 0.7288 | Macro-F1 0.6629 | Micro-F1 0.6636 | Val_Loss 0.6095
+Epoch 00083 | Val_BinAcc 0.6636 | Val_BinF1 0.6480 | Val_BinAUC 0.7288
+EarlyStopping counter: 5 out of 50
+Epoch 00084 | Val_Acc 0.6714 | Val_AUROC 0.7307 | Macro-F1 0.6705 | Micro-F1 0.6714 | Val_Loss 0.6110
+Epoch 00084 | Val_BinAcc 0.6714 | Val_BinF1 0.6536 | Val_BinAUC 0.7307
+EarlyStopping counter: 6 out of 50
+Epoch 00085 | Val_Acc 0.6607 | Val_AUROC 0.7246 | Macro-F1 0.6599 | Micro-F1 0.6607 | Val_Loss 0.6143
+Epoch 00085 | Val_BinAcc 0.6607 | Val_BinF1 0.6438 | Val_BinAUC 0.7246
+EarlyStopping counter: 7 out of 50
+Epoch 00086 | Val_Acc 0.6724 | Val_AUROC 0.7334 | Macro-F1 0.6675 | Micro-F1 0.6724 | Val_Loss 0.6082
+Epoch 00086 | Val_BinAcc 0.6724 | Val_BinF1 0.6271 | Val_BinAUC 0.7334
+EarlyStopping counter: 8 out of 50
+Epoch 00087 | Val_Acc 0.6689 | Val_AUROC 0.7330 | Macro-F1 0.6656 | Micro-F1 0.6689 | Val_Loss 0.6155
+Epoch 00087 | Val_BinAcc 0.6689 | Val_BinF1 0.6320 | Val_BinAUC 0.7330
+EarlyStopping counter: 9 out of 50
+Epoch 00088 | Val_Acc 0.6616 | Val_AUROC 0.7270 | Macro-F1 0.6590 | Micro-F1 0.6616 | Val_Loss 0.6091
+Epoch 00088 | Val_BinAcc 0.6616 | Val_BinF1 0.6289 | Val_BinAUC 0.7270
+EarlyStopping counter: 10 out of 50
+Epoch 00089 | Val_Acc 0.6607 | Val_AUROC 0.7246 | Macro-F1 0.6583 | Micro-F1 0.6607 | Val_Loss 0.6112
+Epoch 00089 | Val_BinAcc 0.6607 | Val_BinF1 0.6302 | Val_BinAUC 0.7246
+EarlyStopping counter: 11 out of 50
+Epoch 00090 | Val_Acc 0.6616 | Val_AUROC 0.7292 | Macro-F1 0.6549 | Micro-F1 0.6616 | Val_Loss 0.6106
+Epoch 00090 | Val_BinAcc 0.6616 | Val_BinF1 0.6066 | Val_BinAUC 0.7292
+EarlyStopping counter: 12 out of 50
+Epoch 00091 | Val_Acc 0.6568 | Val_AUROC 0.7278 | Macro-F1 0.6482 | Micro-F1 0.6568 | Val_Loss 0.6101
+Epoch 00091 | Val_BinAcc 0.6568 | Val_BinF1 0.5935 | Val_BinAUC 0.7278
+EarlyStopping counter: 13 out of 50
+Epoch 00092 | Val_Acc 0.6499 | Val_AUROC 0.7175 | Macro-F1 0.6462 | Micro-F1 0.6499 | Val_Loss 0.6143
+Epoch 00092 | Val_BinAcc 0.6499 | Val_BinF1 0.6098 | Val_BinAUC 0.7175
+EarlyStopping counter: 14 out of 50
+Epoch 00093 | Val_Acc 0.6743 | Val_AUROC 0.7284 | Macro-F1 0.6721 | Micro-F1 0.6743 | Val_Loss 0.6092
+Epoch 00093 | Val_BinAcc 0.6743 | Val_BinF1 0.6451 | Val_BinAUC 0.7284
+EarlyStopping counter: 15 out of 50
+Epoch 00094 | Val_Acc 0.6767 | Val_AUROC 0.7348 | Macro-F1 0.6745 | Micro-F1 0.6767 | Val_Loss 0.6109
+Epoch 00094 | Val_BinAcc 0.6767 | Val_BinF1 0.6475 | Val_BinAUC 0.7348
+EarlyStopping counter: 16 out of 50
+Epoch 00095 | Val_Acc 0.6699 | Val_AUROC 0.7349 | Macro-F1 0.6636 | Micro-F1 0.6699 | Val_Loss 0.6089
+Epoch 00095 | Val_BinAcc 0.6699 | Val_BinF1 0.6177 | Val_BinAUC 0.7349
+EarlyStopping counter: 17 out of 50
+Epoch 00096 | Val_Acc 0.6728 | Val_AUROC 0.7343 | Macro-F1 0.6719 | Micro-F1 0.6728 | Val_Loss 0.6089
+Epoch 00096 | Val_BinAcc 0.6728 | Val_BinF1 0.6539 | Val_BinAUC 0.7343
+EarlyStopping counter: 18 out of 50
+Epoch 00097 | Val_Acc 0.6733 | Val_AUROC 0.7331 | Macro-F1 0.6698 | Micro-F1 0.6733 | Val_Loss 0.6069
+Epoch 00097 | Val_BinAcc 0.6733 | Val_BinF1 0.6359 | Val_BinAUC 0.7331
+EarlyStopping counter: 19 out of 50
+Epoch 00098 | Val_Acc 0.6665 | Val_AUROC 0.7291 | Macro-F1 0.6631 | Micro-F1 0.6665 | Val_Loss 0.6122
+Epoch 00098 | Val_BinAcc 0.6665 | Val_BinF1 0.6291 | Val_BinAUC 0.7291
+EarlyStopping counter: 20 out of 50
+Epoch 00099 | Val_Acc 0.6655 | Val_AUROC 0.7246 | Macro-F1 0.6638 | Micro-F1 0.6655 | Val_Loss 0.6094
+Epoch 00099 | Val_BinAcc 0.6655 | Val_BinF1 0.6397 | Val_BinAUC 0.7246
+EarlyStopping counter: 21 out of 50
+Epoch 00100 | Val_Acc 0.6650 | Val_AUROC 0.7310 | Macro-F1 0.6573 | Micro-F1 0.6650 | Val_Loss 0.6094
+Epoch 00100 | Val_BinAcc 0.6650 | Val_BinF1 0.6059 | Val_BinAUC 0.7310
+EarlyStopping counter: 22 out of 50
+Epoch 00101 | Val_Acc 0.6777 | Val_AUROC 0.7330 | Macro-F1 0.6731 | Micro-F1 0.6777 | Val_Loss 0.6073
+Epoch 00101 | Val_BinAcc 0.6777 | Val_BinF1 0.6342 | Val_BinAUC 0.7330
+EarlyStopping counter: 23 out of 50
+Epoch 00102 | Val_Acc 0.6665 | Val_AUROC 0.7280 | Macro-F1 0.6641 | Micro-F1 0.6665 | Val_Loss 0.6093
+Epoch 00102 | Val_BinAcc 0.6665 | Val_BinF1 0.6354 | Val_BinAUC 0.7280
+EarlyStopping counter: 24 out of 50
+Epoch 00103 | Val_Acc 0.6646 | Val_AUROC 0.7261 | Macro-F1 0.6585 | Micro-F1 0.6646 | Val_Loss 0.6114
+Epoch 00103 | Val_BinAcc 0.6646 | Val_BinF1 0.6130 | Val_BinAUC 0.7261
+EarlyStopping counter: 25 out of 50
+Epoch 00104 | Val_Acc 0.6821 | Val_AUROC 0.7347 | Macro-F1 0.6804 | Micro-F1 0.6821 | Val_Loss 0.6122
+Epoch 00104 | Val_BinAcc 0.6821 | Val_BinF1 0.6572 | Val_BinAUC 0.7347
+Validation score increased (0.675773 --> 0.681263).  Saving model ...
+Epoch 00105 | Val_Acc 0.6675 | Val_AUROC 0.7314 | Macro-F1 0.6673 | Micro-F1 0.6675 | Val_Loss 0.6100
+Epoch 00105 | Val_BinAcc 0.6675 | Val_BinF1 0.6587 | Val_BinAUC 0.7314
+EarlyStopping counter: 1 out of 50
+Epoch 00106 | Val_Acc 0.6631 | Val_AUROC 0.7230 | Macro-F1 0.6624 | Micro-F1 0.6631 | Val_Loss 0.6161
+Epoch 00106 | Val_BinAcc 0.6631 | Val_BinF1 0.6469 | Val_BinAUC 0.7230
+EarlyStopping counter: 2 out of 50
+Epoch 00107 | Val_Acc 0.6704 | Val_AUROC 0.7313 | Macro-F1 0.6696 | Micro-F1 0.6704 | Val_Loss 0.6126
+Epoch 00107 | Val_BinAcc 0.6704 | Val_BinF1 0.6530 | Val_BinAUC 0.7313
+EarlyStopping counter: 3 out of 50
+Epoch 00108 | Val_Acc 0.6728 | Val_AUROC 0.7323 | Macro-F1 0.6702 | Micro-F1 0.6728 | Val_Loss 0.6095
+Epoch 00108 | Val_BinAcc 0.6728 | Val_BinF1 0.6410 | Val_BinAUC 0.7323
+EarlyStopping counter: 4 out of 50
+Epoch 00109 | Val_Acc 0.6728 | Val_AUROC 0.7302 | Macro-F1 0.6698 | Micro-F1 0.6728 | Val_Loss 0.6100
+Epoch 00109 | Val_BinAcc 0.6728 | Val_BinF1 0.6383 | Val_BinAUC 0.7302
+EarlyStopping counter: 5 out of 50
+Epoch 00110 | Val_Acc 0.6811 | Val_AUROC 0.7370 | Macro-F1 0.6775 | Micro-F1 0.6811 | Val_Loss 0.6086
+Epoch 00110 | Val_BinAcc 0.6811 | Val_BinF1 0.6430 | Val_BinAUC 0.7370
+EarlyStopping counter: 6 out of 50
+Epoch 00111 | Val_Acc 0.6724 | Val_AUROC 0.7296 | Macro-F1 0.6702 | Micro-F1 0.6724 | Val_Loss 0.6107
+Epoch 00111 | Val_BinAcc 0.6724 | Val_BinF1 0.6433 | Val_BinAUC 0.7296
+EarlyStopping counter: 7 out of 50
+Epoch 00112 | Val_Acc 0.6660 | Val_AUROC 0.7293 | Macro-F1 0.6571 | Micro-F1 0.6660 | Val_Loss 0.6081
+Epoch 00112 | Val_BinAcc 0.6660 | Val_BinF1 0.6020 | Val_BinAUC 0.7293
+EarlyStopping counter: 8 out of 50
+Epoch 00113 | Val_Acc 0.6611 | Val_AUROC 0.7273 | Macro-F1 0.6609 | Micro-F1 0.6611 | Val_Loss 0.6079
+Epoch 00113 | Val_BinAcc 0.6611 | Val_BinF1 0.6509 | Val_BinAUC 0.7273
+EarlyStopping counter: 9 out of 50
+Epoch 00114 | Val_Acc 0.6728 | Val_AUROC 0.7345 | Macro-F1 0.6675 | Micro-F1 0.6728 | Val_Loss 0.6099
+Epoch 00114 | Val_BinAcc 0.6728 | Val_BinF1 0.6253 | Val_BinAUC 0.7345
+EarlyStopping counter: 10 out of 50
+Epoch 00115 | Val_Acc 0.6602 | Val_AUROC 0.7262 | Macro-F1 0.6559 | Micro-F1 0.6602 | Val_Loss 0.6093
+Epoch 00115 | Val_BinAcc 0.6602 | Val_BinF1 0.6177 | Val_BinAUC 0.7262
+EarlyStopping counter: 11 out of 50
+Epoch 00116 | Val_Acc 0.6572 | Val_AUROC 0.7267 | Macro-F1 0.6487 | Micro-F1 0.6572 | Val_Loss 0.6092
+Epoch 00116 | Val_BinAcc 0.6572 | Val_BinF1 0.5939 | Val_BinAUC 0.7267
+EarlyStopping counter: 12 out of 50
+Epoch 00117 | Val_Acc 0.6714 | Val_AUROC 0.7322 | Macro-F1 0.6672 | Micro-F1 0.6714 | Val_Loss 0.6138
+Epoch 00117 | Val_BinAcc 0.6714 | Val_BinF1 0.6301 | Val_BinAUC 0.7322
+EarlyStopping counter: 13 out of 50
+Epoch 00118 | Val_Acc 0.6670 | Val_AUROC 0.7294 | Macro-F1 0.6668 | Micro-F1 0.6670 | Val_Loss 0.6121
+Epoch 00118 | Val_BinAcc 0.6670 | Val_BinF1 0.6590 | Val_BinAUC 0.7294
+EarlyStopping counter: 14 out of 50
+Epoch 00119 | Val_Acc 0.6699 | Val_AUROC 0.7316 | Macro-F1 0.6687 | Micro-F1 0.6699 | Val_Loss 0.6077
+Epoch 00119 | Val_BinAcc 0.6699 | Val_BinF1 0.6487 | Val_BinAUC 0.7316
+EarlyStopping counter: 15 out of 50
+Epoch 00120 | Val_Acc 0.6733 | Val_AUROC 0.7295 | Macro-F1 0.6718 | Micro-F1 0.6733 | Val_Loss 0.6127
+Epoch 00120 | Val_BinAcc 0.6733 | Val_BinF1 0.6492 | Val_BinAUC 0.7295
+EarlyStopping counter: 16 out of 50
+Epoch 00121 | Val_Acc 0.6602 | Val_AUROC 0.7275 | Macro-F1 0.6522 | Micro-F1 0.6602 | Val_Loss 0.6109
+Epoch 00121 | Val_BinAcc 0.6602 | Val_BinF1 0.5997 | Val_BinAUC 0.7275
+EarlyStopping counter: 17 out of 50
+Epoch 00122 | Val_Acc 0.6694 | Val_AUROC 0.7283 | Macro-F1 0.6673 | Micro-F1 0.6694 | Val_Loss 0.6075
+Epoch 00122 | Val_BinAcc 0.6694 | Val_BinF1 0.6409 | Val_BinAUC 0.7283
+EarlyStopping counter: 18 out of 50
+Epoch 00123 | Val_Acc 0.6670 | Val_AUROC 0.7285 | Macro-F1 0.6602 | Micro-F1 0.6670 | Val_Loss 0.6135
+Epoch 00123 | Val_BinAcc 0.6670 | Val_BinF1 0.6122 | Val_BinAUC 0.7285
+EarlyStopping counter: 19 out of 50
+Epoch 00124 | Val_Acc 0.6592 | Val_AUROC 0.7246 | Macro-F1 0.6541 | Micro-F1 0.6592 | Val_Loss 0.6092
+Epoch 00124 | Val_BinAcc 0.6592 | Val_BinF1 0.6123 | Val_BinAUC 0.7246
+EarlyStopping counter: 20 out of 50
+Epoch 00125 | Val_Acc 0.6655 | Val_AUROC 0.7312 | Macro-F1 0.6588 | Micro-F1 0.6655 | Val_Loss 0.6121
+Epoch 00125 | Val_BinAcc 0.6655 | Val_BinF1 0.6107 | Val_BinAUC 0.7312
+EarlyStopping counter: 21 out of 50
+Epoch 00126 | Val_Acc 0.6738 | Val_AUROC 0.7328 | Macro-F1 0.6716 | Micro-F1 0.6738 | Val_Loss 0.6125
+Epoch 00126 | Val_BinAcc 0.6738 | Val_BinF1 0.6447 | Val_BinAUC 0.7328
+EarlyStopping counter: 22 out of 50
+Epoch 00127 | Val_Acc 0.6699 | Val_AUROC 0.7275 | Macro-F1 0.6687 | Micro-F1 0.6699 | Val_Loss 0.6094
+Epoch 00127 | Val_BinAcc 0.6699 | Val_BinF1 0.6483 | Val_BinAUC 0.7275
+EarlyStopping counter: 23 out of 50
+Epoch 00128 | Val_Acc 0.6758 | Val_AUROC 0.7321 | Macro-F1 0.6741 | Micro-F1 0.6758 | Val_Loss 0.6115
+Epoch 00128 | Val_BinAcc 0.6758 | Val_BinF1 0.6506 | Val_BinAUC 0.7321
+EarlyStopping counter: 24 out of 50
+Epoch 00129 | Val_Acc 0.6733 | Val_AUROC 0.7346 | Macro-F1 0.6666 | Micro-F1 0.6733 | Val_Loss 0.6090
+Epoch 00129 | Val_BinAcc 0.6733 | Val_BinF1 0.6193 | Val_BinAUC 0.7346
+EarlyStopping counter: 25 out of 50
+Epoch 00130 | Val_Acc 0.6597 | Val_AUROC 0.7252 | Macro-F1 0.6544 | Micro-F1 0.6597 | Val_Loss 0.6097
+Epoch 00130 | Val_BinAcc 0.6597 | Val_BinF1 0.6118 | Val_BinAUC 0.7252
+EarlyStopping counter: 26 out of 50
+Epoch 00131 | Val_Acc 0.6655 | Val_AUROC 0.7280 | Macro-F1 0.6597 | Micro-F1 0.6655 | Val_Loss 0.6093
+Epoch 00131 | Val_BinAcc 0.6655 | Val_BinF1 0.6150 | Val_BinAUC 0.7280
+EarlyStopping counter: 27 out of 50
+Epoch 00132 | Val_Acc 0.6680 | Val_AUROC 0.7304 | Macro-F1 0.6655 | Micro-F1 0.6680 | Val_Loss 0.6064
+Epoch 00132 | Val_BinAcc 0.6680 | Val_BinF1 0.6368 | Val_BinAUC 0.7304
+EarlyStopping counter: 28 out of 50
+Epoch 00133 | Val_Acc 0.6680 | Val_AUROC 0.7334 | Macro-F1 0.6677 | Micro-F1 0.6680 | Val_Loss 0.6121
+Epoch 00133 | Val_BinAcc 0.6680 | Val_BinF1 0.6586 | Val_BinAUC 0.7334
+EarlyStopping counter: 29 out of 50
+Epoch 00134 | Val_Acc 0.6699 | Val_AUROC 0.7299 | Macro-F1 0.6690 | Micro-F1 0.6699 | Val_Loss 0.6079
+Epoch 00134 | Val_BinAcc 0.6699 | Val_BinF1 0.6512 | Val_BinAUC 0.7299
+EarlyStopping counter: 30 out of 50
+Epoch 00135 | Val_Acc 0.6743 | Val_AUROC 0.7356 | Macro-F1 0.6674 | Micro-F1 0.6743 | Val_Loss 0.6118
+Epoch 00135 | Val_BinAcc 0.6743 | Val_BinF1 0.6196 | Val_BinAUC 0.7356
+EarlyStopping counter: 31 out of 50
+Epoch 00136 | Val_Acc 0.6631 | Val_AUROC 0.7313 | Macro-F1 0.6549 | Micro-F1 0.6631 | Val_Loss 0.6082
+Epoch 00136 | Val_BinAcc 0.6631 | Val_BinF1 0.6017 | Val_BinAUC 0.7313
+EarlyStopping counter: 32 out of 50
+Epoch 00137 | Val_Acc 0.6704 | Val_AUROC 0.7337 | Macro-F1 0.6642 | Micro-F1 0.6704 | Val_Loss 0.6086
+Epoch 00137 | Val_BinAcc 0.6704 | Val_BinF1 0.6185 | Val_BinAUC 0.7337
+EarlyStopping counter: 33 out of 50
+Epoch 00138 | Val_Acc 0.6758 | Val_AUROC 0.7304 | Macro-F1 0.6738 | Micro-F1 0.6758 | Val_Loss 0.6105
+Epoch 00138 | Val_BinAcc 0.6758 | Val_BinF1 0.6483 | Val_BinAUC 0.7304
+EarlyStopping counter: 34 out of 50
+Epoch 00139 | Val_Acc 0.6675 | Val_AUROC 0.7300 | Macro-F1 0.6628 | Micro-F1 0.6675 | Val_Loss 0.6112
+Epoch 00139 | Val_BinAcc 0.6675 | Val_BinF1 0.6232 | Val_BinAUC 0.7300
+EarlyStopping counter: 35 out of 50
+Epoch 00140 | Val_Acc 0.6636 | Val_AUROC 0.7208 | Macro-F1 0.6600 | Micro-F1 0.6636 | Val_Loss 0.6124
+Epoch 00140 | Val_BinAcc 0.6636 | Val_BinF1 0.6254 | Val_BinAUC 0.7208
+EarlyStopping counter: 36 out of 50
+Epoch 00141 | Val_Acc 0.6665 | Val_AUROC 0.7267 | Macro-F1 0.6640 | Micro-F1 0.6665 | Val_Loss 0.6091
+Epoch 00141 | Val_BinAcc 0.6665 | Val_BinF1 0.6350 | Val_BinAUC 0.7267
+EarlyStopping counter: 37 out of 50
+Epoch 00142 | Val_Acc 0.6753 | Val_AUROC 0.7338 | Macro-F1 0.6706 | Micro-F1 0.6753 | Val_Loss 0.6075
+Epoch 00142 | Val_BinAcc 0.6753 | Val_BinF1 0.6312 | Val_BinAUC 0.7338
+EarlyStopping counter: 38 out of 50
+Epoch 00143 | Val_Acc 0.6592 | Val_AUROC 0.7249 | Macro-F1 0.6544 | Micro-F1 0.6592 | Val_Loss 0.6103
+Epoch 00143 | Val_BinAcc 0.6592 | Val_BinF1 0.6136 | Val_BinAUC 0.7249
+EarlyStopping counter: 39 out of 50
+Epoch 00144 | Val_Acc 0.6704 | Val_AUROC 0.7295 | Macro-F1 0.6665 | Micro-F1 0.6704 | Val_Loss 0.6106
+Epoch 00144 | Val_BinAcc 0.6704 | Val_BinF1 0.6302 | Val_BinAUC 0.7295
+EarlyStopping counter: 40 out of 50
+Epoch 00145 | Val_Acc 0.6519 | Val_AUROC 0.7277 | Macro-F1 0.6425 | Micro-F1 0.6519 | Val_Loss 0.6116
+Epoch 00145 | Val_BinAcc 0.6519 | Val_BinF1 0.5844 | Val_BinAUC 0.7277
+EarlyStopping counter: 41 out of 50
+Epoch 00146 | Val_Acc 0.6748 | Val_AUROC 0.7286 | Macro-F1 0.6713 | Micro-F1 0.6748 | Val_Loss 0.6082
+Epoch 00146 | Val_BinAcc 0.6748 | Val_BinF1 0.6377 | Val_BinAUC 0.7286
+EarlyStopping counter: 42 out of 50
+Epoch 00147 | Val_Acc 0.6743 | Val_AUROC 0.7298 | Macro-F1 0.6734 | Micro-F1 0.6743 | Val_Loss 0.6105
+Epoch 00147 | Val_BinAcc 0.6743 | Val_BinF1 0.6564 | Val_BinAUC 0.7298
+EarlyStopping counter: 43 out of 50
+Epoch 00148 | Val_Acc 0.6626 | Val_AUROC 0.7270 | Macro-F1 0.6555 | Micro-F1 0.6626 | Val_Loss 0.6095
+Epoch 00148 | Val_BinAcc 0.6626 | Val_BinF1 0.6059 | Val_BinAUC 0.7270
+EarlyStopping counter: 44 out of 50
+Epoch 00149 | Val_Acc 0.6738 | Val_AUROC 0.7343 | Macro-F1 0.6720 | Micro-F1 0.6738 | Val_Loss 0.6082
+Epoch 00149 | Val_BinAcc 0.6738 | Val_BinF1 0.6477 | Val_BinAUC 0.7343
+EarlyStopping counter: 45 out of 50
+Epoch 00150 | Val_Acc 0.6738 | Val_AUROC 0.7317 | Macro-F1 0.6705 | Micro-F1 0.6738 | Val_Loss 0.6090
+Epoch 00150 | Val_BinAcc 0.6738 | Val_BinF1 0.6374 | Val_BinAUC 0.7317
+EarlyStopping counter: 46 out of 50
+Epoch 00151 | Val_Acc 0.6719 | Val_AUROC 0.7314 | Macro-F1 0.6648 | Micro-F1 0.6719 | Val_Loss 0.6104
+Epoch 00151 | Val_BinAcc 0.6719 | Val_BinF1 0.6161 | Val_BinAUC 0.7314
+EarlyStopping counter: 47 out of 50
+Epoch 00152 | Val_Acc 0.6655 | Val_AUROC 0.7258 | Macro-F1 0.6653 | Micro-F1 0.6655 | Val_Loss 0.6125
+Epoch 00152 | Val_BinAcc 0.6655 | Val_BinF1 0.6573 | Val_BinAUC 0.7258
+EarlyStopping counter: 48 out of 50
+Epoch 00153 | Val_Acc 0.6646 | Val_AUROC 0.7244 | Macro-F1 0.6593 | Micro-F1 0.6646 | Val_Loss 0.6107
+Epoch 00153 | Val_BinAcc 0.6646 | Val_BinF1 0.6169 | Val_BinAUC 0.7244
+EarlyStopping counter: 49 out of 50
+Epoch 00154 | Val_Acc 0.6689 | Val_AUROC 0.7344 | Macro-F1 0.6639 | Micro-F1 0.6689 | Val_Loss 0.6149
+Epoch 00154 | Val_BinAcc 0.6689 | Val_BinF1 0.6230 | Val_BinAUC 0.7344
+EarlyStopping counter: 50 out of 50
+Early stopping!
+Testing Evaluation Metrics
+Acc: 0.6425
+AUROC: 0.7081
+Macro-F1: 0.6405
+Micro-F1: 0.6425
+BinAcc: 0.6425
+BinF1: 0.6141
+BinAUC: 0.7081
+TRAIN_RETURN [0.6405331595042577, 0.6424770198355104]

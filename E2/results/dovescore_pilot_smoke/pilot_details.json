@@ -1,0 +1,92 @@
+[
+  {
+    "row_id": 0,
+    "label": 0,
+    "result": {
+      "total_score": 0.12903225806451613,
+      "event_score": 0.17647058823529413,
+      "order_score": 0.0,
+      "descriptive_score": 0.2857142857142857,
+      "events": [
+        "The proposed framework outperforms ALIGN in the supervised entity linking task.",
+        "The proposed framework improves representations of text and knowledge that are learned jointly.",
+        "The paper directly compares with a closely related approach using very similar input data.",
+        "The paper analyzes the smoothing parameter.",
+        "The analysis of the smoothing parameter provides useful analysis because the impact of popularity is a persistent issue in entity linking.",
+        "ALIGN used a content window size of 10, whereas this paper used a content window size of 5.",
+        "ALIGN used a vector dimension of 500, whereas this paper used a vector dimension of 200.",
+        "The reviewer could not determine whether N(e_j) includes only entities that link to e_j.",
+        "The graph is directed and consists of Wikipedia outlinks.",
+        "The reviewer questioned whether adjacency is defined as it would be for an undirected graph.",
+        "For ALIGN, the context of an entity is the set of entities that link to that entity.",
+        "If N(e_j) is different, the reviewer cannot tell how much impact this change has on the learned vectors.",
+        "The difference in N(e_j) could contribute to the difference in scores on the entity similarity task.",
+        "It is sometimes difficult to follow whether 'mention' means a string type or a particular mention in a particular document.",
+        "The phrase 'mention embedding' is used.",
+        "It appears that embeddings are only learned for mention senses.",
+        "It is difficult to determine the impact of sense disambiguation order without comparison to other unsupervised entity linking methods."
+      ],
+      "descriptives": [
+        "The proposed framework is a framework that learns representations of text and knowledge jointly.",
+        "ALIGN is a closely related approach.",
+        "The comparison with ALIGN could be better.",
+        "The impact of popularity is a persistent issue in entity linking.",
+        "N(e_j) is a set associated with entity e_j.",
+        "The graph is a directed graph.",
+        "The graph consists of Wikipedia outlinks.",
+        "Adjacency in the graph may or may not be defined as it would be for an undirected graph.",
+        "For ALIGN, the context of an entity is the set of entities that link to that entity.",
+        "The entity similarity task is a task on which scores can differ.",
+        "A 'mention' can mean a string type or a particular mention in a particular document.",
+        "The phrase 'mention embedding' is used in the paper.",
+        "Embeddings appear to be learned only for mention senses.",
+        "Sense disambiguation order has an impact that is difficult to determine without comparison to other unsupervised entity linking methods."
+      ],
+      "event_scores": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "descriptive_scores": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "ordered_source": [
+        "The phrase 'mention embedding' is used.",
+        "It is sometimes difficult to follow whether 'mention' means a string type or a particular mention in a particular document.",
+        "The proposed framework improves representations of text and knowledge that are learned jointly."
+      ],
+      "ordered_target": [
+        "The proposed framework improves representations of text and knowledge that are learned jointly.",
+        "It is sometimes difficult to follow whether 'mention' means a string type or a particular mention in a particular document.",
+        "The phrase 'mention embedding' is used."
+      ]
+    }
+  }
+]

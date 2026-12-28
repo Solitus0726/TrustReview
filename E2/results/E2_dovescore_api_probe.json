@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-12-16",
+  "provider": "DeepSeek official API",
+  "base_url": "https://api.deepseek.com",
+  "models_endpoint_visible_ids": ["deepseek-flash", "deepseek-v4-pro"],
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "official_documented_serving_version_as_of_date": "DeepSeek-V4.1-Flash-1214",
+  "documentation_urls_checked": [
+    "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/",
+    "https://api-docs.deepseek.com/zh-cn/guides/json_mode/"
+  ],
+  "probe_timestamp_utc": "2026-12-16T07:33:25.415661+00:00",
+  "request_settings": {
+    "temperature": 0,
+    "max_tokens": 128,
+    "response_format": {"type": "json_object"},
+    "thinking": {"type": "disabled"}
+  },
+  "response": {
+    "finish_reason": "stop",
+    "content_parseable_json": true,
+    "reasoning_content_present": false,
+    "usage": {"prompt_tokens": 50, "completion_tokens": 9, "total_tokens": 59}
+  },
+  "sdk_versions_for_dove_probe": {"python": "3.13.5", "openai": "2.15.0", "pydantic": "2.12.0"},
+  "pydantic_structured_output_probe": {"succeeded": true, "method": "client.beta.chat.completions.parse"},
+  "pilot_summary_path": "E2/results/dovescore_pilot/pilot_summary.json",
+  "note": "Only a minimal non-project prompt was used for this probe. Project texts were sent only in the validation pilot."
+}

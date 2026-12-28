@@ -1,0 +1,188 @@
+{
+  "created_at": "2026-12-17T14:00:59+08:00",
+  "all_passed": true,
+  "n_checks": 41,
+  "n_passed": 41,
+  "checks": [
+    {
+      "check": "required_outputs_exist",
+      "passed": true,
+      "missing": []
+    },
+    {
+      "check": "source_snapshot_counts",
+      "passed": true
+    },
+    {
+      "check": "manifest_sha_matches_snapshot",
+      "passed": true
+    },
+    {
+      "check": "manifest_source_sha",
+      "passed": true
+    },
+    {
+      "check": "manifest_rows_counts",
+      "passed": true
+    },
+    {
+      "check": "manifest_labels_and_segments",
+      "passed": true
+    },
+    {
+      "check": "manifest_no_distribution",
+      "passed": true
+    },
+    {
+      "check": "manifest_review_counts",
+      "passed": true
+    },
+    {
+      "check": "source_raw_sha256",
+      "passed": true
+    },
+    {
+      "check": "original_feature_preflight_passed",
+      "passed": true
+    },
+    {
+      "check": "original_feature_exact",
+      "passed": true
+    },
+    {
+      "check": "original_feature_shapes",
+      "passed": true
+    },
+    {
+      "check": "m4_original_reproduction_all_passed",
+      "passed": true
+    },
+    {
+      "check": "m4_original_reproduction_exact",
+      "passed": true
+    },
+    {
+      "check": "external_graph_audit",
+      "passed": true
+    },
+    {
+      "check": "external_graph_file_hash",
+      "passed": true
+    },
+    {
+      "check": "external_features_file_hash",
+      "passed": true
+    },
+    {
+      "check": "prediction_npz_load_without_pickle",
+      "passed": true
+    },
+    {
+      "check": "m4_prediction_shapes",
+      "passed": true
+    },
+    {
+      "check": "e1_prediction_shapes",
+      "passed": true
+    },
+    {
+      "check": "predictions_finite",
+      "passed": true
+    },
+    {
+      "check": "m4_probabilities_sum",
+      "passed": true
+    },
+    {
+      "check": "e1_probabilities_match_logits",
+      "passed": true
+    },
+    {
+      "check": "per_seed_rows",
+      "passed": true
+    },
+    {
+      "check": "per_seed_metrics_recomputed",
+      "passed": true,
+      "max_abs_diff": 9.410874857174178e-17
+    },
+    {
+      "check": "summary_means_sd_recomputed",
+      "passed": true,
+      "max_abs_diff": 9.020562075079397e-17
+    },
+    {
+      "check": "bootstrap_ci_recomputed_from_saved_replicates",
+      "passed": true,
+      "max_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "check": "bootstrap_weights_reproduced",
+      "passed": true
+    },
+    {
+      "check": "bootstrap_all_groups_valid_1000",
+      "passed": true
+    },
+    {
+      "check": "primary_bootstrap_recomputed",
+      "passed": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "check": "ge2_counts",
+      "passed": true
+    },
+    {
+      "check": "ge2_per_seed_recomputed",
+      "passed": true,
+      "max_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "check": "burden_summary_matches_per_seed",
+      "passed": true,
+      "max_abs_diff": 9.8879238130678e-17
+    },
+    {
+      "check": "within_paper_summary_recomputed",
+      "passed": true,
+      "max_abs_diff": 6.245004513516506e-17
+    },
+    {
+      "check": "strata_rows_and_balance",
+      "passed": true
+    },
+    {
+      "check": "strata_partition_all_reviews",
+      "passed": true
+    },
+    {
+      "check": "strata_points_and_cuts_recomputed",
+      "passed": true,
+      "max_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "check": "label_composition_counts",
+      "passed": true
+    },
+    {
+      "check": "decision_composition_counts",
+      "passed": true
+    },
+    {
+      "check": "trivial_baselines_valid",
+      "passed": true
+    },
+    {
+      "check": "analysis_json_sections",
+      "passed": true
+    }
+  ],
+  "metadata": {
+    "source_sha256": "adc097aa8405738969b61749b55078f5574490e9e2efb9f50955ed78cfe33353",
+    "n_reviews": 380,
+    "n_papers": 100,
+    "bootstrap_seed": 20261216,
+    "bootstrap_reps": 1000
+  }
+}

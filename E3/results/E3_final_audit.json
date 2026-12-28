@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Cosine-single-window: row alignment, validation/test metric recomputation and direction consistency",
+    "Cosine-full: row alignment, validation/test metric recomputation and direction consistency",
+    "NLI-single-window: row alignment, validation/test metric recomputation and direction consistency",
+    "NLI-sentence-mean: row alignment, validation/test metric recomputation and direction consistency",
+    "AlignScore-large: row alignment, validation/test metric recomputation and direction consistency",
+    "four new thresholds re-derived from validation-only scores with the pre-specified rule",
+    "all 15 bootstrap CI rows match the saved 1000 paper-cluster draws; 1000 valid per metric",
+    "all 8 repeat score files are byte-identical to primary files",
+    "44,114 validation and 43,456 test sentence-level logits/probabilities aggregate exactly to row score files",
+    "Cosine-full and NLI-sentence-mean measured minimum content-token coverage is 1.0 on both splits",
+    "m=15 comparison has 15 rows, M4 point means match, delta arithmetic and two-window verdicts hold"
+  ],
+  "errors": [],
+  "passed": true
+}

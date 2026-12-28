@@ -1,0 +1,247 @@
+{
+  "created_at": "2026-12-17T13:47:30+08:00",
+  "all_passed": true,
+  "n_reviews": 380,
+  "n_papers": 100,
+  "n_labels_positive": 272,
+  "device": "NVIDIA GeForce RTX 5090",
+  "torch": "2.7.1+cu128",
+  "transformers": "4.51.3",
+  "manifest_sha256": "7c7f28596780831871d18ea5926e09f2d869f879286bf362e635dfbe2c673c10",
+  "texts_sha256": "72980597981895a99ec81650530e4433c94e57b6071cda10af9d9358de61af63",
+  "models": {
+    "deberta_v3_large": {
+      "capacity": 510,
+      "step": 255,
+      "total_windows": 781,
+      "n_reviews": 380,
+      "n_multi_window_reviews": 214,
+      "max_windows_per_review": 10,
+      "min_token_length": 83,
+      "median_token_length": 552.5,
+      "max_token_length": 2786,
+      "total_tokens": 241081,
+      "cache_path": "/workspace/trustreview/E7/work/E7_external_e1_deberta_v3_large_windows.npz",
+      "cache_sha256": "7a5de601a64a758ed11b868dfdf0a353b8d10d2111caeb9e0c6c8876a6f59f38",
+      "config_path": "/workspace/trustreview/E1/configs/deberta_v3_large.json",
+      "config_sha256": "9d9337c1d0c1489c3e8123f6915e6884becedb0df1791a8e45e9ded141ade23b",
+      "selected_learning_rate": 1e-05,
+      "selected_learning_rate_slug": "1e-5",
+      "seeds": [
+        {
+          "seed": 0,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/deberta_v3_large/lr_1e-5/seed_0/best_checkpoint",
+          "model_safetensors_sha256": "c50a01aa68dcd10d7355fa182749f21efa1f4f5467ebb51a5f4a342f352fc328",
+          "model_safetensors_bytes": 1740304440,
+          "tokenizer_json_sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "files": [
+            "added_tokens.json",
+            "config.json",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "spm.model",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "seconds": 17.02,
+          "prob_fake_min": 0.0002305067219931397,
+          "prob_fake_max": 0.9917962137826533
+        },
+        {
+          "seed": 1,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/deberta_v3_large/lr_1e-5/seed_1/best_checkpoint",
+          "model_safetensors_sha256": "00b16036875260c9814c7299dc6837e50d5a85de5349ad3b0b354461192f37ea",
+          "model_safetensors_bytes": 1740304440,
+          "tokenizer_json_sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "files": [
+            "added_tokens.json",
+            "config.json",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "spm.model",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "seconds": 13.24,
+          "prob_fake_min": 0.0003053489321118594,
+          "prob_fake_max": 0.9635062337709722
+        },
+        {
+          "seed": 2,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/deberta_v3_large/lr_1e-5/seed_2/best_checkpoint",
+          "model_safetensors_sha256": "9a09d98fadd390ba1b35a8b85964bc0f2c9c4a12a42db01bd6325af9c74cffa8",
+          "model_safetensors_bytes": 1740304440,
+          "tokenizer_json_sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "files": [
+            "added_tokens.json",
+            "config.json",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "spm.model",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "seconds": 13.35,
+          "prob_fake_min": 0.0003982130906163543,
+          "prob_fake_max": 0.9935368622818452
+        },
+        {
+          "seed": 3,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/deberta_v3_large/lr_1e-5/seed_3/best_checkpoint",
+          "model_safetensors_sha256": "5b067f3973eeadd50e0b7da6ff4d862cfb3a5f2971d82086eea64b83fe673a2c",
+          "model_safetensors_bytes": 1740304440,
+          "tokenizer_json_sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "files": [
+            "added_tokens.json",
+            "config.json",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "spm.model",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "seconds": 13.17,
+          "prob_fake_min": 0.000519304864494927,
+          "prob_fake_max": 0.9093933431467189
+        },
+        {
+          "seed": 4,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/deberta_v3_large/lr_1e-5/seed_4/best_checkpoint",
+          "model_safetensors_sha256": "8a1ee32d7f3ffd59a46661493a2c70d90ef972c5ca102a7e050bfbede355e7a2",
+          "model_safetensors_bytes": 1740304440,
+          "tokenizer_json_sha256": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          "files": [
+            "added_tokens.json",
+            "config.json",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "spm.model",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "seconds": 13.23,
+          "prob_fake_min": 0.000330152725097801,
+          "prob_fake_max": 0.8998277813740775
+        }
+      ]
+    },
+    "roberta_large": {
+      "capacity": 510,
+      "step": 255,
+      "total_windows": 798,
+      "n_reviews": 380,
+      "n_multi_window_reviews": 217,
+      "max_windows_per_review": 11,
+      "min_token_length": 86,
+      "median_token_length": 561.0,
+      "max_token_length": 2809,
+      "total_tokens": 247818,
+      "cache_path": "/workspace/trustreview/E7/work/E7_external_e1_roberta_large_windows.npz",
+      "cache_sha256": "2e41a9d50ece1fe0ecfec8bf66ff6c0ea8f169aac23611d3256e657fa6551a31",
+      "config_path": "/workspace/trustreview/E1/configs/roberta_large.json",
+      "config_sha256": "6eed151a4e6c669eaf76dc99f0d286f08e140e920ef349aeab4bac56602281b9",
+      "selected_learning_rate": 2e-05,
+      "selected_learning_rate_slug": "2e-5",
+      "seeds": [
+        {
+          "seed": 0,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/roberta_large/lr_2e-5/seed_0/best_checkpoint",
+          "model_safetensors_sha256": "33873393647e18fb5ebb5226054cae4acfcf129da878a9b0d328f5d9db72116c",
+          "model_safetensors_bytes": 1421495416,
+          "tokenizer_json_sha256": "727009a8214ddfa5af1deedf1006d4d06e8e51e54aa5f03566263d4e19bfcdce",
+          "files": [
+            "config.json",
+            "merges.txt",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "seconds": 7.82,
+          "prob_fake_min": 9.028039015031105e-05,
+          "prob_fake_max": 0.9999865799864952
+        },
+        {
+          "seed": 1,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/roberta_large/lr_2e-5/seed_1/best_checkpoint",
+          "model_safetensors_sha256": "12f904c7d20f4f2a0f7af3ed803f827e60762b0e17f90aa73205ba5a7032603b",
+          "model_safetensors_bytes": 1421495416,
+          "tokenizer_json_sha256": "727009a8214ddfa5af1deedf1006d4d06e8e51e54aa5f03566263d4e19bfcdce",
+          "files": [
+            "config.json",
+            "merges.txt",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "seconds": 7.77,
+          "prob_fake_min": 0.00010554685795431098,
+          "prob_fake_max": 0.9999203269901391
+        },
+        {
+          "seed": 2,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/roberta_large/lr_2e-5/seed_2/best_checkpoint",
+          "model_safetensors_sha256": "99f628c60a1fbadcf5cc2bfb14ffc311d08ad63be331ec0b38c9186882a30c61",
+          "model_safetensors_bytes": 1421495416,
+          "tokenizer_json_sha256": "727009a8214ddfa5af1deedf1006d4d06e8e51e54aa5f03566263d4e19bfcdce",
+          "files": [
+            "config.json",
+            "merges.txt",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "seconds": 7.93,
+          "prob_fake_min": 3.321419494792514e-05,
+          "prob_fake_max": 0.9999068540695742
+        },
+        {
+          "seed": 3,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/roberta_large/lr_2e-5/seed_3/best_checkpoint",
+          "model_safetensors_sha256": "26a006eac05955529a97e2128102cb23f31ff3cb048ec57ba41feb0ac085c173",
+          "model_safetensors_bytes": 1421495416,
+          "tokenizer_json_sha256": "727009a8214ddfa5af1deedf1006d4d06e8e51e54aa5f03566263d4e19bfcdce",
+          "files": [
+            "config.json",
+            "merges.txt",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "seconds": 7.8,
+          "prob_fake_min": 9.915273115920184e-05,
+          "prob_fake_max": 0.9999949062949967
+        },
+        {
+          "seed": 4,
+          "checkpoint_dir": "/workspace/trustreview/E1/runs/roberta_large/lr_2e-5/seed_4/best_checkpoint",
+          "model_safetensors_sha256": "55fae2a978dd27a5d0e32170d9f0ef3f640da3402abdf33268fd2b1b17608bcf",
+          "model_safetensors_bytes": 1421495416,
+          "tokenizer_json_sha256": "727009a8214ddfa5af1deedf1006d4d06e8e51e54aa5f03566263d4e19bfcdce",
+          "files": [
+            "config.json",
+            "merges.txt",
+            "model.safetensors",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "seconds": 7.85,
+          "prob_fake_min": 0.006957608807376377,
+          "prob_fake_max": 0.9986937963055185
+        }
+      ]
+    }
+  },
+  "predictions_sha256": "1a59d7f139060d1562327306e54d5b7267ff9d5ba40971564a4fd6f6b56ad7a8",
+  "elapsed_seconds": 111.27,
+  "review_uid_dtype": "unicode U380"
+}

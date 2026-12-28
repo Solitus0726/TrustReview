@@ -1,0 +1,32 @@
+{
+  "train": {
+    "n": 266,
+    "calls": 9998,
+    "failed_calls": 1,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "reasoning_present": false,
+    "total_calls": 9998
+  },
+  "validation": {
+    "n": 56,
+    "calls": 2350,
+    "failed_calls": 0,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "reasoning_present": false,
+    "total_calls": 2350
+  },
+  "test": {
+    "n": 58,
+    "calls": 2489,
+    "failed_calls": 0,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "reasoning_present": false,
+    "total_calls": 2489
+  }
+}

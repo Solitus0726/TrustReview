@@ -1,0 +1,146 @@
+{
+  "created_at": "2026-12-17T13:39:41+08:00",
+  "all_passed": true,
+  "assets": {
+    "csv": "e102f33b2b5dc1108a48819dc8c55e7e40b009a97cfea6a3fb5b289a19f80bd8",
+    "split": "bb624008e1b6a8d1bf6d5770f2ac0010667d02f7263c2d874ce3e82338f826a9",
+    "graph": "3caf56f0c4e8bb5420974bd5f115fa9faa74237b1a66e4f9f0f009a115542bbc",
+    "feat_all": "00b688c22e82dbf703f627e4fe94d91bd94201d97a43ac195345d0837efc0b3a"
+  },
+  "n_rows": 13747,
+  "n_papers": 2896,
+  "split_sizes": {
+    "train": 9629,
+    "val": 2051,
+    "test": 2067
+  },
+  "masks_equal_split": {
+    "train": true,
+    "val": true,
+    "test": true
+  },
+  "fit_summary": {
+    "fit_scope": "original train rows only",
+    "n_train_rows": 9629,
+    "n_train_papers": 2027,
+    "n_fit_paper_segments": 13078,
+    "n_fit_claims": 188410,
+    "vocab_size": 23865,
+    "vectorizer": "TfidfVectorizer(stop_words='english', sublinear_tf=True, min_df=2)",
+    "claim_min_words": 5,
+    "paper_segment_min_words": 3,
+    "segmenter": "v1",
+    "z_eps": 1e-06
+  },
+  "graph_vec_summary": {
+    "vocab_size": 5000,
+    "max_features": 5000,
+    "min_df": 2,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "stop_words": "english",
+    "n_fit_docs": 19258
+  },
+  "n_claims_sum": 268274,
+  "checks": [
+    {
+      "name": "graph_paper_feat_vs_rebuilt_tfidf",
+      "shape": [
+        2896,
+        5000
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "graph_review_feat_vs_rebuilt_tfidf",
+      "shape": [
+        13747,
+        5000
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "s_raw_vs_feat_all",
+      "shape": [
+        13747
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "z_vs_feat_all",
+      "shape": [
+        13747
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "gap_q1_vs_feat_all",
+      "shape": [
+        13747
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "halfsim_q1_vs_feat_all",
+      "shape": [
+        13747
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "gap_q3_vs_feat_all",
+      "shape": [
+        13747
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "halfsim_q3_vs_feat_all",
+      "shape": [
+        13747
+      ],
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "different_float32_count": 0,
+      "allclose_tol": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "n_claims_total",
+      "expected": 268274,
+      "rebuilt": 268274,
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 41.95
+}

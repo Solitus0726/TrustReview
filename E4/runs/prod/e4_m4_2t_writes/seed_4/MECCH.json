@@ -1,0 +1,14 @@
+{
+  "default": {
+    "ablation": false,
+    "context_encoder": "mean",
+    "use_v": false,
+    "n_heads": 8,
+    "metapath_fusion": "conv",
+    "residual": false,
+    "layer_norm": true,
+    "hidden_dim": 64,
+    "n_neighbor_samples": 0,
+    "batch_size": 128
+  }
+}

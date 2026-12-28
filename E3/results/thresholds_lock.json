@@ -1,0 +1,100 @@
+{
+  "rule": "only validation; candidate thresholds are midpoints of adjacent distinct fake scores plus one beyond each end; maximize Macro-F1; tie: Accuracy; remaining tie: larger threshold",
+  "score_direction": "predict fake iff fake_score >= threshold",
+  "e3_code_commit": "f37e74a2bbbb780b28656229311412e2c0f6e218",
+  "methods": {
+    "Cosine-single-window": {
+      "threshold": 0.28491707468355865,
+      "validation_metrics": {
+        "macro_f1": 0.5011804976229574,
+        "accuracy": 0.5012189176011702,
+        "auroc": 0.5034327712432503,
+        "tp": 523,
+        "fn": 454,
+        "fp": 569,
+        "tn": 505,
+        "pred_fake_rate": 0.5324232081911263,
+        "threshold": 0.28491707468355865
+      },
+      "candidate_count": 2048,
+      "scores_file": "E3/scores/cosine_single_validation.csv",
+      "scores_sha256": "b2705250afe1be186dfff4a197423bf30d4ed7912f5d3abbf4d01ded7f8c9d41",
+      "score_field": "fake_score"
+    },
+    "Cosine-full": {
+      "threshold": 0.3924502861665476,
+      "validation_metrics": {
+        "macro_f1": 0.536586074646243,
+        "accuracy": 0.5450999512432959,
+        "auroc": 0.5567226850713525,
+        "tp": 420,
+        "fn": 557,
+        "fp": 376,
+        "tn": 698,
+        "pred_fake_rate": 0.38810336421257924,
+        "threshold": 0.3924502861665476
+      },
+      "candidate_count": 2048,
+      "scores_file": "E3/scores/cosine_full_validation.csv",
+      "scores_sha256": "ca8ebd34f31fa292c0f6a0a976089f813eae6f6616732c6054545dad64dd4309",
+      "score_field": "fake_score"
+    },
+    "NLI-single-window": {
+      "threshold": 0.00036652004928328097,
+      "validation_metrics": {
+        "macro_f1": 0.5318954695880407,
+        "accuracy": 0.5319356411506582,
+        "auroc": 0.5432755994960441,
+        "tp": 555,
+        "fn": 422,
+        "fp": 538,
+        "tn": 536,
+        "pred_fake_rate": 0.5329107752315944,
+        "threshold": 0.00036652004928328097
+      },
+      "candidate_count": 2048,
+      "scores_file": "E3/scores/nli_single_validation.csv",
+      "scores_sha256": "52ae1ac5d464a25948e8a3ab2782ea41b20d1d9c7ac3c590d845d94a168c55c1",
+      "score_field": "fake_score"
+    },
+    "NLI-sentence-mean": {
+      "threshold": 0.0020625303619529094,
+      "validation_metrics": {
+        "macro_f1": 0.5794771894771895,
+        "accuracy": 0.5797172111165285,
+        "auroc": 0.5982189997503092,
+        "tp": 619,
+        "fn": 358,
+        "fp": 504,
+        "tn": 570,
+        "pred_fake_rate": 0.5475377864456362,
+        "threshold": 0.0020625303619529094
+      },
+      "candidate_count": 2048,
+      "scores_file": "E3/scores/nli_sentence_validation.csv",
+      "scores_sha256": "9f762d5e20c85f1ecc3e115ee22e7872dd978e5940c0b454e70e404287d9dc71",
+      "score_field": "fake_score"
+    },
+    "AlignScore-large": {
+      "threshold": 0.8177047222852707,
+      "validation_metrics": {
+        "macro_f1": 0.5371998627577186,
+        "accuracy": 0.5372988785958069,
+        "auroc": 0.5436082028175027,
+        "tp": 566,
+        "fn": 411,
+        "fp": 538,
+        "tn": 536,
+        "pred_fake_rate": 0.538274012676743,
+        "threshold": 0.8177047222852707
+      },
+      "candidate_count": 2048,
+      "scores_file": "E2/scores/alignscore_validation.csv",
+      "scores_sha256": "3e5adda04e8df14ae5df752e5d4ff5d86519ec4316ffa899b348c7885fff592a",
+      "score_field": "fake_score",
+      "reused_from": "E2/results/thresholds_lock.json",
+      "e2_lock_sha256": "ff77a68cf40733f4c9f540fbea485b41411bb2eb2edd251074f25e08e94fa113"
+    }
+  },
+  "input_manifest_sha256": "bbcc20e7ebe29ec77d3c6e0e82de98da4cdd47ab8a02536a80a6812e4ade3e3c"
+}

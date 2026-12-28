@@ -1,0 +1,54 @@
+{
+  "rule": "E12-D4",
+  "criteria": "five-seed per-example predicted labels and Accuracy/Macro-F1/AUROC; continuous scores ignored when labels and metrics agree",
+  "tasks": {
+    "original": {
+      "linear_svm": {
+        "variance_detected": true,
+        "predicted_labels_identical": true,
+        "main_metrics_identical": {
+          "accuracy": true,
+          "macro_f1": true,
+          "auroc": false
+        },
+        "report_mode": "seed_variance",
+        "n_seeds": 5
+      },
+      "logistic_regression": {
+        "variance_detected": false,
+        "predicted_labels_identical": true,
+        "main_metrics_identical": {
+          "accuracy": true,
+          "macro_f1": true,
+          "auroc": true
+        },
+        "report_mode": "fixed_single",
+        "n_seeds": 5
+      }
+    },
+    "reviewcritique_e8b": {
+      "linear_svm": {
+        "variance_detected": false,
+        "predicted_labels_identical": true,
+        "main_metrics_identical": {
+          "accuracy": true,
+          "macro_f1": true,
+          "auroc": true
+        },
+        "report_mode": "fixed_single",
+        "n_seeds": 5
+      },
+      "logistic_regression": {
+        "variance_detected": false,
+        "predicted_labels_identical": true,
+        "main_metrics_identical": {
+          "accuracy": true,
+          "macro_f1": true,
+          "auroc": true
+        },
+        "report_mode": "fixed_single",
+        "n_seeds": 5
+      }
+    }
+  }
+}
