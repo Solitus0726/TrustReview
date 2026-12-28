@@ -9,15 +9,15 @@ The package covers the main comparison, the RQ2 component-removal ablation, the 
 | Path | Contents |
 |---|---|
 | `data/` | Constructed review data, fixed split, split provenance, and the final feature snapshot |
-| `m4/` | Main M4 model code, feature construction, graph construction, and evaluation tools |
-| `E2/`, `E3/` | Frozen scoring baselines, their inputs and outputs |
-| `E4/`, `E5/` | Original M4 five-seed reference, graph-structure replication, and summary evidence |
-| `E6/`, `E7/` | Source-type analysis and the zero-shot ReviewCritique analysis |
-| `E8/` | Supervised adaptation to ReviewCritique |
-| `E10/`, `E12/` | Current trainable and TF-IDF baselines |
-| `E11/` | Hyperparameter sensitivity experiments |
-| `E13/` | RQ2 component-removal ablation against the original M4 five-seed reference |
-| `baseline_sources/` | Adapted baseline runners with the upstream source files they import |
+| `src/trustreview/core/` | Main M4 model code, feature construction, graph construction, and evaluation tools |
+| `src/trustreview/scoring_baselines/alignscore_dovescore/`, `src/trustreview/scoring_baselines/cosine_nli/` | Frozen scoring baselines, their inputs and outputs |
+| `src/trustreview/training/main_reference/`, `src/trustreview/evaluation/registry/` | Original M4 five-seed reference, graph-structure replication, and summary evidence |
+| `src/trustreview/analysis/source_type/`, `src/trustreview/analysis/zero_shot_reviewcritique/` | Source-type analysis and the zero-shot ReviewCritique analysis |
+| `src/trustreview/training/reviewcritique/` | Supervised adaptation to ReviewCritique |
+| `src/trustreview/baselines/trainable/`, `src/trustreview/baselines/text_tfidf/` | Current trainable and TF-IDF baselines |
+| `src/trustreview/analysis/sensitivity/` | Hyperparameter sensitivity experiments |
+| `src/trustreview/analysis/component_ablation/` | RQ2 component-removal ablation against the original M4 five-seed reference |
+| `third_party/baseline_sources/` | Adapted baseline runners with the upstream source files they import |
 | `docs/` | Result index, reproduction guide, and provenance notes |
 | `scripts/` | Standalone verification helpers |
 
@@ -37,7 +37,7 @@ python3 scripts/verify_data.py
 
 The experiments use separate Python environments. The core M4 graph stack uses Python 3.8, PyTorch 1.10.2, and DGL 0.7.2. The frozen scoring and SBERT experiments use a newer Python/torch/transformers environment. The exact versions and entry points are described in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
-Duplicate handling is deliberate. Identical repeat evaluations are retained as independent reproducibility evidence, E13 keeps its frozen copy of the M4 code, and each run keeps its own configuration snapshot. Pure copy artifacts such as duplicate queue logs are omitted. License texts are repeated only where an upstream package requires its notice to travel with the files.
+Duplicate handling is deliberate. Identical repeat evaluations are retained as independent reproducibility evidence, the component-ablation workspace keeps its frozen copy of the main model code, and each run keeps its own configuration snapshot. Pure copy artifacts such as duplicate queue logs are omitted. License texts are repeated only where an upstream package requires its notice to travel with the files.
 
 ## Data and models
 
@@ -56,10 +56,10 @@ The public scoring code reads this environment variable and never requires a key
 The archived predictions, metric tables, bootstrap arrays, and audit files are included so that reported numbers can be recomputed without retraining. The RQ2 table can be regenerated directly:
 
 ```bash
-python E13/code/recompute_rq2_reuse_e4.py
+python src/trustreview/analysis/component_ablation/code/recompute_rq2_reuse_e4.py
 ```
 
-This uses the original M4 five-seed predictions in `E13/reference/full_2t`, the four E13 variants in `E13/runs`, and the shared bootstrap weights in `E2/results/bootstrap_test_weights.npz`.
+This uses the original main-model five-seed predictions in `src/trustreview/analysis/component_ablation/reference/full_2t`, the four component-removal variants in `src/trustreview/analysis/component_ablation/runs`, and the shared bootstrap weights in `src/trustreview/scoring_baselines/alignscore_dovescore/results/bootstrap_test_weights.npz`.
 
 ## Licenses and attribution
 

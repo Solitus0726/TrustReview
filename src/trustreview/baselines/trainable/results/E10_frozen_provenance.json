@@ -1,0 +1,153 @@
+{
+  "context": "fixed",
+  "protocol": "B",
+  "official_source_root": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen",
+  "n_papers_test": 15,
+  "n_papers_validation": 15,
+  "n_papers_train": 70,
+  "inputs": {
+    "train": {
+      "n": 266,
+      "row_id_mapping_sha256": "fc8c98a5064c25091a91e6d255147f55c7d2684e2c9b5b0b91e32c5b4f39efcc",
+      "csv_sha256": "6dcd5b8f12b949249c533d4121c08ca418426676869345c29687ad1db93c1144"
+    },
+    "validation": {
+      "n": 56,
+      "row_id_mapping_sha256": "c2cf4bbefee2ee020490875de322a79f7e12d501ecaa2d3b4325bb4631a12a6b",
+      "csv_sha256": "a918ec7d0826c50f018fed78883ce5e999e0e0ac81cf253e6d0bc6f10dc5246a"
+    },
+    "test": {
+      "n": 58,
+      "row_id_mapping_sha256": "e5c4370bad081f2f123ae4a63459cfb27e07c0d2759b39756a3751c5d5075291",
+      "csv_sha256": "95a3de219f3910eb239bc6831b5a53c68febed5e59c45b0faa90a03fab4823df"
+    }
+  },
+  "frozen_score_files": [
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E2/scores/alignscore_train.csv",
+      "sha256": "fa66058c0abd9369e1c1b7da61c5a7a013e0a4391cdb5a8b8d0743d75eb3959a"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E2/scores/alignscore_validation.csv",
+      "sha256": "8731c97cdcc31c1e520e323b0399ed99ff426e340a72ad323d92b6f1a19d8011"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E2/scores/alignscore_test.csv",
+      "sha256": "05a3af5f9ce003f13190c9a1a2b48a871ec6d75bd389cbdf6941fd2bb066c79b"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E2/scores/dovescore/validation_primary.jsonl",
+      "sha256": "ed784928c993d0f10df56c4271569423ead4412c66947fa23025ff608b1dd17f"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E2/scores/dovescore/test_primary.jsonl",
+      "sha256": "9447fcb74b440e4344acc137dd9b651e0a1023f0d30f2d584966707de263346b"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E2/scores/dovescore/train_primary.jsonl",
+      "sha256": "47c352af1b70eea5d4da39928c68020ee3b435cc5914df7b1fce2decf8a96215"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/scores/cosine_full_train.csv",
+      "sha256": "878a22f202b9c7e7f1c593eed68d8356078b45acb4cf87eea1aabf64609b315d"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/scores/cosine_full_validation.csv",
+      "sha256": "5f659ca50f874916d5b59ef13d375efa81111f14b733c9a4b10564e96c50acf2"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/scores/cosine_full_test.csv",
+      "sha256": "fe61e8236e17a2369d5194b1c2f2bd6a9a9f64c35110def35401000c625e9492"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/scores/nli_sentence_train.csv",
+      "sha256": "aa1728d88a266b2b5db21aa08cd6b1e263b5e587da992ac77f7b7118ea722686"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/scores/nli_sentence_validation.csv",
+      "sha256": "8fb0d70b73c14888e9b372ee76d3d9a65d20e9e492aa6e3af9b51a93ece8f937"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/scores/nli_sentence_test.csv",
+      "sha256": "325741d75ba347a9f7cbde72f26eeb1a204a9f184f1909506419b4ea236455b8"
+    }
+  ],
+  "config_files": [
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E2/configs/alignscore_large.json",
+      "sha256": "eb045d961ab2effc8f8b744995a9e2ad22aec90f12d95d08ab0f87728a25013e"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/configs/cosine.json",
+      "sha256": "5a71ea3f8bb6c5b53c5bcbea296794683ce5a2351f15e3c13a59f70f3c52d869"
+    },
+    {
+      "path": "/workspace/trustreview/src/trustreview/baselines/trainable/frozen/E3/configs/nli.json",
+      "sha256": "116f90ec903ec868a80cbf54364f284859a3fc6215fbaa3d836a2985052fcef1"
+    }
+  ],
+  "model_weights": {
+    "alignscore_large": {
+      "sha256": "ff4336312b377edcbcdad5694a2d09d73dc4225422c0422d810aa7e78485e32d",
+      "evaluation_mode": "nli_sp",
+      "score_field": "fake_score"
+    },
+    "dovescore": {
+      "model": "deepseek-flash",
+      "temperature": 0,
+      "thinking": "disabled",
+      "score_field": "fake_score",
+      "validator": {
+        "train": {
+          "n": 266,
+          "calls": 9998,
+          "failed_calls": 1,
+          "returned_models": [
+            "deepseek-flash"
+          ],
+          "reasoning_present": false,
+          "total_calls": 9998
+        },
+        "validation": {
+          "n": 56,
+          "calls": 2350,
+          "failed_calls": 0,
+          "returned_models": [
+            "deepseek-flash"
+          ],
+          "reasoning_present": false,
+          "total_calls": 2350
+        },
+        "test": {
+          "n": 58,
+          "calls": 2489,
+          "failed_calls": 0,
+          "returned_models": [
+            "deepseek-flash"
+          ],
+          "reasoning_present": false,
+          "total_calls": 2489
+        }
+      },
+      "note": "official E2 DoveScore prompt path with E8-B inputs"
+    },
+    "cosine": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "variant": "full",
+      "score_field": "fake_score"
+    },
+    "nli": {
+      "model_id": "cross-encoder/nli-deberta-v3-base",
+      "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+      "variant": "sentence-mean",
+      "score_field": "fake_score"
+    }
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 20261216,
+    "cluster": "paper_uid",
+    "method": "resample papers with replacement"
+  }
+}

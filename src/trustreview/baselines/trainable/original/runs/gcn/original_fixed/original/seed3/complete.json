@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "method": "gcn",
+  "context": "original_fixed",
+  "protocol": "original",
+  "seed": 3,
+  "result": "/workspace/trustreview/src/trustreview/baselines/trainable/original/runs/gcn/original_fixed/original/seed3/result.json"
+}

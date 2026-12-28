@@ -1,0 +1,65 @@
+
+/opt/conda/envs/e4/bin/python /workspace/trustreview/src/trustreview/analysis/sensitivity/code/train_e11.py --run-dir /workspace/trustreview/src/trustreview/analysis/sensitivity/original/runs/hidden/h96/seed2 --data-prefix /workspace/trustreview/src/trustreview/analysis/sensitivity/original/data/graphs/ratio_70_15_15 --dataset original --seed 2 --axis hidden_dimension --value 96 --hidden-dim 96 --lr 0.005 --legacy-root /workspace/trustreview/src/trustreview/training/main_reference/legacy
+Using backend: pytorch
+edge weight: ones | mean 1.000000 std 0.000000 min 1.000000 max 1.000000
+EPOCH 0 train_loss 0.381208 val_acc 0.8542 val_auroc 0.9347 val_macro 0.8538 val_micro 0.8542 best True best_epoch 0 counter 0 elapsed 14.3
+EPOCH 1 train_loss 0.274753 val_acc 0.8596 val_auroc 0.9415 val_macro 0.8595 val_micro 0.8596 best True best_epoch 1 counter 0 elapsed 19.5
+EPOCH 2 train_loss 0.245201 val_acc 0.8693 val_auroc 0.9415 val_macro 0.8691 val_micro 0.8693 best True best_epoch 2 counter 0 elapsed 24.6
+EPOCH 3 train_loss 0.224104 val_acc 0.8596 val_auroc 0.9386 val_macro 0.8594 val_micro 0.8596 best False best_epoch 2 counter 1 elapsed 29.5
+EPOCH 4 train_loss 0.209258 val_acc 0.8596 val_auroc 0.9404 val_macro 0.8586 val_micro 0.8596 best False best_epoch 2 counter 2 elapsed 34.6
+EPOCH 5 train_loss 0.204809 val_acc 0.8659 val_auroc 0.9419 val_macro 0.8657 val_micro 0.8659 best False best_epoch 2 counter 3 elapsed 39.5
+EPOCH 6 train_loss 0.192872 val_acc 0.8708 val_auroc 0.9411 val_macro 0.8701 val_micro 0.8708 best True best_epoch 6 counter 0 elapsed 44.7
+EPOCH 7 train_loss 0.187888 val_acc 0.8713 val_auroc 0.9409 val_macro 0.8700 val_micro 0.8713 best True best_epoch 7 counter 0 elapsed 49.2
+EPOCH 8 train_loss 0.182797 val_acc 0.8781 val_auroc 0.9452 val_macro 0.8773 val_micro 0.8781 best True best_epoch 8 counter 0 elapsed 54.3
+EPOCH 9 train_loss 0.178722 val_acc 0.8620 val_auroc 0.9407 val_macro 0.8618 val_micro 0.8620 best False best_epoch 8 counter 1 elapsed 59.2
+EPOCH 10 train_loss 0.180549 val_acc 0.8708 val_auroc 0.9446 val_macro 0.8697 val_micro 0.8708 best False best_epoch 8 counter 2 elapsed 64.9
+EPOCH 11 train_loss 0.178144 val_acc 0.8528 val_auroc 0.9433 val_macro 0.8527 val_micro 0.8528 best False best_epoch 8 counter 3 elapsed 70.0
+EPOCH 12 train_loss 0.175827 val_acc 0.8654 val_auroc 0.9375 val_macro 0.8648 val_micro 0.8654 best False best_epoch 8 counter 4 elapsed 75.1
+EPOCH 13 train_loss 0.164598 val_acc 0.8610 val_auroc 0.9411 val_macro 0.8609 val_micro 0.8610 best False best_epoch 8 counter 5 elapsed 80.2
+EPOCH 14 train_loss 0.173920 val_acc 0.8664 val_auroc 0.9409 val_macro 0.8659 val_micro 0.8664 best False best_epoch 8 counter 6 elapsed 85.4
+EPOCH 15 train_loss 0.167598 val_acc 0.8693 val_auroc 0.9408 val_macro 0.8683 val_micro 0.8693 best False best_epoch 8 counter 7 elapsed 90.5
+EPOCH 16 train_loss 0.157276 val_acc 0.8718 val_auroc 0.9427 val_macro 0.8708 val_micro 0.8718 best False best_epoch 8 counter 8 elapsed 95.7
+EPOCH 17 train_loss 0.155037 val_acc 0.8664 val_auroc 0.9439 val_macro 0.8660 val_micro 0.8664 best False best_epoch 8 counter 9 elapsed 100.6
+EPOCH 18 train_loss 0.160808 val_acc 0.8654 val_auroc 0.9429 val_macro 0.8652 val_micro 0.8654 best False best_epoch 8 counter 10 elapsed 105.6
+EPOCH 19 train_loss 0.167826 val_acc 0.8601 val_auroc 0.9421 val_macro 0.8597 val_micro 0.8601 best False best_epoch 8 counter 11 elapsed 110.5
+EPOCH 20 train_loss 0.160938 val_acc 0.8645 val_auroc 0.9417 val_macro 0.8639 val_micro 0.8645 best False best_epoch 8 counter 12 elapsed 115.7
+EPOCH 21 train_loss 0.148374 val_acc 0.8581 val_auroc 0.9425 val_macro 0.8580 val_micro 0.8581 best False best_epoch 8 counter 13 elapsed 120.7
+EPOCH 22 train_loss 0.153093 val_acc 0.8664 val_auroc 0.9401 val_macro 0.8662 val_micro 0.8664 best False best_epoch 8 counter 14 elapsed 125.8
+EPOCH 23 train_loss 0.146938 val_acc 0.8674 val_auroc 0.9435 val_macro 0.8670 val_micro 0.8674 best False best_epoch 8 counter 15 elapsed 130.9
+EPOCH 24 train_loss 0.155756 val_acc 0.8674 val_auroc 0.9426 val_macro 0.8659 val_micro 0.8674 best False best_epoch 8 counter 16 elapsed 135.9
+EPOCH 25 train_loss 0.158424 val_acc 0.8693 val_auroc 0.9424 val_macro 0.8690 val_micro 0.8693 best False best_epoch 8 counter 17 elapsed 141.1
+EPOCH 26 train_loss 0.152803 val_acc 0.8766 val_auroc 0.9447 val_macro 0.8758 val_micro 0.8766 best False best_epoch 8 counter 18 elapsed 146.2
+EPOCH 27 train_loss 0.158875 val_acc 0.8727 val_auroc 0.9440 val_macro 0.8718 val_micro 0.8727 best False best_epoch 8 counter 19 elapsed 151.2
+EPOCH 28 train_loss 0.150595 val_acc 0.8649 val_auroc 0.9445 val_macro 0.8648 val_micro 0.8649 best False best_epoch 8 counter 20 elapsed 156.4
+EPOCH 29 train_loss 0.152574 val_acc 0.8640 val_auroc 0.9415 val_macro 0.8638 val_micro 0.8640 best False best_epoch 8 counter 21 elapsed 161.6
+EPOCH 30 train_loss 0.168182 val_acc 0.8669 val_auroc 0.9412 val_macro 0.8661 val_micro 0.8669 best False best_epoch 8 counter 22 elapsed 167.4
+EPOCH 31 train_loss 0.137484 val_acc 0.8723 val_auroc 0.9436 val_macro 0.8721 val_micro 0.8723 best False best_epoch 8 counter 23 elapsed 172.3
+EPOCH 32 train_loss 0.144530 val_acc 0.8708 val_auroc 0.9430 val_macro 0.8697 val_micro 0.8708 best False best_epoch 8 counter 24 elapsed 177.5
+EPOCH 33 train_loss 0.153771 val_acc 0.8684 val_auroc 0.9397 val_macro 0.8680 val_micro 0.8684 best False best_epoch 8 counter 25 elapsed 182.3
+EPOCH 34 train_loss 0.156777 val_acc 0.8708 val_auroc 0.9447 val_macro 0.8693 val_micro 0.8708 best False best_epoch 8 counter 26 elapsed 187.3
+EPOCH 35 train_loss 0.145987 val_acc 0.8645 val_auroc 0.9391 val_macro 0.8638 val_micro 0.8645 best False best_epoch 8 counter 27 elapsed 192.3
+EPOCH 36 train_loss 0.151954 val_acc 0.8606 val_auroc 0.9410 val_macro 0.8604 val_micro 0.8606 best False best_epoch 8 counter 28 elapsed 197.5
+EPOCH 37 train_loss 0.144859 val_acc 0.8679 val_auroc 0.9435 val_macro 0.8676 val_micro 0.8679 best False best_epoch 8 counter 29 elapsed 202.5
+EPOCH 38 train_loss 0.147288 val_acc 0.8640 val_auroc 0.9403 val_macro 0.8638 val_micro 0.8640 best False best_epoch 8 counter 30 elapsed 207.6
+EPOCH 39 train_loss 0.144750 val_acc 0.8640 val_auroc 0.9403 val_macro 0.8633 val_micro 0.8640 best False best_epoch 8 counter 31 elapsed 212.8
+EPOCH 40 train_loss 0.155002 val_acc 0.8562 val_auroc 0.9403 val_macro 0.8553 val_micro 0.8562 best False best_epoch 8 counter 32 elapsed 217.5
+EPOCH 41 train_loss 0.145231 val_acc 0.8674 val_auroc 0.9434 val_macro 0.8668 val_micro 0.8674 best False best_epoch 8 counter 33 elapsed 222.6
+EPOCH 42 train_loss 0.143084 val_acc 0.8528 val_auroc 0.9409 val_macro 0.8527 val_micro 0.8528 best False best_epoch 8 counter 34 elapsed 227.6
+EPOCH 43 train_loss 0.144667 val_acc 0.8688 val_auroc 0.9407 val_macro 0.8683 val_micro 0.8688 best False best_epoch 8 counter 35 elapsed 232.6
+EPOCH 44 train_loss 0.147255 val_acc 0.8654 val_auroc 0.9426 val_macro 0.8640 val_micro 0.8654 best False best_epoch 8 counter 36 elapsed 237.0
+EPOCH 45 train_loss 0.145760 val_acc 0.8669 val_auroc 0.9399 val_macro 0.8666 val_micro 0.8669 best False best_epoch 8 counter 37 elapsed 242.0
+EPOCH 46 train_loss 0.139048 val_acc 0.8610 val_auroc 0.9427 val_macro 0.8609 val_micro 0.8610 best False best_epoch 8 counter 38 elapsed 247.1
+EPOCH 47 train_loss 0.145752 val_acc 0.8684 val_auroc 0.9422 val_macro 0.8673 val_micro 0.8684 best False best_epoch 8 counter 39 elapsed 252.1
+EPOCH 48 train_loss 0.140174 val_acc 0.8723 val_auroc 0.9437 val_macro 0.8718 val_micro 0.8723 best False best_epoch 8 counter 40 elapsed 257.2
+EPOCH 49 train_loss 0.151873 val_acc 0.8664 val_auroc 0.9433 val_macro 0.8660 val_micro 0.8664 best False best_epoch 8 counter 41 elapsed 262.3
+EPOCH 50 train_loss 0.145778 val_acc 0.8679 val_auroc 0.9460 val_macro 0.8677 val_micro 0.8679 best False best_epoch 8 counter 42 elapsed 267.3
+EPOCH 51 train_loss 0.145260 val_acc 0.8718 val_auroc 0.9409 val_macro 0.8711 val_micro 0.8718 best False best_epoch 8 counter 43 elapsed 272.5
+EPOCH 52 train_loss 0.135030 val_acc 0.8737 val_auroc 0.9431 val_macro 0.8731 val_micro 0.8737 best False best_epoch 8 counter 44 elapsed 277.7
+EPOCH 53 train_loss 0.139875 val_acc 0.8693 val_auroc 0.9444 val_macro 0.8689 val_micro 0.8693 best False best_epoch 8 counter 45 elapsed 282.7
+EPOCH 54 train_loss 0.153195 val_acc 0.8698 val_auroc 0.9446 val_macro 0.8694 val_micro 0.8698 best False best_epoch 8 counter 46 elapsed 287.7
+EPOCH 55 train_loss 0.133405 val_acc 0.8698 val_auroc 0.9422 val_macro 0.8693 val_micro 0.8698 best False best_epoch 8 counter 47 elapsed 292.9
+EPOCH 56 train_loss 0.139787 val_acc 0.8679 val_auroc 0.9416 val_macro 0.8675 val_micro 0.8679 best False best_epoch 8 counter 48 elapsed 297.9
+EPOCH 57 train_loss 0.146348 val_acc 0.8625 val_auroc 0.9425 val_macro 0.8614 val_micro 0.8625 best False best_epoch 8 counter 49 elapsed 302.6
+EPOCH 58 train_loss 0.149855 val_acc 0.8620 val_auroc 0.9387 val_macro 0.8615 val_micro 0.8620 best False best_epoch 8 counter 50 elapsed 306.5
+EARLY_STOP 58
+RESULT {"seed": 2, "epochs_completed": 59, "early_stop": true, "best_epoch": 8, "best_score": 0.8777014830524218, "test": {"accuracy": 0.8548621190130624, "auroc": 0.934952175543886, "macro_f1": 0.8540834056523678, "micro_f1": 0.8548621190130624, "n": 2067}, "elapsed_seconds": 290.93860960006714}

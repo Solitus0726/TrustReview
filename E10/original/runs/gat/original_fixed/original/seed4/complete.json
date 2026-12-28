@@ -1,8 +1,0 @@
-{
-  "complete": true,
-  "method": "gat",
-  "context": "original_fixed",
-  "protocol": "original",
-  "seed": 4,
-  "result": "/workspace/trustreview/E10/original/runs/gat/original_fixed/original/seed4/result.json"
-}

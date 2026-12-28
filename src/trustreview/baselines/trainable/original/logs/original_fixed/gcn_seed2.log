@@ -1,0 +1,26 @@
+
+COMMAND /opt/conda/envs/e4/bin/python /workspace/trustreview/src/trustreview/baselines/trainable/code/run_e10_baseline.py --method gcn --seed 2 --graph-dir /workspace/trustreview/src/trustreview/baselines/trainable/original/data/graphs/original_fixed --runs-root /workspace/trustreview/src/trustreview/baselines/trainable/original/runs --device cuda:0 --context original_fixed --protocol original
+Using backend: pytorch
+GCN_EPOCH 0 train_loss 0.693025 val_loss 0.692615 val_macro 0.3437 val_acc 0.5236 score 0.4337 best True best_epoch 0 counter 0 elapsed 7.9
+GCN_EPOCH 1 train_loss 0.692626 val_loss 0.691830 val_macro 0.3437 val_acc 0.5236 score 0.4337 best False best_epoch 0 counter 1 elapsed 7.9
+GCN_EPOCH 2 train_loss 0.691853 val_loss 0.690925 val_macro 0.3437 val_acc 0.5236 score 0.4337 best False best_epoch 0 counter 2 elapsed 7.9
+GCN_EPOCH 3 train_loss 0.691052 val_loss 0.690095 val_macro 0.3437 val_acc 0.5236 score 0.4337 best False best_epoch 0 counter 3 elapsed 8.0
+GCN_EPOCH 4 train_loss 0.690173 val_loss 0.689325 val_macro 0.3437 val_acc 0.5236 score 0.4337 best False best_epoch 0 counter 4 elapsed 8.0
+GCN_EPOCH 5 train_loss 0.689368 val_loss 0.688669 val_macro 0.3437 val_acc 0.5236 score 0.4337 best False best_epoch 0 counter 5 elapsed 8.0
+GCN_EPOCH 6 train_loss 0.688818 val_loss 0.688150 val_macro 0.3448 val_acc 0.5241 score 0.4345 best True best_epoch 6 counter 0 elapsed 8.0
+GCN_EPOCH 7 train_loss 0.688237 val_loss 0.687747 val_macro 0.3448 val_acc 0.5241 score 0.4345 best False best_epoch 6 counter 1 elapsed 8.1
+GCN_EPOCH 8 train_loss 0.687822 val_loss 0.687446 val_macro 0.3448 val_acc 0.5241 score 0.4345 best False best_epoch 6 counter 2 elapsed 8.1
+GCN_EPOCH 9 train_loss 0.687534 val_loss 0.687229 val_macro 0.3448 val_acc 0.5241 score 0.4345 best False best_epoch 6 counter 3 elapsed 8.1
+GCN_EPOCH 10 train_loss 0.687223 val_loss 0.687066 val_macro 0.3459 val_acc 0.5246 score 0.4353 best True best_epoch 10 counter 0 elapsed 8.1
+GCN_EPOCH 11 train_loss 0.686892 val_loss 0.686927 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 1 elapsed 8.2
+GCN_EPOCH 12 train_loss 0.686936 val_loss 0.686809 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 2 elapsed 8.2
+GCN_EPOCH 13 train_loss 0.686978 val_loss 0.686700 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 3 elapsed 8.2
+GCN_EPOCH 14 train_loss 0.686744 val_loss 0.686581 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 4 elapsed 8.2
+GCN_EPOCH 15 train_loss 0.686643 val_loss 0.686446 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 5 elapsed 8.3
+GCN_EPOCH 16 train_loss 0.686504 val_loss 0.686284 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 6 elapsed 8.3
+GCN_EPOCH 17 train_loss 0.686383 val_loss 0.686100 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 7 elapsed 8.3
+GCN_EPOCH 18 train_loss 0.686297 val_loss 0.685904 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 8 elapsed 8.4
+GCN_EPOCH 19 train_loss 0.686163 val_loss 0.685690 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 9 elapsed 8.4
+GCN_EPOCH 20 train_loss 0.685695 val_loss 0.685444 val_macro 0.3459 val_acc 0.5246 score 0.4353 best False best_epoch 10 counter 10 elapsed 8.4
+GCN_EARLY_STOP 20
+RESULT gcn {'seed': 2, 'epochs_completed': 21, 'early_stop': True, 'best_epoch': 10, 'test': {'accuracy': 0.5200774068698597, 'macro_f1': 0.34213876511775937, 'micro_f1': 0.5200774068698597, 'auroc': 0.7067704426106527, 'precision': 0.0, 'recall': 0.0, 'fpr': 0.0, 'n': 2067, 'n_pos': 992, 'n_neg': 1075, 'tn': 1075, 'fp': 0, 'fn': 992, 'tp': 0}, 'elapsed_seconds': 8.418}
